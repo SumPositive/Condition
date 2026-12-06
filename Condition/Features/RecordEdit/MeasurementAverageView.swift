@@ -261,6 +261,8 @@ struct MeasurementAverageView: View {
     @State private var isKeypadWarning = false
     /// 赤い背景を戻す予約（続けて進んだら延長する）
     @State private var keypadWarningTask: Task<Void, Never>?
+    /// 区分の (?) から開く基準一覧
+    @State private var standardInfo: StandardInfoKind?
 
     /// 「次へ」ボタンを左右どちらに置くか（trueで左、falseで右、デフォルト右）
     @AppStorage("measurementAvg.nextOnLeft") private var nextOnLeft: Bool = false
@@ -684,6 +686,8 @@ struct MeasurementAverageView: View {
                             Divider().padding(.vertical, 4)
                             summaryRow(metric: .average)
                             summaryRow(metric: .standardDeviation)
+                            // 平均値が当てはまる血圧・BMI の区分（表示言語の国の基準）
+                            standardCategoryRow
                         }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 10)
@@ -964,6 +968,114 @@ struct MeasurementAverageView: View {
         .lineLimit(1)
         .minimumScaleFactor(0.5)
         .frame(width: cellWidth, height: metric == .average ? 30 : 24)
+    }
+
+    // MARK: 基準の区分 行
+
+    /// 区分行のセル。血圧は上下の2列をまとめて1つの区分を出す
+    private struct CategorySlot: Hashable {
+        let column: AvgColumn
+        let spansBpLo: Bool
+    }
+
+    private var categorySlots: [CategorySlot] {
+        let cols = columns
+        var result: [CategorySlot] = []
+        var index = 0
+        while index < cols.count {
+            let col = cols[index]
+            let spans = col == .bpHi && index + 1 < cols.count && cols[index + 1] == .bpLo
+            result.append(CategorySlot(column: col, spansBpLo: spans))
+            index += spans ? 2 : 1
+        }
+        return result
+    }
+
+    /// 基準一覧シートの種類
+    private enum StandardInfoKind: String, Identifiable {
+        case bloodPressure, bmi
+        var id: String { rawValue }
+    }
+
+    /// 血圧（上下の平均）が当てはまる区分
+    private var bloodPressureCategory: HealthCategory? {
+        guard let hi = averageValue(enteredValues(for: .bpHi)),
+              let lo = averageValue(enteredValues(for: .bpLo)) else { return nil }
+        return HealthStandardRegion.current.bloodPressure.classify(systolic: hi, diastolic: lo)
+    }
+
+    /// 体重の平均と設定の身長から求めた BMI の区分
+    private var bmiCategory: HealthCategory? {
+        guard let weight = averageValue(enteredValues(for: .weight)) else { return nil }
+        return HealthStandardRegion.current.bmi.classify(weight10Kg: weight, heightCm: settings.graphBMITall)
+    }
+
+    @ViewBuilder
+    private var standardCategoryRow: some View {
+        let bp = bloodPressureCategory
+        let bmi = bmiCategory
+        // どちらも出せないときは行ごと省き、表を間延びさせない
+        if bp != nil || bmi != nil {
+            let region = HealthStandardRegion.current
+            HStack(spacing: 6) {
+                Text("standard.rowLabel")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .frame(width: trialLabelWidth, alignment: .trailing)
+                ForEach(categorySlots, id: \.self) { slot in
+                    let category: HealthCategory? = switch slot.column {
+                    case .bpHi where slot.spansBpLo: bp
+                    case .weight: bmi
+                    default: nil
+                    }
+                    let standardName = slot.column == .weight
+                        ? region.bmi.shortName
+                        : region.bloodPressure.shortName
+                    HStack(spacing: 2) {
+                        if let category {
+                            Text(verbatim: category.name)
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(category.color)
+                                .multilineTextAlignment(.center)
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.6)
+                                .accessibilityLabel(Text(verbatim: "\(standardName) \(category.name)"))
+                            // 区分名の右に置き、押すと当てはめた基準の一覧を開く
+                            Button {
+                                standardInfo = slot.column == .weight ? .bmi : .bloodPressure
+                            } label: {
+                                Image(systemName: "questionmark.circle")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(Color.accentColor)
+                                    .padding(3)
+                                    .contentShape(Circle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("button.help"))
+                        }
+                    }
+                    .frame(
+                        width: slot.spansBpLo ? cellWidth * 2 + 6 : cellWidth,
+                        height: 34
+                    )
+                }
+                Color.clear.frame(width: 28)
+            }
+            .sheet(item: $standardInfo) { kind in
+                switch kind {
+                case .bloodPressure:
+                    BloodPressureStandardsPopover(standard: region.bloodPressure)
+                case .bmi:
+                    BMIStandardsPopover(
+                        standard: region.bmi,
+                        heightCm: settings.graphBMITall,
+                        weight10Kg: averageValue(enteredValues(for: .weight))
+                    )
+                }
+            }
+        }
     }
 
     private func enteredValues(for column: AvgColumn) -> [Int] {

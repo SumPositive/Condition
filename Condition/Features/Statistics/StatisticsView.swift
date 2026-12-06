@@ -448,7 +448,7 @@ private struct StatisticsContentView: View {
 
 }
 
-// MARK: - JSH 血圧分布バー＋散布図
+// MARK: - 血圧分布バー＋散布図
 
 struct BpJshView: View {
     let records: [BodyRecord]
@@ -469,9 +469,8 @@ struct BpJshView: View {
             : UIColor(white: 0.20, alpha: 1)
     })
 
-    private var isJapanese: Bool {
-        Locale.preferredLanguages.first?.hasPrefix("ja") ?? true
-    }
+    /// 端末のリージョンに合わせた血圧の基準
+    private var standard: BloodPressureStandard { HealthStandardRegion.current.bloodPressure }
 
     private var validRecords: [BodyRecord] {
         records.filter { $0.nBpHi_mmHg > 0 && $0.nBpLo_mmHg > 0 }
@@ -504,7 +503,7 @@ struct BpJshView: View {
                             Image(systemName: "info.circle")
                                 // ヘルプ系アイコンは？アイコンと同じサイズに揃える
                                 .font(.callout.weight(.semibold))
-                            Text(isJapanese ? String(localized: "text.jshStandard") : "ESC/ESH 2018")
+                            Text(verbatim: standard.shortName)
                                 .font(.footnote)
                         }
                         .foregroundStyle(.secondary)
@@ -514,19 +513,15 @@ struct BpJshView: View {
                     }
                     .buttonStyle(.plain)
                     .sheet(isPresented: $showJSHInfo) {
-                        if isJapanese {
-                            JSHStandardsPopover()
-                        } else {
-                            ESHStandardsPopover()
-                        }
+                        BloodPressureStandardsPopover(standard: standard)
                     }
                 }
                 .padding(.horizontal)
 
-                // 散布図（上 vs 下、JSHゾーン背景＋カラードット）
+                // 散布図（上 vs 下、基準のゾーン背景＋カラードット）
                 Chart {
                     // 上（収縮期）ゾーン帯：横方向
-                    ForEach(bpHiZones, id: \.min) { z in
+                    ForEach(hiZones, id: \.min) { z in
                         RectangleMark(
                             xStart: .value("", 40), xEnd: .value("", 130),
                             yStart: .value("", max(z.min, 70)),
@@ -535,7 +530,7 @@ struct BpJshView: View {
                         .foregroundStyle(z.color)
                     }
                     // 下（拡張期）ゾーン帯：縦方向（上ゾーンより薄く重ねる）
-                    ForEach(bpLoZones, id: \.min) { z in
+                    ForEach(loZones, id: \.min) { z in
                         RectangleMark(
                             xStart: .value("", max(z.min, 40)),
                             xEnd:   .value("", min(z.max, 130)),
@@ -543,10 +538,10 @@ struct BpJshView: View {
                         )
                         .foregroundStyle(z.color.opacity(0.5))
                     }
-                    // JSH境界ステップ線
-                    jshBoundaryLines()
+                    // 基準の境界ステップ線
+                    boundaryLines()
                     // ゾーンラベル（Y軸寄り）
-                    jshZoneLabels()
+                    zoneLabels()
                     // データ点
                     ForEach(visiblePlotRecords) { r in
                         PointMark(
@@ -653,52 +648,86 @@ struct BpJshView: View {
         settings.statBpDistributionHiddenDateOpts = hidden.sorted()
     }
 
+    /// 上（収縮期）のゾーン帯。軽い区分から順に、下限〜ひとつ重い区分の下限
+    private var hiZones: [BpZone] {
+        let list = standard.classes
+        return list.indices.reversed().map { i in
+            BpZone(
+                min: i == list.count - 1 ? 70 : list[i].systolic,
+                max: i == 0 ? 220 : list[i - 1].systolic,
+                color: list[i].category.color.opacity(0.11)
+            )
+        }
+    }
+
+    /// 下（拡張期）のゾーン帯。下でも判定する区分だけ
+    private var loZones: [BpZone] {
+        let list = standard.classes
+        var zones: [BpZone] = []
+        var upper = 140
+        for i in list.indices {
+            guard let d = list[i].diastolic else { continue }
+            let lower = i == list.count - 1 ? 40 : d
+            zones.append(BpZone(min: lower, max: upper, color: list[i].category.color.opacity(0.11)))
+            upper = lower
+        }
+        return zones.reversed()
+    }
+
+    /// 境界線の1本（水平・垂直とも始点と終点で持つ）
+    private struct BoundarySegment: Hashable {
+        let x1: Int, y1: Int, x2: Int, y2: Int
+    }
+
+    private var boundarySegments: [BoundarySegment] {
+        let list = standard.classes
+        var segments: [BoundarySegment] = []
+        for i in list.indices where i < list.count - 1 {
+            let s = list[i].systolic
+            // 区分の下端（上の値）：右端は下で判定する境目まで
+            segments.append(.init(x1: 40, y1: s, x2: standard.effectiveDiastolic(at: i), y2: s))
+            // 区分の左端（下の値）
+            if let d = list[i].diastolic {
+                segments.append(.init(x1: d, y1: 70, x2: d, y2: s))
+            }
+        }
+        return segments
+    }
+
     @ChartContentBuilder
-    private func jshBoundaryLines() -> some ChartContent {
+    private func boundaryLines() -> some ChartContent {
         let bc = Color.secondary.opacity(0.45)
         let bs = StrokeStyle(lineWidth: 1)
-        // 正常血圧 / 正常高値
-        RuleMark(xStart: .value("", 40), xEnd: .value("", 80), y: .value("", 120))
-            .foregroundStyle(bc).lineStyle(bs)
-        // 正常高値 / 高値血圧（+ 正常血圧右縁）
-        RuleMark(xStart: .value("", 40), xEnd: .value("", 80), y: .value("", 130))
-            .foregroundStyle(bc).lineStyle(bs)
-        RuleMark(x: .value("", 80), yStart: .value("", 70), yEnd: .value("", 130))
-            .foregroundStyle(bc).lineStyle(bs)
-        // 高値血圧 / 高血圧I度
-        RuleMark(xStart: .value("", 40), xEnd: .value("", 90), y: .value("", 140))
-            .foregroundStyle(bc).lineStyle(bs)
-        RuleMark(x: .value("", 90), yStart: .value("", 70), yEnd: .value("", 140))
-            .foregroundStyle(bc).lineStyle(bs)
-        // 高血圧I度 / 高血圧II度
-        RuleMark(xStart: .value("", 40), xEnd: .value("", 100), y: .value("", 160))
-            .foregroundStyle(bc).lineStyle(bs)
-        RuleMark(x: .value("", 100), yStart: .value("", 70), yEnd: .value("", 160))
-            .foregroundStyle(bc).lineStyle(bs)
-        // 高血圧II度 / 高血圧III度
-        RuleMark(xStart: .value("", 40), xEnd: .value("", 110), y: .value("", 180))
-            .foregroundStyle(bc).lineStyle(bs)
-        RuleMark(x: .value("", 110), yStart: .value("", 70), yEnd: .value("", 180))
-            .foregroundStyle(bc).lineStyle(bs)
+        ForEach(boundarySegments, id: \.self) { seg in
+            if seg.y1 == seg.y2 {
+                RuleMark(xStart: .value("", seg.x1), xEnd: .value("", seg.x2), y: .value("", seg.y1))
+                    .foregroundStyle(bc).lineStyle(bs)
+            } else {
+                RuleMark(x: .value("", seg.x1), yStart: .value("", seg.y1), yEnd: .value("", seg.y2))
+                    .foregroundStyle(bc).lineStyle(bs)
+            }
+        }
     }
 
     // 各ゾーン中央にラベルを表示（Y軸寄り）
     @ChartContentBuilder
-    private func jshZoneLabels() -> some ChartContent {
-        let names = ["metric.normal", "text.elevated", "metric.highNormal", "metric.grade1Htn", "metric.grade2Htn", "metric.grade3Htn"]
-        let labels: [(name: String, color: Color, y: Int)] = [
-            (names[0], Color(red: 0.20, green: 0.50, blue: 0.90),  95),
-            (names[1], Color(red: 0.25, green: 0.72, blue: 0.35), 125),
-            (names[2], Self.highNormalLabelColor, 135),
-            (names[3], Color(red: 1.00, green: 0.55, blue: 0.00), 150),
-            (names[4], Color(red: 0.95, green: 0.25, blue: 0.00), 170),
-            (names[5], Color(red: 0.80, green: 0.00, blue: 0.00), 195),
-        ]
-        ForEach(labels, id: \.name) { label in
+    private func zoneLabels() -> some ChartContent {
+        let list = standard.classes
+        let labels: [(name: String, color: Color, y: Int)] = list.indices.map { i in
+            let lower = i == list.count - 1 ? 70 : list[i].systolic
+            let upper = i == 0 ? 210 : list[i - 1].systolic
+            let category = list[i].category
+            // 灰色の区分はダークモードでも読めるグレーにする
+            let color = category.color == HealthCategoryColor.caution
+                ? Self.highNormalLabelColor
+                : category.color
+            return (category.name, color, (lower + upper) / 2)
+        }
+        ForEach(labels, id: \.y) { label in
             PointMark(x: .value("", 41), y: .value("", label.y))
                 .symbolSize(0)
                 .annotation(position: .trailing, alignment: .leading, spacing: 3) {
-                    Text(LocalizedStringKey(label.name))
+                    Text(verbatim: label.name)
                         .font(.system(size: zoneLabelSize))
                         .foregroundStyle(label.color.opacity(0.85))
                 }
@@ -706,58 +735,48 @@ struct BpJshView: View {
     }
 }
 
-// MARK: - JSH基準シート
+// MARK: - 血圧の基準シート
 
 private func statisticsInfoSheetHeight(_ contentHeight: CGFloat) -> CGFloat {
     // 内容実測値にナビゲーションバー（閉じるボタン）と下部余白を足し、シートを必要最小に寄せる
     return contentHeight + 44 + 20
 }
 
-private struct JSHStandardsPopover: View {
-    private struct Row {
-        let name: String
-        let color: Color
-        let criteria: String
-    }
-    private let rows: [Row] = [
-        Row(name: "metric.grade3Htn", color: Color(red: 0.80, green: 0.00, blue: 0.00), criteria: "jsh.criteria.grade3"),
-        Row(name: "metric.grade2Htn",  color: Color(red: 0.95, green: 0.25, blue: 0.00), criteria: "jsh.criteria.grade2"),
-        Row(name: "metric.grade1Htn",   color: Color(red: 1.00, green: 0.55, blue: 0.00), criteria: "jsh.criteria.grade1"),
-        Row(name: "metric.highNormal",    color: Color(white: 0.55),                         criteria: "jsh.criteria.highNormal"),
-        Row(name: "text.elevated",    color: Color(red: 0.25, green: 0.72, blue: 0.35), criteria: "jsh.criteria.elevated"),
-        Row(name: "metric.normal",    color: Color(red: 0.20, green: 0.50, blue: 0.90), criteria: "jsh.criteria.normal"),
-    ]
+/// 血圧の基準表（端末のリージョンの基準）
+struct BloodPressureStandardsPopover: View {
+    let standard: BloodPressureStandard
     @State private var contentHeight: CGFloat = 360
 
     var body: some View {
+        let classes = standard.classes
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("metric.jshBpClassification2019")
+                Text(LocalizedStringKey(standard.titleKey))
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 16)
                     .padding(.top, 8)
                     .padding(.bottom, 8)
                 Divider()
-                ForEach(Array(rows.enumerated()), id: \.element.name) { index, row in
+                ForEach(Array(classes.enumerated()), id: \.offset) { index, row in
                     HStack(spacing: 10) {
                         RoundedRectangle(cornerRadius: 3)
-                            .fill(row.color.opacity(0.75))
+                            .fill(row.category.color.opacity(0.75))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 3)
                                     .strokeBorder(.secondary.opacity(0.3), lineWidth: 0.5)
                             )
                             .frame(width: 18, height: 18)
-                        Text(LocalizedStringKey(row.name))
+                        Text(verbatim: row.category.name)
                             .font(.callout)
                         Spacer()
-                        Text(LocalizedStringKey(row.criteria))
+                        Text(verbatim: standard.criteriaText(at: index))
                             .font(.footnote.monospacedDigit())
                             .foregroundStyle(.secondary)
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
-                    if index < rows.count - 1 {
+                    if index < classes.count - 1 {
                         Divider().padding(.leading, 44)
                     }
                 }
@@ -778,111 +797,31 @@ private struct JSHStandardsPopover: View {
     }
 }
 
-// MARK: - ESC/ESH 2018 基準シート（en 用）
-
-private struct ESHStandardsPopover: View {
-    private struct Row {
-        let name: String
-        let color: Color
-        let criteria: String
-    }
-    private let rows: [Row] = [
-        Row(name: "Grade 3 HT",  color: Color(red: 0.80, green: 0.00, blue: 0.00), criteria: "Systolic ≥180 or Diastolic ≥110"),
-        Row(name: "Grade 2 HT",  color: Color(red: 0.95, green: 0.25, blue: 0.00), criteria: "Systolic 160–179 or Diastolic 100–109"),
-        Row(name: "Grade 1 HT",  color: Color(red: 1.00, green: 0.55, blue: 0.00), criteria: "Systolic 140–159 or Diastolic 90–99"),
-        Row(name: "High Normal", color: Color(white: 0.55),                          criteria: "Systolic 130–139 or Diastolic 80–89"),
-        Row(name: "Normal",      color: Color(red: 0.25, green: 0.72, blue: 0.35),  criteria: "Systolic 120–129 and Diastolic <80"),
-        Row(name: "Optimal",     color: Color(red: 0.20, green: 0.50, blue: 0.90),  criteria: "Systolic <120 and Diastolic <80"),
-    ]
-    @State private var contentHeight: CGFloat = 360
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("text.escEshHypertensionGuidelines2018")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 8)
-                    .padding(.bottom, 8)
-                Divider()
-                ForEach(Array(rows.enumerated()), id: \.element.name) { index, row in
-                    HStack(spacing: 10) {
-                        RoundedRectangle(cornerRadius: 3)
-                            .fill(row.color.opacity(0.75))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 3)
-                                    .strokeBorder(.secondary.opacity(0.3), lineWidth: 0.5)
-                            )
-                            .frame(width: 18, height: 18)
-                        Text(row.name)
-                            .font(.callout)
-                        Spacer()
-                        Text(row.criteria)
-                            .font(.footnote.monospacedDigit())
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    if index < rows.count - 1 {
-                        Divider().padding(.leading, 44)
-                    }
-                }
-                Spacer(minLength: 14)
-            }
-            .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { h in
-                contentHeight = h
-            }
-        }
-        // 統計内の説明シートもスクロール表示を隠す
-        .scrollIndicators(.hidden)
-        .frame(minWidth: 300)
-        .presentationCompactAdaptation(.sheet)
-        .helpSheetCloseToolbar()
-        .presentationDetents([.height(statisticsInfoSheetHeight(contentHeight)), .large])
-        .presentationDragIndicator(.visible)
-        .presentationBackground(Color(.systemBackground))
-    }
-}
-
-// MARK: - 血圧 JSH基準割合バー
+// MARK: - 血圧 区分割合バー
 
 struct BpJshRatioView: View {
     let records: [BodyRecord]
     /// 列minimum幅をフォントサイズと連動させる（大文字時に3→2→1列へ自動縮小）
     @ScaledMetric(relativeTo: .caption) private var legendMinW: CGFloat = 110
 
-    private var isJapanese: Bool {
-        Locale.preferredLanguages.first?.hasPrefix("ja") ?? true
-    }
+    /// 端末のリージョンに合わせた血圧の基準
+    private var standard: BloodPressureStandard { HealthStandardRegion.current.bloodPressure }
 
-    private static let categoryColors: [Color] = [
-        Color(red: 0.20, green: 0.50, blue: 0.90),
-        Color(red: 0.25, green: 0.72, blue: 0.35),
-        Color(white: 0.55),
-        Color(red: 1.00, green: 0.55, blue: 0.00),
-        Color(red: 0.95, green: 0.25, blue: 0.00),
-        Color(red: 0.80, green: 0.00, blue: 0.00),
-    ]
-
+    /// 軽い区分から順に並べた区分（名称と色）
     private var categoryNames: [(name: String, color: Color)] {
-        let names = ["metric.normal", "text.elevated", "metric.highNormal", "metric.grade1Htn", "metric.grade2Htn", "metric.grade3Htn"]
-        return zip(names, Self.categoryColors).map { ($0, $1) }
-    }
-
-    private func jshIndex(hi: Int, lo: Int) -> Int {
-        if hi >= 180 || lo >= 110 { return 5 }
-        if hi >= 160 || lo >= 100 { return 4 }
-        if hi >= 140 || lo >= 90  { return 3 }
-        if hi >= 130 || lo >= 80  { return 2 }
-        if hi >= 120              { return 1 }
-        return 0
+        standard.classes.reversed().map { ($0.category.name, $0.category.color) }
     }
 
     private var counts: [Int] {
+        let std = standard
+        let total = std.classes.count
         let valid = records.filter { $0.nBpHi_mmHg > 0 && $0.nBpLo_mmHg > 0 }
-        var c = [Int](repeating: 0, count: 6)
-        for r in valid { c[jshIndex(hi: r.nBpHi_mmHg, lo: r.nBpLo_mmHg)] += 1 }
+        var c = [Int](repeating: 0, count: total)
+        for r in valid {
+            // classes は重い順なので、軽い順の位置へ反転する
+            let index = std.classIndex(systolic: r.nBpHi_mmHg, diastolic: r.nBpLo_mmHg)
+            c[total - 1 - index] += 1
+        }
         return c
     }
 
@@ -925,7 +864,7 @@ struct BpJshRatioView: View {
                             RoundedRectangle(cornerRadius: 3)
                                 .fill(cat.color)
                                 .frame(width: 10, height: 10)
-                            Text(LocalizedStringKey(cat.name)).font(.caption).foregroundStyle(.secondary)
+                            Text(verbatim: cat.name).font(.caption).foregroundStyle(.secondary)
                             Spacer()
                             Text(c[i] > 0
                                  ? String(format: "%.0f%%", Double(c[i]) / Double(total) * 100)

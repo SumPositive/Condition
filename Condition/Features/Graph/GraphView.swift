@@ -630,52 +630,30 @@ private struct SelectionDetailRow: View {
     }
 }
 
-// MARK: - JSH 血圧区分
+// MARK: - 血圧区分の帯
 
 struct BpZone {
     let min: Int; let max: Int; let color: Color
 }
 
-// MARK: - BMI区分（日本肥満学会 JASSO基準）
+// MARK: - BMI区分（端末のリージョンの基準）
 
 struct BMIZone {
     let min: Double; let max: Double; let color: Color; let swatch: Color; let label: String
 }
 
-let bmiZones: [BMIZone] = [
-    .init(min:  0.0, max: 18.5, color: Color(red: 0.30, green: 0.60, blue: 0.95).opacity(0.13), swatch: Color(red: 0.30, green: 0.60, blue: 0.95), label: "bmi.underweight"),
-    .init(min: 18.5, max: 25.0, color: Color(red: 0.18, green: 0.65, blue: 0.28).opacity(0.11), swatch: Color(red: 0.18, green: 0.65, blue: 0.28), label: "bmi.normalWeight"),
-    .init(min: 25.0, max: 30.0, color: Color(red: 0.90, green: 0.75, blue: 0.10).opacity(0.13), swatch: Color(red: 0.90, green: 0.75, blue: 0.10), label: "bmi.obesity1"),
-    .init(min: 30.0, max: 35.0, color: Color(red: 0.95, green: 0.45, blue: 0.10).opacity(0.14), swatch: Color(red: 0.95, green: 0.45, blue: 0.10), label: "bmi.obesity2"),
-    .init(min: 35.0, max: 60.0, color: Color(red: 0.80, green: 0.10, blue: 0.10).opacity(0.15), swatch: Color(red: 0.80, green: 0.10, blue: 0.10), label: "bmi.obesity3Plus"),
-]
-
-/// JSH 2019 基準による血圧区分カラー（上・下の高い方で分類）
-func jshColor(hi: Int, lo: Int) -> Color {
-    if hi >= 180 || lo >= 110 { return Color(red: 0.80, green: 0.00, blue: 0.00) }
-    if hi >= 160 || lo >= 100 { return Color(red: 0.95, green: 0.25, blue: 0.00) }
-    if hi >= 140 || lo >= 90  { return Color(red: 1.00, green: 0.55, blue: 0.00) }
-    if hi >= 130 || lo >= 80  { return Color(white: 0.20) }
-    if hi >= 120              { return Color(red: 0.25, green: 0.72, blue: 0.35) }
-    return Color(red: 0.20, green: 0.50, blue: 0.90)
+/// BMI 基準の区分を、グラフの背景帯にする（上限なしの区分は 60 まで）
+func bmiZones(for standard: BMIStandard) -> [BMIZone] {
+    standard.classes.map { c in
+        BMIZone(
+            min: c.lower,
+            max: c.upper ?? 60,
+            color: c.category.color.opacity(0.13),
+            swatch: c.category.color,
+            label: c.category.name
+        )
+    }
 }
-
-let bpHiZones: [BpZone] = [
-    .init(min:  80, max: 120, color: Color(red: 0.20, green: 0.50, blue: 0.90).opacity(0.09)),
-    .init(min: 120, max: 130, color: Color(red: 0.45, green: 0.72, blue: 0.28).opacity(0.09)),
-    .init(min: 130, max: 140, color: Color(white: 0.55).opacity(0.12)),
-    .init(min: 140, max: 160, color: Color.orange.opacity(0.11)),
-    .init(min: 160, max: 180, color: Color(red: 0.90, green: 0.30, blue: 0.10).opacity(0.12)),
-    .init(min: 180, max: 220, color: Color(red: 0.75, green: 0.10, blue: 0.10).opacity(0.14)),
-]
-
-let bpLoZones: [BpZone] = [
-    .init(min:  40, max:  80, color: Color(red: 0.20, green: 0.50, blue: 0.90).opacity(0.09)),
-    .init(min:  80, max:  90, color: Color(white: 0.55).opacity(0.12)),
-    .init(min:  90, max: 100, color: Color.orange.opacity(0.11)),
-    .init(min: 100, max: 110, color: Color(red: 0.90, green: 0.30, blue: 0.10).opacity(0.12)),
-    .init(min: 110, max: 140, color: Color(red: 0.75, green: 0.10, blue: 0.10).opacity(0.14)),
-]
 
 // MARK: - 血圧 分布バー
 
@@ -1738,7 +1716,8 @@ struct BMIChartView: View {
     @State private var selectedDate: Date?
     @State private var scrollPosition: Date = Date()
     @State private var showBMIInfo = false
-    private var isJapanese: Bool { Locale.preferredLanguages.first?.hasPrefix("ja") ?? true }
+    /// 端末のリージョンに合わせた BMI の基準
+    private var bmiStandard: BMIStandard { HealthStandardRegion.current.bmi }
     @Environment(\.chartAvailableWidth) private var chartWidth
     @Environment(\.chartExtraHeight) private var chartExtraHeight
     @Environment(\.colorScheme) private var colorScheme
@@ -1808,7 +1787,7 @@ struct BMIChartView: View {
                         HStack(spacing: 4) {
                             // ヘルプ系アイコンは？アイコンと同じサイズに揃える
                             Image(systemName: "info.circle").font(.callout.weight(.semibold))
-                            Text(isJapanese ? String(localized: "text.jassoStandard") : "WHO BMI")
+                            Text(verbatim: bmiStandard.shortName)
                                 .font(.footnote)
                         }
                         .foregroundStyle(.secondary)
@@ -1818,7 +1797,7 @@ struct BMIChartView: View {
                     }
                     .buttonStyle(.plain)
                     .sheet(isPresented: $showBMIInfo) {
-                        BMIStandardsPopover(isJapanese: isJapanese)
+                        BMIStandardsPopover(standard: bmiStandard, heightCm: heightCm)
                     }
                     Spacer()
                 }
@@ -1836,8 +1815,9 @@ struct BMIChartView: View {
 
             // チャート
             Chart {
-                // JASSO BMI 肥満度区分 背景帯
-                ForEach(bmiZones, id: \.label) { z in
+                // BMI 区分の背景帯
+                let zones = bmiZones(for: bmiStandard)
+                ForEach(zones, id: \.label) { z in
                     RectangleMark(
                         yStart: .value("chart.lowerBound", z.min),
                         yEnd:   .value("chart.upperBound", z.max)
@@ -1845,12 +1825,12 @@ struct BMIChartView: View {
                     .foregroundStyle(z.swatch.opacity(colorScheme == .dark ? 0.22 : 0.16))
                 }
                 // ゾーン境界ライン＋ゾーン名ラベル
-                ForEach(bmiZones.dropFirst(), id: \.label) { z in
+                ForEach(zones.dropFirst(), id: \.label) { z in
                     RuleMark(y: .value("chart.boundary", z.min))
                         .foregroundStyle(z.swatch.opacity(colorScheme == .dark ? 0.55 : 0.40))
                         .lineStyle(StrokeStyle(lineWidth: 0.5, dash: [3, 2]))
                         .annotation(position: .overlay, alignment: .topLeading) {
-                            Text(LocalizedStringKey(z.label))
+                            Text(verbatim: z.label)
                                 .font(.system(size: 8, weight: .medium))
                                 .foregroundStyle(z.swatch.opacity(colorScheme == .dark ? 0.90 : 0.75))
                                 .padding(.leading, 2)
@@ -2066,50 +2046,66 @@ private func graphInfoSheetHeight(_ contentHeight: CGFloat) -> CGFloat {
     return contentHeight + 44 + 20
 }
 
-private struct BMIStandardsPopover: View {
-    let isJapanese: Bool
+struct BMIStandardsPopover: View {
+    let standard: BMIStandard
+    /// 計算式に入れる身長（設定値, cm）。0 以下なら式だけ出す
+    var heightCm: Int = 0
+    /// 計算式に入れる体重（0.1kg 単位）。nil なら身長だけ出す
+    var weight10Kg: Int? = nil
     @State private var contentHeight: CGFloat = 300
+    /// 身長を変える詳細設定シート
+    @State private var showHeightSettings = false
 
-    private struct Row {
-        let zone: BMIZone
-        var rangeText: String {
-            if zone.min <= 0  { return "< \(String(format: "%.1f", zone.max))" }
-            if zone.max >= 60 { return "≥ \(String(format: "%.1f", zone.min))" }
-            return "\(String(format: "%.1f", zone.min)) – \(String(format: "%.1f", zone.max))"
-        }
+    /// 体重と身長がそろっているときの BMI（小数1桁に丸める）
+    private var bmiValue: Double? {
+        guard let weight10Kg, 0 < weight10Kg, 0 < heightCm else { return nil }
+        let m = Double(heightCm) / 100
+        return ((Double(weight10Kg) / 10) / (m * m) * 10).rounded() / 10
     }
-    private let rows = bmiZones.reversed().map { Row(zone: $0) }
+
+    /// 当てはまる区分（一覧で目立たせる）
+    private var currentCategory: HealthCategory? {
+        bmiValue.flatMap { standard.classify(bmi: $0) }
+    }
+
+    /// 重い区分から順に並べる
+    private var rows: [BMIClass] { standard.classes.reversed() }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text(isJapanese ? String(localized: "text.jassoObesityClassification") : "WHO BMI Classification")
+                Text(LocalizedStringKey(standard.titleKey))
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 16)
                     .padding(.top, 8)
                     .padding(.bottom, 8)
                 Divider()
-                ForEach(rows, id: \.zone.label) { row in
+                ForEach(rows, id: \.category.nameKey) { row in
                     HStack(spacing: 10) {
                         RoundedRectangle(cornerRadius: 3)
-                            .fill(row.zone.swatch.opacity(0.75))
+                            .fill(row.category.color.opacity(0.75))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 3)
                                     .strokeBorder(.secondary.opacity(0.3), lineWidth: 0.5)
                             )
                             .frame(width: 18, height: 18)
-                        Text(LocalizedStringKey(row.zone.label))
+                        Text(verbatim: row.category.name)
                             .font(.callout)
                         Spacer()
-                        Text(row.rangeText)
+                        Text(verbatim: BMIStandard.rangeText(row))
                             .font(.callout.monospacedDigit())
                             .foregroundStyle(.secondary)
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
+                    // 今の BMI が当てはまる区分を色で示す
+                    .background(row.category == currentCategory ? row.category.color.opacity(0.14) : .clear)
                     Divider().padding(.leading, 44)
                 }
+                formulaSection
+                    .padding(.horizontal, 16)
+                    .padding(.top, 12)
                 Spacer(minLength: 14)
             }
             .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { h in
@@ -2124,5 +2120,44 @@ private struct BMIStandardsPopover: View {
         .presentationDetents([.height(graphInfoSheetHeight(contentHeight)), .large])
         .presentationDragIndicator(.visible)
         .presentationBackground(Color(.systemBackground))
+    }
+
+    /// 計算式。体重と身長がそろっていれば値を入れた式も出す
+    private var formulaSection: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("bmiFormula.general")
+                .font(.callout)
+            if let bmiValue, let weight10Kg {
+                let m = Double(heightCm) / 100
+                Text(verbatim: "= \(String(format: "%.1f", Double(weight10Kg) / 10)) ÷ \(String(format: "%.2f", m))² = \(String(format: "%.1f", bmiValue))")
+                    .font(.callout.monospacedDigit().weight(.semibold))
+                    .foregroundStyle(currentCategory?.color ?? .primary)
+            }
+            if 0 < heightCm {
+                HStack(spacing: 12) {
+                    Text(String(format: String(localized: "bmiFormula.heightSetting"), "\(heightCm)"))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    // 身長は図表の詳細設定にあるので、そこを直接開く
+                    Button {
+                        showHeightSettings = true
+                    } label: {
+                        Label("bmiFormula.editHeight", systemImage: "pencil")
+                            .font(.footnote.weight(.semibold))
+                    }
+                    .buttonStyle(.borderless)
+                }
+            }
+        }
+        .sheet(isPresented: $showHeightSettings) {
+            let content = NavigationStack {
+                GraphSettingsView(isModal: true, showsLayout: false)
+            }
+            if AppSettings.shared.fontScale.followsSystem {
+                content
+            } else {
+                content.dynamicTypeSize(AppSettings.shared.fontScale.dynamicTypeSize)
+            }
+        }
     }
 }

@@ -2067,11 +2067,13 @@ struct GraphSettingsView: View {
                 }
             }
             if isModal {
+                // シートの閉じるボタンは左上の chevron.down にそろえる
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: {
-                        Image(systemName: "xmark")
+                        Image(systemName: "chevron.down")
                             .fontWeight(.semibold)
                     }
+                    .accessibilityLabel(Text("action.close"))
                 }
             }
         }
