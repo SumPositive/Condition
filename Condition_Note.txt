@@ -1,8 +1,9 @@
 Condition 体調メモ
 - 日本語名は `体調メモ`
-- iOSアプリ `Condition` のコードは `/Volumes/usb256/GitWork/Condition` にある
-- 取扱説明の日本語版は `GitLocal/azukid.com/docs/jp/sumpo/Condition/` にある
-- 取扱説明の英語版は `GitLocal/azukid.com/docs/en/sumpo/Condition/` にある
+- Gitローカルリポジトリは `/Volumes/usb256/GitWork`にある
+- iOSアプリ `Condition` のコードは `GitWork/Condition` にある
+- 取扱説明の日本語版は `GitWork/azukid.com/docs/jp/sumpo/Condition/` にある
+- 取扱説明の英語版は `GitWork/azukid.com/docs/en/sumpo/Condition/` にある
 
 Condition_PromptNote.txt
 
@@ -1091,6 +1092,9 @@ fastlane screenshots に iPhone Duo を追加したい
 Gitローカルリポジトリを`GitLocal/Condition`から`/Volumes/usb256/GitWork/Condition`に変更した
 気温入力後に湿度入力状態にしたい
 
+取扱説明の前段をもっと単純明快に fastlane screenshots の画像も流用してポップに演出したい
+今実施した取扱説明の前段変更とAppStoreのscreenshots作成の要点を記録して他のアプリにも適用できるようにしておきたい
+
 --------------------------------
 2.10.0 新機能・更新内容
 - 測定の区分1（起床時）に睡眠データ（入眠時刻、睡眠時間）を記録できるようになりました
@@ -1111,8 +1115,15 @@ fastlane upload_metadata
 fastlane screenshots
 fastlane upload_screenshots
 -----
-11/ Vitalin 2.10.0 公開、公開アプリパネル、取扱説明を更新して
+11/26 Vitalin 2.10.0 公開、公開アプリパネル、取扱説明を更新して
 ------------------------------------------------
 Codex: AppStore レビューを取得して集計分析する
 $app-store-review-summary
 -----
+
+起動時に記録シートを開く設定時、既に開いている場合、内容が未入力状態ならば常に最新の日時に更新したい
+
+
+
+
+

@@ -494,7 +494,8 @@ struct MeasurementAverageView: View {
             .onChange(of: equipmentHistorySignature) { _, _ in
                 equipmentCandidateStore.refresh(with: recordsForEquipmentHistory)
             }
-            // 新規シートがバックグラウンドから戻り、日時が30分以上ずれていれば確認する
+            // 新規シートがバックグラウンドから戻り、日時が30分以上ずれていれば確認する。
+            // 起動時に記録シートを開く設定で未入力なら、確認せず常に現在日時へ取り直す
             .onChange(of: scenePhase) { _, phase in
                 switch phase {
                 case .background:
@@ -502,8 +503,10 @@ struct MeasurementAverageView: View {
                 case .active:
                     guard didEnterBackground else { return }
                     didEnterBackground = false
-                    if record == nil,
-                       ForegroundRecordDateCheck.needsConfirmation(recordDate: dateTime) {
+                    guard record == nil else { return }
+                    if settings.launchAction.opensSheet, !hasUnsavedChanges {
+                        refreshDateForForeground()
+                    } else if ForegroundRecordDateCheck.needsConfirmation(recordDate: dateTime) {
                         showStaleDateAlert = true
                     }
                 default:

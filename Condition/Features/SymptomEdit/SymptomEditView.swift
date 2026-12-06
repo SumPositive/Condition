@@ -168,7 +168,8 @@ struct SymptomEditView: View {
             .interactiveDismissDisabled(vm.isModified)
             .onChange(of: vm.isModified) { _, newValue in onModifiedChanged?(newValue) }
             .onDisappear { discardResetTask?.cancel() }
-            // 新規シートがバックグラウンドから戻り、日時が30分以上ずれていれば確認する
+            // 新規シートがバックグラウンドから戻り、日時が30分以上ずれていれば確認する。
+            // 起動時に記録シートを開く設定で未入力なら、確認せず常に現在日時へ取り直す
             .onChange(of: scenePhase) { _, phase in
                 switch phase {
                 case .background:
@@ -176,8 +177,10 @@ struct SymptomEditView: View {
                 case .active:
                     guard didEnterBackground else { return }
                     didEnterBackground = false
-                    if isNewRecord,
-                       ForegroundRecordDateCheck.needsConfirmation(recordDate: vm.startAt) {
+                    guard isNewRecord else { return }
+                    if AppSettings.shared.launchAction.opensSheet, !vm.isModified {
+                        vm.refreshForForeground()
+                    } else if ForegroundRecordDateCheck.needsConfirmation(recordDate: vm.startAt) {
                         showStaleDateAlert = true
                     }
                 default:

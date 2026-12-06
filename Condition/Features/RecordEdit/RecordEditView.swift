@@ -523,7 +523,8 @@ struct RecordEditView: View {
             .onChange(of: equipmentHistorySignature) { _, _ in
                 equipmentCandidateStore.refresh(with: recordsForEquipmentHistory)
             }
-            // 新規シートがバックグラウンドから戻り、日時が30分以上ずれていれば確認する
+            // 新規シートがバックグラウンドから戻り、日時が30分以上ずれていれば確認する。
+            // 起動時に記録シートを開く設定で未入力なら、確認せず常に現在日時へ取り直す
             .onChange(of: scenePhase) { _, phase in
                 switch phase {
                 case .background:
@@ -531,8 +532,10 @@ struct RecordEditView: View {
                 case .active:
                     guard didEnterBackground else { return }
                     didEnterBackground = false
-                    if isNewRecord,
-                       ForegroundRecordDateCheck.needsConfirmation(recordDate: vm.dateTime) {
+                    guard isNewRecord else { return }
+                    if AppSettings.shared.launchAction.opensSheet, !hasPendingChanges {
+                        vm.refreshForForeground(context: context)
+                    } else if ForegroundRecordDateCheck.needsConfirmation(recordDate: vm.dateTime) {
                         showStaleDateAlert = true
                     }
                 default:

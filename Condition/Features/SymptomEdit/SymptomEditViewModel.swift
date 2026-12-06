@@ -66,6 +66,16 @@ final class SymptomEditViewModel {
         isLoading = false
     }
 
+    /// 未入力の新規記録について、発症・終息日時を現在へ取り直す（入力ありの扱いにはしない）
+    func refreshForForeground() {
+        guard case .addNew = mode, !isModified else { return }
+        isLoading = true
+        let now = Date()
+        startAt = now
+        endAt = now
+        isLoading = false
+    }
+
     private func markModified() {
         guard !isLoading else { return }
         isModified = true
