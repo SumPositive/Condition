@@ -2305,7 +2305,7 @@ private extension SymptomSeverity {
   /// 発症と環境の積み上げ棒で使う程度の色
   var analysisEnvironmentColor: Color {
     switch self {
-    case .notPresent: return .gray
+    case .notPresent: return .blue
     case .mild: return .green
     case .moderate: return .orange
     case .severe: return .red

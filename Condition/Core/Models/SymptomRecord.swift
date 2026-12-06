@@ -39,7 +39,7 @@ enum SymptomSeverity: Int, CaseIterable, Codable, Identifiable {
     var colorKey: String {
         switch self {
         case .unspecified: return "gray"
-        case .notPresent:  return "gray"
+        case .notPresent:  return "blue"
         case .mild:        return "green"
         case .moderate:    return "orange"
         case .severe:      return "red"

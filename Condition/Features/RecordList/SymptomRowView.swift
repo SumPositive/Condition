@@ -45,6 +45,9 @@ struct SymptomRowView: View {
         settings.symptomTags.tag(for: record.sSymptomID) ?? SymptomTag(id: record.sSymptomID)
     }
 
+    /// 左端の色帯を時刻から離す距離
+    private static let barGap: CGFloat = 6
+
     private var severityColor: Color {
         DateOptColorOption.color(for: record.severity.colorKey)
     }
@@ -57,8 +60,21 @@ struct SymptomRowView: View {
             contentColumn
         }
         .padding(.vertical, 3)
-        // 測定セルと地続きに見えないよう、症状の行だけ薄く色を敷く
-        .background(severityColor.opacity(0.07))
+        // 測定セルと地続きに見えないよう、症状の行だけ程度の色を薄く敷く。
+        // 左端の細い帯でも程度の色を示す
+        // 時刻の桁に帯が接しないよう、背景と帯を行の余白側へ少し張り出す
+        // （中身を右へずらすと測定セルと日付の位置がそろわなくなるため）
+        .background(
+            severityColor.opacity(0.07)
+                .padding(.leading, -Self.barGap)
+        )
+        .overlay(alignment: .leading) {
+            Rectangle()
+                .fill(severityColor)
+                .frame(width: 3)
+                .offset(x: -Self.barGap)
+                .accessibilityHidden(true)
+        }
     }
 
     private var contentColumn: some View {

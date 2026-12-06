@@ -527,7 +527,9 @@ struct RecordListView: View {
             Divider()
             List {
                 ForEach(sections, id: \.yearMonth) { section in
-                    Section(header: RecordSectionHeader(yearMonth: section.yearMonth)) {
+                    Section(header: RecordSectionHeader(yearMonth: section.yearMonth)
+                        // 見出しの上下の既定余白を外し、列見出しのすぐ下から月を出す
+                        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))) {
                         ForEach(section.rows) { row in
                             listRow(row)
                                 .listRowInsets(EdgeInsets(top: 1, leading: 16, bottom: 1, trailing: 16))
@@ -539,6 +541,9 @@ struct RecordListView: View {
                 }
             }
             .listStyle(.plain)
+            // 列見出しと最初の月見出しの間に空く既定の余白を詰める
+            .contentMargins(.top, 0, for: .scrollContent)
+            .environment(\.defaultMinListHeaderHeight, 0)
         }
     }
 
