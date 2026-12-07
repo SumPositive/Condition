@@ -1,1 +1,1 @@
-Now log sleep with wake-time readings and see how it relates to blood pressure, even from the Health app. Get reminders at your usual measurement time, too.
+Blood pressure and BMI classes now follow the guidelines where you live. Log sleep with wake-time readings and see how it relates to your blood pressure.

@@ -1,10 +1,14 @@
-・You can now record sleep
-　・Save the time you fell asleep and how long you slept with your Category 1 (Wake) records
-　・Get it from sleep data in the Health app
-　・See how sleep relates to your blood pressure in Analysis
-・You can now get notified at measurement time
-　・Get a notification at your usual measurement time for each category (no sound or vibration)
-　・Tap the notification to open the measurement screen
-・Adding measurements is easier
-　・When you enter several readings, new rows show the average so far as a guide
-　・Location / Device, notes, and the caution flag are now entered together in one sheet
+・Blood pressure and BMI classes now follow the guidelines used where you live
+　・Japan uses JSH and JASSO, the US uses ACC/AHA and WHO, Korea and Taiwan use their national societies' guidelines, and other regions use ESH and WHO
+　・The BP distribution in Statistics is also counted with these guidelines
+　・The BMI graph shows bands for each class
+　・Tap (?) next to a class to see the guideline that was applied
+・Entering measurements is clearer
+　・Shows the blood pressure and BMI class your average falls into
+　・Reference values are now smaller and lighter, so they are easy to tell from values you entered
+　・Choose L or R for the arm used. Tap it again to clear it
+　・Avg and ±SD appear once you add a second reading
+・If the record time is 30 minutes or more away from now, it is shown in orange (the same goes for symptom onset)
+・If you lock the screen with a record sheet open, the time is now checked and updated when you come back
+・Symptom rows in the record list now show their severity color
+・Panel details can now be opened from Analysis in Settings

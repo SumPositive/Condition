@@ -1154,10 +1154,10 @@ jaでない場合は、各言語国に準じた基準名にしたい
 
 --------------------------------
 2.10.1 更新内容
-- 差分から抽出して
+- 更新内容を差分から抽出して
 -----
 ブラッシュアップして、fastlane メタデータを更新して
-Vitalin 2.11.0 準備中、README.mdの開発メモ、公開アプリパネル、取扱説明を更新して
+Vitalin 2.10.1 準備中、README.mdの開発メモ、公開アプリパネル、取扱説明を更新して
 -----
 cd /Volumes/usb256/GitWork/Condition
 fastlane upload_metadata
@@ -1165,7 +1165,7 @@ fastlane upload_metadata
 fastlane screenshots
 fastlane upload_screenshots
 -----
-/ Vitalin 2.11.0 公開、公開アプリパネル、取扱説明を更新して
+/ Vitalin 2.10.1 公開、公開アプリパネル、取扱説明を更新して
 ------------------------------------------------
 Codex: AppStore レビューを取得して集計分析する
 $app-store-review-summary
