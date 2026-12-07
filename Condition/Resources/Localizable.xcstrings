@@ -12373,6 +12373,35 @@
         }
       }
     },
+    "record.measurementAvg.nextSideToggle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Next button to the other side"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「次へ」ボタンを反対側へ移す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「다음」 버튼을 반대쪽으로 이동"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將「下一步」按鈕移到另一側"
+          }
+        }
+      }
+    },
     "record.measurementAvg.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14374,35 +14403,6 @@
         }
       }
     },
-    "settings.help.measurementNextOnLeft" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Places the Next button on the left of the number pad in the measurement sheet\n\nHandy when you enter values with your left hand"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "測定シートで、テンキー横の「次へ」ボタンを左側に置きます\n\n左手で入力するときに押しやすくなります"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "측정 시트에서 숫자 패드 옆의 「다음」 버튼을 왼쪽에 둡니다\n\n왼손으로 입력할 때 누르기 쉬워집니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在測量畫面中，將數字鍵盤旁的「下一步」按鈕放在左側\n\n用左手輸入時更容易按到"
-          }
-        }
-      }
-    },
     "settings.help.useDialRecordEntry" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16282,35 +16282,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定"
-          }
-        }
-      }
-    },
-    "settings.measurementNextOnLeft" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next button on left"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「次へ」ボタンを左側に置く"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「다음」 버튼을 왼쪽에"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「下一步」按鈕放在左側"
           }
         }
       }

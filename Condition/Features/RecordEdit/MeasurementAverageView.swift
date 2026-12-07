@@ -1201,8 +1201,7 @@ struct MeasurementAverageView: View {
     private let keypadSpacing: CGFloat = 8
     private var keypadHeight: CGFloat { 4 * keypadButtonH + 3 * keypadSpacing }
 
-    /// 「次へ」ボタン本体の真上に、修正時だけ削除ボタン（赤い円形）を配置する。
-    /// 「次へ」を左右どちらに置くかは設定（記録）で切り替える
+    /// 「次へ」ボタン本体の真上に、修正時は削除ボタン（赤い円形）、新規追加時は左右切り替えトグルを配置。
     private func sideNextButtonWithToggle(width: CGFloat) -> some View {
         sideNextButton(width: width)
             .overlay(alignment: .top) {
@@ -1221,12 +1220,33 @@ struct MeasurementAverageView: View {
                     .accessibilityLabel(Text("record.delete.button"))
                     // ダイアル行（keypad の 16pt 上・高さ dialRowHeight）の中央に合わせる
                     .offset(y: -(16 + dialRowHeight / 2 + deleteButtonSize / 2))
+                } else {
+                    // 新規追加時：削除が無いので左右切り替えトグルを表示
+                    Button {
+                        nextOnLeft.toggle()
+                    } label: {
+                        // iOS 26 では inset 系の見栄えの良いシンボル、未収録 OS では矢印へフォールバック。
+                        // 小さいと意味が読み取りにくいので、押しやすい大きさにする
+                        Image(systemNameResolving: nextOnLeft
+                              ? "inset.filled.righthalf.arrow.right.rectangle"
+                              : "inset.filled.lefthalf.arrow.left.rectangle",
+                              "arrow.left.and.right")
+                            .font(.title3.weight(.semibold))
+                            .frame(width: width, height: toggleButtonHeight)
+                            .foregroundStyle(Color.accentColor)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("record.measurementAvg.nextSideToggle"))
+                    .offset(y: -(toggleButtonHeight + 4))
                 }
             }
     }
 
     /// 削除ボタン（円形）の直径。ダイアル行の高さに収める。
     private var deleteButtonSize: CGFloat { dialRowHeight - 6 }
+    /// 左右切り替えトグルの高さ（ダイアル行の高さ＋間隔に収める）
+    private let toggleButtonHeight: CGFloat = 34
 
     /// 縦長「次へ」ボタン本体（テンキーと同じ高さ）
     private func sideNextButton(width: CGFloat) -> some View {
