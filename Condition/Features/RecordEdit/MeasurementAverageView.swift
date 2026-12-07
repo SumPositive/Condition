@@ -190,7 +190,6 @@ struct MeasurementAverageView: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.scenePhase) private var scenePhase
 
     @State private var settings = AppSettings.shared
 
@@ -254,8 +253,6 @@ struct MeasurementAverageView: View {
     @State private var isDiscardArmed = false
     /// 変更破棄の確認状態を一定時間後に戻す
     @State private var discardResetTask: Task<Void, Never>?
-    /// バックグラウンドを経由したか
-    @State private var didEnterBackground = false
     /// 赤字の値を残したまま次へ進んだとき、キーボードの背景を赤くして知らせている間 true
     @State private var isKeypadWarning = false
     /// 赤い背景を戻す予約（続けて進んだら延長する）
@@ -495,23 +492,14 @@ struct MeasurementAverageView: View {
             .onChange(of: equipmentHistorySignature) { _, _ in
                 equipmentCandidateStore.refresh(with: recordsForEquipmentHistory)
             }
-            // 新規シートがバックグラウンドから戻り、日時が30分以上ずれていれば確認する。
+            // 新規シートがバックグラウンドやスリープから戻り、日時が30分以上ずれていれば確認する。
             // 起動時に記録シートを開く設定で未入力なら、確認せず常に現在日時へ取り直す
-            .onChange(of: scenePhase) { _, phase in
-                switch phase {
-                case .background:
-                    didEnterBackground = true
-                case .active:
-                    guard didEnterBackground else { return }
-                    didEnterBackground = false
-                    guard record == nil else { return }
-                    if settings.launchAction.opensSheet, !hasUnsavedChanges {
-                        refreshDateForForeground()
-                    } else if ForegroundRecordDateCheck.needsConfirmation(recordDate: dateTime) {
-                        showStaleDateAlert = true
-                    }
-                default:
-                    break
+            .onForegroundReturn {
+                guard record == nil else { return }
+                if settings.launchAction.opensSheet, !hasUnsavedChanges {
+                    refreshDateForForeground()
+                } else if ForegroundRecordDateCheck.needsConfirmation(recordDate: dateTime) {
+                    showStaleDateAlert = true
                 }
             }
             .onDisappear {

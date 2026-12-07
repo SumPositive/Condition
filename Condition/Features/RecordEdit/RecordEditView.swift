@@ -25,11 +25,51 @@ enum ForegroundRecordDateCheck {
     }
 }
 
+/// 記録シートがフォアグラウンドへ戻ったときに呼ぶ。
+///
+/// シートの scenePhase だけを見ていると、スリープ（画面ロック）から戻ったときに
+/// 日時の更新が行われないことがあった。UIApplication の通知で、
+/// バックグラウンドへ入ったか、一定時間以上アクティブでなかったあとに戻ったときを拾う。
+/// 通知センターを一瞬引き出しただけのような短い中断では呼ばない
+private struct ForegroundReturnModifier: ViewModifier {
+    /// 非アクティブがこれ以上続いたら、バックグラウンドへ入らなくても復帰として扱う
+    static let inactiveThreshold: TimeInterval = 10
+
+    let action: () -> Void
+    @State private var resignedAt: Date?
+    @State private var didEnterBackground = false
+
+    func body(content: Content) -> some View {
+        content
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+                if resignedAt == nil { resignedAt = Date() }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+                didEnterBackground = true
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+                let wasInactiveLong = resignedAt.map {
+                    Self.inactiveThreshold <= Date().timeIntervalSince($0)
+                } ?? false
+                let shouldNotify = didEnterBackground || wasInactiveLong
+                resignedAt = nil
+                didEnterBackground = false
+                if shouldNotify { action() }
+            }
+    }
+}
+
+extension View {
+    /// バックグラウンド（スリープを含む）や長めの中断から戻ったときに action を呼ぶ
+    func onForegroundReturn(perform action: @escaping () -> Void) -> some View {
+        modifier(ForegroundReturnModifier(action: action))
+    }
+}
+
 struct RecordEditView: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.scenePhase) private var scenePhase
     @Query(
         filter: #Predicate<BodyRecord> { $0.dateTime < bodyRecordGoalDate },
         sort: \BodyRecord.dateTime,
@@ -58,8 +98,6 @@ struct RecordEditView: View {
     @State private var memoScrollTask: Task<Void, Never>? = nil
     /// ソフトキーボードが表示中か
     @State private var isKeyboardVisible = false
-    /// バックグラウンドを経由したか
-    @State private var didEnterBackground = false
     @State private var showStaleDateAlert = false
     @State private var showSleepSheet = false
     /// 睡眠の自動取得（日時・区分を続けて変えたら前の取得は捨てる）
@@ -523,23 +561,14 @@ struct RecordEditView: View {
             .onChange(of: equipmentHistorySignature) { _, _ in
                 equipmentCandidateStore.refresh(with: recordsForEquipmentHistory)
             }
-            // 新規シートがバックグラウンドから戻り、日時が30分以上ずれていれば確認する。
+            // 新規シートがバックグラウンドやスリープから戻り、日時が30分以上ずれていれば確認する。
             // 起動時に記録シートを開く設定で未入力なら、確認せず常に現在日時へ取り直す
-            .onChange(of: scenePhase) { _, phase in
-                switch phase {
-                case .background:
-                    didEnterBackground = true
-                case .active:
-                    guard didEnterBackground else { return }
-                    didEnterBackground = false
-                    guard isNewRecord else { return }
-                    if AppSettings.shared.launchAction.opensSheet, !hasPendingChanges {
-                        vm.refreshForForeground(context: context)
-                    } else if ForegroundRecordDateCheck.needsConfirmation(recordDate: vm.dateTime) {
-                        showStaleDateAlert = true
-                    }
-                default:
-                    break
+            .onForegroundReturn {
+                guard isNewRecord else { return }
+                if AppSettings.shared.launchAction.opensSheet, !hasPendingChanges {
+                    vm.refreshForForeground(context: context)
+                } else if ForegroundRecordDateCheck.needsConfirmation(recordDate: vm.dateTime) {
+                    showStaleDateAlert = true
                 }
             }
             // 区分1になったら、または区分1で日時を変えたら睡眠を自動取得する
