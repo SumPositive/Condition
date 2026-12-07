@@ -35,16 +35,15 @@ private enum AvgColumn: Hashable, CaseIterable {
         }
     }
 
+    /// 見出しと入力枠の色。「血圧」と「その他」の2色に分け、どの列がまとまりかを色で示す。
+    /// 血圧は全体共通のオレンジ。左右（L赤・R緑）と被らせない。
+    /// 心拍数などをオレンジ系にすると血圧の仲間に見えるため、その他は藍色にそろえる
     var color: Color {
         switch self {
-        // 血圧の上/下は全体共通色（オレンジ／琥珀）。左右（L赤・R緑）と被らせない。
-        case .bpHi:     return .bpSystolic
-        case .bpLo:     return .bpDiastolic
-        case .pulse:    return .orange
-        case .weight:   return .indigo
-        case .temp:     return .pink
-        case .bodyFat:  return .purple
-        case .skMuscle: return .teal
+        case .bpHi, .bpLo:
+            return .bpSystolic
+        case .pulse, .weight, .temp, .bodyFat, .skMuscle:
+            return .indigo
         }
     }
 
@@ -532,15 +531,22 @@ struct MeasurementAverageView: View {
 
     private var topMetaBar: some View {
         HStack(spacing: 8) {
-            Button {
-                showDatePicker = true
-            } label: {
-                // アイコンの幅を日時へ譲り、症状入力と同じ大きさで表示する
-                // 日時は共通の並びと強弱で表示する
-                DateTimeDisplayText(date: dateTime)
-                    .font(.body)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+            // 開いたまま時間が経っても気づけるよう、1分ごとに現在時刻とのずれを見直す
+            TimelineView(.periodic(from: .now, by: 60)) { context in
+                let isStale = record == nil
+                    && ForegroundRecordDateCheck.needsConfirmation(recordDate: dateTime, now: context.date)
+                Button {
+                    showDatePicker = true
+                } label: {
+                    // アイコンの幅を日時へ譲り、症状入力と同じ大きさで表示する
+                    // 日時は共通の並びと強弱で表示する
+                    DateTimeDisplayText(date: dateTime)
+                        .font(.body)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                }
+                // 新しい記録の日時が現在から30分以上ずれていたらオレンジで知らせる
+                .tint(isStale ? .orange : .accentColor)
             }
             Spacer(minLength: 8)
             dateOptPicker
@@ -634,26 +640,8 @@ struct MeasurementAverageView: View {
     }
 
     private var bpSideSegment: some View {
-        AZRadioPicker(
-            options: BpSide.allCases,
-            selection: $bpSide,
-            // 文字幅だけだと選択中の印が縦長の円になって窮屈なので、横長のカプセルになる幅を取る
-            minOptionWidth: 46,
-            maxOptionWidth: 60,
-            horizontalPadding: 12,
-            // 外枠（上下の groupPadding）込みで入力行の高さに収める
-            verticalPadding: 0,
-            minHeight: max(cellHeight - 4, 20),
-            optionSpacing: 4,
-            groupPadding: 2,
-            wrapsOptions: false,
-            fillsWidth: false,
-            optionTint: { $0.badgeColor }
-        ) { side in
-            // L・R は1文字なので、太字にして読みやすくする
-            Text(side.code)
-                .fontWeight(.semibold)
-        }
+        // 外枠込みで入力行の高さに収める
+        BpSideToggle(selection: $bpSide, height: max(cellHeight - 4, 20))
     }
 
     // MARK: 表
@@ -684,8 +672,11 @@ struct MeasurementAverageView: View {
                             addTrialAndBpSideRow
                                 .padding(.top, 2)
                             Divider().padding(.vertical, 4)
-                            summaryRow(metric: .average)
-                            summaryRow(metric: .standardDeviation)
+                            // 1回だけの測定では平均もばらつきも意味を持たないので、2回目を足したときに出す
+                            if 2 <= trialCount {
+                                summaryRow(metric: .average)
+                                summaryRow(metric: .standardDeviation)
+                            }
                             // 平均値が当てはまる血圧・BMI の区分（表示言語の国の基準）
                             standardCategoryRow
                         }
@@ -770,18 +761,26 @@ struct MeasurementAverageView: View {
     private func cellButton(column: AvgColumn, trial: Int) -> some View {
         let cell = AvgCell(column: column, trial: trial)
         let isFocused = (focused == cell)
+        // 入力済み（入力中を含む）か、参考値を見せているだけか
+        let hasValue = samples[column]?[trial] != nil || (isFocused && !inputText.isEmpty)
         Button {
             focus(cell)
         } label: {
             ZStack {
+                // 入力済みの枠には列の色を薄く敷き、参考値だけの灰色の枠と見分けられるようにする
                 RoundedRectangle(cornerRadius: 8)
-                    .fill(isFocused ? column.color.opacity(0.14) : Color(.systemGray6))
+                    .fill(isFocused ? column.color.opacity(0.14)
+                          : hasValue ? column.color.opacity(0.08)
+                          : Color(.systemGray6))
                 RoundedRectangle(cornerRadius: 8)
-                    .strokeBorder(isFocused ? column.color : Color(.separator),
+                    .strokeBorder(isFocused ? column.color
+                                  : hasValue ? column.color.opacity(0.45)
+                                  : Color(.separator),
                                   lineWidth: isFocused ? 1.5 : 0.5)
                 Text(cellDisplayText(column: column, trial: trial, focused: isFocused))
-                    // 入力中の数値も平均値と同じ大きさ・太さで読みやすくする
-                    .font(.title3.bold().monospacedDigit())
+                    // 入力した値は平均値と同じ大きさ・太さで読みやすくする。
+                    // 参考値は一回り小さく細くして、入力済みに見えないようにする
+                    .font(hasValue ? .title3.bold().monospacedDigit() : .body.monospacedDigit())
                     .foregroundStyle(cellDisplayColor(column: column, trial: trial, focused: isFocused))
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
@@ -1214,7 +1213,8 @@ struct MeasurementAverageView: View {
     private let keypadSpacing: CGFloat = 8
     private var keypadHeight: CGFloat { 4 * keypadButtonH + 3 * keypadSpacing }
 
-    /// 「次へ」ボタン本体の真上に、修正時は削除ボタン（赤い円形）、新規追加時は左右切り替えトグルを配置。
+    /// 「次へ」ボタン本体の真上に、修正時だけ削除ボタン（赤い円形）を配置する。
+    /// 「次へ」を左右どちらに置くかは設定（記録）で切り替える
     private func sideNextButtonWithToggle(width: CGFloat) -> some View {
         sideNextButton(width: width)
             .overlay(alignment: .top) {
@@ -1233,31 +1233,12 @@ struct MeasurementAverageView: View {
                     .accessibilityLabel(Text("record.delete.button"))
                     // ダイアル行（keypad の 16pt 上・高さ dialRowHeight）の中央に合わせる
                     .offset(y: -(16 + dialRowHeight / 2 + deleteButtonSize / 2))
-                } else {
-                    // 新規追加時：削除が無いので左右切り替えトグルを表示
-                    Button {
-                        nextOnLeft.toggle()
-                    } label: {
-                        // iOS 26 では inset 系の見栄えの良いシンボル、未収録 OS では矢印へフォールバック
-                        Image(systemNameResolving: nextOnLeft
-                              ? "inset.filled.righthalf.arrow.right.rectangle"
-                              : "inset.filled.lefthalf.arrow.left.rectangle",
-                              "arrow.left.and.right")
-                            .font(.footnote.weight(.semibold))
-                            .frame(width: width, height: toggleButtonHeight)
-                            .foregroundStyle(Color.accentColor)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text("record.measurementAvg.nextSideToggle"))
-                    .offset(y: -(toggleButtonHeight + 4))
                 }
             }
     }
 
     /// 削除ボタン（円形）の直径。ダイアル行の高さに収める。
     private var deleteButtonSize: CGFloat { dialRowHeight - 6 }
-    /// 左右切り替えトグルの高さ
-    private let toggleButtonHeight: CGFloat = 24
 
     /// 縦長「次へ」ボタン本体（テンキーと同じ高さ）
     private func sideNextButton(width: CGFloat) -> some View {
@@ -1890,5 +1871,70 @@ struct MeasurementAverageView: View {
                 parameters: ["trial_count": trialCount]
             )
         }
+    }
+}
+
+// MARK: - 血圧の部位（左右）
+
+/// 血圧を測った腕を L・R の2つで選ぶ。
+/// 選ばれていない状態が「未指定」。選択中をもう一度押すと解除して未指定へ戻す。
+/// 未指定を表す第3の選択肢（旧「・」）は意味が伝わりにくいので置かない
+struct BpSideToggle: View {
+    @Binding var selection: BpSide
+    /// 外枠込みの高さ
+    var height: CGFloat = 28
+    var isDisabled: Bool = false
+
+    private let style = AZPickerStyle.form
+
+    var body: some View {
+        HStack(spacing: 4) {
+            option(.left)
+            option(.right)
+        }
+        .padding(2)
+        .frame(height: height)
+        .background(
+            RoundedRectangle(cornerRadius: style.cornerRadius, style: .continuous)
+                .fill(style.radioPanelBackground)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: style.cornerRadius, style: .continuous)
+                .strokeBorder(Color.secondary.opacity(0.12), lineWidth: 1)
+        )
+        .sensoryFeedback(.selection, trigger: selection)
+        .opacity(isDisabled ? 0.5 : 1)
+        .disabled(isDisabled)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text("record.measurementAvg.bpSideLabel"))
+    }
+
+    private func option(_ side: BpSide) -> some View {
+        let isSelected = selection == side
+        return Button {
+            withAnimation(.spring(response: 0.22, dampingFraction: 0.82)) {
+                selection = isSelected ? .unknown : side
+            }
+        } label: {
+            Text(side.code)
+                .font(.subheadline.weight(isSelected ? .bold : .semibold))
+                // 未選択は色を抑え、選んだ側だけ左右の色をはっきり出す
+                .foregroundStyle(side.badgeColor.opacity(isSelected ? 1 : 0.45))
+                .frame(minWidth: 52, maxHeight: .infinity)
+                .background {
+                    if isSelected {
+                        Capsule(style: .continuous)
+                            .fill(side.badgeColor.opacity(0.14))
+                            .overlay(
+                                Capsule(style: .continuous)
+                                    .strokeBorder(side.badgeColor.opacity(0.55), lineWidth: 1)
+                            )
+                    }
+                }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(LocalizedStringKey(side == .left ? "bp.side.left" : "bp.side.right")))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

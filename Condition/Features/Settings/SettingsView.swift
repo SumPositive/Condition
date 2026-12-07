@@ -35,6 +35,8 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
     @AppStorage("settings.shareExportFormat") private var exportFormatRaw = RecordJSONExportStyle.compact.rawValue
+    /// 測定シートの「次へ」ボタンを左側に置くか（シート側と同じキーを読み書きする）
+    @AppStorage("measurementAvg.nextOnLeft") private var measurementNextOnLeft = false
     @State private var settings = AppSettings.shared
     // 廃止に向かう文字サイズの設定は、既定のまま使っている人には選択肢を出さない
     // （行を残して「設定アプリで変更できます」と示す）。
@@ -327,6 +329,20 @@ struct SettingsView: View {
                                 }
                             }
                         }
+                    }
+
+                    // 測定シートの「次へ」ボタンの位置（左手で入力する人向け）。
+                    // 以前はシートの「次へ」の上に小さな切り替えアイコンを置いていたが、意味が伝わりにくいので設定へ移した
+                    HStack {
+                        SettingsHelpTitle(
+                            titleKey: "settings.measurementNextOnLeft",
+                            helpKey: "settings.help.measurementNextOnLeft",
+                            storageKey: "helpDismissed.settings.measurementNextOnLeft"
+                        )
+                        .font(.subheadline)
+                        Spacer(minLength: 8)
+                        Toggle("", isOn: $measurementNextOnLeft)
+                            .labelsHidden()
                     }
 
                     // ダイアル式の記録画面を使うか。

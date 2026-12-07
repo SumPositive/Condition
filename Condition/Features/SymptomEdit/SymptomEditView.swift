@@ -216,7 +216,13 @@ struct SymptomEditView: View {
     private var dateSection: some View {
         Section {
             LabeledContent("symptom.startAt") {
-                dateButton(date: vm.startAt) { showStartPicker = true }
+                // 開いたまま時間が経っても気づけるよう、1分ごとに現在時刻とのずれを見直す
+                TimelineView(.periodic(from: .now, by: 60)) { context in
+                    // 新しい記録の発症日時が現在から30分以上ずれていたらオレンジで知らせる（測定シートと同じ）
+                    let isStale = isNewRecord
+                        && ForegroundRecordDateCheck.needsConfirmation(recordDate: vm.startAt, now: context.date)
+                    dateButton(date: vm.startAt, isStale: isStale) { showStartPicker = true }
+                }
             }
 
             // 終息の有無を従来どおりスイッチで選び、日時不明はカレンダーから指定する
@@ -261,7 +267,7 @@ struct SymptomEditView: View {
     }
 
     /// アイコンの幅を日時へ譲り、発症・終息日時を読みやすく表示する
-    private func dateButton(date: Date, action: @escaping () -> Void) -> some View {
+    private func dateButton(date: Date, isStale: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             // 日時は測定シートと同じ共通の並びと強弱で表示する
             DateTimeDisplayText(date: date)
@@ -269,6 +275,7 @@ struct SymptomEditView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
         }
+        .tint(isStale ? .orange : .accentColor)
     }
 
 

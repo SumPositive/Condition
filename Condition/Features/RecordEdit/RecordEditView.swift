@@ -824,23 +824,9 @@ struct RecordEditView: View {
         return vm.bpHiEnabled || vm.bpLoEnabled
     }
 
-    /// 収縮期血圧の見出し右に置く [左, ・, 右] セグメント
+    /// 収縮期血圧の見出し右に置く [L, R] の切り替え（どちらも選ばなければ未指定）
     private var bpSideSegment: some View {
-        AZRadioPicker(
-            options: BpSide.allCases,
-            selection: $vm.bpSide,
-            minOptionWidth: 0,
-            maxOptionWidth: 60,
-            horizontalPadding: 10,
-            optionSpacing: 4,
-            groupPadding: 2,
-            wrapsOptions: false,
-            fillsWidth: false,
-            optionTint: { $0.badgeColor }
-        ) { side in
-            Text(side.code)
-        }
-        .disabled(vm.valuesLocked)
+        BpSideToggle(selection: $vm.bpSide, height: 32, isDisabled: vm.valuesLocked)
     }
 
     // MARK: - ダイアル行
