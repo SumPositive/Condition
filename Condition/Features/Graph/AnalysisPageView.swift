@@ -2346,6 +2346,7 @@ struct AnalysisLayoutSettingsView: View {
   @State private var selectedDestination: AnalysisLayoutDestination
   @State private var expandedPanel: AnalysisPanelID?
   @State private var showDetails = false
+  @State private var showResetConfirmation = false
   @FocusState private var isPageNameFocused: Bool
   @Environment(\.dismiss) private var dismiss
 
@@ -2353,6 +2354,24 @@ struct AnalysisLayoutSettingsView: View {
     self.initialPage = initialPage
     self.isModal = isModal
     _selectedDestination = State(initialValue: AnalysisLayoutDestination(page: initialPage))
+  }
+
+  /// 分析ページの配置を初期状態へ戻す。各ページで選んだ期間は残す
+  private func resetAnalysisLayout() {
+    isPageNameFocused = false
+    expandedPanel = nil
+    let current = settings.analysisLayout
+    var reset = AnalysisLayout.migrated(
+      graphOrder: settings.graphDisplayOrder,
+      hiddenGraphs: settings.graphHiddenPanels,
+      statOrder: settings.statSectionOrder,
+      hiddenStats: settings.statHiddenSections,
+      statDays: settings.statDays
+    )
+    reset.period1 = current.period1
+    reset.period2 = current.period2
+    reset.period3 = current.period3
+    settings.analysisLayout = reset
   }
 
   var body: some View {
@@ -2454,6 +2473,26 @@ struct AnalysisLayoutSettingsView: View {
       }
       .environment(\.editMode, .constant(.active))
 
+      // 初期配置へ戻す操作は、配置を扱うこの画面の末尾に置く（以前は詳細設定の末尾にあった）。
+      // 各ページの並べ替え中に誤って押さないよう、「非表示」を選んだときだけ出す
+      if selectedDestination == .hidden {
+        Section {
+          Button("analysis.layout.reset", role: .destructive) {
+            showResetConfirmation = true
+          }
+          // 確認の吹き出しは操作元のボタンをアンカーにする
+          .confirmationDialog(
+            "analysis.layout.resetConfirm",
+            isPresented: $showResetConfirmation,
+            titleVisibility: .visible
+          ) {
+            Button("analysis.layout.reset", role: .destructive) {
+              resetAnalysisLayout()
+            }
+            Button("action.cancel", role: .cancel) {}
+          }
+        }
+      }
     }
     .onChange(of: selectedDestination) { _, _ in
       // ページを切り替えたら名称編集を終える

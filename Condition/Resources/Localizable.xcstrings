@@ -1932,25 +1932,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the page on the right to move it to another page.\n\nTouch and hold a row, then move it up or down to change its order. (Items cannot be reordered in Hidden.)"
+            "value" : "Tap the page on the right to move it to another page.\n\nTouch and hold a row, then move it up or down to change its order. (Items cannot be reordered in Hidden.)\n\nTo restore the default layout, select Hidden and tap Restore default layout at the bottom."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "右にあるページをタップして他のページに移動することができます\n\n行を長押し上下に動かせば順番を変えることができます（非表示は順番を変更できません）"
+            "value" : "右にあるページをタップして他のページに移動することができます\n\n行を長押し上下に動かせば順番を変えることができます（非表示は順番を変更できません）\n\n初期配置に戻すときは、非表示を選ぶと一番下に「初期配置に戻す」が出ます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오른쪽의 페이지를 탭하면 다른 페이지로 이동할 수 있습니다.\n\n행을 길게 누른 뒤 위아래로 움직이면 순서를 바꿀 수 있습니다. (숨김에서는 순서를 변경할 수 없습니다.)"
+            "value" : "오른쪽의 페이지를 탭하면 다른 페이지로 이동할 수 있습니다.\n\n행을 길게 누른 뒤 위아래로 움직이면 순서를 바꿀 수 있습니다. (숨김에서는 순서를 변경할 수 없습니다.)\n\n기본 배치로 되돌리려면 숨김을 선택하세요. 맨 아래에 「기본 배치로 복원」이 표시됩니다."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "點按右側的頁面即可移至其他頁面。\n\n長按列表項目並上下移動即可變更順序。（在隱藏中無法變更順序。）"
+            "value" : "點按右側的頁面即可移至其他頁面。\n\n長按列表項目並上下移動即可變更順序。（在隱藏中無法變更順序。）\n\n若要恢復預設配置，請選擇隱藏，最下方會出現「恢復預設配置」。"
           }
         }
       }

@@ -435,6 +435,13 @@ struct SettingsView: View {
                         // 分析ページと共通のアイコンで配置設定を示す
                         Label("analysis.layout.title", systemImage: AppSymbol.layout)
                     }
+                    // 図表の詳細設定（期間の同期・補助線など）。配置画面の右上からも開けるが、
+                    // 設定からも直接たどれるようにする。アイコンは配置画面の詳細設定ボタンと同じ
+                    NavigationLink {
+                        GraphSettingsView(showsLayout: false)
+                    } label: {
+                        Label("analysis.details.shortTitle", systemImage: AppSymbol.period)
+                    }
                 }
 
                 // MARK: - 共有
@@ -1958,7 +1965,6 @@ struct GraphSettingsView: View {
     /// 期間の同期を ON にしたとき、この画面の期間を全ページへそろえる
     var currentPage: AnalysisPage = .one
     @State private var settings = AppSettings.shared
-    @State private var showResetConfirmation = false
     @Environment(\.dismiss) private var dismiss
 
     private var hiddenSet: Set<Int> { Set(settings.graphHiddenPanels) }
@@ -2044,25 +2050,6 @@ struct GraphSettingsView: View {
                 .environment(\.editMode, .constant(.active))
             }
 
-            if !showsLayout {
-                // 分析ページの初期配置へ戻す操作は詳細設定画面の末尾に置く
-                Section {
-                    Button("analysis.layout.reset", role: .destructive) {
-                        showResetConfirmation = true
-                    }
-                    // 確認の吹き出しは操作元のボタンをアンカーにする
-                    .confirmationDialog(
-                        "analysis.layout.resetConfirm",
-                        isPresented: $showResetConfirmation,
-                        titleVisibility: .visible
-                    ) {
-                        Button("analysis.layout.reset", role: .destructive) {
-                            resetAnalysisLayout()
-                        }
-                        Button("action.cancel", role: .cancel) {}
-                    }
-                }
-            }
         }
         .scrollIndicators(.hidden)
         .navigationTitle(LocalizedStringKey(
@@ -2112,22 +2099,6 @@ struct GraphSettingsView: View {
             get: { settings.analysisSymptomSelectionSync },
             set: { settings.setAnalysisSymptomSelectionSync($0) }
         )
-    }
-
-    private func resetAnalysisLayout() {
-        let current = settings.analysisLayout
-        var reset = AnalysisLayout.migrated(
-            graphOrder: settings.graphDisplayOrder,
-            hiddenGraphs: settings.graphHiddenPanels,
-            statOrder: settings.statSectionOrder,
-            hiddenStats: settings.statHiddenSections,
-            statDays: settings.statDays
-        )
-        // 配置の初期化では各ページで選んだ期間を維持する
-        reset.period1 = current.period1
-        reset.period2 = current.period2
-        reset.period3 = current.period3
-        settings.analysisLayout = reset
     }
 
     @ViewBuilder
