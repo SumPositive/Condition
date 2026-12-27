@@ -1,8 +1,5 @@
 // AdMobViews.swift
-// AdMob 広告（記録画面上部のバナーのみ）
-//
-// AdMob の審査に抵触しないよう、広告は記録画面上部のバナー1本だけに絞る。
-// 設定画面のリワード広告・300×250バナーは廃止した。
+// 全タブ共通のヘッダにバナー広告を1本だけ表示する
 
 import SwiftUI
 import UIKit
@@ -13,7 +10,7 @@ import UIKit
 
 // MARK: - 広告ユニットID
 
-/// 記録画面上部に出すバナー用ユニットID
+/// 共通ヘッダに出すバナー用ユニットID
 /// Debug は app が Google テストアプリID になるため、本番ユニットは配下に無く使えない。
 /// Debug ではテストユニットを使い、Release で本番ユニットを使う。
 let INLINE_AD_BANNER_UNIT_ID: String = {
@@ -59,11 +56,10 @@ final class AdReadyState {
     private init() {}
 }
 
-// MARK: - InlineAdBanner（記録画面上部のバナー帯）
+// MARK: - HeaderBannerView
 
-/// 記録画面のナビゲーションバー直下に敷く 320×50 バナー。
-/// アプリ内で表示する広告はこれ1本だけ。
-struct InlineAdBanner: View {
+/// ステータスバー直下に固定する 320×50 バナー
+struct HeaderBannerView: View {
     @State private var ready = AdReadyState.shared
     /// 縦方向の余裕。.compact は iPhone 横向きのように画面が低い状態を指す
     @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -71,8 +67,7 @@ struct InlineAdBanner: View {
     var body: some View {
         Group {
             #if DEBUG
-            // fastlane snapshot 撮影時は広告を出さない（App Store スクショに広告を映さない）。
-            // safeAreaInset のインセットが確定するよう高さ0の実体を返す
+            // スクリーンショット撮影時は広告帯を畳む
             if UserDefaults.standard.bool(forKey: "FASTLANE_SNAPSHOT") {
                 Color.clear.frame(height: 0)
             } else {
@@ -93,8 +88,7 @@ struct InlineAdBanner: View {
         verticalSizeClass == .compact
     }
 
-    /// 高さが足りないときは高さ0にして safeAreaInset ごと畳む。
-    /// 50pt＋上下余白の帯が、低い画面では一覧を大きく圧迫するため。
+    /// 高さが足りないときは余白も含めて広告帯を畳む
     ///
     /// バナー自体は破棄せず畳むだけにする。作り直すと Coordinator の
     /// 「1バナーにつき1リクエスト」ガードも一緒に消え、回転を往復するたびに
@@ -102,8 +96,8 @@ struct InlineAdBanner: View {
     private var heightAwareBody: some View {
         bannerBody
             .frame(height: isHeightConstrained ? 0 : nil)
+            // ステータスバーまで延ばした背景を切り取らず、畳むときは帯全体を透明にする
             .opacity(isHeightConstrained ? 0 : 1)
-            .clipped()
             // 畳んでいる間は広告に触れないようにする
             .allowsHitTesting(!isHeightConstrained)
             .accessibilityHidden(isHeightConstrained)
@@ -122,14 +116,12 @@ struct InlineAdBanner: View {
         // 広告サイズと表示領域を一致させる
         .frame(width: 320, height: 50)
         .frame(maxWidth: .infinity)
-        // 上下のタップできる要素（ナビゲーションバー・記録行）との間を空ける。
-        // 誤タップを防ぐだけでなく、広告がアプリの操作面と地続きに
-        // 見えないようにするためにも要る
-        .padding(.vertical, 16)
-        // 広告の載る面だけ地を一段沈め、アプリのUIではないと分かるようにする。
-        // 角丸や左右余白を付けるとアプリのカードに見えてしまうため、
-        // 画面端まで届く帯にし、下端の区切り線だけで面を分ける
-        .background(adBandNoiseBackground)
+        // 下の操作ボタンとの間に誤タップ防止の余白を確保する
+        .padding(.bottom, 16)
+        .background {
+            // 背景だけをステータスバーの背後まで延ばす
+            adBandNoiseBackground.ignoresSafeArea(edges: .top)
+        }
         .overlay(alignment: .bottom) { adBandDivider }
     }
 
@@ -267,7 +259,7 @@ private struct InlineAdBannerRepresentable: UIViewRepresentable {
     }
 }
 
-/// keyWindow の root view controller を返す（InlineAdBanner 専用ヘルパー）
+/// keyWindow の root view controller を返す（HeaderBannerView 専用ヘルパー）
 @MainActor
 private func inlineAdRootViewController() -> UIViewController? {
     UIApplication.shared.connectedScenes

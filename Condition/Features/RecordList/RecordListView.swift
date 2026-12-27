@@ -172,11 +172,6 @@ struct RecordListView: View {
             }
             // 余った左右はグループ背景で埋め、中央の列を一枚の面として見せる
             .background(Color(uiColor: .systemGroupedBackground))
-            // アプリ内で出す広告はこの1本だけ。ナビゲーションバー直下に
-            // 画面幅いっぱいの帯として敷く（一覧の外側なので左右は端まで届く）
-            .safeAreaInset(edge: .top, spacing: 0) {
-                adBandHeader
-            }
             // ヘッダはタイトルを持たず、中央にアプリ名を控えめに表示する
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
@@ -503,13 +498,6 @@ struct RecordListView: View {
         return settings.graphPanelOrder
             .compactMap { GraphKind(rawValue: $0) }
             .filter { $0.isRecordField && !hidden.contains($0.rawValue) }
-    }
-
-    /// ナビゲーションバーの下に敷く広告帯。
-    /// 中身が空だとインセットが確定しないため、高さ0の実体を必ず返す
-    @ViewBuilder private var adBandHeader: some View {
-        InlineAdBanner()
-            .frame(minHeight: 0)
     }
 
     private var listContent: some View {

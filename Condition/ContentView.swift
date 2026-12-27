@@ -21,7 +21,7 @@ struct ContentView: View {
     @State private var isRecordMenuPresented = false
     private var settings: AppSettings { AppSettings.shared }
 
-    var body: some View {
+    private var mainTabs: some View {
         TabView(selection: tabSelection) {
             RecordListView()
                 .tabItem {
@@ -127,6 +127,14 @@ struct ContentView: View {
         // タブ項目の構成が変わるユーザーレベル変更時だけ再構成する
         // 選択状態は selectedTab にあるので、再構成後も同じタブを維持する
         .id(settings.userLevel)
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            // タブの切り替えや再構成でも広告を作り直さないようステータスバー直下に固定する
+            HeaderBannerView()
+            mainTabs
+        }
         .onAppear {
             // 新しい記録の区分判定に使う過去3ヶ月の分布を、シートを開く前に用意する
             settings.rebuildDateOptDistribution(context: ModelContainer.shared.mainContext)
