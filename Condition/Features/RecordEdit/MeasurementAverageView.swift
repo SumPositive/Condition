@@ -257,7 +257,7 @@ struct MeasurementAverageView: View {
     @State private var isKeypadWarning = false
     /// 赤い背景を戻す予約（続けて進んだら延長する）
     @State private var keypadWarningTask: Task<Void, Never>?
-    /// 区分の (?) から開く基準一覧
+    /// 区分の ⓘ から開く基準一覧
     @State private var standardInfo: StandardInfoKind?
 
     /// 「次へ」ボタンを左右どちらに置くか（trueで左、falseで右、デフォルト右）
@@ -589,6 +589,8 @@ struct MeasurementAverageView: View {
                     .font(.footnote)
                     .foregroundStyle(AvgColumn.bpHi.color.opacity(0.7))
                     .fixedSize()
+                // 左右の指定と解除は選択欄の横で説明する
+                InlineHelpButton("guide.arm", title: "record.measurementAvg.bpSideLabel", symbol: "hand.raised", tight: true)
                 bpSideSegment
                     .fixedSize()
             }
@@ -642,14 +644,6 @@ struct MeasurementAverageView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     ScrollView(.horizontal) {
                         VStack(alignment: .leading, spacing: 4) {
-                            BeginnerHelpBanner(
-                                hintKey: "record.measurementAvg.hint",
-                                messageKey: "record.measurementAvg.help",
-                                storageKey: "helpDismissed.record.measurementAvg",
-                                compact: true
-                            )
-                            .padding(.leading, 40)
-                            .padding(.bottom, 2)
                             headerRow
                             ForEach(0..<trialCount, id: \.self) { trial in
                                 trialRow(trial: trial)
@@ -698,19 +692,9 @@ struct MeasurementAverageView: View {
 
     private var headerRow: some View {
         HStack(spacing: 6) {
-            Group {
-                if settings.userLevel == .expert {
-                    // 達人モードでは、ヒント文の代わりに左上セルへ (?) アイコンだけ置く
-                    BeginnerHelpBanner(
-                        "record.measurementAvg.help",
-                        storageKey: "helpDismissed.record.measurementAvg",
-                        compact: true
-                    )
-                } else {
-                    Color.clear
-                }
-            }
-            .frame(width: trialLabelWidth, height: 24)
+            // 表の左上から入力方法を確認できるようにする
+            InlineHelpButton("record.measurementAvg.help")
+                .frame(width: trialLabelWidth, height: 24)
             ForEach(columns, id: \.self) { col in
                 Text(col.title)
                     .font(.caption.weight(.semibold))
@@ -890,9 +874,6 @@ struct MeasurementAverageView: View {
                 // アイコンの中心を左上のヘルプと同じ列に置く
                 Image(systemName: "plus.circle.fill")
                     .frame(width: trialLabelWidth)
-                if settings.userLevel != .expert {
-                    Text("record.measurementAvg.addTrial")
-                }
             }
             .font(.callout.weight(.semibold))
         }
@@ -921,7 +902,11 @@ struct MeasurementAverageView: View {
             ForEach(columns, id: \.self) { col in
                 summaryCell(column: col, metric: metric)
             }
-            Color.clear.frame(width: 28)
+            // 取消列の空きに置いて測定値の列幅を保つ
+            InlineHelpButton(metric == .average ? "guide.average" : "guide.deviation",
+                             title: metric == .average ? "stat.avg" : "stat.standardDeviation.short",
+                             symbol: metric == .average ? "sum" : "plusminus", tight: true)
+                .frame(width: 28)
         }
     }
 
@@ -1033,7 +1018,7 @@ struct MeasurementAverageView: View {
                             Button {
                                 standardInfo = slot.column == .weight ? .bmi : .bloodPressure
                             } label: {
-                                Image(systemName: "questionmark.circle")
+                                Image(systemName: "info.circle")
                                     .font(.footnote.weight(.semibold))
                                     .foregroundStyle(Color.accentColor)
                                     .padding(3)

@@ -216,20 +216,13 @@ struct SymptomEditView: View {
 
             // 終息の有無を従来どおりスイッチで選び、日時不明はカレンダーから指定する
             HStack(spacing: 8) {
-                Text("symptom.progress.finished")
+                // 終息後も日時不明の指定方法を確認できるようにする
+                HelpTitle(titleKey: "symptom.progress.finished", helpKey: "symptom.help.ended", symbol: "clock")
                 Toggle("", isOn: Binding(
                     get: { vm.hasEnded },
                     set: { vm.setHasEnded($0) }
                 ))
                 .labelsHidden()
-                if !vm.hasEnded {
-                    BeginnerHelpBanner(
-                        "symptom.help.ended",
-                        storageKey: "helpDismissed.symptom.ended",
-                        compact: true,
-                        tight: true
-                    )
-                }
                 Spacer(minLength: 4)
                 if vm.hasEnded {
                     if vm.progressState == .completedUnknown {
@@ -279,7 +272,8 @@ struct SymptomEditView: View {
             // 「どちらで選ぶのか」が分かりにくかった
             selectionRow(
                 title: "symptom.section.symptom",
-                chips: selectedSymptomChips
+                chips: selectedSymptomChips,
+                help: "guide.symptom"
             ) {
                 showSymptomPicker = true
             }
@@ -297,7 +291,7 @@ struct SymptomEditView: View {
                 horizontalPadding: 10,
                 optionSpacing: 2
             ) {
-                Text("symptom.severity")
+                HelpTitle(titleKey: "symptom.severity", helpKey: "guide.severity", symbol: "chart.bar")
                     .font(.subheadline)
             } label: { level in
                 Text(LocalizedStringKey(level.labelKey))
@@ -309,7 +303,7 @@ struct SymptomEditView: View {
                 title: "symptom.section.trigger",
                 chips: selectedTriggerChips,
                 emptyKey: "trigger.select.unselected",
-                help: ("symptom.help.trigger", "helpDismissed.symptom.trigger")
+                help: "symptom.help.trigger"
             ) {
                 showTriggerPicker = true
             }
@@ -317,7 +311,7 @@ struct SymptomEditView: View {
             selectionRow(
                 title: "symptom.section.remedy",
                 chips: selectedMedicineChips,
-                help: ("symptom.help.remedy", "helpDismissed.symptom.remedy")
+                help: "symptom.help.remedy"
             ) {
                 showMedicinePicker = true
             }
@@ -353,28 +347,21 @@ struct SymptomEditView: View {
 
     // MARK: - 選択行
 
-    /// 「見出し ＋ (?) ＋ 選択済みのタグ ＋ ＞」の1セル。タップでシートを開く。
+    /// 「見出し ＋ ⓘ ＋ 選択済みのタグ ＋ ＞」の1セル。タップでシートを開く。
     /// タグは表示専用（解除もシート側で行う）なので、セル全体で開く。
-    /// Button で包むと中の (?) のタップが親に吸われるため、環境の行と同じく onTapGesture にする
+    /// Button で包むと中の ⓘ のタップが親に吸われるため、環境の行と同じく onTapGesture にする
     private func selectionRow(
         title: LocalizedStringKey,
         chips: [(id: String, title: String, color: Color)],
         emptyKey: LocalizedStringKey = "symptom.select.empty",
-        help: (messageKey: LocalizedStringKey, storageKey: String)? = nil,
+        help: LocalizedStringKey,
         action: @escaping () -> Void
     ) -> some View {
         HStack(alignment: .center, spacing: 8) {
             Text(title)
                 .foregroundStyle(Color.primary)
                 .fixedSize(horizontal: true, vertical: false)
-            if let help {
-                BeginnerHelpBanner(
-                    help.messageKey,
-                    storageKey: help.storageKey,
-                    compact: true,
-                    tight: true
-                )
-            }
+            InlineHelpButton(help, title: title, symbol: "tag", tight: true)
             Spacer(minLength: 4)
             if chips.isEmpty {
                 Text(emptyKey)
@@ -466,12 +453,7 @@ struct SymptomEditView: View {
             // ヘルプは Button の中に入れるとタップが親に吸われるので外に出す
             // 測定画面・環境シートと共通のアイコンを添える
             Label("environment.title", systemImage: "thermometer.sun")
-            BeginnerHelpBanner(
-                "symptom.help.environment",
-                storageKey: "helpDismissed.symptom.environment",
-                compact: true,
-                tight: true
-            )
+            InlineHelpButton("symptom.help.environment", tight: true)
             Spacer(minLength: 4)
             Text(environmentSummary)
                 .font(.footnote)
@@ -482,8 +464,8 @@ struct SymptomEditView: View {
                 .foregroundStyle(.tertiary)
         }
         // ラベルや余白を含めた行全体で開けるようにする。
-        // Button で包まず onTapGesture にするのは、中にある (?) の
-        // タップを親へ吸わせないため（Button なら (?) が先に受け取る）
+        // Button で包まず onTapGesture にするのは、中にある ⓘ の
+        // タップを親へ吸わせないため（Button なら ⓘ が先に受け取る）
         .contentShape(Rectangle())
         .onTapGesture { showEnvironmentSheet = true }
         .azFullWidthRow()

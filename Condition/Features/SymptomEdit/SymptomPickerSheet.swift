@@ -44,21 +44,7 @@ struct SymptomPickerSheet: View {
 
     var body: some View {
         NavigationStack {
-            // タップと長押しの使い分けは見ただけでは分からないので先頭で伝える。
-            // List の中に置くと insetGrouped が独立したセクション扱いにして
-            // 上下に大きな余白を入れてしまうため、List の外に出して余白を自分で決める
             VStack(spacing: 0) {
-                BeginnerHelpBanner(
-                    hintKey: "picker.help.usage.hint",
-                    messageKey: "picker.help.usage",
-                    storageKey: "helpDismissed.picker.usage",
-                    compact: true,
-                    tight: true,
-                    iconLeading: true
-                )
-                .padding(.horizontal, 16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-
                 List {
                     // 入力欄は常に出しておく。ツールバーの (+) を押してから入力欄が現れる
                     // 二段構えだと、辞書に無い症状を足せること自体が見つけにくかった
@@ -124,6 +110,12 @@ struct SymptomPickerSheet: View {
             .navigationTitle(navigationTitleKey)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // タグの選択と編集の違いをヘッダから確認できる
+                ToolbarItem(placement: .topBarTrailing) {
+                    ScreenHelpButton(title: Text(navigationTitleKey)) {
+                        HelpRow("hand.tap", "picker.help.usage")
+                    }
+                }
                 // 入力欄の外をタップして閉じる方式は、List の行内ボタンと
                 // タップを奪い合って「変更」が効かなくなるので採らない。
                 // キーボードの上に閉じる手段を置き、スクロールでも下がるようにする

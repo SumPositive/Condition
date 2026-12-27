@@ -138,11 +138,6 @@ struct AnalysisPageView: View {
     return NavigationStack {
       ScrollView {
         VStack(spacing: 0) {
-          BeginnerHelpBanner(
-            hintKey: helpHintKey,
-            messageText: helpMessage,
-            storageKey: helpStorageKey
-          )
           LazyVStack(spacing: 0) {
             periodPicker
             if panels.isEmpty {
@@ -187,7 +182,8 @@ struct AnalysisPageView: View {
             .font(.headline)
             .accessibilityLabel(page.accessibilityTitle(in: settings.analysisLayout))
         }
-        ToolbarItem(placement: .primaryAction) {
+        ToolbarItemGroup(placement: .primaryAction) {
+          pageHelp
           Button {
             showSettings = true
           } label: {
@@ -379,25 +375,19 @@ struct AnalysisPageView: View {
     (settings.symptomTags.tag(for: id) ?? SymptomTag(id: id)).symptomDisplayName
   }
 
-  private var helpHintKey: LocalizedStringKey {
-    "analysis.page.helpHint"
-  }
-
-  private var helpStorageKey: String {
-    "helpDismissed.analysisPage\(page.rawValue)"
-  }
-
-  private var helpMessage: Text {
-    let blue: (String) -> Text = { name in
-      Text(Image(systemName: name)).foregroundColor(.blue)
+  // ページ名を変更したときはヘルプのタイトルにも反映する
+  private var pageHelp: some View {
+    ScreenHelpButton(title: Text(page.displayTitle(in: settings.analysisLayout))) {
+      // 同期設定は複数の図表に影響するためページのヘルプにまとめる
+      HelpRow(page.tabSymbol, "analysis.page.help")
+      HelpRow("calendar", "analysis.details.syncPeriod.help")
+      // このページに症状の図表がある場合だけ、症状選択の同期を案内する
+      if visiblePanels.contains(where: { $0.isSymptomPanel }) {
+        HelpRow("link", "analysis.details.syncSymptomSelection.help")
+      }
+      HelpRow(AppSymbol.layout, "analysis.page.helpSettings")
+      HelpRow("square.and.arrow.up", "analysis.page.helpExport")
     }
-    return Text("analysis.page.help")
-      + Text(verbatim: "\n\n")
-      + blue(AppSymbol.layout) + Text(verbatim: " ")
-      + Text("analysis.page.helpSettings")
-      + Text(verbatim: "\n\n")
-      + blue("square.and.arrow.up") + Text(verbatim: " ")
-      + Text("analysis.page.helpExport")
   }
 
   private var exportingOverlay: some View {
@@ -777,7 +767,8 @@ private struct AnalysisSymptomSummaryPanel: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
-      Text("analysis.symptomSummary")
+      // 件数と日数の数え方は集計欄の横で説明する
+      HelpTitle(titleKey: "analysis.symptomSummary", helpKey: "guide.summary", symbol: "calendar")
         .font(.headline)
       AnalysisSymptomTargetPicker(
         options: symptomOptions,
@@ -872,7 +863,7 @@ private struct AnalysisSymptomCalendarPanel: View {
     VStack(alignment: .leading, spacing: 12) {
       // カレンダーは年・月・日で辿るため、上部の期間切り替えが効かないことを示す
       HStack(alignment: .firstTextBaseline, spacing: 8) {
-        Text("analysis.calendar")
+        HelpTitle(titleKey: "analysis.calendar", helpKey: "guide.calendar", symbol: "calendar")
           .font(.headline)
         Spacer(minLength: 4)
         Text("analysis.calendar.periodFilterDisabled")
@@ -1694,14 +1685,12 @@ private struct AnalysisSymptomFrequencyPanel: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
-      Text("analysis.trend").font(.headline)
+      HelpTitle(titleKey: "analysis.trend", helpKey: "analysis.trend.help", symbol: "chart.xyaxis.line")
+        .font(.headline)
       AnalysisSymptomTargetPicker(
         options: symptomOptions,
         selection: $selectedSymptom
       )
-      Text("analysis.trend.help")
-        .font(.footnote)
-        .foregroundStyle(.secondary)
       periodicityPanel
       if canEstimatePeriodicity, !intervalPoints.isEmpty {
         periodicityChart
@@ -2389,29 +2378,22 @@ struct AnalysisLayoutSettingsView: View {
           wrapsOptions: false,
           fillsWidth: true
         ) { destination in
-          if let page = destination.page {
-            // 初心者には番号アイコンの意味を分析名でも示す
-            VStack(spacing: 2) {
-              Image(systemName: page.tabSymbol)
-              if settings.userLevel == .beginner {
+          // 上部は非表示も含めてアイコンの下に配置先名を添える
+          VStack(spacing: 2) {
+            Image(systemName: destination.page?.tabSymbol ?? "eye.slash")
+              .accessibilityHidden(true)
+            Group {
+              if let page = destination.page {
                 Text(page.displayTitle(in: settings.analysisLayout))
-                  .font(.caption)
-              }
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(page.accessibilityTitle(in: settings.analysisLayout))
-          } else {
-            // 初心者には非表示アイコンの意味を文字でも明記する
-            VStack(spacing: 2) {
-              Image(systemName: "eye.slash")
-              if settings.userLevel == .beginner {
+              } else {
                 Text("analysis.layout.hidden")
-                  .font(.caption)
               }
             }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("analysis.layout.hidden"))
+            .font(.caption)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
           }
+          .accessibilityElement(children: .combine)
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
       }
@@ -2461,13 +2443,8 @@ struct AnalysisLayoutSettingsView: View {
           } else {
             Text("analysis.layout.hidden")
           }
-          // 配置ヘルプは利用レベルにかかわらずアイコンから確認できる
-          BeginnerHelpBanner(
-            "analysis.layout.help",
-            storageKey: "helpDismissed.analysisLayout",
-            compact: true,
-            tight: true
-          )
+          // 見出しから配置の操作方法を確認できる
+          InlineHelpButton("analysis.layout.help", tight: true)
         }
         .accessibilityElement(children: .contain)
       }
@@ -2530,10 +2507,9 @@ struct AnalysisLayoutSettingsView: View {
         Button {
           showDetails = true
         } label: {
-          ToolbarButtonLabel(
-            systemImage: AppSymbol.period,
-            captionKey: "analysis.details.shortTitle"
-          )
+          // 詳細設定も共通のラベルでアイコンと文字の位置をそろえる
+          ToolbarButtonLabel(systemImage: AppSymbol.period, captionKey: "analysis.details.shortTitle")
+            .frame(minWidth: 48)
         }
         .accessibilityLabel(Text("analysis.details.title"))
       }
@@ -2578,7 +2554,7 @@ struct AnalysisLayoutSettingsView: View {
         minWidth: 56
       ) { destination in
         if let page = destination.page {
-          // 閉じた状態と候補で分析タブと同じアイコンを使う
+          // 各行の選択値と候補はアイコンだけにし、名称は読み上げに残す
           Image(systemName: page.tabSymbol)
             .accessibilityLabel(page.accessibilityTitle(in: settings.analysisLayout))
         } else {

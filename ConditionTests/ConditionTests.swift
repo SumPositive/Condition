@@ -3459,7 +3459,6 @@ struct SettingsBackupTests {
     @MainActor
     func settingsRoundTrip() throws {
         var backup = AppSettingsBackup()
-        backup.userLevel = AppUserLevel.allCases.last?.rawValue
         backup.fontScale = AppFontScale.large.rawValue
         backup.launchAction = LaunchAction.records.rawValue
         backup.useDialRecordEntry = true
@@ -3487,12 +3486,13 @@ struct SettingsBackupTests {
         {
           "schemaVersion": 2,
           "records": [],
-          "settings": { "userLevel": "壊れた値", "graphBMITall": 168, "analysisLayout": { "page1": ["unknown.panel"] } }
+          "settings": { "userLevel": 0, "fontScale": "壊れた値", "graphBMITall": 168, "analysisLayout": { "page1": ["unknown.panel"] } }
         }
         """
         let container = try makeSymptomInMemoryContainer()
         let result = try RecordsJSONIO.importJSON(Data(json.utf8), into: ModelContext(container))
-        #expect(result.settings?.userLevel == nil)
+        // 旧版のレベル指定があっても、壊れた文字サイズだけを除外する
+        #expect(result.settings?.fontScale == nil)
         #expect(result.settings?.graphBMITall == 168)
         #expect(result.settings?.analysisLayout == nil)
     }

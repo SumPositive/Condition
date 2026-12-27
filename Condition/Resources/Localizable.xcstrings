@@ -2390,35 +2390,6 @@
         }
       }
     },
-    "analysis.page.helpHint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Using analysis pages"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分析ページの使い方"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "분석 페이지 사용법"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分析頁面的使用方式"
-          }
-        }
-      }
-    },
     "analysis.page.helpSettings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3724,6 +3695,905 @@
         }
       }
     },
+    "bmiClass.hpa.mild" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mild obesity"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "軽度肥満"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경도 비만"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輕度肥胖"
+          }
+        }
+      }
+    },
+    "bmiClass.hpa.moderate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moderate obesity"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中等度肥満"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "중등도 비만"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中度肥胖"
+          }
+        }
+      }
+    },
+    "bmiClass.hpa.normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Healthy weight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 체중"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康體位"
+          }
+        }
+      }
+    },
+    "bmiClass.hpa.overweight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overweight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "과체중"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過重"
+          }
+        }
+      }
+    },
+    "bmiClass.hpa.severe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Severe obesity"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高度肥満"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고도 비만"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重度肥胖"
+          }
+        }
+      }
+    },
+    "bmiClass.hpa.underweight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Underweight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저체중"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "體重過輕"
+          }
+        }
+      }
+    },
+    "bmiClass.jasso.normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal weight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보통 체중"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常體重"
+          }
+        }
+      }
+    },
+    "bmiClass.jasso.obesity1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obesity (Grade 1)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥満(1度)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비만(1도)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥胖（1度）"
+          }
+        }
+      }
+    },
+    "bmiClass.jasso.obesity2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obesity (Grade 2)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥満(2度)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비만(2도)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥胖（2度）"
+          }
+        }
+      }
+    },
+    "bmiClass.jasso.obesity3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obesity (Grade 3)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥満(3度)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비만(3도)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥胖（3度）"
+          }
+        }
+      }
+    },
+    "bmiClass.jasso.obesity4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obesity (Grade 4)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥満(4度)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비만(4도)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥胖（4度）"
+          }
+        }
+      }
+    },
+    "bmiClass.jasso.underweight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Underweight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저체중"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "體重過輕"
+          }
+        }
+      }
+    },
+    "bmiClass.ksso.normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정상"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常"
+          }
+        }
+      }
+    },
+    "bmiClass.ksso.obesity1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Class 1 Obesity"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1段階肥満"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1단계 비만"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第1級肥胖"
+          }
+        }
+      }
+    },
+    "bmiClass.ksso.obesity2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Class 2 Obesity"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2段階肥満"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2단계 비만"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第2級肥胖"
+          }
+        }
+      }
+    },
+    "bmiClass.ksso.obesity3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Class 3 Obesity"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3段階肥満"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3단계 비만"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第3級肥胖"
+          }
+        }
+      }
+    },
+    "bmiClass.ksso.preObesity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pre-obesity"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥満前段階"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비만 전단계"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥胖前期"
+          }
+        }
+      }
+    },
+    "bmiClass.ksso.underweight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Underweight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저체중"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "體重過輕"
+          }
+        }
+      }
+    },
+    "bmiClass.who.normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Healthy weight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정상 체중"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常體重"
+          }
+        }
+      }
+    },
+    "bmiClass.who.obesity1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obesity Class 1"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥満(クラス1)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비만 1단계"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第1級肥胖"
+          }
+        }
+      }
+    },
+    "bmiClass.who.obesity2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obesity Class 2"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥満(クラス2)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비만 2단계"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第2級肥胖"
+          }
+        }
+      }
+    },
+    "bmiClass.who.obesity3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obesity Class 3"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥満(クラス3)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비만 3단계"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第3級肥胖"
+          }
+        }
+      }
+    },
+    "bmiClass.who.overweight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overweight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "과체중"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過重"
+          }
+        }
+      }
+    },
+    "bmiClass.who.underweight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Underweight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저체중"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "體重過輕"
+          }
+        }
+      }
+    },
+    "bmiFormula.editHeight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Height"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "身長設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "신장 설정"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定身高"
+          }
+        }
+      }
+    },
+    "bmiFormula.general" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMI = weight (kg) ÷ height (m)²"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMI = 体重(kg) ÷ 身長(m)²"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMI = 체중(kg) ÷ 신장(m)²"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMI = 體重(kg) ÷ 身高(m)²"
+          }
+        }
+      }
+    },
+    "bmiFormula.heightSetting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Height %@ cm (from Settings)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "身長 %@ cm（設定値）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "신장 %@ cm(설정값)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "身高 %@ cm（設定值）"
+          }
+        }
+      }
+    },
+    "bmiStandard.hpa.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taiwan HPA BMI Classes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台湾 国民健康署 BMI分類"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대만 국민건강서 BMI 분류"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "國民健康署 BMI 分類"
+          }
+        }
+      }
+    },
+    "bmiStandard.jasso.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JASSO BMI Classes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JASSO肥満度分類"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JASSO 비만도 분류"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JASSO 肥胖度分類"
+          }
+        }
+      }
+    },
+    "bmiStandard.ksso.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSSO BMI Classes (2022)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国肥満学会 BMI分類（2022）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대한비만학회 BMI 분류(2022)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓國肥胖學會 BMI 分類（2022）"
+          }
+        }
+      }
+    },
+    "bmiStandard.who.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHO BMI Classification"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHO BMI分類"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHO BMI 분류"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHO BMI 分類"
+          }
+        }
+      }
+    },
     "bp.side.left" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3807,6 +4677,934 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "血壓測量部位"
+          }
+        }
+      }
+    },
+    "bpClass.acc.elevated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elevated"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上昇血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상승 혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血壓上升"
+          }
+        }
+      }
+    },
+    "bpClass.acc.normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정상 혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常血壓"
+          }
+        }
+      }
+    },
+    "bpClass.acc.stage1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage 1 Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステージ1高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1기 고혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第一期高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.acc.stage2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage 2 Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステージ2高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2기 고혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第二期高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.esh.grade1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grade 1 Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1度高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1단계 고혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第1級高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.esh.grade2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grade 2 Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2度高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2단계 고혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第2級高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.esh.grade3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grade 3 Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3度高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3단계 고혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第3級高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.esh.highNormal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High-normal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常高値血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정상 높은 혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常高值血壓"
+          }
+        }
+      }
+    },
+    "bpClass.esh.normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정상 혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常血壓"
+          }
+        }
+      }
+    },
+    "bpClass.esh.optimal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optimal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "至適血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최적 혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "理想血壓"
+          }
+        }
+      }
+    },
+    "bpClass.jsh.elevated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elevated"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高値血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "높은 혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高值血壓"
+          }
+        }
+      }
+    },
+    "bpClass.jsh.grade1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grade I Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ⅰ度高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ⅰ도 고혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ⅰ度高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.jsh.grade2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grade II Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ⅱ度高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ⅱ도 고혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ⅱ度高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.jsh.grade3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grade III Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ⅲ度高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ⅲ도 고혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ⅲ度高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.jsh.highNormal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High-normal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常高値血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정상 높은 혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常高值血壓"
+          }
+        }
+      }
+    },
+    "bpClass.jsh.normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정상 혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常血壓"
+          }
+        }
+      }
+    },
+    "bpClass.ksh.elevated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elevated"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "注意血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주의혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "注意血壓"
+          }
+        }
+      }
+    },
+    "bpClass.ksh.normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정상혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常血壓"
+          }
+        }
+      }
+    },
+    "bpClass.ksh.prehypertension" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prehypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高血圧前段階"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고혈압 전단계"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高血壓前期"
+          }
+        }
+      }
+    },
+    "bpClass.ksh.stage1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage 1 Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1期高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고혈압 1기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第一期高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.ksh.stage2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage 2 Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2期高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고혈압 2기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第二期高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.tw.elevated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elevated"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血圧高め"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "혈압 상승"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血壓偏高"
+          }
+        }
+      }
+    },
+    "bpClass.tw.normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정상 혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常血壓"
+          }
+        }
+      }
+    },
+    "bpClass.tw.stage1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage 1 Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1期高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1기 고혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第一期高血壓"
+          }
+        }
+      }
+    },
+    "bpClass.tw.stage2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage 2 Hypertension"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2期高血圧"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2기 고혈압"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第二期高血壓"
+          }
+        }
+      }
+    },
+    "bpCriteria.and" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sys %1$@ and Dia %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上 %1$@ かつ 下 %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수축기 %1$@ 그리고 이완기 %2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收縮 %1$@ 且 舒張 %2$@"
+          }
+        }
+      }
+    },
+    "bpCriteria.or" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sys %1$@ or Dia %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上 %1$@ または 下 %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수축기 %1$@ 또는 이완기 %2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收縮 %1$@ 或 舒張 %2$@"
+          }
+        }
+      }
+    },
+    "bpStandard.acc.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACC/AHA BP Categories (2017)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACC/AHA 血圧分類（2017）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACC/AHA 혈압 분류(2017)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACC/AHA 血壓分類（2017）"
+          }
+        }
+      }
+    },
+    "bpStandard.esh.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ESH BP Classes (2023)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ESH 血圧分類（2023）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ESH 혈압 분류(2023)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ESH 血壓分類（2023）"
+          }
+        }
+      }
+    },
+    "bpStandard.jsh.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JSH BP Classes (2019)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JSH血圧分類基準（2019）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JSH 혈압 분류 기준(2019)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JSH 血壓分類（2019）"
+          }
+        }
+      }
+    },
+    "bpStandard.ksh.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSH BP Classes (2022)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国高血圧学会 血圧分類（2022）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대한고혈압학회 혈압 분류(2022)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓國高血壓學會 血壓分類（2022）"
+          }
+        }
+      }
+    },
+    "bpStandard.tw.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taiwan BP Classes (TSOC/THS 2022)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台湾高血圧ガイドライン 血圧分類（2022）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대만 고혈압 지침 혈압 분류(2022)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台灣高血壓治療指引 血壓分類（2022）"
           }
         }
       }
@@ -5081,6 +6879,122 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "數列"
+          }
+        }
+      }
+    },
+    "chart.sleepDurationCorrelation.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For Category 1 (Wake) records, how strongly sleep time and systolic BP move together is measured by the correlation coefficient (r).\n\nThe closer |r| is to 1, the stronger the relationship. Close to 0 means little or no relationship.\n\nGuide (absolute value):\n  0.0 – 0.4: weak\n  0.4 – 0.7: moderate\n  0.7 – 1.0: strong\n\nPositive r: the longer you sleep, the higher BP tends to be\nNegative r: the longer you sleep, the lower BP tends to be"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区分1（起床時）の記録で、睡眠時間と血圧（上）がどれくらい一緒に動くかを「相関係数（r）」という数値で表しています\n\n|r| が 1 に近いほど関連が強く、0 に近いほど関連が弱いことを意味します\n\n目安（絶対値）\n  0.0〜0.4: 関連は弱い\n  0.4〜0.7: 中程度の関連\n  0.7〜1.0: 強い関連\n\nプラスのr: 睡眠時間が長いほど血圧が高い傾向\nマイナスのr: 睡眠時間が長いほど血圧が低い傾向"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구분 1(기상) 기록에서 수면 시간과 혈압(수축기)이 얼마나 함께 움직이는지를 「상관계수(r)」라는 수치로 나타냅니다\n\n|r|이 1에 가까울수록 관련이 강하고, 0에 가까울수록 관련이 약함을 의미합니다\n\n기준(절댓값)\n  0.0~0.4: 관련이 약함\n  0.4~0.7: 중간 정도의 관련\n  0.7~1.0: 강한 관련\n\n양의 r: 수면 시간이 길수록 혈압이 높은 경향\n음의 r: 수면 시간이 길수록 혈압이 낮은 경향"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以類別 1（起床）的記錄，用「相關係數（r）」這個數值表示睡眠時間與血壓（收縮壓）一起變動的程度\n\n|r| 越接近 1 關聯越強，越接近 0 則關聯越弱\n\n參考標準（絕對值）\n  0.0～0.4：關聯較弱\n  0.4～0.7：中等關聯\n  0.7～1.0：強烈關聯\n\n正 r：睡眠時間越長血壓傾向越高\n負 r：睡眠時間越長血壓傾向越低"
+          }
+        }
+      }
+    },
+    "chart.sleepDurationCorrelationGuide" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relationship between sleep time and BP"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間と血圧の関連の強さ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 시간과 혈압의 관련 강도"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間與血壓的關聯強度"
+          }
+        }
+      }
+    },
+    "chart.sleepStartCorrelation.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For Category 1 (Wake) records, how strongly the time you fell asleep and systolic BP move together is measured by the correlation coefficient (r).\n\nThe closer |r| is to 1, the stronger the relationship. Close to 0 means little or no relationship.\n\nGuide (absolute value):\n  0.0 – 0.4: weak\n  0.4 – 0.7: moderate\n  0.7 – 1.0: strong\n\nPositive r: the later you fall asleep, the higher BP tends to be\nNegative r: the later you fall asleep, the lower BP tends to be"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区分1（起床時）の記録で、入眠時刻と血圧（上）がどれくらい一緒に動くかを「相関係数（r）」という数値で表しています\n\n|r| が 1 に近いほど関連が強く、0 に近いほど関連が弱いことを意味します\n\n目安（絶対値）\n  0.0〜0.4: 関連は弱い\n  0.4〜0.7: 中程度の関連\n  0.7〜1.0: 強い関連\n\nプラスのr: 寝る時刻が遅いほど血圧が高い傾向\nマイナスのr: 寝る時刻が遅いほど血圧が低い傾向"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구분 1(기상) 기록에서 잠든 시각과 혈압(수축기)이 얼마나 함께 움직이는지를 「상관계수(r)」라는 수치로 나타냅니다\n\n|r|이 1에 가까울수록 관련이 강하고, 0에 가까울수록 관련이 약함을 의미합니다\n\n기준(절댓값)\n  0.0~0.4: 관련이 약함\n  0.4~0.7: 중간 정도의 관련\n  0.7~1.0: 강한 관련\n\n양의 r: 늦게 잠들수록 혈압이 높은 경향\n음의 r: 늦게 잠들수록 혈압이 낮은 경향"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以類別 1（起床）的記錄，用「相關係數（r）」這個數值表示入睡時間與血壓（收縮壓）一起變動的程度\n\n|r| 越接近 1 關聯越強，越接近 0 則關聯越弱\n\n參考標準（絕對值）\n  0.0～0.4：關聯較弱\n  0.4～0.7：中等關聯\n  0.7～1.0：強烈關聯\n\n正 r：入睡越晚血壓傾向越高\n負 r：入睡越晚血壓傾向越低"
+          }
+        }
+      }
+    },
+    "chart.sleepStartCorrelationGuide" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relationship between fell-asleep time and BP"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入眠時刻と血圧の関連の強さ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠든 시각과 혈압의 관련 강도"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入睡時間與血壓的關聯強度"
           }
         }
       }
@@ -7403,6 +9317,615 @@
         }
       }
     },
+    "guide.arm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select L for the left arm or R for the right. Tap the selected button again to clear it."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定した腕が左ならL、右ならRを選びます。選択中のボタンをもう一度押すと指定を解除できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "왼팔은 L, 오른팔은 R을 선택하세요. 선택한 버튼을 다시 누르면 해제됩니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左臂選 L，右臂選 R。再點一下已選取的按鈕即可取消。"
+          }
+        }
+      }
+    },
+    "guide.average" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each column saves the average of its entered values. Blank cells are ignored. A single entry is saved as is."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "項目ごとに入力した値だけを平均して保存します。空欄は計算に含めません。1回だけ入力した項目はその値を使います"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "항목별로 입력한 값만 평균하여 저장합니다. 빈칸은 제외하며 한 번만 입력한 값은 그대로 저장합니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各項目只計算已輸入數值的平均並儲存。空白欄位不計入，只輸入一次時會直接儲存該值。"
+          }
+        }
+      }
+    },
+    "guide.backup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To move to a new device, export all records and settings as JSON from Settings and import the file on the new device. Use the records list to share selected records."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "機種変更のときは設定画面から全記録と設定をJSONに書き出し、新しい端末で取り込みます。記録一覧からの書き出しは、選んだ記録の共有用です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기를 바꿀 때는 설정에서 모든 기록과 설정을 JSON으로 내보낸 뒤 새 기기에서 가져오세요. 일부 기록만 공유하려면 기록 목록에서 내보내세요."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更換裝置時，請從設定將所有記錄與設定匯出為 JSON，再於新裝置匯入。若只想分享部分記錄，請從記錄列表匯出。"
+          }
+        }
+      }
+    },
+    "guide.calendar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a year, month and day to review records. The calendar shows episode counts and the highest severity. It covers all dates regardless of the period chosen above."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "年、月、日の順にタップして記録を確認します。発症件数と最も強かった程度を表示します。画面上部の期間を変えても、カレンダーは全期間を表示します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연도, 월, 일 순으로 눌러 기록을 확인하세요. 발생 건수와 가장 높은 강도를 표시합니다. 위에서 선택한 기간과 관계없이 달력에는 전체 기간이 표시됩니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依序點選年、月、日查看記錄。日曆會顯示發作次數及最高嚴重程度，不受畫面上方所選期間限制。"
+          }
+        }
+      }
+    },
+    "guide.category" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set a name and color for each category. When past records cannot predict a category, the default for that time of day is used."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区分ごとに名前や色を決めます。過去の記録から区分を推定できない時間帯には、指定した初期値を使います"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구분별로 이름과 색을 정하세요. 이전 기록으로 구분을 추정할 수 없으면 해당 시간대의 기본값을 사용합니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定各分類的名稱與顏色。無法從歷史記錄推算分類時，會使用該時段的預設值。"
+          }
+        }
+      }
+    },
+    "guide.defaultAction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This option is preselected when you review two close entries. You can change it before saving."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直前の記録とまとめるか確認するとき、最初に選ばれている方法です。保存前に別の方法に変更できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직전 기록과 합칠지 확인할 때 처음 선택되는 방식입니다. 저장 전에 바꿀 수 있습니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認是否合併前一筆記錄時，會預先選取這個方式。儲存前仍可更改。"
+          }
+        }
+      }
+    },
+    "guide.deviation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard deviation (SD) appears after two or more entries in a column. A smaller number means less variation among these readings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ項目に2回以上入力すると標準偏差（SD）が表示されます。値が小さいほど、今回の測定値のばらつきが小さいことを示します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 항목에 두 번 이상 입력하면 표준편차(SD)가 표시됩니다. 작을수록 이번 측정값의 차이가 적습니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同一項目輸入兩次以上後會顯示標準差（SD）。數值越小，這次測量結果的差異越小。"
+          }
+        }
+      }
+    },
+    "guide.exportFormat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose PDF for printing, CSV for spreadsheets or JSON for data exchange. To back up all records and settings, export from Settings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一覧を印刷するならPDF、表計算にはCSV、データの受け渡しにはJSONを選びます。全記録と設定のバックアップは設定画面から書き出します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인쇄는 PDF, 스프레드시트는 CSV, 데이터 교환은 JSON을 선택하세요. 모든 기록과 설정을 백업하려면 설정에서 내보내세요."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列印請選 PDF，試算表請選 CSV，交換資料請選 JSON。若要備份所有記錄與設定，請從設定畫面匯出。"
+          }
+        }
+      }
+    },
+    "guide.exportPeriod" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both dates are included. Measurements use the measurement date and symptoms use the onset date."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始日と終了日の両方を含みます。測定は測定日時、症状は発症日時で判定します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작일과 종료일을 모두 포함합니다. 측정은 측정일, 증상은 발생일을 기준으로 합니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含開始日與結束日。測量依測量日期，症狀依發作日期判定。"
+          }
+        }
+      }
+    },
+    "guide.exportScope" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter by type, category or symptom in the records list, then select the export period. Return to the list to change the filters."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先に記録一覧で種別・区分・症状を絞り込み、書き出す期間を選びます。対象を変えるときは一覧に戻ってフィルターを変更します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 목록에서 종류, 구분, 증상을 필터링한 뒤 내보낼 기간을 선택하세요. 필터를 바꾸려면 목록으로 돌아가세요."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先在記錄列表依類型、分類或症狀篩選，再選擇匯出期間。要修改篩選條件，請返回列表。"
+          }
+        }
+      }
+    },
+    "guide.goals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on a metric to show its target line. Adjust the latest value if available by tapping the number or using the dial. Turning it off clears the target."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標線を表示したい項目をオンにします。直近の値があれば、その値から調整できます。数値をタップするかダイアルで変更します。オフにすると目標値が解除されます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표선을 표시할 항목을 켜세요. 최근 값이 있으면 그 값에서 시작합니다. 숫자를 누르거나 다이얼로 조정하세요. 끄면 목표값이 해제됩니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟要顯示目標線的項目。有最近記錄時會從該值開始。點選數字或使用轉盤調整，關閉後會清除目標值。"
+          }
+        }
+      }
+    },
+    "guide.height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This height is used to calculate BMI from weight. Tap the number to enter it or adjust the dial in 1 cm steps."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体重からBMIを計算するときに使う身長です。数値をタップして入力するか、ダイアルで1cmずつ調整します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체중으로 BMI를 계산할 때 쓰는 키입니다. 숫자를 눌러 입력하거나 다이얼로 1cm씩 조절하세요."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是從體重計算 BMI 時使用的身高。點一下數字直接輸入，或用轉盤以 1 公分為單位調整。"
+          }
+        }
+      }
+    },
+    "guide.hour" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 24-hour blood pressure chart plots readings by time of day. Turn on guide lines to mark wake time in green and bedtime in purple."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血圧の24時間図では、測定した時刻ごとに点を表示します。補助線をオンにすると、起床時刻に緑、就寝時刻に紫の縦線が入ります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24시간 혈압 차트는 측정 시각별로 점을 표시합니다. 보조선을 켜면 기상 시각은 초록색, 취침 시각은 보라색 세로선으로 표시됩니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 小時血壓圖依測量時間顯示資料點。開啟輔助線後，綠色垂直線代表起床時間，紫色代表就寢時間。"
+          }
+        }
+      }
+    },
+    "guide.json" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compact saves space by omitting extra whitespace. Pretty adds line breaks and indentation for readability. Both contain the same data."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コンパクトは余分な空白を省き、ファイルを小さくします。プリティは改行と字下げを入れて読みやすくします。保存される内容は同じです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "컴팩트는 공백을 줄여 파일 크기를 줄입니다. 프리티는 줄바꿈과 들여쓰기로 읽기 쉽게 만듭니다. 저장되는 내용은 같습니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "精簡格式會省略多餘空白以縮小檔案。美化格式會加入換行與縮排，方便閱讀。兩種格式的資料相同。"
+          }
+        }
+      }
+    },
+    "guide.meanBP" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the daily average view, turn on mean blood pressure in analysis details to add a dashed purple line alongside the systolic and diastolic lines."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血圧グラフで日ごとの平均を表示するとき、分析の詳細設定で平均血圧をオンにすると紫の破線が加わります。最高・最低血圧の線と見分けられます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일평균 보기에서 분석 상세 설정의 평균 혈압을 켜면 수축기·이완기 혈압 선과 구분되는 보라색 점선이 추가됩니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在每日平均檢視中，於分析詳細設定開啟平均血壓，即可用紫色虛線與收縮壓、舒張壓線區分。"
+          }
+        }
+      }
+    },
+    "guide.recordSetup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select the measurements you use and put them in entry order. To start entering values immediately, set the measurement screen to open at launch."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よく使う測定項目を選び、入力する順に並べます。起動時に測定画面を開くようにすると、すぐに入力を始められます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자주 쓰는 측정 항목을 선택하고 입력 순서대로 정렬하세요. 시작할 때 측정 화면이 열리도록 설정하면 바로 입력할 수 있습니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇常用的測量項目並依輸入順序排列。將啟動畫面設為測量畫面，即可直接輸入。"
+          }
+        }
+      }
+    },
+    "guide.severity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the intensity at the time of the record. Select None to record the absence of symptoms. Use the end time to record when symptoms stopped."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録する時点で感じた強さを選びます。症状がなかったことを残す場合は「なし」を選びます。治まった時刻は「終息」で記録します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 시점에 느낀 강도를 선택하세요. 증상이 없었다면 없음을 선택하세요. 증상이 사라진 시각은 종료 항목에 기록하세요."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇記錄當時感受到的強度。若要記錄沒有症狀，請選「無」。症狀消失的時間請記在結束欄位。"
+          }
+        }
+      }
+    },
+    "guide.spread" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The mean averages the values in the selected period. A smaller standard deviation (SD) means values cluster closer to the mean. Adjust the table display in analysis details."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均値は選んだ期間の値をならしたものです。標準偏差（SD）が小さいほど、値は平均の近くに集まっています。分析の詳細設定で統計表の表示を切り替えられます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균은 선택한 기간의 값을 평균한 것입니다. 표준편차(SD)가 작을수록 값이 평균에 가깝습니다. 분석 상세 설정에서 표 표시를 바꿀 수 있습니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均值是所選期間內數值的平均。標準差（SD）越小，數值越集中在平均值附近。可於分析詳細設定調整表格顯示。"
+          }
+        }
+      }
+    },
+    "guide.summary" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Episodes count onsets within the period. Two episodes on the same day count as two episodes but one day. An episode spanning multiple days counts on each affected day. Average duration includes only episodes with a known end time."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "件数は期間内に発症した回数です。同じ日に2回発症すると2件、日数は1日です。日をまたいで続いた場合は、症状のあった日をそれぞれ数えます。平均持続時間には終息日時が分かる記録だけを使います"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건수는 기간 내에 증상이 시작된 횟수입니다. 같은 날 두 번 발생하면 2건, 1일입니다. 여러 날 지속되면 증상이 있었던 날을 각각 셉니다. 평균 지속 시간은 종료 시각을 아는 기록만 사용합니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次數是期間內的發作次數。同一天發作兩次計為兩次、一天。若跨日持續，則分別計入有症狀的每一天。平均持續時間只採用已知結束時間的記錄。"
+          }
+        }
+      }
+    },
+    "guide.symptom" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select one symptom per record. If it is missing, add it in the text field on the selection screen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1件の記録につき症状を1つ選びます。候補にない症状は、選択画面の入力欄から追加できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록마다 증상 하나를 선택하세요. 목록에 없으면 선택 화면의 입력란에서 추가할 수 있습니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每筆記錄選擇一個症狀。若找不到，可在選擇畫面的輸入欄新增。"
+          }
+        }
+      }
+    },
+    "guide.weight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable the moving average in analysis details to add an orange line. Each point averages the most recent seven or fewer daily means up to that date. Days without data are skipped."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析の詳細設定で移動平均をオンにすると、体重グラフにオレンジの線が加わります。各点はその日を含む直近最大7日分の日別平均をならした値です。記録のない日は数えません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분석 상세 설정에서 이동 평균을 켜면 주황색 선이 표시됩니다. 각 점은 해당 날짜까지 기록이 있는 최근 최대 7일의 일평균을 평균한 값입니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在分析詳細設定開啟移動平均後，會顯示橘線。每個點是截至當天最近最多 7 個有記錄日的每日平均值再取平均。"
+          }
+        }
+      }
+    },
     "health.authorized" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8505,35 +11028,6 @@
         }
       }
     },
-    "help.graph.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shows time-series charts for the selected period"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "指定期間の時系列グラフを表示します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지정 기간의 시계열 그래프를 표시합니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示所選期間的時序圖表"
-          }
-        }
-      }
-    },
     "help.graph.settings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8617,35 +11111,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用「篩選」切換全部、測量或症狀。測量可依類別篩選，症狀可依症狀名稱篩選。"
-          }
-        }
-      }
-    },
-    "help.record.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use Record in the top right to add a new record."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "右上の「記録」ボタンで新しい記録を追加します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오른쪽 위의 '기록' 버튼으로 새 기록을 추가합니다."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用右上方的「記錄」按鈕新增記錄。"
           }
         }
       }
@@ -8762,35 +11227,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "匯出為 PDF"
-          }
-        }
-      }
-    },
-    "help.statistics.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shows statistical charts analyzed for the selected period"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "指定期間で分析した統計図表を表示します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지정 기간으로 분석한 통계 도표를 표시합니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示以所選期間分析的統計圖表"
           }
         }
       }
@@ -10511,6 +12947,64 @@
         }
       }
     },
+    "metric.sleepDurationBpCorrelation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blood Pressure × Sleep Time"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血圧 × 睡眠時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "혈압 × 수면 시간"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血壓 × 睡眠時間"
+          }
+        }
+      }
+    },
+    "metric.sleepStartBpCorrelation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blood Pressure × Fell Asleep"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血圧 × 入眠時刻"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "혈압 × 잠든 시각"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血壓 × 入睡時間"
+          }
+        }
+      }
+    },
     "metric.steps" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11500,35 +13994,6 @@
         }
       }
     },
-    "picker.help.usage.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap a tag to select it, long-press to rename"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "タグをタップで選択、長押しで編集できます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "태그를 탭하면 선택, 길게 누르면 편집할 수 있습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點一下標籤選擇，長按可編輯"
-          }
-        }
-      }
-    },
     "placeholder.none" : {
       "comment" : "A placeholder text used when a value is not set.",
       "isCommentAutoGenerated" : true,
@@ -12228,6 +14693,35 @@
         }
       }
     },
+    "record.environment.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the temperature, humidity, air pressure and more at the time of measurement\n\nIn Japan, outdoor values can be fetched automatically from JMA AMeDAS\n\nYou can also record room temperature, room humidity and the device barometer\n\nWhen you look back later, it helps you see how temperature and pressure changes relate to your blood pressure"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定したときの気温・湿度・気圧などを記録に残せます\n\n国内では、気象庁アメダスから屋外の値を自動で取得できます\n\n室温・室内湿度や、端末の気圧計の値も記録できます\n\n後から見返すときに、気温や気圧の変化と血圧の関係を考える手がかりになります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정할 때의 기온·습도·기압 등을 기록에 남길 수 있습니다\n\n일본 국내에서는 기상청 AMeDAS에서 실외 값을 자동으로 가져올 수 있습니다\n\n실내 온도·실내 습도와 기기의 기압계 값도 기록할 수 있습니다\n\n나중에 돌아볼 때 기온이나 기압의 변화와 혈압의 관계를 살펴보는 단서가 됩니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可在記錄中保存測量時的氣溫、濕度、氣壓等\n\n在日本國內，可自動從氣象廳 AMeDAS 取得室外數值\n\n也可記錄室溫、室內濕度與裝置氣壓計的數值\n\n日後回顧時，可作為了解氣溫或氣壓變化與血壓關係的線索"
+          }
+        }
+      }
+    },
     "record.measurementAvg.addTrial" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12311,35 +14805,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "連續輸入測量值，用「下一步」略過，最後用「儲存」記錄平均值\n\n可指定血壓的測量部位。左臂選 (L) 右臂選 (R)\n\n再按一次已選的一側即可取消指定\n\n環境記錄為選填。若您覺得氣溫、氣壓等因素會影響身體狀況，可從「環境」記錄，可能有助於分析\n\n最多可新增 5 次測量\n可修改各數值，並以列為單位還原\n\n標準差(±SD)越小代表測量值離散越少、平均值越可靠\n　藍：離散小\n　紅：離散大（建議重新測量）\n\n當 ±SD 顯示紅色時，造成離散的主要測量值也會以紅色顯示，可作為重新測量或修正的參考"
-          }
-        }
-      }
-    },
-    "record.measurementAvg.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save the average of multiple measurements."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "複数測定して平均値を保存します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "여러 번 측정해 평균값을 저장합니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "多次測量並儲存平均值。"
           }
         }
       }
@@ -13011,6 +15476,64 @@
         }
       }
     },
+    "reminder.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to record your measurement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タップすると測定を記録できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "탭하면 측정을 기록할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選即可記錄測量"
+          }
+        }
+      }
+    },
+    "reminder.titleFormat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time to measure: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の測定時刻です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 측정 시각입니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@的測量時間到了"
+          }
+        }
+      }
+    },
     "settings.activityBody" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13214,6 +15737,35 @@
         }
       }
     },
+    "settings.category.estimateDistribution.undecided" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blank cells have no records and are undecided\nIf undecided, the time slot setting is used"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空欄は記録が無く未定です\n未定ならば時間帯指定を使います"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빈칸은 기록이 없어 미정입니다\n미정이면 시간대 지정을 사용합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空白表示沒有記錄而未定\n未定時會使用時段指定"
+          }
+        }
+      }
+    },
     "settings.category.icon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13297,35 +15849,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "英文"
-          }
-        }
-      }
-    },
-    "settings.category.sleepNote" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "With Category 1 (Wake), you can record and analyze sleep data"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "区分1（起床時）には、睡眠データを記録して分析ができます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구분 1(기상)에서는 수면 데이터를 기록하고 분석할 수 있습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類別 1（起床）可以記錄並分析睡眠資料"
           }
         }
       }
@@ -13504,6 +16027,151 @@
         }
       }
     },
+    "settings.category.reminder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notify"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知"
+          }
+        }
+      }
+    },
+    "settings.category.reminder.denied.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow notifications for this app in the Settings app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定アプリで、このアプリの通知を許可してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 앱에서 이 앱의 알림을 허용해 주세요"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「設定」App 中允許本App的通知"
+          }
+        }
+      }
+    },
+    "settings.category.reminder.denied.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications Are Off"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知が許可されていません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 허용되지 않았습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未允許通知"
+          }
+        }
+      }
+    },
+    "settings.category.reminder.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When on, you’ll get a notification at your measurement time\n\nNotifications are shown only, with no sound or vibration\n\nTap a notification to open the measurement screen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ONにすると測定時刻に通知が届きます\n\n通知は表示だけで、音や振動はありません\n\n通知をタップすると、測定画面が開きます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜면 측정 시각에 알림이 옵니다\n\n알림은 표시만 되며 소리나 진동은 없습니다\n\n알림을 탭하면 측정 화면이 열립니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟後會在測量時間收到通知\n\n通知僅顯示，不會發出聲音或震動\n\n點選通知即可開啟測量畫面"
+          }
+        }
+      }
+    },
+    "settings.category.reminder.openSettings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 열기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟設定"
+          }
+        }
+      }
+    },
     "settings.category.reorder" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13558,6 +16226,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點「重新排序」即可拖曳調整順序。此順序會套用至整個 App 的顯示，不影響內部資料。"
+          }
+        }
+      }
+    },
+    "settings.category.sleepNote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With Category 1 (Wake), you can record and analyze sleep data"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区分1（起床時）には、睡眠データを記録して分析ができます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구분 1(기상)에서는 수면 데이터를 기록하고 분석할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "類別 1（起床）可以記錄並分析睡眠資料"
           }
         }
       }
@@ -14200,6 +16897,151 @@
         }
       }
     },
+    "settings.guide.appearance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light and Dark keep a fixed appearance. Automatic follows your device settings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライトまたはダークを選ぶと、端末の外観が変わっても同じ表示を保ちます。自動では端末の外観に合わせます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이트와 다크는 선택한 모드를 유지합니다. 자동은 기기 설정을 따릅니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "淺色與深色會維持所選外觀。自動會跟隨裝置設定。"
+          }
+        }
+      }
+    },
+    "settings.guide.details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose whether the three analysis pages share the same time range and symptom selection."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3つの分析ページで、期間や選択した症状を共有するかどうかを設定します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분석 페이지 세 개에서 기간과 선택한 증상을 공유할지 설정합니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定三個分析頁面是否共用日期範圍與所選症狀。"
+          }
+        }
+      }
+    },
+    "settings.guide.dial" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust the dial style and sensitivity for entering measurements."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値を入力するダイアルのデザインや操作感を調整します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값을 입력하는 다이얼의 디자인과 감도를 조절합니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "調整輸入測量值時的轉盤樣式與靈敏度。"
+          }
+        }
+      }
+    },
+    "settings.guide.dialEntry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn this on to add dial entry to the plus menu on the records screen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンにすると、記録画面の「＋」からダイアル式の入力画面を開けます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜면 기록 화면의 ＋ 메뉴에서 다이얼 입력 화면을 열 수 있습니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟後，可從記錄畫面的「＋」選單進入轉盤輸入畫面。"
+          }
+        }
+      }
+    },
+    "settings.guide.merge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For dial entries saved within this interval, choose whether to keep both, keep the previous or new entry, or average them. Turn this off to save entries separately."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定した時間内にダイアル式で続けて保存すると、両方を残すか、直前か今回の片方を残すか、平均を取るか確認します。毎回別々に保存する場合は「しない」を選びます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지정한 시간 안에 다이얼로 연속 저장하면 두 기록 모두, 직전 기록, 이번 기록 또는 평균 중에서 선택합니다. 항상 따로 저장하려면 끄세요."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在指定時間內連續使用轉盤儲存時，可選擇保留兩筆、前一筆、本次記錄或平均值。若要一律分開儲存，請關閉此功能。"
+          }
+        }
+      }
+    },
     "settings.help.exportRecords" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14428,35 +17270,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這是最初就有的記錄畫面，所有項目都以轉盤輸入。目前建議使用多次測量平均的記錄畫面。"
-          }
-        }
-      }
-    },
-    "settings.help.userLevel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beginners see hints and help throughout the app\n\nWhen you are used to the app, select Master"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "初心者には各所にヒントやヘルプを表示します\n\n慣れたら達人を選択します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "초보자에게는 곳곳에 힌트와 도움말을 표시합니다\n\n익숙해지면 달인을 선택합니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "對新手會在各處顯示提示與說明\n\n熟悉後可選擇「達人」"
           }
         }
       }
@@ -15042,6 +17855,7 @@
       }
     },
     "settings.merge.defaultAction" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -16315,89 +19129,669 @@
         }
       }
     },
-    "settings.userLevel" : {
+    "sleep.autoFetch" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "User Level"
+            "value" : "Get Sleep Data Automatically"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ユーザレベル"
+            "value" : "睡眠データを自動取得する"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "사용자 레벨"
+            "value" : "수면 데이터 자동으로 가져오기"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用者等級"
+            "value" : "自動取得睡眠資料"
           }
         }
       }
     },
-    "settings.userLevel.beginner" : {
+    "sleep.autoFetch.footer" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beginner"
+            "value" : "Gets sleep data from the Health app when you open a new Category 1 (Wake) record, change its date and time, or switch to Category 1"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "初心者"
+            "value" : "区分1（起床時）の新しい記録を開いたときや、日時を変えたとき、区分1に変えたときに、ヘルスケアから自動で取得します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "초보자"
+            "value" : "구분 1(기상)의 새 기록을 열 때, 일시를 바꿀 때, 구분 1로 바꿀 때 건강 앱에서 자동으로 가져옵니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新手"
+            "value" : "開啟類別 1（起床）的新記錄、變更日期時間，或切換為類別 1 時，會自動從健康App取得"
           }
         }
       }
     },
-    "settings.userLevel.expert" : {
+    "sleep.axis.duration" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Master"
+            "value" : "Sleep time (h)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "達人"
+            "value" : "睡眠時間（時間）"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "달인"
+            "value" : "수면 시간(시간)"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "達人"
+            "value" : "睡眠時間（小時）"
+          }
+        }
+      }
+    },
+    "sleep.axis.start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fell asleep (hour)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入眠時刻（時）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠든 시각(시)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入睡時間（時）"
+          }
+        }
+      }
+    },
+    "sleep.chart.noteFormat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uses records in Category 1 (%@)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区分1（%@）の記録を集計"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구분 1(%@) 기록으로 집계"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "統計類別 1（%@）的記錄"
+          }
+        }
+      }
+    },
+    "sleep.duration" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep time"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 시간"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間"
+          }
+        }
+      }
+    },
+    "sleep.duration.format" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$dh %2$02dm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d時間%2$02d分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d시간 %2$02d분"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d小時%2$02d分"
+          }
+        }
+      }
+    },
+    "sleep.duration.hoursFormat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%dh"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d시간"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d小時"
+          }
+        }
+      }
+    },
+    "sleep.duration.minutesFormat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%dm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d분"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d分鐘"
+          }
+        }
+      }
+    },
+    "sleep.duration.overFormat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over %dh"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d時間超"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d시간 초과"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超過%d小時"
+          }
+        }
+      }
+    },
+    "sleep.duration.sleepless" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sleep"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不眠"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "불면"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失眠"
+          }
+        }
+      }
+    },
+    "sleep.fetch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Sleep Data"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠データを取得する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 데이터 가져오기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取得睡眠資料"
+          }
+        }
+      }
+    },
+    "sleep.fetch.failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t get sleep data"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠データを取得できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 데이터를 가져오지 못했습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法取得睡眠資料"
+          }
+        }
+      }
+    },
+    "sleep.fetch.footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gets sleep data from the Health app\nIf anything is off, change it manually"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアの睡眠データから取得します\n違いがあれば手動で変更してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 앱의 수면 데이터에서 가져옵니다\n차이가 있으면 직접 변경해 주세요"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從健康App的睡眠資料取得\n如有差異，請手動修改"
+          }
+        }
+      }
+    },
+    "sleep.fetch.found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retrieved from the Health app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアから取得しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 앱에서 가져왔습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已從健康App取得"
+          }
+        }
+      }
+    },
+    "sleep.fetch.notFound" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sleep data was found\nAlso check that this app is allowed to read Sleep in the Health app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠データが見つかりませんでした\nヘルスケアで、このアプリに睡眠の読み取りが許可されているかも確認してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 데이터를 찾지 못했습니다\n건강 앱에서 이 앱의 수면 읽기가 허용되어 있는지도 확인해 주세요"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到睡眠資料\n也請確認健康App中已允許本App讀取睡眠"
+          }
+        }
+      }
+    },
+    "sleep.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the time you fell asleep and how long you slept with your Category 1 (Wake) records\n\nTap “Get Sleep Data” to fill them in from the sleep recorded in the Health app\n\nIn Analysis, “Blood Pressure × Fell Asleep” and “Blood Pressure × Sleep Time” show how the time you fell asleep and your sleep time relate to your morning blood pressure"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区分1（起床時）の記録に、前夜の入眠時刻と睡眠時間を残せます\n\n「睡眠データを取得する」で、ヘルスケアに記録された睡眠から自動で入力できます\n\n分析の「血圧 × 入眠時刻」「血圧 × 睡眠時間」で、寝付いた時刻や睡眠時間と朝の血圧の関係を確かめられます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구분 1(기상) 기록에 전날 밤 잠든 시각과 수면 시간을 남길 수 있습니다\n\n「수면 데이터 가져오기」로 건강 앱에 기록된 수면에서 자동으로 입력할 수 있습니다\n\n분석의 「혈압 × 잠든 시각」「혈압 × 수면 시간」에서 잠든 시각이나 수면 시간과 아침 혈압의 관계를 확인할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可在類別 1（起床）的記錄中，保存前一晚的入睡時間與睡眠時間\n\n點選「取得睡眠資料」，即可從健康App記錄的睡眠自動輸入\n\n在分析的「血壓 × 入睡時間」「血壓 × 睡眠時間」中，可確認入睡時間或睡眠時間與早晨血壓的關係"
+          }
+        }
+      }
+    },
+    "sleep.notEntered" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not entered"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미입력"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未輸入"
+          }
+        }
+      }
+    },
+    "sleep.start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fell asleep"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入眠時刻"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠든 시각"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入睡時間"
+          }
+        }
+      }
+    },
+    "sleep.start.previousDayFormat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prev. day %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前日 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전날 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前一天 %@"
+          }
+        }
+      }
+    },
+    "sleep.start.todayFormat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天 %@"
+          }
+        }
+      }
+    },
+    "sleep.startFormat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ –"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@〜"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@~"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@～"
+          }
+        }
+      }
+    },
+    "sleep.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠"
           }
         }
       }
@@ -16485,6 +19879,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "排序"
+          }
+        }
+      }
+    },
+    "standard.rowLabel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Class"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基準"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기준"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分級"
           }
         }
       }
@@ -21246,2964 +24669,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "mmHg"
-          }
-        }
-      }
-    },
-    "chart.sleepDurationCorrelation.help" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For Category 1 (Wake) records, how strongly sleep time and systolic BP move together is measured by the correlation coefficient (r).\n\nThe closer |r| is to 1, the stronger the relationship. Close to 0 means little or no relationship.\n\nGuide (absolute value):\n  0.0 – 0.4: weak\n  0.4 – 0.7: moderate\n  0.7 – 1.0: strong\n\nPositive r: the longer you sleep, the higher BP tends to be\nNegative r: the longer you sleep, the lower BP tends to be"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "区分1（起床時）の記録で、睡眠時間と血圧（上）がどれくらい一緒に動くかを「相関係数（r）」という数値で表しています\n\n|r| が 1 に近いほど関連が強く、0 に近いほど関連が弱いことを意味します\n\n目安（絶対値）\n  0.0〜0.4: 関連は弱い\n  0.4〜0.7: 中程度の関連\n  0.7〜1.0: 強い関連\n\nプラスのr: 睡眠時間が長いほど血圧が高い傾向\nマイナスのr: 睡眠時間が長いほど血圧が低い傾向"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구분 1(기상) 기록에서 수면 시간과 혈압(수축기)이 얼마나 함께 움직이는지를 「상관계수(r)」라는 수치로 나타냅니다\n\n|r|이 1에 가까울수록 관련이 강하고, 0에 가까울수록 관련이 약함을 의미합니다\n\n기준(절댓값)\n  0.0~0.4: 관련이 약함\n  0.4~0.7: 중간 정도의 관련\n  0.7~1.0: 강한 관련\n\n양의 r: 수면 시간이 길수록 혈압이 높은 경향\n음의 r: 수면 시간이 길수록 혈압이 낮은 경향"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以類別 1（起床）的記錄，用「相關係數（r）」這個數值表示睡眠時間與血壓（收縮壓）一起變動的程度\n\n|r| 越接近 1 關聯越強，越接近 0 則關聯越弱\n\n參考標準（絕對值）\n  0.0～0.4：關聯較弱\n  0.4～0.7：中等關聯\n  0.7～1.0：強烈關聯\n\n正 r：睡眠時間越長血壓傾向越高\n負 r：睡眠時間越長血壓傾向越低"
-          }
-        }
-      }
-    },
-    "chart.sleepDurationCorrelationGuide" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Relationship between sleep time and BP"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠時間と血圧の関連の強さ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수면 시간과 혈압의 관련 강도"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠時間與血壓的關聯強度"
-          }
-        }
-      }
-    },
-    "chart.sleepStartCorrelation.help" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For Category 1 (Wake) records, how strongly the time you fell asleep and systolic BP move together is measured by the correlation coefficient (r).\n\nThe closer |r| is to 1, the stronger the relationship. Close to 0 means little or no relationship.\n\nGuide (absolute value):\n  0.0 – 0.4: weak\n  0.4 – 0.7: moderate\n  0.7 – 1.0: strong\n\nPositive r: the later you fall asleep, the higher BP tends to be\nNegative r: the later you fall asleep, the lower BP tends to be"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "区分1（起床時）の記録で、入眠時刻と血圧（上）がどれくらい一緒に動くかを「相関係数（r）」という数値で表しています\n\n|r| が 1 に近いほど関連が強く、0 に近いほど関連が弱いことを意味します\n\n目安（絶対値）\n  0.0〜0.4: 関連は弱い\n  0.4〜0.7: 中程度の関連\n  0.7〜1.0: 強い関連\n\nプラスのr: 寝る時刻が遅いほど血圧が高い傾向\nマイナスのr: 寝る時刻が遅いほど血圧が低い傾向"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구분 1(기상) 기록에서 잠든 시각과 혈압(수축기)이 얼마나 함께 움직이는지를 「상관계수(r)」라는 수치로 나타냅니다\n\n|r|이 1에 가까울수록 관련이 강하고, 0에 가까울수록 관련이 약함을 의미합니다\n\n기준(절댓값)\n  0.0~0.4: 관련이 약함\n  0.4~0.7: 중간 정도의 관련\n  0.7~1.0: 강한 관련\n\n양의 r: 늦게 잠들수록 혈압이 높은 경향\n음의 r: 늦게 잠들수록 혈압이 낮은 경향"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以類別 1（起床）的記錄，用「相關係數（r）」這個數值表示入睡時間與血壓（收縮壓）一起變動的程度\n\n|r| 越接近 1 關聯越強，越接近 0 則關聯越弱\n\n參考標準（絕對值）\n  0.0～0.4：關聯較弱\n  0.4～0.7：中等關聯\n  0.7～1.0：強烈關聯\n\n正 r：入睡越晚血壓傾向越高\n負 r：入睡越晚血壓傾向越低"
-          }
-        }
-      }
-    },
-    "chart.sleepStartCorrelationGuide" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Relationship between fell-asleep time and BP"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "入眠時刻と血圧の関連の強さ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "잠든 시각과 혈압의 관련 강도"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "入睡時間與血壓的關聯強度"
-          }
-        }
-      }
-    },
-    "metric.sleepDurationBpCorrelation" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blood Pressure × Sleep Time"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "血圧 × 睡眠時間"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "혈압 × 수면 시간"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "血壓 × 睡眠時間"
-          }
-        }
-      }
-    },
-    "metric.sleepStartBpCorrelation" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blood Pressure × Fell Asleep"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "血圧 × 入眠時刻"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "혈압 × 잠든 시각"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "血壓 × 入睡時間"
-          }
-        }
-      }
-    },
-    "sleep.axis.duration" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sleep time (h)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠時間（時間）"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수면 시간(시간)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠時間（小時）"
-          }
-        }
-      }
-    },
-    "sleep.axis.start" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fell asleep (hour)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "入眠時刻（時）"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "잠든 시각(시)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "入睡時間（時）"
-          }
-        }
-      }
-    },
-    "sleep.chart.noteFormat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uses records in Category 1 (%@)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "区分1（%@）の記録を集計"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구분 1(%@) 기록으로 집계"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "統計類別 1（%@）的記錄"
-          }
-        }
-      }
-    },
-    "sleep.duration" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sleep time"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠時間"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수면 시간"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠時間"
-          }
-        }
-      }
-    },
-    "sleep.duration.format" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$dh %2$02dm"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$d時間%2$02d分"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$d시간 %2$02d분"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$d小時%2$02d分"
-          }
-        }
-      }
-    },
-    "sleep.fetch" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get Sleep Data"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠データを取得する"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수면 데이터 가져오기"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取得睡眠資料"
-          }
-        }
-      }
-    },
-    "sleep.fetch.failed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn’t get sleep data"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠データを取得できませんでした"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수면 데이터를 가져오지 못했습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法取得睡眠資料"
-          }
-        }
-      }
-    },
-    "sleep.fetch.footer" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gets sleep data from the Health app\nIf anything is off, change it manually"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ヘルスケアの睡眠データから取得します\n違いがあれば手動で変更してください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "건강 앱의 수면 데이터에서 가져옵니다\n차이가 있으면 직접 변경해 주세요"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "從健康App的睡眠資料取得\n如有差異，請手動修改"
-          }
-        }
-      }
-    },
-    "sleep.fetch.found" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retrieved from the Health app"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ヘルスケアから取得しました"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "건강 앱에서 가져왔습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已從健康App取得"
-          }
-        }
-      }
-    },
-    "sleep.fetch.notFound" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No sleep data was found\nAlso check that this app is allowed to read Sleep in the Health app"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠データが見つかりませんでした\nヘルスケアで、このアプリに睡眠の読み取りが許可されているかも確認してください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수면 데이터를 찾지 못했습니다\n건강 앱에서 이 앱의 수면 읽기가 허용되어 있는지도 확인해 주세요"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "找不到睡眠資料\n也請確認健康App中已允許本App讀取睡眠"
-          }
-        }
-      }
-    },
-    "sleep.notEntered" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not entered"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未入力"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "미입력"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未輸入"
-          }
-        }
-      }
-    },
-    "sleep.start" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fell asleep"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "入眠時刻"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "잠든 시각"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "入睡時間"
-          }
-        }
-      }
-    },
-    "sleep.startFormat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ –"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@〜"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@~"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@～"
-          }
-        }
-      }
-    },
-    "sleep.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sleep"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수면"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠"
-          }
-        }
-      }
-    },
-    "sleep.duration.sleepless" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No sleep"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不眠"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "불면"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "失眠"
-          }
-        }
-      }
-    },
-    "sleep.duration.minutesFormat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%dm"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d分"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d분"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d分鐘"
-          }
-        }
-      }
-    },
-    "sleep.duration.overFormat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Over %dh"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d時間超"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d시간 초과"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "超過%d小時"
-          }
-        }
-      }
-    },
-    "sleep.duration.hoursFormat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%dh"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d時間"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d시간"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d小時"
-          }
-        }
-      }
-    },
-    "sleep.start.todayFormat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日 %@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘 %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今天 %@"
-          }
-        }
-      }
-    },
-    "sleep.start.previousDayFormat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prev. day %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "前日 %@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "전날 %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "前一天 %@"
-          }
-        }
-      }
-    },
-    "record.environment.help" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save the temperature, humidity, air pressure and more at the time of measurement\n\nIn Japan, outdoor values can be fetched automatically from JMA AMeDAS\n\nYou can also record room temperature, room humidity and the device barometer\n\nWhen you look back later, it helps you see how temperature and pressure changes relate to your blood pressure"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "測定したときの気温・湿度・気圧などを記録に残せます\n\n国内では、気象庁アメダスから屋外の値を自動で取得できます\n\n室温・室内湿度や、端末の気圧計の値も記録できます\n\n後から見返すときに、気温や気圧の変化と血圧の関係を考える手がかりになります"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "측정할 때의 기온·습도·기압 등을 기록에 남길 수 있습니다\n\n일본 국내에서는 기상청 AMeDAS에서 실외 값을 자동으로 가져올 수 있습니다\n\n실내 온도·실내 습도와 기기의 기압계 값도 기록할 수 있습니다\n\n나중에 돌아볼 때 기온이나 기압의 변화와 혈압의 관계를 살펴보는 단서가 됩니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "可在記錄中保存測量時的氣溫、濕度、氣壓等\n\n在日本國內，可自動從氣象廳 AMeDAS 取得室外數值\n\n也可記錄室溫、室內濕度與裝置氣壓計的數值\n\n日後回顧時，可作為了解氣溫或氣壓變化與血壓關係的線索"
-          }
-        }
-      }
-    },
-    "sleep.help" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save the time you fell asleep and how long you slept with your Category 1 (Wake) records\n\nTap “Get Sleep Data” to fill them in from the sleep recorded in the Health app\n\nIn Analysis, “Blood Pressure × Fell Asleep” and “Blood Pressure × Sleep Time” show how the time you fell asleep and your sleep time relate to your morning blood pressure"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "区分1（起床時）の記録に、前夜の入眠時刻と睡眠時間を残せます\n\n「睡眠データを取得する」で、ヘルスケアに記録された睡眠から自動で入力できます\n\n分析の「血圧 × 入眠時刻」「血圧 × 睡眠時間」で、寝付いた時刻や睡眠時間と朝の血圧の関係を確かめられます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구분 1(기상) 기록에 전날 밤 잠든 시각과 수면 시간을 남길 수 있습니다\n\n「수면 데이터 가져오기」로 건강 앱에 기록된 수면에서 자동으로 입력할 수 있습니다\n\n분석의 「혈압 × 잠든 시각」「혈압 × 수면 시간」에서 잠든 시각이나 수면 시간과 아침 혈압의 관계를 확인할 수 있습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "可在類別 1（起床）的記錄中，保存前一晚的入睡時間與睡眠時間\n\n點選「取得睡眠資料」，即可從健康App記錄的睡眠自動輸入\n\n在分析的「血壓 × 入睡時間」「血壓 × 睡眠時間」中，可確認入睡時間或睡眠時間與早晨血壓的關係"
-          }
-        }
-      }
-    },
-    "sleep.autoFetch" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get Sleep Data Automatically"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠データを自動取得する"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수면 데이터 자동으로 가져오기"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自動取得睡眠資料"
-          }
-        }
-      }
-    },
-    "sleep.autoFetch.footer" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gets sleep data from the Health app when you open a new Category 1 (Wake) record, change its date and time, or switch to Category 1"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "区分1（起床時）の新しい記録を開いたときや、日時を変えたとき、区分1に変えたときに、ヘルスケアから自動で取得します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구분 1(기상)의 새 기록을 열 때, 일시를 바꿀 때, 구분 1로 바꿀 때 건강 앱에서 자동으로 가져옵니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟類別 1（起床）的新記錄、變更日期時間，或切換為類別 1 時，會自動從健康App取得"
-          }
-        }
-      }
-    },
-    "reminder.titleFormat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time to measure: %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@の測定時刻です"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ 측정 시각입니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@的測量時間到了"
-          }
-        }
-      }
-    },
-    "reminder.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap to record your measurement"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "タップすると測定を記録できます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "탭하면 측정을 기록할 수 있습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點選即可記錄測量"
-          }
-        }
-      }
-    },
-    "settings.category.reminder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notify"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "通知する"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "알림"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "通知"
-          }
-        }
-      }
-    },
-    "settings.category.reminder.denied.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notifications Are Off"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "通知が許可されていません"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "알림이 허용되지 않았습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "尚未允許通知"
-          }
-        }
-      }
-    },
-    "settings.category.reminder.denied.message" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow notifications for this app in the Settings app"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定アプリで、このアプリの通知を許可してください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "설정 앱에서 이 앱의 알림을 허용해 주세요"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請在「設定」App 中允許本App的通知"
-          }
-        }
-      }
-    },
-    "settings.category.reminder.openSettings" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Settings"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定を開く"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "설정 열기"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟設定"
-          }
-        }
-      }
-    },
-    "settings.category.estimateDistribution.undecided" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blank cells have no records and are undecided\nIf undecided, the time slot setting is used"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空欄は記録が無く未定です\n未定ならば時間帯指定を使います"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "빈칸은 기록이 없어 미정입니다\n미정이면 시간대 지정을 사용합니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空白表示沒有記錄而未定\n未定時會使用時段指定"
-          }
-        }
-      }
-    },
-    "settings.category.reminder.help" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When on, you’ll get a notification at your measurement time\n\nNotifications are shown only, with no sound or vibration\n\nTap a notification to open the measurement screen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ONにすると測定時刻に通知が届きます\n\n通知は表示だけで、音や振動はありません\n\n通知をタップすると、測定画面が開きます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "켜면 측정 시각에 알림이 옵니다\n\n알림은 표시만 되며 소리나 진동은 없습니다\n\n알림을 탭하면 측정 화면이 열립니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟後會在測量時間收到通知\n\n通知僅顯示，不會發出聲音或震動\n\n點選通知即可開啟測量畫面"
-          }
-        }
-      }
-    },
-    "standard.rowLabel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基準"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Class"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기준"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分級"
-          }
-        }
-      }
-    },
-    "bpCriteria.and" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上 %1$@ かつ 下 %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sys %1$@ and Dia %2$@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수축기 %1$@ 그리고 이완기 %2$@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "收縮 %1$@ 且 舒張 %2$@"
-          }
-        }
-      }
-    },
-    "bpCriteria.or" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上 %1$@ または 下 %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sys %1$@ or Dia %2$@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수축기 %1$@ 또는 이완기 %2$@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "收縮 %1$@ 或 舒張 %2$@"
-          }
-        }
-      }
-    },
-    "bpStandard.jsh.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JSH血圧分類基準（2019）"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JSH BP Classes (2019)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JSH 혈압 분류 기준(2019)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JSH 血壓分類（2019）"
-          }
-        }
-      }
-    },
-    "bpStandard.ksh.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "韓国高血圧学会 血圧分類（2022）"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "KSH BP Classes (2022)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "대한고혈압학회 혈압 분류(2022)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "韓國高血壓學會 血壓分類（2022）"
-          }
-        }
-      }
-    },
-    "bpStandard.tw.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "台湾高血圧ガイドライン 血圧分類（2022）"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taiwan BP Classes (TSOC/THS 2022)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "대만 고혈압 지침 혈압 분류(2022)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "台灣高血壓治療指引 血壓分類（2022）"
-          }
-        }
-      }
-    },
-    "bpStandard.acc.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ACC/AHA 血圧分類（2017）"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ACC/AHA BP Categories (2017)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ACC/AHA 혈압 분류(2017)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ACC/AHA 血壓分類（2017）"
-          }
-        }
-      }
-    },
-    "bpStandard.esh.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ESH 血圧分類（2023）"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ESH BP Classes (2023)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ESH 혈압 분류(2023)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ESH 血壓分類（2023）"
-          }
-        }
-      }
-    },
-    "bmiStandard.jasso.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JASSO肥満度分類"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JASSO BMI Classes"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JASSO 비만도 분류"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JASSO 肥胖度分類"
-          }
-        }
-      }
-    },
-    "bmiStandard.ksso.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "韓国肥満学会 BMI分類（2022）"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "KSSO BMI Classes (2022)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "대한비만학회 BMI 분류(2022)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "韓國肥胖學會 BMI 分類（2022）"
-          }
-        }
-      }
-    },
-    "bmiStandard.hpa.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "台湾 国民健康署 BMI分類"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taiwan HPA BMI Classes"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "대만 국민건강서 BMI 분류"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "國民健康署 BMI 分類"
-          }
-        }
-      }
-    },
-    "bmiStandard.who.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WHO BMI分類"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WHO BMI Classification"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WHO BMI 분류"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WHO BMI 分類"
-          }
-        }
-      }
-    },
-    "bpClass.jsh.normal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Normal"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정상 혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常血壓"
-          }
-        }
-      }
-    },
-    "bpClass.jsh.highNormal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常高値血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "High-normal"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정상 높은 혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常高值血壓"
-          }
-        }
-      }
-    },
-    "bpClass.jsh.elevated" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高値血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elevated"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "높은 혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高值血壓"
-          }
-        }
-      }
-    },
-    "bpClass.jsh.grade1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ⅰ度高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grade I Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ⅰ도 고혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ⅰ度高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.jsh.grade2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ⅱ度高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grade II Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ⅱ도 고혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ⅱ度高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.jsh.grade3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ⅲ度高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grade III Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ⅲ도 고혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ⅲ度高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.esh.optimal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "至適血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Optimal"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "최적 혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "理想血壓"
-          }
-        }
-      }
-    },
-    "bpClass.esh.normal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Normal"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정상 혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常血壓"
-          }
-        }
-      }
-    },
-    "bpClass.esh.highNormal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常高値血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "High-normal"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정상 높은 혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常高值血壓"
-          }
-        }
-      }
-    },
-    "bpClass.esh.grade1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1度高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grade 1 Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1단계 고혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第1級高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.esh.grade2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2度高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grade 2 Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2단계 고혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第2級高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.esh.grade3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3度高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grade 3 Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3단계 고혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第3級高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.ksh.normal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Normal"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정상혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常血壓"
-          }
-        }
-      }
-    },
-    "bpClass.ksh.elevated" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "注意血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elevated"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "주의혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "注意血壓"
-          }
-        }
-      }
-    },
-    "bpClass.ksh.prehypertension" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高血圧前段階"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prehypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "고혈압 전단계"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高血壓前期"
-          }
-        }
-      }
-    },
-    "bpClass.ksh.stage1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1期高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stage 1 Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "고혈압 1기"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第一期高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.ksh.stage2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2期高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stage 2 Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "고혈압 2기"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第二期高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.tw.normal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Normal"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정상 혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常血壓"
-          }
-        }
-      }
-    },
-    "bpClass.tw.elevated" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "血圧高め"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elevated"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "혈압 상승"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "血壓偏高"
-          }
-        }
-      }
-    },
-    "bpClass.tw.stage1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1期高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stage 1 Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1기 고혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第一期高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.tw.stage2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2期高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stage 2 Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2기 고혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第二期高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.acc.normal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Normal"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정상 혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常血壓"
-          }
-        }
-      }
-    },
-    "bpClass.acc.elevated" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上昇血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elevated"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "상승 혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "血壓上升"
-          }
-        }
-      }
-    },
-    "bpClass.acc.stage1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ステージ1高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stage 1 Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1기 고혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第一期高血壓"
-          }
-        }
-      }
-    },
-    "bpClass.acc.stage2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ステージ2高血圧"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stage 2 Hypertension"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2기 고혈압"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第二期高血壓"
-          }
-        }
-      }
-    },
-    "bmiClass.jasso.underweight" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "低体重"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Underweight"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "저체중"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "體重過輕"
-          }
-        }
-      }
-    },
-    "bmiClass.jasso.normal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "普通体重"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Normal weight"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보통 체중"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常體重"
-          }
-        }
-      }
-    },
-    "bmiClass.jasso.obesity1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥満(1度)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obesity (Grade 1)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "비만(1도)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥胖（1度）"
-          }
-        }
-      }
-    },
-    "bmiClass.jasso.obesity2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥満(2度)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obesity (Grade 2)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "비만(2도)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥胖（2度）"
-          }
-        }
-      }
-    },
-    "bmiClass.jasso.obesity3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥満(3度)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obesity (Grade 3)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "비만(3도)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥胖（3度）"
-          }
-        }
-      }
-    },
-    "bmiClass.jasso.obesity4" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥満(4度)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obesity (Grade 4)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "비만(4도)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥胖（4度）"
-          }
-        }
-      }
-    },
-    "bmiClass.ksso.underweight" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "低体重"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Underweight"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "저체중"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "體重過輕"
-          }
-        }
-      }
-    },
-    "bmiClass.ksso.normal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "普通体重"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Normal"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정상"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常"
-          }
-        }
-      }
-    },
-    "bmiClass.ksso.preObesity" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥満前段階"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pre-obesity"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "비만 전단계"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥胖前期"
-          }
-        }
-      }
-    },
-    "bmiClass.ksso.obesity1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1段階肥満"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Class 1 Obesity"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1단계 비만"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第1級肥胖"
-          }
-        }
-      }
-    },
-    "bmiClass.ksso.obesity2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2段階肥満"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Class 2 Obesity"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2단계 비만"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第2級肥胖"
-          }
-        }
-      }
-    },
-    "bmiClass.ksso.obesity3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3段階肥満"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Class 3 Obesity"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3단계 비만"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第3級肥胖"
-          }
-        }
-      }
-    },
-    "bmiClass.hpa.underweight" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "低体重"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Underweight"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "저체중"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "體重過輕"
-          }
-        }
-      }
-    },
-    "bmiClass.hpa.normal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "健康体重"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Healthy weight"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "건강 체중"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "健康體位"
-          }
-        }
-      }
-    },
-    "bmiClass.hpa.overweight" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "過体重"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Overweight"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "과체중"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "過重"
-          }
-        }
-      }
-    },
-    "bmiClass.hpa.mild" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "軽度肥満"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mild obesity"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "경도 비만"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "輕度肥胖"
-          }
-        }
-      }
-    },
-    "bmiClass.hpa.moderate" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "中等度肥満"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moderate obesity"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "중등도 비만"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "中度肥胖"
-          }
-        }
-      }
-    },
-    "bmiClass.hpa.severe" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高度肥満"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Severe obesity"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "고도 비만"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重度肥胖"
-          }
-        }
-      }
-    },
-    "bmiClass.who.underweight" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "低体重"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Underweight"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "저체중"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "體重過輕"
-          }
-        }
-      }
-    },
-    "bmiClass.who.normal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "普通体重"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Healthy weight"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정상 체중"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正常體重"
-          }
-        }
-      }
-    },
-    "bmiClass.who.overweight" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "過体重"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Overweight"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "과체중"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "過重"
-          }
-        }
-      }
-    },
-    "bmiClass.who.obesity1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥満(クラス1)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obesity Class 1"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "비만 1단계"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第1級肥胖"
-          }
-        }
-      }
-    },
-    "bmiClass.who.obesity2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥満(クラス2)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obesity Class 2"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "비만 2단계"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第2級肥胖"
-          }
-        }
-      }
-    },
-    "bmiClass.who.obesity3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "肥満(クラス3)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obesity Class 3"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "비만 3단계"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第3級肥胖"
-          }
-        }
-      }
-    },
-    "bmiFormula.general" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BMI = 体重(kg) ÷ 身長(m)²"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BMI = weight (kg) ÷ height (m)²"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BMI = 체중(kg) ÷ 신장(m)²"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BMI = 體重(kg) ÷ 身高(m)²"
-          }
-        }
-      }
-    },
-    "bmiFormula.heightSetting" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "身長 %@ cm（設定値）"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Height %@ cm (from Settings)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "신장 %@ cm(설정값)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "身高 %@ cm（設定值）"
-          }
-        }
-      }
-    },
-    "bmiFormula.editHeight" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "身長設定"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set Height"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "신장 설정"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定身高"
           }
         }
       }

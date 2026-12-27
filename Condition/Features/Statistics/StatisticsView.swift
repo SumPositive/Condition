@@ -172,6 +172,14 @@ private struct StatisticsContentView: View {
                     }
                     .disabled(targetRecords.isEmpty || isExporting)
                 }
+                // 図表の操作説明はヘッダから開く
+                ToolbarItem(placement: .topBarTrailing) {
+                    ScreenHelpButton(title: Text("tab.statistics")) {
+                        HelpRow("chart.bar", "help.statistics")
+                        HelpRow("slider.horizontal.3", "help.statistics.settings")
+                        HelpRow("square.and.arrow.up", "help.statistics.export")
+                    }
+                }
                 ToolbarItem(placement: .principal) {
                     Text("tab.statistics")
                         .font(.headline)
@@ -207,20 +215,6 @@ private struct StatisticsContentView: View {
         }
     }
 
-    /// 統計画面の詳細ヘルプ本文。ツールバーボタンの説明には SF Symbol を青で挿入する
-    private var statisticsHelpMessage: Text {
-        let blue: (String) -> Text = { name in
-            Text(Image(systemName: name)).foregroundColor(.blue)
-        }
-        return Text(LocalizedStringKey("help.statistics"))
-            + Text(verbatim: "\n\n")
-            + blue("slider.horizontal.3") + Text(verbatim: " ")
-            + Text(LocalizedStringKey("help.statistics.settings"))
-            + Text(verbatim: "\n\n")
-            + blue("square.and.arrow.up") + Text(verbatim: " ")
-            + Text(LocalizedStringKey("help.statistics.export"))
-    }
-
     /// 対象期間の選択。データの有無にかかわらず常に出す
     /// （空表示のときこそ期間を広げる操作が要る）
     private var periodPicker: some View {
@@ -247,11 +241,6 @@ private struct StatisticsContentView: View {
     private var scrollContent: some View {
         ScrollView {
             VStack(spacing: 0) {
-                BeginnerHelpBanner(
-                    hintKey: "help.statistics.hint",
-                    messageText: statisticsHelpMessage,
-                    storageKey: "helpDismissed.statistics"
-                )
                 LazyVStack(spacing: 0) {
                     periodPicker
 
@@ -1217,7 +1206,8 @@ struct Bp24HChartView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("metric.bp24hDistribution")
+            // 24時間図の点と縦線の意味を図のそばで説明する
+            HelpTitle(titleKey: "metric.bp24hDistribution", helpKey: "guide.hour", symbol: "clock")
                 .font(.title3)
                 .padding(.horizontal)
 
@@ -1286,7 +1276,7 @@ struct BpSummaryView: View {
         let loStd = standardDeviation(loValues)
 
         VStack(spacing: 8) {
-            Text("metric.bloodPressureSummary")
+            HelpTitle(titleKey: "metric.bloodPressureSummary", helpKey: "guide.spread", symbol: "plusminus")
                 .font(.title3)
 
             if validRecords.isEmpty {
@@ -1526,12 +1516,8 @@ struct BpLeftRightView: View {
             HStack(spacing: 4) {
                 Text("metric.bpLeftRight")
                     .font(.title3)
-                // 見出しの右に (?) を置き、グラフの見方（縦軸＝左右差・0基準・横軸＝日付）を説明する
-                BeginnerHelpBanner(
-                    "stat.bpLeftRight.help",
-                    storageKey: "helpDismissed.stat.bpLeftRight",
-                    compact: true
-                )
+                // 見出しの右に ⓘ を置き、グラフの見方（縦軸＝左右差・0基準・横軸＝日付）を説明する
+                InlineHelpButton("stat.bpLeftRight.help")
             }
             .frame(maxWidth: .infinity)
 
@@ -2222,7 +2208,8 @@ struct WeightBpScatterView: View {
                         Button {
                             showCorrelationInfo = true
                         } label: {
-                            Image(systemName: "questionmark.circle")
+                            // 相関係数の補足は項目用の情報アイコンで示す
+                            Image(systemName: "info.circle")
                                 .font(.callout.weight(.semibold))
                                 .foregroundStyle(.secondary)
                                 .padding(.vertical, 2).padding(.horizontal, 2)
@@ -2479,7 +2466,8 @@ struct SleepBpScatterView: View {
                         Button {
                             showCorrelationInfo = true
                         } label: {
-                            Image(systemName: "questionmark.circle")
+                            // 相関係数の補足は項目用の情報アイコンで示す
+                            Image(systemName: "info.circle")
                                 .font(.callout.weight(.semibold))
                                 .foregroundStyle(.secondary)
                                 .padding(.vertical, 2).padding(.horizontal, 2)

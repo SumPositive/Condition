@@ -91,7 +91,8 @@ final class AppAnalytics {
     }
 
     private func updateUserProperties(settings: AppSettings) {
-        Analytics.setUserProperty("\(settings.userLevel.rawValue)", forName: "user_level")
+        // 旧版で登録したレベルを計測対象から外す
+        Analytics.setUserProperty(nil, forName: "user_level")
         Analytics.setUserProperty("\(settings.appearanceMode.rawValue)", forName: "appearance_mode")
         Analytics.setUserProperty("\(settings.fontScale.rawValue)", forName: "font_scale")
         Analytics.setUserProperty(settings.dialStyle, forName: "dial_style")
@@ -117,7 +118,6 @@ final class AppAnalytics {
         let layout = settings.analysisLayout
 
         return [
-            "user_level": settings.userLevel.rawValue,
             "appearance_mode": settings.appearanceMode.rawValue,
             "font_scale": settings.fontScale.rawValue,
             "launch_action": settings.launchAction.rawValue,

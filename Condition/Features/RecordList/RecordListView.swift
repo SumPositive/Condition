@@ -199,6 +199,7 @@ struct RecordListView: View {
                     categoryFilterMenu
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    recordHelp
                     demoButton
                     newRecordMenu
                 }
@@ -476,21 +477,22 @@ struct RecordListView: View {
 
     // MARK: - リスト
 
-    /// 詳細ヘルプ用の本文。SF Symbol アイコン付きで操作を案内する
-    private var recordHelpMessage: Text {
-        let blue: (String) -> Text = { name in
-            Text(Image(systemName: name)).foregroundColor(.blue)
+    // 実際のツールバーと同じ記号で記録操作を案内する
+    private var recordHelp: some View {
+        ScreenHelpButton(title: Text("tab.records")) {
+            Section("tab.records") {
+                HelpRow("plus.circle.fill", "help.record.add")
+                HelpRow("line.3.horizontal.decrease.circle", "help.record.filter")
+                HelpRow("hand.tap", "help.record.rest")
+                HelpRow("square.and.arrow.up", "guide.exportScope")
+            }
+            Section("settings.analysis") {
+                ForEach(AnalysisPage.allCases) { page in
+                    Label(page.displayTitle(in: settings.analysisLayout), systemImage: page.tabSymbol)
+                }
+                HelpRow("chart.bar", "analysis.page.help")
+            }
         }
-        return blue("plus.circle.fill") + Text(verbatim: " ")
-            + Text(LocalizedStringKey("help.record.add"))
-            + Text(verbatim: "\n\n")
-            + blue("line.3.horizontal.decrease.circle") + Text(verbatim: " ")
-            + Text(LocalizedStringKey("help.record.filter"))
-            + Text(verbatim: "\n\n")
-            + Text(LocalizedStringKey("help.record.rest"))
-            + Text(verbatim: "\n\n")
-            + blue("square.and.arrow.up") + Text(verbatim: " ")
-            + Text(LocalizedStringKey("help.record.share"))
     }
 
     private var visibleRecordKinds: [GraphKind] {
@@ -502,12 +504,6 @@ struct RecordListView: View {
 
     private var listContent: some View {
         VStack(spacing: 0) {
-            BeginnerHelpBanner(
-                hintKey: "help.record.hint",
-                messageText: recordHelpMessage,
-                storageKey: "helpDismissed.record",
-                keepsIconOnHintLine: true
-            )
             RecordColumnHeader(visibleKinds: visibleRecordKinds)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 3)
@@ -1404,7 +1400,7 @@ private struct ExportSheetView: View {
         let content = NavigationStack {
             Form {
                 // 出力対象は一覧の絞り込みに従うので、期間より先に条件を示す
-                Section("export.filterCondition") {
+                Section {
                     if domain.includesMeasurement {
                         LabeledContent("filter.domain.measurement") {
                             Text(categoryName ?? String(localized: "filter.category.all"))
@@ -1415,16 +1411,20 @@ private struct ExportSheetView: View {
                             Text(symptomName ?? String(localized: "filter.symptom.all"))
                         }
                     }
+                } header: {
+                    HelpTitle(titleKey: "export.filterCondition", helpKey: "guide.exportScope", symbol: "line.3.horizontal.decrease.circle")
                 }
-                Section("filter.period") {
+                Section {
                     DatePicker("filter.start",
                                selection: $fromDate, in: ...toDate,
                                displayedComponents: .date)
                     DatePicker("filter.end",
                                selection: $toDate, in: fromDate...,
                                displayedComponents: .date)
+                } header: {
+                    HelpTitle(titleKey: "filter.period", helpKey: "guide.exportPeriod", symbol: "calendar")
                 }
-                Section("export.format") {
+                Section {
                     // 出力形式は同じ幅のラジオPickerで選ぶ
                     AZRadioPicker(
                         options: ExportFormat.allCases,
@@ -1454,6 +1454,8 @@ private struct ExportSheetView: View {
                     } label: { option in
                         Text(LocalizedStringKey(option.titleKey))
                     }
+                } header: {
+                    HelpTitle(titleKey: "export.format", helpKey: "guide.exportFormat", symbol: "doc.text")
                 }
                 Section {
                     HStack {

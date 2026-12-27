@@ -8,21 +8,6 @@ import Observation
 import SwiftData
 import AZDial
 
-// ユーザレベル（初心者：ヘルプテキスト表示 / 達人：非表示）
-enum AppUserLevel: Int, CaseIterable, Identifiable {
-    case beginner = 0
-    case expert   = 1
-
-    var id: Int { rawValue }
-
-    var titleKey: String {
-        switch self {
-        case .beginner: return "settings.userLevel.beginner"
-        case .expert:   return "settings.userLevel.expert"
-        }
-    }
-}
-
 // 文字サイズ倍率
 enum AppFontScale: Int, CaseIterable, Identifiable {
     case system   = 0   // 自動（システム設定に従う）
@@ -367,9 +352,6 @@ final class AppSettings {
     }
 
     // MARK: - 表示設定（端末別）
-    var userLevel: AppUserLevel = .beginner {
-        didSet { ud.set(userLevel.rawValue, forKey: UDefKeys.userLevel) }
-    }
     var appearanceMode: AppAppearanceMode = .automatic {
         didSet { ud.set(appearanceMode.rawValue, forKey: UDefKeys.appearanceMode) }
     }
@@ -751,7 +733,6 @@ final class AppSettings {
         ud.register(defaults: [
             UDefKeys.hkDirection:   HKSyncDirection.both.rawValue,
             UDefKeys.appearanceMode: AppAppearanceMode.automatic.rawValue,
-            UDefKeys.userLevel:     AppUserLevel.beginner.rawValue,
             UDefKeys.fontScale:     AppFontScale.system.rawValue,
         ])
         migrateFromKVSIfNeeded()
@@ -765,7 +746,6 @@ final class AppSettings {
         hkEnabled   = hkDisabledByDemo ? false : ud.bool(forKey: UDefKeys.hkEnabled)
         hkDirection = ud.integer(forKey: UDefKeys.hkDirection)
         appearanceMode = AppAppearanceMode(rawValue: ud.integer(forKey: UDefKeys.appearanceMode)) ?? .automatic
-        userLevel  = AppUserLevel(rawValue:  ud.integer(forKey: UDefKeys.userLevel))  ?? .beginner
         fontScale  = AppFontScale(rawValue:  ud.integer(forKey: UDefKeys.fontScale))  ?? .system
         if ud.object(forKey: UDefKeys.launchAction) != nil {
             launchAction = LaunchAction(rawValue: ud.integer(forKey: UDefKeys.launchAction)) ?? .none
@@ -1045,7 +1025,6 @@ struct AppSettingsBackup: Codable, Equatable {
     var version: Int? = 1
 
     // 表示
-    var userLevel: Int?
     var appearanceMode: Int?
     /// 文字サイズ・起動時に開く・ダイアル式は新規では出さない設定だが、当面は引き継ぐ
     var fontScale: Int?
@@ -1106,8 +1085,8 @@ struct AppSettingsBackup: Codable, Equatable {
         func value<T: Decodable>(_ key: CodingKeys) -> T? {
             (try? c.decodeIfPresent(T.self, forKey: key)) ?? nil
         }
+        // 旧版のユーザレベルなど廃止した項目は読み飛ばす
         version = value(.version)
-        userLevel = value(.userLevel)
         appearanceMode = value(.appearanceMode)
         fontScale = value(.fontScale)
         dialStyle = value(.dialStyle)
@@ -1155,7 +1134,6 @@ extension AppSettings {
     /// いまの設定からバックアップを作る
     func makeBackup() -> AppSettingsBackup {
         var b = AppSettingsBackup()
-        b.userLevel = userLevel.rawValue
         b.appearanceMode = appearanceMode.rawValue
         b.fontScale = fontScale.rawValue
         b.dialStyle = dialStyle
@@ -1206,7 +1184,6 @@ extension AppSettings {
     }
 
     /// バックアップの設定で置き換える。含まれない項目・読めない値は今の設定のまま残す。
-    /// 画面の作り直しを伴うユーザーレベルは最後に入れる
     func apply(_ b: AppSettingsBackup) {
         if let raw = b.appearanceMode, let v = AppAppearanceMode(rawValue: raw) { appearanceMode = v }
         if let raw = b.fontScale, let v = AppFontScale(rawValue: raw) { fontScale = v }
@@ -1298,8 +1275,6 @@ extension AppSettings {
             if let v = goal("bpPp", MeasureRange.bpPp) { goalBpPp = v }
             if let v = goal("bmi", MeasureRange.bmi) { goalBMI = v }
         }
-
-        if let raw = b.userLevel, let v = AppUserLevel(rawValue: raw) { userLevel = v }
     }
 
     // MARK: 取り込み値の正規化

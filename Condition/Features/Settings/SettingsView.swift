@@ -16,16 +16,19 @@ private struct SettingsPickerOption: Hashable, Identifiable {
     let titleKey: String
 }
 
-private struct SettingsHelpTitle: View {
-    let titleKey: LocalizedStringKey
-    let helpKey: LocalizedStringKey
-    let storageKey: String
+/// 情報アイコンのタップで設定値を切り替えないよう、スイッチとは別に置く
+private struct HelpToggle: View {
+    let title: LocalizedStringKey
+    let help: LocalizedStringKey
+    let symbol: String
+    @Binding var isOn: Bool
 
     var body: some View {
-        HStack(alignment: .center, spacing: 4) {
-            Text(titleKey)
-            // 設定項目の説明は見出しの右に集約する
-            BeginnerHelpBanner(helpKey, storageKey: storageKey, compact: true)
+        HStack {
+            HelpTitle(titleKey: title, helpKey: help, symbol: symbol)
+            Spacer(minLength: 8)
+            Toggle(title, isOn: $isOn)
+                .labelsHidden()
         }
     }
 }
@@ -79,7 +82,6 @@ struct SettingsView: View {
         )
         return Text(title)
     }
-    @State private var isUserLevelExpanded = false
     @State private var isAppearanceModeExpanded = false
     @State private var isFontScaleExpanded = false
     @State private var isExportFormatExpanded = false
@@ -183,35 +185,31 @@ struct SettingsView: View {
         )
     }
 
+    // 個々の選択肢は項目横で、複数の画面にまたがる操作はここで案内する
+    private var settingsHelp: some View {
+        ScreenHelpButton(title: Text("tab.settings")) {
+            Section("tab.records") {
+                HelpRow("list.bullet.clipboard", "guide.recordSetup")
+                HelpRow("clock", "guide.category")
+            }
+            Section("settings.analysis") {
+                HelpRow(AppSymbol.layout, "analysis.page.helpSettings")
+                HelpRow(AppSymbol.period, "settings.guide.details")
+            }
+            Section("settings.panel.share") {
+                HelpRow("square.and.arrow.up", "guide.backup")
+                HelpRow("square.and.arrow.down", "settings.help.importRecords")
+            }
+        }
+    }
+
     var body: some View {
         NavigationStack {
             Form {
                 // MARK: - 表示
                 Section("settings.display") {
-                    VStack(alignment: .leading, spacing: 8) {
-                        AZAdaptiveControlRow {
-                            SettingsHelpTitle(
-                                titleKey: "settings.userLevel",
-                                helpKey: "settings.help.userLevel",
-                                storageKey: "helpDismissed.settings.userLevel"
-                            )
-                            .font(.subheadline)
-                        } control: {
-                            // ユーザレベルも共通のドロップダウンPickerで選ぶ
-                            AZDropdownPicker(
-                                options: AppUserLevel.allCases,
-                                selection: $settings.userLevel,
-                                isExpanded: $isUserLevelExpanded,
-                                minWidth: 150
-                            ) { level in
-                                Text(LocalizedStringKey(level.titleKey))
-                            }
-                        }
-                        .zIndex(isUserLevelExpanded ? 66 : 0)
-                    }
-
                     AZAdaptiveControlRow {
-                        Text("appearance.mode")
+                        HelpTitle(titleKey: "appearance.mode", helpKey: "settings.guide.appearance", symbol: "circle.lefthalf.filled")
                             .font(.subheadline)
                     } control: {
                         // 外観モードも同じドロップダウンPickerで揃える
@@ -230,10 +228,9 @@ struct SettingsView: View {
                     // システム設定で変えられることを示す（どこで変えるのか迷わないように）
                     VStack(alignment: .leading, spacing: 8) {
                         AZAdaptiveControlRow {
-                            SettingsHelpTitle(
+                            HelpTitle(
                                 titleKey: "settings.fontScale",
-                                helpKey: "settings.help.fontScale",
-                                storageKey: "helpDismissed.settings.fontScale"
+                                helpKey: "settings.help.fontScale"
                             )
                             .font(.subheadline)
                         } control: {
@@ -258,13 +255,16 @@ struct SettingsView: View {
                         .zIndex(isFontScaleExpanded ? 64 : 0)
                     }
 
-                    Button {
-                        showDialSettings = true
-                    } label: {
-                        LabeledContent(
-                            "settings.dialSettings",
-                            value: DialStyle.builtin(id: settings.dialStyle)?.label ?? DialStyle.shape.label
-                        )
+                    // 情報アイコンは設定画面を開くボタンの外に置く
+                    HStack(spacing: 4) {
+                        Button { showDialSettings = true } label: {
+                            LabeledContent(
+                                "settings.dialSettings",
+                                value: DialStyle.builtin(id: settings.dialStyle)?.label ?? DialStyle.shape.label
+                            )
+                        }
+                        .buttonStyle(.borderless)
+                        InlineHelpButton("settings.guide.dial", title: "settings.dialSettings", symbol: "dial.medium")
                     }
                 }
 
@@ -272,10 +272,9 @@ struct SettingsView: View {
                 Section("tab.records") {
                     VStack(alignment: .leading, spacing: 8) {
                         AZAdaptiveControlRow {
-                            SettingsHelpTitle(
+                            HelpTitle(
                                 titleKey: "settings.launchAction",
-                                helpKey: "settings.help.launchAction",
-                                storageKey: "helpDismissed.settings.launchAction"
+                                helpKey: "settings.help.launchAction"
                             )
                                 .font(.subheadline)
                         } control: {
@@ -307,10 +306,9 @@ struct SettingsView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 6) {
                                 HStack {
-                                    SettingsHelpTitle(
+                                    HelpTitle(
                                         titleKey: "health.integration",
-                                        helpKey: "health.integrationHelp",
-                                        storageKey: "helpDismissed.health.integration"
+                                        helpKey: "health.integrationHelp"
                                     )
                                     Spacer()
                                     Toggle("health.integration", isOn: $settings.hkEnabled)
@@ -332,10 +330,9 @@ struct SettingsView: View {
                     // ダイアル式の記録画面を使うか。
                     // ヘルプは Toggle のラベルに入れるとタップがトグルに吸われるので外に出す
                     HStack {
-                        SettingsHelpTitle(
+                        HelpTitle(
                             titleKey: "settings.useDialRecordEntry",
-                            helpKey: "settings.help.useDialRecordEntry",
-                            storageKey: "helpDismissed.settings.useDialRecordEntry"
+                            helpKey: "settings.guide.dialEntry", symbol: "plus.circle.fill"
                         )
                         .font(.subheadline)
                         Spacer(minLength: 8)
@@ -348,10 +345,9 @@ struct SettingsView: View {
                     if settings.useDialRecordEntry {
                         VStack(alignment: .leading, spacing: 8) {
                             AZAdaptiveControlRow {
-                                SettingsHelpTitle(
+                                HelpTitle(
                                     titleKey: "settings.merge.window",
-                                    helpKey: "settings.help.merge",
-                                    storageKey: "helpDismissed.settings.merge"
+                                    helpKey: "settings.guide.merge", symbol: "arrow.triangle.merge"
                                 )
                                     .font(.subheadline)
                             } control: {
@@ -368,7 +364,7 @@ struct SettingsView: View {
                             .zIndex(isMergeWindowExpanded ? 61 : 0)
                             if settings.mergeWindowMinutes != 0 {
                                 AZAdaptiveControlRow {
-                                    Text("settings.merge.defaultAction")
+                                    HelpTitle(titleKey: "settings.merge.defaultAction", helpKey: "guide.defaultAction", symbol: "checkmark.circle")
                                         .font(.subheadline)
                                 } control: {
                                     // 衝突時の初期選択も同じドロップダウンPickerで選ぶ
@@ -398,12 +394,6 @@ struct SettingsView: View {
                     if !isOn {
                         isMergeWindowExpanded = false
                         isMergeDefaultActionExpanded = false
-                    }
-                }
-                .onChange(of: settings.userLevel) { _, newValue in
-                    // 初心者へ戻すとJSON形式の行が消えるので、開いたままのドロップダウンを閉じる
-                    if newValue == .beginner {
-                        isExportFormatExpanded = false
                     }
                 }
                 .onAppear { if healthKit.isAvailable { healthKit.checkAuthorization() } }
@@ -437,26 +427,25 @@ struct SettingsView: View {
                             } label: {
                                 Label("settings.share.exportRecords", systemImage: "square.and.arrow.up")
                             }
-                            BeginnerHelpBanner("settings.help.exportRecords", storageKey: "helpDismissed.settings.exportRecords", compact: true)
+                            .buttonStyle(.borderless)
+                            InlineHelpButton("settings.help.exportRecords", title: "settings.share.exportRecords", symbol: "square.and.arrow.up")
                         }
 
-                        if settings.userLevel != .beginner {
-                            AZAdaptiveControlRow {
-                                Text("settings.exportFormat.title")
-                                    .font(.subheadline)
-                            } control: {
-                                // JSON形式も同じドロップダウンPickerで選ぶ
-                                AZDropdownPicker(
-                                    options: RecordJSONExportStyle.allCases,
-                                    selection: exportFormatBinding,
-                                    isExpanded: $isExportFormatExpanded,
-                                    minWidth: 150
-                                ) { style in
-                                    Text(LocalizedStringKey(style.titleKey))
-                                }
+                        AZAdaptiveControlRow {
+                            HelpTitle(titleKey: "settings.exportFormat.title", helpKey: "guide.json", symbol: "doc.text")
+                                .font(.subheadline)
+                        } control: {
+                            // JSON形式も同じドロップダウンPickerで選ぶ
+                            AZDropdownPicker(
+                                options: RecordJSONExportStyle.allCases,
+                                selection: exportFormatBinding,
+                                isExpanded: $isExportFormatExpanded,
+                                minWidth: 150
+                            ) { style in
+                                Text(LocalizedStringKey(style.titleKey))
                             }
-                            .zIndex(isExportFormatExpanded ? 59 : 0)
                         }
+                        .zIndex(isExportFormatExpanded ? 59 : 0)
 
                     }
 
@@ -467,7 +456,8 @@ struct SettingsView: View {
                             } label: {
                                 Label("settings.share.importRecords", systemImage: "square.and.arrow.down")
                             }
-                            BeginnerHelpBanner("settings.help.importRecords", storageKey: "helpDismissed.settings.importRecords", compact: true)
+                            .buttonStyle(.borderless)
+                            InlineHelpButton("settings.help.importRecords", title: "settings.share.importRecords", symbol: "square.and.arrow.down")
                         }
                     }
 
@@ -478,7 +468,8 @@ struct SettingsView: View {
                             } label: {
                                 Label("settings.share.pruneOldRecords", systemImage: "trash")
                             }
-                            BeginnerHelpBanner("settings.help.pruneOldRecords", storageKey: "helpDismissed.settings.pruneOldRecords", compact: true)
+                            .buttonStyle(.borderless)
+                            InlineHelpButton("settings.help.pruneOldRecords", title: "settings.share.pruneOldRecords", symbol: "trash")
                         }
                     }
                 }
@@ -528,6 +519,11 @@ struct SettingsView: View {
             .azReadableWidth()
             .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("tab.settings")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    settingsHelp
+                }
+            }
             // タブ画面のタイトルは中央固定表示に揃える
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -1416,10 +1412,9 @@ struct DateOptMatrixView: View {
                 .padding(.bottom, 10)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    SettingsHelpTitle(
+                    HelpTitle(
                         titleKey: "settings.dateCategoryDefaults",
-                        helpKey: "settings.dateCategoryDefaults.help",
-                        storageKey: "helpDismissed.settings.dateCategoryDefaults"
+                        helpKey: "settings.dateCategoryDefaults.help"
                     )
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.secondary)
@@ -1488,6 +1483,16 @@ struct DateOptMatrixView: View {
         // 時間帯の割り当てや推定の ON/OFF で通知の時刻が変わるので、画面を離れるときに作り直す
         .onDisappear { MeasurementReminder.reschedule() }
         .navigationTitle("settings.category")
+        .toolbar {
+            // 過去の分布と時間帯指定の優先順をまとめて説明する
+            ToolbarItem(placement: .topBarTrailing) {
+                ScreenHelpButton(title: Text("settings.category")) {
+                    HelpRow("calendar", "guide.category")
+                    HelpRow("chart.bar", "settings.category.estimateDistribution.help")
+                    HelpRow("clock", "help.dateOptMatrix")
+                }
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -1638,12 +1643,11 @@ private struct DateOptAppearanceEditView: View {
                 }
 
                 Section {
-                    // 説明は見出しの右の (?) のヘルプシートにまとめる
+                    // 説明は見出しの右の ⓘ のヘルプシートにまとめる
                     HStack {
-                        SettingsHelpTitle(
+                        HelpTitle(
                             titleKey: "settings.category.reminder",
-                            helpKey: "settings.category.reminder.help",
-                            storageKey: "helpDismissed.settings.categoryReminder"
+                            helpKey: "settings.category.reminder.help"
                         )
                         Spacer()
                         Toggle("settings.category.reminder", isOn: reminderBinding)
@@ -1873,6 +1877,14 @@ private struct DateOptEstimateDistributionView: View {
         // 日が変わっていれば作り直す
         .onAppear { settings.rebuildDateOptDistributionIfStale(context: context) }
         .navigationTitle("settings.category.estimateDistribution")
+        .toolbar {
+            // 分布表の空欄と初期値の関係を確認できるようにする
+            ToolbarItem(placement: .topBarTrailing) {
+                ScreenHelpButton(title: Text("settings.category.estimateDistribution")) {
+                    HelpRow("calendar", "settings.dateCategoryDefaults.help")
+                }
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -1958,7 +1970,7 @@ struct GraphSettingsView: View {
             Section("settings.helperGraphs") {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text("metric.heightForBMI")
+                        HelpTitle(titleKey: "metric.heightForBMI", helpKey: "guide.height", symbol: "ruler")
                             .font(.callout)
                         Spacer()
                         NumpadValueText(value: $settings.graphBMITall, min: 100, max: 250, decimals: 0, color: .primary)
@@ -1988,31 +2000,19 @@ struct GraphSettingsView: View {
             if !showsLayout {
                 // 配置は共通画面で扱い、図表内部の補助線だけをここで設定する
                 Section("analysis.layout.details") {
-                    // ヘルプボタンがトグル操作に吸われないようラベルの外へ分ける
-                    HStack {
-                        SettingsHelpTitle(
-                            titleKey: "analysis.details.syncPeriod",
-                            helpKey: "analysis.details.syncPeriod.help",
-                            storageKey: "helpDismissed.analysis.syncPeriod"
-                        )
-                        Spacer(minLength: 8)
-                        Toggle("", isOn: periodSyncBinding)
-                            .labelsHidden()
-                    }
-                    HStack {
-                        SettingsHelpTitle(
-                            titleKey: "analysis.details.syncSymptomSelection",
-                            helpKey: "analysis.details.syncSymptomSelection.help",
-                            storageKey: "helpDismissed.analysis.syncSymptomSelection"
-                        )
-                        Spacer(minLength: 8)
-                        Toggle("", isOn: symptomSelectionSyncBinding)
-                            .labelsHidden()
-                    }
-                    Toggle("metric.meanBloodPressure", isOn: $settings.graphBpMean)
-                    Toggle("metric.weightMovingAverage", isOn: $settings.graphWeightMA)
-                    Toggle("analysis.details.showAverageSD", isOn: $settings.statShowAvg)
-                    Toggle("analysis.details.show24hLine", isOn: $settings.statShow24HLine)
+                    // 各スイッチの効果を設定前に確認できるようにする
+                    HelpToggle(title: "analysis.details.syncPeriod", help: "analysis.details.syncPeriod.help",
+                               symbol: "calendar", isOn: periodSyncBinding)
+                    HelpToggle(title: "analysis.details.syncSymptomSelection", help: "analysis.details.syncSymptomSelection.help",
+                               symbol: "link", isOn: symptomSelectionSyncBinding)
+                    HelpToggle(title: "metric.meanBloodPressure", help: "guide.meanBP",
+                               symbol: "waveform.path.ecg", isOn: $settings.graphBpMean)
+                    HelpToggle(title: "metric.weightMovingAverage", help: "guide.weight",
+                               symbol: "chart.xyaxis.line", isOn: $settings.graphWeightMA)
+                    HelpToggle(title: "analysis.details.showAverageSD", help: "guide.spread",
+                               symbol: "plusminus", isOn: $settings.statShowAvg)
+                    HelpToggle(title: "analysis.details.show24hLine", help: "guide.hour",
+                               symbol: "clock", isOn: $settings.statShow24HLine)
                 }
             }
 
@@ -2203,12 +2203,10 @@ struct FieldOrderSettingsView: View {
         .navigationTitle("settings.fieldOrder")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .principal) {
-                HStack(spacing: 4) {
-                    Text("settings.fieldOrder")
-                        .font(.headline)
-                    // 項目説明はタイトルの右に置く
-                    BeginnerHelpBanner("help.fieldOrder", storageKey: "helpDismissed.fieldOrder", compact: true)
+            // 表示項目と並べ替えの説明は画面共通のヘルプから開く
+            ToolbarItem(placement: .topBarTrailing) {
+                ScreenHelpButton(title: Text("settings.fieldOrder")) {
+                    HelpRow("list.bullet", "help.fieldOrder")
                 }
             }
         }
@@ -2321,7 +2319,15 @@ struct GoalSettingsView: View {
                 }
             }
             .scrollIndicators(.hidden)
+            // 全項目で操作が同じため、目標値の説明は一か所にまとめる
             .navigationTitle("goal.settings")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    ScreenHelpButton(title: Text("goal.settings")) {
+                        HelpRow("target", "guide.goals")
+                    }
+                }
+            }
             .navigationBarTitleDisplayMode(.inline)
         }
     }
@@ -2437,10 +2443,9 @@ struct HealthKitSettingsView: View {
 
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        SettingsHelpTitle(
+                        HelpTitle(
                             titleKey: "health.writableFields",
-                            helpKey: "health.readableFieldsPrivacyHelp",
-                            storageKey: "helpDismissed.health.readableFields"
+                            helpKey: "health.readableFieldsPrivacyHelp"
                         )
                         Spacer()
                         Text(hkService.authorizedShareFieldsText)
@@ -2449,10 +2454,9 @@ struct HealthKitSettingsView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
-                        SettingsHelpTitle(
+                        HelpTitle(
                             titleKey: "health.writableFields",
-                            helpKey: "health.readableFieldsPrivacyHelp",
-                            storageKey: "helpDismissed.health.readableFields"
+                            helpKey: "health.readableFieldsPrivacyHelp"
                         )
                         Text(hkService.authorizedShareFieldsText)
                             .foregroundStyle(.secondary)
@@ -2464,10 +2468,9 @@ struct HealthKitSettingsView: View {
             Section {
                 AZAdaptiveControlRow {
                     // HealthKit連携方向はほかの設定と同じドロップダウンPickerで選ぶ
-                    SettingsHelpTitle(
+                    HelpTitle(
                         titleKey: "health.syncDirection",
-                        helpKey: LocalizedStringKey(directionHelpKey),
-                        storageKey: "helpDismissed.health.direction"
+                        helpKey: LocalizedStringKey(directionHelpKey)
                     )
                     .font(.subheadline)
                 } control: {
@@ -2486,10 +2489,9 @@ struct HealthKitSettingsView: View {
             Section("health.syncDetails") {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        SettingsHelpTitle(
+                        HelpTitle(
                             titleKey: "health.importStartDate",
-                            helpKey: "health.importStartDateHelp",
-                            storageKey: "helpDismissed.health.importStartDate"
+                            helpKey: "health.importStartDateHelp"
                         )
                         Spacer()
                         Text(importStartDate, format: AppDateCalendar.formatStyle.year().month().day())
@@ -2499,10 +2501,9 @@ struct HealthKitSettingsView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        SettingsHelpTitle(
+                        HelpTitle(
                             titleKey: "health.importStartDate",
-                            helpKey: "health.importStartDateHelp",
-                            storageKey: "helpDismissed.health.importStartDate"
+                            helpKey: "health.importStartDateHelp"
                         )
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Text(importStartDate, format: AppDateCalendar.formatStyle.year().month().day())

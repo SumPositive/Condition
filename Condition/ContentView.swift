@@ -21,112 +21,65 @@ struct ContentView: View {
     @State private var isRecordMenuPresented = false
     private var settings: AppSettings { AppSettings.shared }
 
+    // すべてのタブに名称を表示し、分析タブは設定したページ名を使う
     private var mainTabs: some View {
         TabView(selection: tabSelection) {
             RecordListView()
                 .tabItem {
-                    if settings.userLevel == .beginner {
-                        Label(
-                            "tab.records",
-                            systemImage: "list.bullet.clipboard"
-                        )
-                        // UITestでデバイスに依存せずタブを操作するための識別子
+                    Label("tab.records", systemImage: "list.bullet.clipboard")
                         .accessibilityIdentifier("tab.records")
-                    } else {
-                        Image(systemName: "list.bullet.clipboard")
-                            .accessibilityIdentifier("tab.records")
-                            .accessibilityLabel(Text("tab.records"))
-                    }
+                        .accessibilityLabel(Text("tab.records"))
                 }
                 .tag(RootTab.records)
 
             // 選択中の分析ページだけがデータ抽出と図表生成を行う
             AnalysisPageView(page: .one, isActive: selectedTab == .analysis1)
                 .tabItem {
-                    if settings.userLevel == .beginner {
-                        // 初心者には番号アイコンの意味を文字でも示す
-                        Label {
-                            Text(AnalysisPage.one.displayTitle(in: settings.analysisLayout))
-                        } icon: {
-                            Image(systemName: AnalysisPage.one.tabSymbol)
-                        }
+                    Label(
+                        AnalysisPage.one.displayTitle(in: settings.analysisLayout),
+                        systemImage: AnalysisPage.one.tabSymbol
+                    )
                         .accessibilityIdentifier("tab.graph")
                         .accessibilityLabel(
                             AnalysisPage.one.accessibilityTitle(in: settings.analysisLayout)
                         )
-                    } else {
-                        Image(systemName: AnalysisPage.one.tabSymbol)
-                            .accessibilityIdentifier("tab.graph")
-                            .accessibilityLabel(
-                                AnalysisPage.one.accessibilityTitle(in: settings.analysisLayout)
-                            )
-                    }
                 }
                 .tag(RootTab.analysis1)
 
             AnalysisPageView(page: .two, isActive: selectedTab == .analysis2)
                 .tabItem {
-                    if settings.userLevel == .beginner {
-                        Label {
-                            Text(AnalysisPage.two.displayTitle(in: settings.analysisLayout))
-                        } icon: {
-                            Image(systemName: AnalysisPage.two.tabSymbol)
-                        }
+                    Label(
+                        AnalysisPage.two.displayTitle(in: settings.analysisLayout),
+                        systemImage: AnalysisPage.two.tabSymbol
+                    )
                         .accessibilityIdentifier("tab.statistics")
                         .accessibilityLabel(
                             AnalysisPage.two.accessibilityTitle(in: settings.analysisLayout)
                         )
-                    } else {
-                        Image(systemName: AnalysisPage.two.tabSymbol)
-                            .accessibilityIdentifier("tab.statistics")
-                            .accessibilityLabel(
-                                AnalysisPage.two.accessibilityTitle(in: settings.analysisLayout)
-                            )
-                    }
                 }
                 .tag(RootTab.analysis2)
 
             AnalysisPageView(page: .three, isActive: selectedTab == .analysis3)
                 .tabItem {
-                    if settings.userLevel == .beginner {
-                        Label {
-                            Text(AnalysisPage.three.displayTitle(in: settings.analysisLayout))
-                        } icon: {
-                            Image(systemName: AnalysisPage.three.tabSymbol)
-                        }
+                    Label(
+                        AnalysisPage.three.displayTitle(in: settings.analysisLayout),
+                        systemImage: AnalysisPage.three.tabSymbol
+                    )
                         .accessibilityIdentifier("tab.analysis3")
                         .accessibilityLabel(
                             AnalysisPage.three.accessibilityTitle(in: settings.analysisLayout)
                         )
-                    } else {
-                        Image(systemName: AnalysisPage.three.tabSymbol)
-                            .accessibilityIdentifier("tab.analysis3")
-                            .accessibilityLabel(
-                                AnalysisPage.three.accessibilityTitle(in: settings.analysisLayout)
-                            )
-                    }
                 }
                 .tag(RootTab.analysis3)
 
             SettingsView()
                 .tabItem {
-                    if settings.userLevel == .beginner {
-                        Label(
-                            "tab.settings",
-                            systemImage: "gear"
-                        )
+                    Label("tab.settings", systemImage: "gear")
                         .accessibilityIdentifier("tab.settings")
-                    } else {
-                        Image(systemName: "gear")
-                            .accessibilityIdentifier("tab.settings")
-                            .accessibilityLabel(Text("tab.settings"))
-                    }
+                        .accessibilityLabel(Text("tab.settings"))
                 }
                 .tag(RootTab.settings)
         }
-        // タブ項目の構成が変わるユーザーレベル変更時だけ再構成する
-        // 選択状態は selectedTab にあるので、再構成後も同じタブを維持する
-        .id(settings.userLevel)
     }
 
     var body: some View {

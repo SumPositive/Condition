@@ -131,8 +131,9 @@ enum UDefKeys {
     static let hkDisabledByDemo = "UDEF_HKDisabledByDemo"  // Demo生成後は再有効化不可
     static let hkLastAutoImportAt = "UDEF_HKLastAutoImportAt" // 自動同期の最終実行日時
     static let hkPendingDeletionDates = "UDEF_HKPendingDeletionDates" // HealthKit 削除待ちの日時（秒）一覧。成功まで再試行する
+
+    // MARK: - 表示と入力の設定
     static let appearanceMode   = "UDEF_AppearanceMode"    // 外観モード rawValue
-    static let userLevel        = "UDEF_UserLevel"          // ユーザレベル rawValue
     static let fontScale        = "UDEF_FontScale"          // 文字サイズ rawValue
     static let settingsMigratedFromKVS = "UDEF_SettingsMigratedFromKVS" // 旧KVS設定の移行済みフラグ
     static let openNewRecordOnForeground = "UDEF_OpenNewRecordOnForeground" // 旧：フォアグランド復帰時に新しい記録を開く（launchActionへ移行済み）
