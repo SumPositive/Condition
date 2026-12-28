@@ -24,7 +24,8 @@ private extension UsagePlan {
         case .advertising:
             return ["plan.detail.banner", "plan.detail.allRecords"] + (offersWeather ? ["plan.detail.weatherAd"] : [])
         case .plus:
-            return ["plan.detail.noAds", "plan.detail.allRecords"] + (offersWeather ? ["plan.detail.weatherAnytime"] : [])
+            return ["plan.detail.noAds", "plan.detail.allRecords"] + ["plan.detail.report"]
+                + (offersWeather ? ["plan.detail.weatherAnytime"] : [])
         }
     }
 }

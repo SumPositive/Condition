@@ -74,6 +74,9 @@
 		FBA000000000000000000001 /* AppAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA000000000000000000002 /* AppAnalytics.swift */; };
 		FBA000000000000000000003 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = FBA000000000000000000006 /* FirebaseAnalytics */; };
 		FBA000000000000000000004 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = FBA000000000000000000007 /* FirebaseCrashlytics */; };
+		A1C0DE0000000000000000B1 /* VisitReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A1 /* VisitReport.swift */; };
+		A1C0DE0000000000000000B2 /* VisitReportPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A2 /* VisitReportPage.swift */; };
+		A1C0DE0000000000000000B3 /* VisitReportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A3 /* VisitReportSheet.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -162,6 +165,9 @@
 		F94F81848EDD4DF598E8D585 /* EnvNumpadField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnvNumpadField.swift; sourceTree = "<group>"; };
 		FBA000000000000000000002 /* AppAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAnalytics.swift; sourceTree = "<group>"; };
 		FE6CDC8C62E6CE01882561D2 /* RecordDomain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordDomain.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000A1 /* VisitReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitReport.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000A2 /* VisitReportPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitReportPage.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000A3 /* VisitReportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitReportSheet.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -200,6 +206,7 @@
 				FE6CDC8C62E6CE01882561D2 /* RecordDomain.swift */,
 				332C7D7242BE0FB4EF8FAFFA /* AppConstants.swift */,
 				DB9225443B8D3A26F9D99025 /* BodyRecord.swift */,
+				A1C0DE0000000000000000A1 /* VisitReport.swift */,
 				9E16A771447D302CDF593C00 /* DateOpt.swift */,
 				C0D1E5A0B0C0000000000001 /* HealthStandards.swift */,
 			);
@@ -231,6 +238,7 @@
 				673344F6A0605B4FC46E6699 /* Graph */,
 				A6F7DFDE639A596B1DDD04D7 /* RecordEdit */,
 				F89D193F912C1131E67312B9 /* RecordList */,
+				A1C0DE0000000000000000C1 /* Report */,
 				7BD46B28A1391105D149BAFD /* Settings */,
 				577D99B8D96898A8E42C5822 /* SymptomEdit */,
 				15A1C7CB57AD00FA374B5C9A /* Statistics */,
@@ -425,6 +433,15 @@
 			path = Environment;
 			sourceTree = "<group>";
 		};
+		A1C0DE0000000000000000C1 /* Report */ = {
+			isa = PBXGroup;
+			children = (
+				A1C0DE0000000000000000A2 /* VisitReportPage.swift */,
+				A1C0DE0000000000000000A3 /* VisitReportSheet.swift */,
+			);
+			path = Report;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -610,6 +627,9 @@
 				C3DC29A42F72BE25007F4C3A /* PDFPanelExporter.swift in Sources */,
 				A8B9C0D1E2F30001ABCDEF01 /* RecordsJSONIO.swift in Sources */,
 				1051435A3366B5694C9B71EC /* RecordListView.swift in Sources */,
+				A1C0DE0000000000000000B1 /* VisitReport.swift in Sources */,
+				A1C0DE0000000000000000B2 /* VisitReportPage.swift in Sources */,
+				A1C0DE0000000000000000B3 /* VisitReportSheet.swift in Sources */,
 				26B161A5280A5687C622C649 /* SettingsView.swift in Sources */,
 				DAF64081B2537E9DC045B7C4 /* UsagePlanSheet.swift in Sources */,
 				6A6487B27CC55B3970DF9411 /* StatisticsView.swift in Sources */,

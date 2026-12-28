@@ -3907,3 +3907,108 @@ struct UsagePlanTests {
         #expect(VM.weatherGate(plan: .free, lastFetchAt: nil, now: within) == .open)
     }
 }
+
+// MARK: - 通院用レポート
+
+@MainActor
+@Suite("通院用レポート")
+struct VisitReportTests {
+    private func date(_ day: Int, hour: Int = 12, minute: Int = 0) -> Date {
+        AppDateCalendar.gregorian.date(
+            from: DateComponents(year: 2026, month: 6, day: day, hour: hour, minute: minute)
+        )!
+    }
+
+    private func pressure(_ day: Int, _ hour: Int, _ hi: Int, _ lo: Int, pulse: Int = 0) -> BodyRecord {
+        let record = BodyRecord(dateTime: date(day, hour: hour))
+        record.nBpHi_mmHg = hi
+        record.nBpLo_mmHg = lo
+        record.nPulse_bpm = pulse
+        return record
+    }
+
+    private func symptom(_ id: String, from start: Date, to end: Date?, severity: SymptomSeverity) -> SymptomRecord {
+        let record = SymptomRecord()
+        record.sSymptomID = id
+        record.startAt = start
+        record.endAt = end
+        record.nSeverity = severity.rawValue
+        return record
+    }
+
+    private func report(
+        _ records: [BodyRecord], _ symptoms: [SymptomRecord] = [], from: Int = 1, to: Int = 10,
+        goal: (Int, Int) = (135, 85)
+    ) -> VisitReport {
+        VisitReport(
+            records: records, symptoms: symptoms, from: date(from), to: date(to),
+            goalSystolic: goal.0, goalDiastolic: goal.1, now: date(20)
+        )
+    }
+
+    @Test("時間帯は4時・12時・18時で分かれる")
+    func slotBoundaries() {
+        #expect(VisitReportSlot(hour: 3) == .evening)
+        #expect(VisitReportSlot(hour: 4) == .morning)
+        #expect(VisitReportSlot(hour: 11) == .morning)
+        #expect(VisitReportSlot(hour: 12) == .daytime)
+        #expect(VisitReportSlot(hour: 17) == .daytime)
+        #expect(VisitReportSlot(hour: 18) == .evening)
+    }
+
+    @Test("血圧を時間帯ごとと全体で集計し、目標は上下とも以下のときだけ達成とする")
+    func pressureRows() {
+        let result = report([
+            pressure(1, 7, 135, 85, pulse: 60),
+            pressure(2, 7, 130, 90, pulse: 70),
+            pressure(2, 22, 120, 80),
+            pressure(11, 7, 200, 120),
+        ])
+        #expect(result.pressureRows.map(\.slot) == [.morning, .evening, nil])
+        let morning = result.pressureRows[0]
+        #expect(morning.count == 2)
+        #expect(morning.systolic == 133)
+        #expect(morning.systolicRange == 130...135)
+        #expect(morning.pulse == 65)
+        #expect(morning.goalRate == 50)
+        #expect(result.pressureRows[1].pulse == nil)
+        #expect(result.pressureRows[2].goalRate == 67)
+        #expect(report([pressure(1, 7, 135, 85)], goal: (0, 0)).pressureRows[0].goalRate == nil)
+    }
+
+    @Test("日付が変わった後の夜の測定は、前の日の点になる")
+    func lateNightPoint() {
+        let result = report([pressure(3, 1, 120, 80), pressure(2, 23, 130, 90)])
+        #expect(result.points.count == 1)
+        #expect(result.points[0].index == 1)
+        #expect(result.points[0].systolic == 125)
+    }
+
+    @Test("長い期間は7日ごとにまとめ、点が横軸からはみ出さない")
+    func weeklyPoints() {
+        let from = AppDateCalendar.gregorian.date(byAdding: .day, value: -120, to: date(10))!
+        let result = VisitReport(
+            records: [pressure(10, 7, 120, 80)], symptoms: [], from: from, to: date(10),
+            goalSystolic: 0, goalDiastolic: 0, now: date(20)
+        )
+        #expect(result.daysPerPoint == 7)
+        #expect(result.points.allSatisfy { $0.index < result.pointCount })
+    }
+
+    @Test("症状は期間に重なるものを数え、「なし」と未指定は除く")
+    func symptomRows() {
+        let result = report([], [
+            symptom("a", from: date(4), to: date(5, hour: 13), severity: .severe),
+            symptom("a", from: date(8), to: nil, severity: .mild),
+            symptom("b", from: date(6), to: date(6, hour: 14), severity: .moderate),
+            symptom("c", from: date(6), to: nil, severity: .notPresent),
+            symptom("d", from: date(6), to: nil, severity: .unspecified),
+            symptom("e", from: date(15), to: nil, severity: .severe),
+        ], from: 5)
+        #expect(result.symptoms.map(\.symptomID) == ["a", "b"])
+        #expect(result.symptoms[0].count == 2)
+        #expect(result.symptoms[0].days == 2)
+        #expect(result.symptoms[0].averageDuration == 25 * 3600)
+        #expect(result.omittedSymptoms == 0)
+    }
+}

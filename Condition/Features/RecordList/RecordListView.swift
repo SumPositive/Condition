@@ -1437,6 +1437,7 @@ private struct ExportSheetView: View {
     var body: some View {
         let content = NavigationStack {
             Form {
+                Section { VisitReportRow() }
                 // 出力対象は一覧の絞り込みに従うので、期間より先に条件を示す
                 Section {
                     if domain.includesMeasurement {
