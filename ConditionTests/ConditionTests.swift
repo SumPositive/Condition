@@ -2798,11 +2798,11 @@ struct SymptomTriggerTests {
         UserDefaults.standard.set(Date(), forKey: key)
 
         let vm = EnvironmentEditViewModel(snapshot: EnvironmentSnapshot(), recordDate: Date())
-        #expect(!vm.canFetchWithoutAd)
+        #expect(vm.weatherGate != .open)
 
         vm.grantAdReward()
         // 視聴済みなら、通信失敗後の再試行でも広告経路に入らない
-        #expect(vm.canFetchWithoutAd)
+        #expect(vm.weatherGate == .open)
     }
 
     @Test("直前の状況が無い旧バックアップも取り込め、状況は空になる")
@@ -3818,5 +3818,92 @@ struct MeasurementReminderTests {
         weekly[1][7] = .cat01
         let slots = MeasurementReminder.firstSlots(table: weekly, targets: [.cat01, .cat02])
         #expect(slots == [MeasurementReminder.Slot(dateOpt: .cat01, weekday: 2, hour: 7)])
+    }
+}
+
+// MARK: - 利用プラン
+
+@Suite("Usage Plan Tests")
+@MainActor
+struct UsagePlanTests {
+
+    private func makeDefaults() -> UserDefaults {
+        let name = "UsagePlanTests.\(UUID().uuidString)"
+        return UserDefaults(suiteName: name)!
+    }
+
+    private func date(_ day: Int, month: Int = 6, hour: Int = 12) -> Date {
+        AppDateCalendar.gregorian.date(from: DateComponents(year: 2026, month: month, day: day, hour: hour))!
+    }
+
+    @Test("広告なしは30日前の日の初めから表示し、ほかのプランは制限しない")
+    func cutoffByPlan() {
+        let now = date(30)
+        let cutoff = UsagePlan.free.cutoff(now: now)
+        #expect(cutoff == AppDateCalendar.gregorian.startOfDay(for: date(31, month: 5)))
+        #expect(UsagePlan.advertising.cutoff(now: now) == nil)
+        #expect(UsagePlan.plus.cutoff(now: now) == nil)
+        #expect(RecordVisibility.shows(measurementAt: cutoff!, cutoff: cutoff))
+        #expect(!RecordVisibility.shows(measurementAt: cutoff!.addingTimeInterval(-1), cutoff: cutoff))
+        #expect(RecordVisibility.shows(measurementAt: .distantPast, cutoff: nil))
+    }
+
+    @Test("古い症状でも、継続中か期間内に終息していれば表示する")
+    func symptomVisibility() {
+        let cutoff = date(1)
+        let old = date(1, month: 3)
+        #expect(RecordVisibility.shows(symptomFrom: old, endAt: nil, isOngoing: true, cutoff: cutoff))
+        #expect(RecordVisibility.shows(symptomFrom: old, endAt: date(2), isOngoing: false, cutoff: cutoff))
+        #expect(!RecordVisibility.shows(symptomFrom: old, endAt: date(2, month: 3), isOngoing: false, cutoff: cutoff))
+        #expect(!RecordVisibility.shows(symptomFrom: old, endAt: nil, isOngoing: false, cutoff: cutoff))
+        #expect(RecordVisibility.shows(symptomFrom: date(2), endAt: nil, isOngoing: false, cutoff: cutoff))
+    }
+
+    @Test("既存の利用者は広告付き、新しい利用者は広告なしで始め、選んだ後は変えない")
+    func initialPlan() {
+        let existing = makeDefaults()
+        UsagePlanStore(defaults: existing).setInitialPlanIfNeeded(hasRecords: true, isMigrationDone: true)
+        #expect(existing.string(forKey: UDefKeys.usagePlanChoice) == UsagePlan.advertising.rawValue)
+
+        let new = makeDefaults()
+        let store = UsagePlanStore(defaults: new)
+        store.setInitialPlanIfNeeded(hasRecords: false, isMigrationDone: true)
+        #expect(store.plan == .free)
+        store.setInitialPlanIfNeeded(hasRecords: true, isMigrationDone: true)
+        #expect(store.plan == .free)
+        #expect(UsagePlanStore(defaults: new).plan == .free)
+    }
+
+    @Test("旧データの移行が済むまでは、広告付きとして扱い保存しない")
+    func initialPlanWaitsForMigration() {
+        let defaults = makeDefaults()
+        let store = UsagePlanStore(defaults: defaults)
+        store.setInitialPlanIfNeeded(hasRecords: false, isMigrationDone: false)
+        #expect(store.plan == .advertising)
+        #expect(defaults.object(forKey: UDefKeys.usagePlanChoice) == nil)
+    }
+
+    @Test("購入の確認が済むまでは、広告も期間の制限も出さない")
+    func checkingState() {
+        let defaults = makeDefaults()
+        defaults.set(UsagePlan.free.rawValue, forKey: UDefKeys.usagePlanChoice)
+        let store = UsagePlanStore(defaults: defaults)
+        #expect(store.isChecking)
+        #expect(!store.showsAds)
+        #expect(store.cutoff == nil)
+        #expect(store.allows(.year))
+    }
+
+    @Test("気象データの再取得は、広告付きなら広告、広告なしなら1時間待ち、プレミアムは制限なし")
+    func weatherGateByPlan() {
+        let last = date(1)
+        let within = last.addingTimeInterval(1800)
+        let after = last.addingTimeInterval(3600)
+        typealias VM = EnvironmentEditViewModel
+        #expect(VM.weatherGate(plan: .advertising, lastFetchAt: last, now: within) == .needsAd)
+        #expect(VM.weatherGate(plan: .free, lastFetchAt: last, now: within) == .waiting(until: after))
+        #expect(VM.weatherGate(plan: .plus, lastFetchAt: last, now: within) == .open)
+        #expect(VM.weatherGate(plan: .free, lastFetchAt: last, now: after) == .open)
+        #expect(VM.weatherGate(plan: .free, lastFetchAt: nil, now: within) == .open)
     }
 }

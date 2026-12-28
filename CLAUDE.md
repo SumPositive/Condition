@@ -35,7 +35,7 @@ Condition/
 │   ├── Services/        — HealthKitService, RecordsJSONIO, JMAWeatherService（気象庁アメダス）,
 │   │                      WeatherLocationService, DevicePressureService, PDFPanelExporter, AppAnalytics
 │   └── Settings/        — AppSettings（@Observable シングルトン。UserDefaults を集約）、SettingsKeys、
-│                          SymptomTagStore、TipStore
+│                          SymptomTagStore、UsagePlanStore
 ├── Features/            — RecordList / RecordEdit / SymptomEdit / Environment / Graph（AnalysisPageView）/
 │                          Statistics / Settings（AdMob・同意管理を含む）
 └── Resources/           — Localizable.xcstrings / InfoPlist.xcstrings、Info.plist、entitlements、Assets
@@ -55,7 +55,7 @@ Condition_Note.txt       — 作業依頼のメモ・レビューへの返信の
 - **暦**: 記録・集計・書き出しの暦は西暦に固定（`AppDateCalendar.gregorian` / `.locale`）。`Calendar.current` を直接使わない。週の開始曜日だけ端末設定に従う（`DESIGN.md` 1.1）
 - **SwiftData の #Predicate** は @Model の static を参照できないので、定数は `AppConstants.swift` 側に置く
 - **既存ユーザーへの配慮**: 新しい既定値を入れるときは「既存利用者は旧挙動のまま・新規は新既定」とすることが多い（例: 区分の既定、ダイアル式の表示）。リリース履歴に前例がある
-- **広告**: 起動時のシート表示を待ってから同意確認 → `MobileAds.start()`。広告はヘッダー部のバナーのみ。バナーの上下の余白は広めにとる（誤タップ対策）
+- **広告**: 利用プランが「広告付き」のときだけ出す（`UsagePlanStore.showsAds`、`DESIGN.md` 15 章）。起動時のシート表示を待ってから同意確認 → `MobileAds.start()`。広告はヘッダー部のバナーのみ。バナーの上下の余白は広めにとる（誤タップ対策）
 - **ローカライズ**: 文字列は String Catalog（ソース言語 ja）のキー（例 `"tab.records"`）で参照する。4言語（ja / en / ko / zh-Hant）すべてに訳を入れる
 - **ヘルプ文の文体**: 1文1段落・段落末に句点なし・空行で区切る。多言語でも同じ形
 - **シートの閉じるボタン**: 左上に `chevron.down`（共有シート・Safari は除く）

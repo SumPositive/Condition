@@ -66,16 +66,12 @@ struct HeaderBannerView: View {
 
     var body: some View {
         Group {
-            #if DEBUG
-            // スクリーンショット撮影時は広告帯を畳む
-            if UserDefaults.standard.bool(forKey: "FASTLANE_SNAPSHOT") {
-                Color.clear.frame(height: 0)
-            } else {
+            // 広告付きのプランだけに出す（スクリーンショットの撮影中も UsagePlanStore が出さない）
+            if UsagePlanStore.shared.showsAds {
                 heightAwareBody
+            } else {
+                Color.clear.frame(height: 0)
             }
-            #else
-            heightAwareBody
-            #endif
         }
     }
 

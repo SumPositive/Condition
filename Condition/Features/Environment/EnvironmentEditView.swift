@@ -90,7 +90,7 @@ struct EnvironmentEditView: View {
         .onAppear {
             // 押してから読み込むと待たせるので、先に用意しておく。
             // 無料で取れる間は広告が要らないため読み込まない
-            if vm.canAutomaticallyFetch, !vm.canFetchWithoutAd { adLoader.preload() }
+            if vm.canAutomaticallyFetch, vm.needsAdToFetch { adLoader.preload() }
 
             // 視聴完了でだけ取得を通す
             adLoader.onRewardEarned = {
@@ -124,7 +124,12 @@ struct EnvironmentEditView: View {
     /// 「いつもと同じ1タップではない」ことを色でも示す
     private var fetchButtonColor: Color {
         guard vm.canFetchAny else { return .gray }
-        return vm.canFetchWithoutAd ? .accentColor : .indigo
+        return vm.needsAdToFetch ? .indigo : .accentColor
+    }
+
+    /// 押しても端末の気圧だけを測る状態か（国外、または気象データの待ち時間中）
+    private var measuresPressureOnly: Bool {
+        !vm.offersWeatherFetch || (vm.weatherWaitingUntil != nil && vm.canFetchDevicePressure)
     }
 
     /// 取得は入力行ではなく「操作」なので、屋外セクションの外に出して
@@ -134,10 +139,10 @@ struct EnvironmentEditView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Button {
                     // 広告が必要なことはボタンで伝え、確認を挟まず表示する
-                    if vm.canFetchWithoutAd {
-                        Task { await vm.fetchAll() }
-                    } else {
+                    if vm.needsAdToFetch {
                         adLoader.present()
+                    } else {
+                        Task { await vm.fetchAll() }
                     }
                 } label: {
                     HStack(spacing: 8) {
@@ -145,14 +150,14 @@ struct EnvironmentEditView: View {
                             ProgressView().tint(.white)
                         } else {
                             // 広告を挟むときは再生マークにして、押す前に気づけるようにする
-                            Image(systemName: !vm.offersWeatherFetch ? "barometer"
-                                  : vm.canFetchWithoutAd ? "location.fill" : "play.rectangle.fill")
+                            Image(systemName: measuresPressureOnly ? "barometer"
+                                  : vm.needsAdToFetch ? "play.rectangle.fill" : "location.fill")
                         }
                         // 国外では気象データを取れないので、端末の気圧計で測る操作として見せる
                         Text(vm.isFetching ? "symptom.weather.fetching"
-                             : !vm.offersWeatherFetch ? "environment.device.measurePressure"
-                             : vm.canFetchWithoutAd ? "symptom.weather.fetchJMA"
-                             : "environment.adGate.watch")
+                             : measuresPressureOnly ? "environment.device.measurePressure"
+                             : vm.needsAdToFetch ? "environment.adGate.watch"
+                             : "symptom.weather.fetchJMA")
                             .fontWeight(.semibold)
                     }
                     .lineLimit(1)
@@ -171,11 +176,21 @@ struct EnvironmentEditView: View {
 
                 // 広告を挟むときだけ、その条件を押す前に知らせる。
                 // 無料で取れる間は出さない（読む必要が無いため）
-                if vm.canFetchAny, !vm.canFetchWithoutAd {
+                if vm.canFetchAny, vm.needsAdToFetch {
                     Text("environment.help.fetchInterval")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                }
+                // 広告なしのプランで待ち時間中なら、いつから取得できるかを示す
+                if let date = vm.weatherWaitingUntil {
+                    Text(String(
+                        format: String(localized: "environment.plan.waiting"),
+                        Self.observedFormatter.string(from: date)
+                    ))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 }
                 // 国外では、気象データが自動で入らない理由と、手入力できることを示す
                 if !vm.offersWeatherFetch {

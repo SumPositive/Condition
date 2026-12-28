@@ -16,6 +16,7 @@
 		20F1765DAAFD7152D5629C7C /* NumpadValueText.swift in Sources */ = {isa = PBXBuildFile; fileRef = E674CD6C1A3BCD2A7D5D8EC3 /* NumpadValueText.swift */; };
 		22D5E84A1E28C0A1784D9244 /* HealthKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C7CBA484995B66668A9235C /* HealthKitService.swift */; };
 		26B161A5280A5687C622C649 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4C0FF51DDBC65C235DF2ED /* SettingsView.swift */; };
+		DAF64081B2537E9DC045B7C4 /* UsagePlanSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9E53F70A1426D8CBF34A6B3 /* UsagePlanSheet.swift */; };
 		2CCB75F6B884B4807D49F2DD /* SettingsKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D0A6B773C8E379750D8D5B /* SettingsKeys.swift */; };
 		2EC6632595DD9CE808623E6B /* SymptomTagMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BDDE2C618EC05AE26B855AB /* SymptomTagMigration.swift */; };
 		307BEA02A0CE7F10B77FFC4A /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0E6E18224DAB54321E46951 /* AppSettings.swift */; };
@@ -54,7 +55,7 @@
 		A8B9C0D1E2F30002ABCDEF01 /* SymbolFallback.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B9C0D1E2F30002ABCDEF02 /* SymbolFallback.swift */; };
 		B01892399930A51751ED92F1 /* RecordEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5B54F260937D2BF7A3B8E0 /* RecordEditView.swift */; };
 		B68F280BDEBE26963A9DFDAD /* JMAWeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41B20B872236BE49A53CEAA /* JMAWeatherService.swift */; };
-		BFF8BE17437CFD77E63A1B44 /* TipStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 132A076B61B2C635E9A5FADA /* TipStore.swift */; };
+		B8D42E6F90315C7BAE23F5A2 /* UsagePlanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C31D5E8F204B6A9D12E4F1 /* UsagePlanStore.swift */; };
 		C0D1E5A0B0C0000000000002 /* HealthStandards.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D1E5A0B0C0000000000001 /* HealthStandards.swift */; };
 		C31B57052FB944B10090CAEC /* RecentConflictSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C31B57042FB944B10090CAEC /* RecentConflictSheet.swift */; };
 		C3562DCE2FFBAB9D00539096 /* SnapshotSeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3562DCC2FFBAB8300539096 /* SnapshotSeed.swift */; };
@@ -100,7 +101,7 @@
 		0A1A2B3C4D5E6F708192A3C1 /* AZMemoEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AZMemoEditor.swift; sourceTree = "<group>"; };
 		0A1A2B3C4D5E6F708192A3D1 /* EquipmentCandidateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EquipmentCandidateStore.swift; sourceTree = "<group>"; };
 		11B7B199D6FCBC011E95F85F /* SymptomRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SymptomRowView.swift; sourceTree = "<group>"; };
-		132A076B61B2C635E9A5FADA /* TipStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipStore.swift; sourceTree = "<group>"; };
+		A7C31D5E8F204B6A9D12E4F1 /* UsagePlanStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsagePlanStore.swift; sourceTree = "<group>"; };
 		1B00938D5C29ADB460EE55EA /* Condition.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Condition.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		29B9B4CB925F68CE554812A5 /* SymptomTagStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SymptomTagStore.swift; sourceTree = "<group>"; };
 		2C5B54F260937D2BF7A3B8E0 /* RecordEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordEditView.swift; sourceTree = "<group>"; };
@@ -154,6 +155,7 @@
 		E5D0A6B773C8E379750D8D5B /* SettingsKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsKeys.swift; sourceTree = "<group>"; };
 		E674CD6C1A3BCD2A7D5D8EC3 /* NumpadValueText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumpadValueText.swift; sourceTree = "<group>"; };
 		EB4C0FF51DDBC65C235DF2ED /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C9E53F70A1426D8CBF34A6B3 /* UsagePlanSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsagePlanSheet.swift; sourceTree = "<group>"; };
 		EFEF1236779D72BC224C618E /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
 		F5637BA8F4A03616A451463F /* ToolbarButtonLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarButtonLabel.swift; sourceTree = "<group>"; };
 		F6931DD60054ABF712D5455D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -323,6 +325,7 @@
 				7CD6F6F207C0904FC1AAF8A2 /* AdMobViews.swift */,
 				727DE7BE7D86EE0F55365E40 /* AdConsentManager.swift */,
 				EB4C0FF51DDBC65C235DF2ED /* SettingsView.swift */,
+				C9E53F70A1426D8CBF34A6B3 /* UsagePlanSheet.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -344,7 +347,7 @@
 				29B9B4CB925F68CE554812A5 /* SymptomTagStore.swift */,
 				E0E6E18224DAB54321E46951 /* AppSettings.swift */,
 				E5D0A6B773C8E379750D8D5B /* SettingsKeys.swift */,
-				132A076B61B2C635E9A5FADA /* TipStore.swift */,
+				A7C31D5E8F204B6A9D12E4F1 /* UsagePlanStore.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -608,8 +611,9 @@
 				A8B9C0D1E2F30001ABCDEF01 /* RecordsJSONIO.swift in Sources */,
 				1051435A3366B5694C9B71EC /* RecordListView.swift in Sources */,
 				26B161A5280A5687C622C649 /* SettingsView.swift in Sources */,
+				DAF64081B2537E9DC045B7C4 /* UsagePlanSheet.swift in Sources */,
 				6A6487B27CC55B3970DF9411 /* StatisticsView.swift in Sources */,
-				BFF8BE17437CFD77E63A1B44 /* TipStore.swift in Sources */,
+				B8D42E6F90315C7BAE23F5A2 /* UsagePlanStore.swift in Sources */,
 				C3562DCE2FFBAB9D00539096 /* SnapshotSeed.swift in Sources */,
 				982998F6ABEDB9272F6A6BA1 /* ValueFormatter.swift in Sources */,
 				C38A3E372FDEDB1400AC7390 /* MeasurementAverageView.swift in Sources */,

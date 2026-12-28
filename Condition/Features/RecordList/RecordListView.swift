@@ -14,10 +14,21 @@ struct RecordListView: View {
         sort: \BodyRecord.dateTime,
         order: .reverse
     )
-    private var records: [BodyRecord]
+    private var allRecords: [BodyRecord]
 
     @Query(sort: \SymptomRecord.startAt, order: .reverse)
-    private var symptomRecords: [SymptomRecord]
+    private var allSymptomRecords: [SymptomRecord]
+
+    /// 利用プランで表示できる記録。一覧・絞り込み・書き出しはこちらを使う
+    private var records: [BodyRecord] { allRecords.visible(from: UsagePlanStore.shared.cutoff) }
+    private var symptomRecords: [SymptomRecord] { allSymptomRecords.visible(from: UsagePlanStore.shared.cutoff) }
+
+    /// プランで隠れている記録の件数
+    private var hiddenRecordCount: Int {
+        guard UsagePlanStore.shared.cutoff != nil else { return 0 }
+        return allRecords.count + allSymptomRecords.count - records.count - symptomRecords.count
+    }
+    @State private var showUsagePlans = false
 
     @State private var editTarget: BodyRecord? = nil
     @State private var symptomEditTarget: SymptomRecord? = nil
@@ -102,6 +113,11 @@ struct RecordListView: View {
         records.isEmpty && symptomRecords.isEmpty
     }
 
+    /// 既存の利用者か（隠れている記録も数える）。初回だけ決める既定値の判定に使う
+    private var isExistingUser: Bool {
+        !allRecords.isEmpty || !allSymptomRecords.isEmpty
+    }
+
     // MARK: - 症状記録
 
     /// 絞り込み後の症状記録。区分フィルターは測定側の概念なので症状には掛けない
@@ -162,6 +178,9 @@ struct RecordListView: View {
                         description: Text("records.empty.message")
                     )
                     .azReadableWidth()
+                    .safeAreaInset(edge: .bottom) {
+                        hiddenRecordsNotice.padding()
+                    }
                 } else {
                     // iPad などの広い画面で表を全幅に伸ばすと列が散って読みにくいので、
                     // 全項目がちょうど収まる幅に絞って中央に置く。
@@ -209,11 +228,11 @@ struct RecordListView: View {
                 // 重複チェック前に作られた「花粉症」などのユーザー追加タグを辞書へ寄せる（初回のみ）
                 SymptomTagMigration.runIfNeeded(context: context)
                 // 区分の既定を見直した版で、既存の利用者の区分名が変わらないよう旧既定を固定する（初回のみ）
-                settings.freezeLegacyDateOptDefaultsIfNeeded(hasRecords: !hasNoRecords)
+                settings.freezeLegacyDateOptDefaultsIfNeeded(hasRecords: isExistingUser)
                 // 期間の同期を足した版で、既存の利用者の各ページの期間が変わらないよう同期 OFF で始める（初回のみ）
-                settings.applyAnalysisPeriodSyncDefaultIfNeeded(hasRecords: !hasNoRecords)
+                settings.applyAnalysisPeriodSyncDefaultIfNeeded(hasRecords: isExistingUser)
                 // ダイアル式は既存の利用者だけ ON で始める（新規インストールは OFF・初回のみ）
-                settings.applyDialRecordEntryDefaultIfNeeded(hasRecords: !hasNoRecords)
+                settings.applyDialRecordEntryDefaultIfNeeded(hasRecords: isExistingUser)
                 if hkService.needsAutoImport {
                     hkService.needsAutoImport = false
                     Task { await autoImportFromHealthKitIfNeeded() }
@@ -226,6 +245,7 @@ struct RecordListView: View {
             .sheet(item: $symptomEditTarget) { record in
                 SymptomEditView(mode: .edit(record))
             }
+            .sheet(isPresented: $showUsagePlans) { UsagePlanSheet() }
             .sheet(isPresented: $showExportSheet) {
                 // 書き出しも一覧の絞り込み（種別・区分・症状）どおりにする
                 ExportSheetView(
@@ -507,6 +527,15 @@ struct RecordListView: View {
             .filter { $0.isRecordField && !hidden.contains($0.rawValue) }
     }
 
+    /// プランで隠れている記録があるときだけ、一覧の末尾で知らせる
+    @ViewBuilder
+    private var hiddenRecordsNotice: some View {
+        let count = hiddenRecordCount
+        if 0 < count {
+            HiddenRecordsNotice(count: count) { showUsagePlans = true }
+        }
+    }
+
     private var listContent: some View {
         VStack(spacing: 0) {
             RecordColumnHeader(visibleKinds: visibleRecordKinds)
@@ -528,6 +557,9 @@ struct RecordListView: View {
                         }
                     }
                 }
+                hiddenRecordsNotice
+                    .padding(.vertical, 8)
+                    .listRowSeparator(.hidden)
             }
             .listStyle(.plain)
             // 列見出しと最初の月見出しの間に空く既定の余白を詰める
@@ -546,7 +578,7 @@ struct RecordListView: View {
         // fastlane snapshot の撮影中は、App Store のスクリーンショットに写らないよう出さない
         if !SnapshotSeed.isActive,
            !settings.hkDisabledByDemo
-            || !symptomRecords.contains(where: { $0.sWeatherSourceURL == "vitalin-demo://symptoms" }) {
+            || !allSymptomRecords.contains(where: { $0.sWeatherSourceURL == "vitalin-demo://symptoms" }) {
             Button {
                 do {
                     // 旧Demo利用中なら測定記録を作り直さず、症状サンプルだけ補う

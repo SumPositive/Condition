@@ -1,52 +1,32 @@
 {
   "identifier" : "F0A1B2C3-D4E5-F6A7-B8C9-D0E1F2A3B4C5",
   "nonConsumableProducts" : [
-
+    {
+      "displayPrice" : "4.99",
+      "familySharable" : false,
+      "internalID" : "C3D4E5F6-A7B8-C9D0-E1F2-A3B4C5D6E7F8",
+      "localizations" : [
+        {
+          "description" : "広告なしで全期間の記録を表示します",
+          "displayName" : "プレミアム",
+          "locale" : "ja_JP"
+        },
+        {
+          "description" : "No ads, with records from all periods.",
+          "displayName" : "Premium",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.azukid.AzBodyNote.plus",
+      "referenceName" : "Premium",
+      "type" : "NonConsumable"
+    }
   ],
   "nonRenewingSubscriptionProducts" : [
 
   ],
   "consumableProducts" : [
-    {
-      "displayPrice" : "0.99",
-      "familySharable" : false,
-      "internalID" : "A1B2C3D4-E5F6-A7B8-C9D0-E1F2A3B4C5D6",
-      "localizations" : [
-        {
-          "description" : "開発者への少額サポートです",
-          "displayName" : "投げ銭 小",
-          "locale" : "ja_JP"
-        },
-        {
-          "description" : "A small tip to support the developer.",
-          "displayName" : "Small Tip",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "Tips_1",
-      "referenceName" : "Tips_1",
-      "type" : "Consumable"
-    },
-    {
-      "displayPrice" : "4.99",
-      "familySharable" : false,
-      "internalID" : "B2C3D4E5-F6A7-B8C9-D0E1-F2A3B4C5D6E7",
-      "localizations" : [
-        {
-          "description" : "開発者への大きなサポートです",
-          "displayName" : "投げ銭 大",
-          "locale" : "ja_JP"
-        },
-        {
-          "description" : "A larger tip to support the developer.",
-          "displayName" : "Large Tip",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "Tips_5",
-      "referenceName" : "Tips_5",
-      "type" : "Consumable"
-    }
+
   ],
   "autoRenewableSubscriptionProducts" : [
 

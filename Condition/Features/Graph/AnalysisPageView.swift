@@ -20,8 +20,8 @@ struct AnalysisPageView: View {
     sort: \BodyRecord.dateTime,
     order: .reverse
   )
-  private var bodyRecords: [BodyRecord]
-  @Query(sort: \SymptomRecord.startAt) private var symptomRecords: [SymptomRecord]
+  private var allBodyRecords: [BodyRecord]
+  @Query(sort: \SymptomRecord.startAt) private var allSymptomRecords: [SymptomRecord]
   @State private var settings = AppSettings.shared
   @State private var chartWidth: CGFloat = 390
   @State private var showSettings = false
@@ -29,7 +29,12 @@ struct AnalysisPageView: View {
   @State private var previewFile: PDFPreviewFile?
   @State private var stagedPanelCount = AnalysisPageView.initialPanelCount
 
-  private var period: GraphPeriod { settings.analysisLayout.period(in: page) }
+  @State private var showUsagePlans = false
+
+  /// 利用プランで見られる長さに縮めた期間。選んである期間そのものは変えない
+  private var period: GraphPeriod {
+    UsagePlanStore.shared.effectivePeriod(settings.analysisLayout.period(in: page))
+  }
   private var visiblePanels: [AnalysisPanelID] { settings.analysisLayout.visiblePanels(in: page) }
 
   /// 1回の画面更新で共有する抽出済みデータ
@@ -43,8 +48,13 @@ struct AnalysisPageView: View {
 
   private var periodBinding: Binding<GraphPeriod> {
     Binding(
-      get: { settings.analysisLayout.period(in: page) },
+      get: { period },
       set: { newValue in
+        // プランで見られない期間を選んだら、切り替えずにプランを案内する
+        guard UsagePlanStore.shared.allows(newValue) else {
+          showUsagePlans = true
+          return
+        }
         var layout = settings.analysisLayout
         layout.setPeriod(newValue, in: page)
         settings.analysisLayout = layout
@@ -59,6 +69,10 @@ struct AnalysisPageView: View {
   /// 表示パネルに必要な期間抽出と症状集計を画面更新ごとに1回だけ行う
   private func prepareData(for panels: [AnalysisPanelID]) -> PreparedData {
     let now = Date()
+    // 利用プランで表示できる記録だけを、以降のすべての図表で使う
+    let planCutoff = UsagePlanStore.shared.cutoff
+    let bodyRecords = allBodyRecords.visible(from: planCutoff)
+    let symptomRecords = allSymptomRecords.visible(from: planCutoff)
     let needsGraphs = panels.contains { $0.graphKind != nil }
     let needsStats = panels.contains { $0.statSection != nil }
     let symptomPanels = panels.filter { $0.isSymptomPanel }
@@ -141,6 +155,7 @@ struct AnalysisPageView: View {
         VStack(spacing: 0) {
           LazyVStack(spacing: 0) {
             periodPicker
+            if isActive { hiddenRecordsNotice }
             if panels.isEmpty {
               ContentUnavailableView(
                 "analysis.page.empty",
@@ -201,6 +216,7 @@ struct AnalysisPageView: View {
           content.dynamicTypeSize(settings.fontScale.dynamicTypeSize)
         }
       }
+      .sheet(isPresented: $showUsagePlans) { UsagePlanSheet() }
       .sheet(item: $previewFile) { file in
         if settings.fontScale.followsSystem {
           PDFPreviewSheet(file: file)
@@ -234,6 +250,19 @@ struct AnalysisPageView: View {
 
   private var pageTitle: String {
     page.displayTitle(in: settings.analysisLayout)
+  }
+
+  /// プランで隠れている記録があることを、期間の選択のすぐ下で知らせる
+  @ViewBuilder
+  private var hiddenRecordsNotice: some View {
+    if let cutoff = UsagePlanStore.shared.cutoff {
+      let count = allBodyRecords.count + allSymptomRecords.count
+        - allBodyRecords.visible(from: cutoff).count - allSymptomRecords.visible(from: cutoff).count
+      if 0 < count {
+        HiddenRecordsNotice(count: count) { showUsagePlans = true }
+          .padding(.bottom, 8)
+      }
+    }
   }
 
   private var periodPicker: some View {

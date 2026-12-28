@@ -89,6 +89,7 @@ struct ContentView: View {
             mainTabs
         }
         .onAppear {
+            setInitialUsagePlanIfNeeded()
             // 新しい記録の区分判定に使う過去3ヶ月の分布を、シートを開く前に用意する
             settings.rebuildDateOptDistribution(context: ModelContainer.shared.mainContext)
             AppAnalytics.shared.logScreen(selectedTab.analyticsName)
@@ -225,6 +226,22 @@ struct ContentView: View {
                 .ignoresSafeArea()
             }
         }
+    }
+
+    /// 既存の利用者は「広告付き」、新しい利用者は「広告なし」で始める（初回のみ）
+    private func setInitialUsagePlanIfNeeded() {
+        let context = ModelContainer.shared.mainContext
+        UsagePlanStore.shared.setInitialPlanIfNeeded(
+            hasRecords: {
+                // 数えられなかったときは、記録を隠さないよう既存の利用者として扱う
+                let bodyCount = (try? context.fetchCount(FetchDescriptor<BodyRecord>(
+                    predicate: #Predicate { $0.dateTime < bodyRecordGoalDate }
+                ))) ?? 1
+                let symptomCount = (try? context.fetchCount(FetchDescriptor<SymptomRecord>())) ?? 1
+                return 0 < bodyCount + symptomCount
+            }(),
+            isMigrationDone: UserDefaults.standard.bool(forKey: UDefKeys.migrationDone)
+        )
     }
 
     /// 記録タブから開く追加先メニュー

@@ -190,7 +190,7 @@ final class EnvironmentEditViewModel {
     /// 最後に気象データの取得に成功した時刻（端末ローカル）
     private static let lastFetchKey = "UDEF_LastWeatherFetchAt"
 
-    /// 前回の取得成功から1時間の間は、続けて取るのに広告の視聴を求める。
+    /// 前回の取得成功から1時間の間は、続けて取るのに広告の視聴を求める（広告なしのプランでは待つ）。
     /// 無料で何度も叩ける状態にしておくと、気象庁への負荷も収益機会も損なうため。
     /// アメダスの更新自体が10分間隔なので、1時間あれば値は必ず変わっている
     private static let fetchFreeInterval: TimeInterval = 3600
@@ -200,15 +200,42 @@ final class EnvironmentEditViewModel {
         set { UserDefaults.standard.set(newValue, forKey: Self.lastFetchKey) }
     }
 
-    /// 広告を見ずに取得できるか。初回と、前回から1時間が過ぎていれば無料。
-    /// 広告を見たあと取得に失敗した場合も、成功するまでは見直しを求めない
-    var canFetchWithoutAd: Bool {
-        // 広告は気象データの取得に対するもの。端末の気圧計だけなら求めない
-        if !offersWeatherFetch { return true }
-        if hasWatchedAd { return true }
-        guard let lastFetchAt else { return true }
-        return Date().timeIntervalSince(lastFetchAt) >= Self.fetchFreeInterval
+    /// 気象データを今取得できるか。利用プランで変わる
+    enum WeatherGate: Equatable {
+        /// そのまま取得できる
+        case open
+        /// 動画広告を見れば取得できる（広告付き）
+        case needsAd
+        /// この時刻になれば取得できる（広告なし。広告を出さない代わりに待つ）
+        case waiting(until: Date)
     }
+
+    /// 初回と、前回の成功から1時間が過ぎていれば、どのプランでもそのまま取得できる。
+    /// プレミアムはいつでも取得できる（同じ値の取り直しは JMAWeatherService が抑える）
+    static func weatherGate(plan: UsagePlan, lastFetchAt: Date?, now: Date = Date()) -> WeatherGate {
+        guard plan != .plus, let lastFetchAt else { return .open }
+        let next = lastFetchAt.addingTimeInterval(fetchFreeInterval)
+        guard now < next else { return .open }
+        return plan == .advertising ? .needsAd : .waiting(until: next)
+    }
+
+    var weatherGate: WeatherGate {
+        // 制限は気象データの取得に対するもの。端末の気圧計だけなら掛けない。
+        // 広告を見たあと取得に失敗した場合も、成功するまでは見直しを求めない
+        if !offersWeatherFetch || hasWatchedAd { return .open }
+        return Self.weatherGate(plan: UsagePlanStore.shared.plan, lastFetchAt: lastFetchAt)
+    }
+
+    var needsAdToFetch: Bool { weatherGate == .needsAd }
+
+    /// 気象データの取得を待つ必要があるとき、取得できるようになる時刻
+    var weatherWaitingUntil: Date? {
+        guard canFetchJMA, case .waiting(let date) = weatherGate else { return nil }
+        return date
+    }
+
+    /// 今ボタンを押して気象データが取れるか。待ち時間中は端末の気圧だけを測る
+    var fetchesWeatherNow: Bool { offersWeatherFetch && weatherWaitingUntil == nil }
 
     /// 広告の視聴が済んだ扱いにする。シートを閉じるまで有効。
     /// 視聴1回で取得の成功1回ぶん。通信失敗などで取れなかったときは使い切らず、
@@ -226,7 +253,7 @@ final class EnvironmentEditViewModel {
             return
         }
         // 広告を1回見たぶんは、気象データの取得に成功した時点で使い切る
-        if offersWeatherFetch, await fetchFromJMA() {
+        if fetchesWeatherNow, await fetchFromJMA() {
             hasWatchedAd = false
         }
         // 気象データ側でエラーが出ていても端末気圧は独立して測れるので続ける
@@ -239,7 +266,7 @@ final class EnvironmentEditViewModel {
     }
 
     /// まとめて取得できるものが1つでもあるか
-    var canFetchAny: Bool { canFetchJMA || canFetchDevicePressure }
+    var canFetchAny: Bool { (canFetchJMA && fetchesWeatherNow) || canFetchDevicePressure }
 
     func fetchDevicePressure() async {
         guard !isFetchingDevicePressure else { return }

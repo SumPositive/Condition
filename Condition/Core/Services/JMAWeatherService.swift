@@ -95,6 +95,9 @@ actor JMAWeatherService {
     private var stationsCache: [JMAStation]?
     /// 同じ観測所・同じ3時間ブロックの応答は使い回す（アクセス頻度を抑える）
     private var pointCache: [String: [String: [String: JMAValue]]] = [:]
+    /// 地点別観測値を取った時刻。観測の更新（10分ごと）を過ぎたら取り直す
+    private var pointFetchedAt: [String: Date] = [:]
+    private static let pointCacheInterval: TimeInterval = 600
 
     init(session: URLSession = .shared) {
         self.session = session
@@ -224,7 +227,16 @@ actor JMAWeatherService {
     ) async throws -> [String: [String: JMAValue]] {
         let path = Self.pointPath(for: date)
         let cacheKey = "\(station)/\(path)"
-        if let cached = pointCache[cacheKey] { return cached }
+        // 指定時刻より後の観測まで入っていれば、値はもう変わらないので使い回す。
+        // まだ途中の時間帯なら、新しい観測が出るころに取り直す
+        if let cached = pointCache[cacheKey] {
+            let target = Self.timestampKey(for: date)
+            let isComplete = cached.keys.contains { target < $0 }
+            let isFresh = pointFetchedAt[cacheKey].map {
+                Date().timeIntervalSince($0) < Self.pointCacheInterval
+            } ?? false
+            if isComplete || isFresh { return cached }
+        }
 
         let url = Self.pointURL(station: station, at: date)
         let (data, response) = try await session.data(from: url)
@@ -234,6 +246,7 @@ actor JMAWeatherService {
         }
         let decoded = try JSONDecoder().decode([String: [String: JMAValue]].self, from: data)
         pointCache[cacheKey] = decoded
+        pointFetchedAt[cacheKey] = Date()
         return decoded
     }
 

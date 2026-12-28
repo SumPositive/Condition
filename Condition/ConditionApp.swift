@@ -46,6 +46,7 @@ struct ConditionApp: App {
 
 private struct RootSceneView: View {
     @Environment(\.dynamicTypeSize) private var systemDynamicTypeSize
+    @Environment(\.scenePhase) private var scenePhase
     let migrationService: MigrationService
     let settings: AppSettings
 
@@ -65,7 +66,7 @@ private struct RootSceneView: View {
     private func waitForLaunchSheetIfNeeded() async {
         guard settings.launchAction.opensSheet else { return }
         let deadline = Date().addingTimeInterval(3)
-        while Date() < deadline {
+        while Date() < deadline, !Task.isCancelled {
             if settings.showMeasurementAvgSheet || settings.showSymptomSheet || settings.showNewRecordSheet {
                 // シートのスライドインが終わるまで少し置く
                 try? await Task.sleep(for: .milliseconds(500))
@@ -106,7 +107,14 @@ private struct RootSceneView: View {
             let context = ModelContainer.shared.mainContext
             await migrationService.migrateIfNeeded(context: context)
         }
-        .task {
+        // 承認待ちだった購入や、他の端末での購入・返金を受け取る
+        .task { await UsagePlanStore.shared.observePurchases() }
+        .task(id: scenePhase) {
+            if scenePhase == .active { await UsagePlanStore.shared.refreshEntitlement() }
+        }
+        // 広告付きのプランのときだけ、同意の確認と広告SDKの準備をする。プランを変えたときもここから始まる
+        .task(id: UsagePlanStore.shared.showsAds) {
+            guard UsagePlanStore.shared.showsAds, !AdReadyState.shared.isReady else { return }
             #if DEBUG || targetEnvironment(simulator)
             // テストデバイス登録は必ず start() の前に行う（後だと初回リクエストに反映されない）。
             // 未登録の実機で広告を初回リクエストすると、SDK が Xcode コンソールへ
@@ -123,6 +131,7 @@ private struct RootSceneView: View {
             // 同意の確認・SDK の初期化・バナー用 WebView の起動がメインスレッドを数秒ふさぎ、
             // 起動時のシートが大きく遅れていたため（計測で 0.35 秒の予定が 4 秒超）
             await waitForLaunchSheetIfNeeded()
+            guard !Task.isCancelled else { return }
             // 広告リクエスト前に UMP 同意情報を解決する（未解決だと全ユニット No fill になり得る）
             await AdConsentManager.gatherConsent()
             // Google公式の推奨どおりアプリ起動時にSDKを一度だけ初期化する
