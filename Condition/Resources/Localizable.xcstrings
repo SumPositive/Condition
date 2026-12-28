@@ -1178,25 +1178,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When on, Analysis 1–3 share the same period (1 week to 1 year). Changing the period on one page changes it on the others too.\n\nWhen off, each page keeps its own period.\n\nWhen you turn it on, the period of the page you are viewing is applied to all pages."
+            "value" : "When on, Analysis 1–3 share the same period (1 week to 1 year)\n\nChanging the period on one page changes it on the others too\n\nWhen off, each page keeps its own period\n\nWhen you turn it on, the period of the page you are viewing is applied to all pages"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "オンにすると、分析1〜3の期間（1週間〜1年）を共通にします。どのページで期間を変えても、ほかのページも同じ期間になります。\n\nオフにすると、ページごとに別の期間を選べます。\n\nオンに切り替えたときは、表示中のページの期間を全ページにそろえます。"
+            "value" : "オンにすると、分析1〜3の期間（1週間〜1年）を共通にします\n\nどのページで期間を変えても、ほかのページも同じ期間になります\n\nオフにすると、ページごとに別の期間を選べます\n\nオンに切り替えたときは、表示中のページの期間を全ページにそろえます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "켜면 분석 1~3의 기간(1주~1년)을 공통으로 사용합니다. 어느 페이지에서 기간을 바꾸어도 다른 페이지도 같은 기간이 됩니다.\n\n끄면 페이지마다 다른 기간을 선택할 수 있습니다.\n\n켤 때는 표시 중인 페이지의 기간을 모든 페이지에 맞춥니다."
+            "value" : "켜면 분석 1~3의 기간(1주~1년)을 공통으로 사용합니다\n\n어느 페이지에서 기간을 바꾸어도 다른 페이지도 같은 기간이 됩니다\n\n끄면 페이지마다 다른 기간을 선택할 수 있습니다\n\n켤 때는 표시 중인 페이지의 기간을 모든 페이지에 맞춥니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟後，分析 1〜3 會共用同一期間（1 週至 1 年）。在任一頁變更期間時，其他頁也會變成相同期間。\n\n關閉後，可為每一頁選擇不同的期間。\n\n開啟時，會將目前顯示頁面的期間套用到所有頁面。"
+            "value" : "開啟後，分析 1〜3 會共用同一期間（1 週至 1 年）\n\n在任一頁變更期間時，其他頁也會變成相同期間\n\n關閉後，可為每一頁選擇不同的期間\n\n開啟時，會將目前顯示頁面的期間套用到所有頁面"
           }
         }
       }
@@ -1236,25 +1236,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When enabled, changing the selected symptom in one symptom panel applies the same selection to every symptom panel. Turn it off to select a different symptom in each panel."
+            "value" : "When enabled, changing the selected symptom in one symptom panel applies the same selection to every symptom panel\n\nTurn it off to select a different symptom in each panel"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "オンにすると、いずれかの症状パネルで選んだ症状が、すべての症状パネルに反映されます。パネルごとに別の症状を選ぶ場合はオフにします。"
+            "value" : "オンにすると、いずれかの症状パネルで選んだ症状が、すべての症状パネルに反映されます\n\nパネルごとに別の症状を選ぶ場合はオフにします"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "켜면 한 증상 패널에서 선택한 증상이 모든 증상 패널에 적용됩니다. 패널마다 다른 증상을 선택하려면 끄세요."
+            "value" : "켜면 한 증상 패널에서 선택한 증상이 모든 증상 패널에 적용됩니다\n\n패널마다 다른 증상을 선택하려면 끄세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟後，在任一症狀面板選取的症狀會套用至所有症狀面板。若要為各面板選取不同症狀，請關閉此選項。"
+            "value" : "開啟後，在任一症狀面板選取的症狀會套用至所有症狀面板\n\n若要為各面板選取不同症狀，請關閉此選項"
           }
         }
       }
@@ -1932,7 +1932,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the page on the right to move it to another page.\n\nTouch and hold a row, then move it up or down to change its order. (Items cannot be reordered in Hidden.)\n\nTo restore the default layout, select Hidden and tap Restore default layout at the bottom."
+            "value" : "Tap the page on the right to move it to another page\n\nTouch and hold a row, then move it up or down to change its order\n\n(Items cannot be reordered in Hidden)\n\nTo restore the default layout, select Hidden and tap Restore default layout at the bottom"
           }
         },
         "ja" : {
@@ -1944,13 +1944,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오른쪽의 페이지를 탭하면 다른 페이지로 이동할 수 있습니다.\n\n행을 길게 누른 뒤 위아래로 움직이면 순서를 바꿀 수 있습니다. (숨김에서는 순서를 변경할 수 없습니다.)\n\n기본 배치로 되돌리려면 숨김을 선택하세요. 맨 아래에 「기본 배치로 복원」이 표시됩니다."
+            "value" : "오른쪽의 페이지를 탭하면 다른 페이지로 이동할 수 있습니다\n\n행을 길게 누른 뒤 위아래로 움직이면 순서를 바꿀 수 있습니다\n\n(숨김에서는 순서를 변경할 수 없습니다)\n\n기본 배치로 되돌리려면 숨김을 선택하세요\n\n맨 아래에 「기본 배치로 복원」이 표시됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "點按右側的頁面即可移至其他頁面。\n\n長按列表項目並上下移動即可變更順序。（在隱藏中無法變更順序。）\n\n若要恢復預設配置，請選擇隱藏，最下方會出現「恢復預設配置」。"
+            "value" : "點按右側的頁面即可移至其他頁面\n\n長按列表項目並上下移動即可變更順序\n\n（在隱藏中無法變更順序）\n\n若要恢復預設配置，請選擇隱藏，最下方會出現「恢復預設配置」"
           }
         }
       }
@@ -2338,25 +2338,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can freely place measurement charts, statistics, and symptom panels on analysis pages. All panels on a page are shown for the selected period."
+            "value" : "You can freely place measurement charts, statistics, and symptom panels on analysis pages\n\nAll panels on a page are shown for the selected period"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "分析ページには、測定グラフ・統計・症状の図表を自由に配置できます。選んだ期間で図表をまとめて確認できます"
+            "value" : "分析ページには、測定グラフ・統計・症状の図表を自由に配置できます\n\n選んだ期間で図表をまとめて確認できます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "분석 페이지에 측정 그래프, 통계, 증상 도표를 자유롭게 배치할 수 있습니다. 선택한 기간으로 도표를 함께 확인할 수 있습니다"
+            "value" : "분석 페이지에 측정 그래프, 통계, 증상 도표를 자유롭게 배치할 수 있습니다\n\n선택한 기간으로 도표를 함께 확인할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可在分析頁面自由配置測量圖表、統計與症狀圖表。可依所選期間集中查看圖表"
+            "value" : "可在分析頁面自由配置測量圖表、統計與症狀圖表\n\n可依所選期間集中查看圖表"
           }
         }
       }
@@ -2367,25 +2367,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Export the panels on this page as a PDF"
+            "value" : "Make a PDF of the panels on this page, then share or print it from the preview"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このページの図表をPDFに出力します"
+            "value" : "このページの図表をPDFにして、プレビューから共有や印刷ができます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 페이지의 도표를 PDF로 내보냅니다"
+            "value" : "이 페이지의 도표를 PDF로 만들어 미리보기에서 공유하거나 인쇄할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將此頁面的圖表輸出為PDF"
+            "value" : "將此頁面的圖表製作成PDF，並可從預覽分享或列印"
           }
         }
       }
@@ -3266,25 +3266,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each point is the time from one onset to the next. Points clustered at a similar height indicate stronger periodicity."
+            "value" : "Each point is the time from one onset to the next\n\nPoints clustered at a similar height indicate stronger periodicity"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "点は前回の発症から次の発症までの間隔です。点が同じ高さに集まるほど周期性があります"
+            "value" : "点は前回の発症から次の発症までの間隔です\n\n点が同じ高さに集まるほど周期性があります"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "각 점은 한 번의 발병에서 다음 발병까지의 간격입니다. 점이 비슷한 높이에 모일수록 주기성이 강합니다."
+            "value" : "각 점은 한 번의 발병에서 다음 발병까지의 간격입니다\n\n점이 비슷한 높이에 모일수록 주기성이 강합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每個點代表從一次發作到下一次發作的間隔。點越集中在相近高度，週期性越明顯。"
+            "value" : "每個點代表從一次發作到下一次發作的間隔\n\n點越集中在相近高度，週期性越明顯"
           }
         }
       }
@@ -6425,7 +6425,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "How strongly weight and blood pressure move together is measured by the correlation coefficient (r).\n\nThe closer |r| is to 1, the stronger the relationship. Close to 0 means little or no relationship.\n\nGuide (absolute value):\n  0.0 – 0.4: weak\n  0.4 – 0.7: moderate\n  0.7 – 1.0: strong\n\nPositive r: when weight goes up, BP tends to go up\nNegative r: when weight goes up, BP tends to go down"
+            "value" : "How strongly weight and blood pressure move together is measured by the correlation coefficient (r)\n\nThe closer |r| is to 1, the stronger the relationship\n\nClose to 0 means little or no relationship\n\nGuide (absolute value):\n  0.0 – 0.4: weak\n  0.4 – 0.7: moderate\n  0.7 – 1.0: strong\n\nPositive r: when weight goes up, BP tends to go up\nNegative r: when weight goes up, BP tends to go down"
           }
         },
         "ja" : {
@@ -6889,7 +6889,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For Category 1 (Wake) records, how strongly sleep time and systolic BP move together is measured by the correlation coefficient (r).\n\nThe closer |r| is to 1, the stronger the relationship. Close to 0 means little or no relationship.\n\nGuide (absolute value):\n  0.0 – 0.4: weak\n  0.4 – 0.7: moderate\n  0.7 – 1.0: strong\n\nPositive r: the longer you sleep, the higher BP tends to be\nNegative r: the longer you sleep, the lower BP tends to be"
+            "value" : "For Category 1 (Wake) records, how strongly sleep time and systolic BP move together is measured by the correlation coefficient (r)\n\nThe closer |r| is to 1, the stronger the relationship\n\nClose to 0 means little or no relationship\n\nGuide (absolute value):\n  0.0 – 0.4: weak\n  0.4 – 0.7: moderate\n  0.7 – 1.0: strong\n\nPositive r: the longer you sleep, the higher BP tends to be\nNegative r: the longer you sleep, the lower BP tends to be"
           }
         },
         "ja" : {
@@ -6947,7 +6947,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For Category 1 (Wake) records, how strongly the time you fell asleep and systolic BP move together is measured by the correlation coefficient (r).\n\nThe closer |r| is to 1, the stronger the relationship. Close to 0 means little or no relationship.\n\nGuide (absolute value):\n  0.0 – 0.4: weak\n  0.4 – 0.7: moderate\n  0.7 – 1.0: strong\n\nPositive r: the later you fall asleep, the higher BP tends to be\nNegative r: the later you fall asleep, the lower BP tends to be"
+            "value" : "For Category 1 (Wake) records, how strongly the time you fell asleep and systolic BP move together is measured by the correlation coefficient (r)\n\nThe closer |r| is to 1, the stronger the relationship\n\nClose to 0 means little or no relationship\n\nGuide (absolute value):\n  0.0 – 0.4: weak\n  0.4 – 0.7: moderate\n  0.7 – 1.0: strong\n\nPositive r: the later you fall asleep, the higher BP tends to be\nNegative r: the later you fall asleep, the lower BP tends to be"
           }
         },
         "ja" : {
@@ -7208,7 +7208,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which values to keep in the record."
+            "value" : "Choose which values to keep in the record"
           }
         },
         "ja" : {
@@ -7220,13 +7220,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기록에 남길 값을 선택하세요."
+            "value" : "기록에 남길 값을 선택하세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請選擇要保留於記錄中的數值。"
+            "value" : "請選擇要保留於記錄中的數值"
           }
         }
       }
@@ -7786,25 +7786,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Weather data can be fetched automatically only in Japan, from the Japan Meteorological Agency (AMeDAS). It is available when the record time is within 3 hours of now; about 9 days of past data are published.\n\nOutside Japan, enter outdoor values manually. On devices with a barometer, you can still measure the local pressure."
+            "value" : "Weather data can be fetched automatically only in Japan, from the Japan Meteorological Agency (AMeDAS)\n\nIt is available when the record time is within 3 hours of now; about 9 days of past data are published\n\nOutside Japan, enter outdoor values manually\n\nOn devices with a barometer, you can still measure the local pressure"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "気象データを自動で取得できるのは日本国内だけです（気象庁アメダス）。記録日時が現在から3時間以内のときに取得でき、公開されている過去のデータは約9日分です。\n\n日本国外では、屋外の値を手入力してください。気圧計のある端末なら、その場の気圧は測れます。"
+            "value" : "気象データを自動で取得できるのは日本国内だけです（気象庁アメダス）\n\n記録日時が現在から3時間以内のときに取得でき、公開されている過去のデータは約9日分です\n\n日本国外では、屋外の値を手入力してください\n\n気圧計のある端末なら、その場の気圧は測れます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기상 데이터를 자동으로 가져올 수 있는 것은 일본 국내뿐입니다(일본 기상청 AMeDAS). 기록 일시가 현재로부터 3시간 이내일 때 가져올 수 있으며, 공개된 과거 데이터는 약 9일분입니다.\n\n일본 국외에서는 실외 값을 직접 입력해 주세요. 기압계가 있는 기기라면 현재 위치의 기압은 측정할 수 있습니다."
+            "value" : "기상 데이터를 자동으로 가져올 수 있는 것은 일본 국내뿐입니다(일본 기상청 AMeDAS)\n\n기록 일시가 현재로부터 3시간 이내일 때 가져올 수 있으며, 공개된 과거 데이터는 약 9일분입니다\n\n일본 국외에서는 실외 값을 직접 입력해 주세요\n\n기압계가 있는 기기라면 현재 위치의 기압은 측정할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "僅限日本國內可自動取得氣象資料（日本氣象廳 AMeDAS）。記錄時間須在現在的 3 小時以內才能取得，公開的過去資料約 9 天份。\n\n在日本國外，請手動輸入室外數值。若裝置具備氣壓計，仍可測量所在地的氣壓。"
+            "value" : "僅限日本國內可自動取得氣象資料（日本氣象廳 AMeDAS）\n\n記錄時間須在現在的 3 小時以內才能取得，公開的過去資料約 9 天份\n\n在日本國外，請手動輸入室外數值\n\n若裝置具備氣壓計，仍可測量所在地的氣壓"
           }
         }
       }
@@ -9033,25 +9033,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tracks pulse pressure (systolic − diastolic) over time. It reflects stroke volume and arterial stiffness, making it a useful marker of vascular aging.\n\nTypical ranges:\n• Normal: 30–50 mmHg\n• Narrow (under 30): possible low cardiac output, heart failure, or aortic stenosis\n• Wide (60 or more): possible arterial stiffening; tends to widen with age\n\nWhat to watch for:\n• Consistently above 60 mmHg → elevated cardiovascular risk, especially in older adults\n• Systolic and diastolic both drop but pulse pressure still widens → suggests progressing arteriosclerosis\n• Sudden short-term changes → check measurement posture and time-of-day consistency\n\nMeasurement tips:\n• Look at trends from same-condition recordings (e.g., resting, morning) rather than single readings\n• Keep cuff position and posture consistent each time to reduce variability"
+            "value" : "Tracks pulse pressure (systolic − diastolic) over time\n\nIt reflects stroke volume and arterial stiffness, making it a useful marker of vascular aging\n\nTypical ranges:\n• Normal: 30–50 mmHg\n• Narrow (under 30): possible low cardiac output, heart failure, or aortic stenosis\n• Wide (60 or more): possible arterial stiffening; tends to widen with age\n\nWhat to watch for:\n• Consistently above 60 mmHg → elevated cardiovascular risk, especially in older adults\n• Systolic and diastolic both drop but pulse pressure still widens → suggests progressing arteriosclerosis\n• Sudden short-term changes → check measurement posture and time-of-day consistency\n\nMeasurement tips:\n• Look at trends from same-condition recordings (e.g., resting, morning) rather than single readings\n• Keep cuff position and posture consistent each time to reduce variability"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "脈圧（最高血圧 − 最低血圧）の推移を見るためのグラフです。心臓から押し出される血液量と、血管のしなやかさを反映する指標で、加齢や動脈硬化の影響を映し出します。\n\n一般的な目安：\n・正常範囲：30〜50 mmHg\n・狭い（30 未満）：心拍出量の低下・心不全・大動脈弁狭窄などの可能性\n・広い（60 以上）：動脈の硬化が進んでいる可能性。加齢に伴い徐々に広がる傾向あり\n\n注目ポイント：\n・継続的に 60 mmHg を超える → 心血管リスクの上昇サイン（特に高齢者で重要）\n・上下の血圧が同じくらい下がっても脈圧だけ広がる → 動脈硬化の進行を疑う\n・短期間に急変した場合は、測定姿勢や時間帯のばらつきも確認\n\n測定のコツ：\n・脈圧は単発の値より、同じ条件（安静時・朝など）での連続記録で傾向を見る\n・血圧計のカフ位置・姿勢を毎回そろえると変動が小さくなります"
+            "value" : "脈圧（最高血圧 − 最低血圧）の推移を見るためのグラフです\n\n心臓から押し出される血液量と、血管のしなやかさを反映する指標で、加齢や動脈硬化の影響を映し出します\n\n一般的な目安：\n・正常範囲：30〜50 mmHg\n・狭い（30 未満）：心拍出量の低下・心不全・大動脈弁狭窄などの可能性\n・広い（60 以上）：動脈の硬化が進んでいる可能性（加齢に伴い徐々に広がる傾向あり）\n\n注目ポイント：\n・継続的に 60 mmHg を超える → 心血管リスクの上昇サイン（特に高齢者で重要）\n・上下の血圧が同じくらい下がっても脈圧だけ広がる → 動脈硬化の進行を疑う\n・短期間に急変した場合は、測定姿勢や時間帯のばらつきも確認\n\n測定のコツ：\n・脈圧は単発の値より、同じ条件（安静時・朝など）での連続記録で傾向を見る\n・血圧計のカフ位置・姿勢を毎回そろえると変動が小さくなります"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "맥압(최고혈압 − 최저혈압)의 추이를 보기 위한 그래프입니다. 심장에서 밀려 나오는 혈액량과 혈관의 유연성을 반영하는 지표로, 노화나 동맥경화의 영향을 나타냅니다.\n\n일반적인 기준:\n・정상 범위: 30~50 mmHg\n・좁음(30 미만): 심박출량 저하·심부전·대동맥판 협착 등의 가능성\n・넓음(60 이상): 동맥 경화가 진행되었을 가능성. 나이가 들수록 점차 넓어지는 경향이 있음\n\n주목할 점:\n・지속적으로 60 mmHg를 초과 → 심혈관 위험 상승 신호(특히 고령자에게 중요)\n・수축기·이완기가 비슷하게 내려가도 맥압만 넓어짐 → 동맥경화 진행을 의심\n・단기간에 급변한 경우 측정 자세나 시간대의 편차도 확인\n\n측정 요령:\n・맥압은 단발 값보다 같은 조건(안정 시·아침 등)에서의 연속 기록으로 경향을 봅니다\n・혈압계의 커프 위치·자세를 매번 맞추면 변동이 작아집니다"
+            "value" : "맥압(최고혈압 − 최저혈압)의 추이를 보기 위한 그래프입니다\n\n심장에서 밀려 나오는 혈액량과 혈관의 유연성을 반영하는 지표로, 노화나 동맥경화의 영향을 나타냅니다\n\n일반적인 기준:\n・정상 범위: 30~50 mmHg\n・좁음(30 미만): 심박출량 저하·심부전·대동맥판 협착 등의 가능성\n・넓음(60 이상): 동맥 경화가 진행되었을 가능성(나이가 들수록 점차 넓어지는 경향이 있음)\n\n주목할 점:\n・지속적으로 60 mmHg를 초과 → 심혈관 위험 상승 신호(특히 고령자에게 중요)\n・수축기·이완기가 비슷하게 내려가도 맥압만 넓어짐 → 동맥경화 진행을 의심\n・단기간에 급변한 경우 측정 자세나 시간대의 편차도 확인\n\n측정 요령:\n・맥압은 단발 값보다 같은 조건(안정 시·아침 등)에서의 연속 기록으로 경향을 봅니다\n・혈압계의 커프 위치·자세를 매번 맞추면 변동이 작아집니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用於觀察脈壓（收縮壓 − 舒張壓）變化趨勢的圖表。它反映心臟送出的血液量與血管的彈性，是呈現老化與動脈硬化影響的指標。\n\n一般參考標準：\n・正常範圍：30～50 mmHg\n・偏窄（低於 30）：可能為心輸出量下降、心衰竭、主動脈瓣狹窄等\n・偏寬（60 以上）：動脈可能已趨於硬化；隨年齡增長而漸寬\n\n注意重點：\n・持續高於 60 mmHg → 心血管風險上升的徵兆（尤其高齡者需留意）\n・收縮壓與舒張壓同幅下降但脈壓仍變寬 → 疑似動脈硬化進展\n・短期內急遽變化時，也請確認測量姿勢與時段的差異\n\n測量要領：\n・脈壓宜以相同條件（安靜時、早晨等）的連續記錄觀察趨勢，而非單次數值\n・每次固定血壓計的壓脈帶位置與姿勢，可減少變動"
+            "value" : "用於觀察脈壓（收縮壓 − 舒張壓）變化趨勢的圖表\n\n它反映心臟送出的血液量與血管的彈性，是呈現老化與動脈硬化影響的指標\n\n一般參考標準：\n・正常範圍：30～50 mmHg\n・偏窄（低於 30）：可能為心輸出量下降、心衰竭、主動脈瓣狹窄等\n・偏寬（60 以上）：動脈可能已趨於硬化；隨年齡增長而漸寬\n\n注意重點：\n・持續高於 60 mmHg → 心血管風險上升的徵兆（尤其高齡者需留意）\n・收縮壓與舒張壓同幅下降但脈壓仍變寬 → 疑似動脈硬化進展\n・短期內急遽變化時，也請確認測量姿勢與時段的差異\n\n測量要領：\n・脈壓宜以相同條件（安靜時、早晨等）的連續記錄觀察趨勢，而非單次數值\n・每次固定血壓計的壓脈帶位置與姿勢，可減少變動"
           }
         }
       }
@@ -9091,7 +9091,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This setting also applies to heart rate and pulse pressure."
+            "value" : "This setting also applies to heart rate and pulse pressure"
           }
         },
         "ja" : {
@@ -9103,13 +9103,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 설정은 심박수와 맥압에도 적용됩니다."
+            "value" : "이 설정은 심박수와 맥압에도 적용됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此設定同時套用於心率與脈壓。"
+            "value" : "此設定同時套用於心率與脈壓"
           }
         }
       }
@@ -9207,25 +9207,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tracks your resting pulse over time. Compare values within the same category (Rest / Pre-exercise / etc.) for meaningful trends.\n\nTypical ranges:\n• Adult resting heart rate: 60–80 bpm\n• Bradycardia: under 50 bpm (often normal for trained athletes)\n• Tachycardia: over 100 bpm\n\nWhat to watch for:\n• Gradual decrease over weeks/months — sign of improving cardiovascular fitness\n• Several days running 5–10 bpm above your norm — possible fatigue, poor sleep, illness, or dehydration\n• Sudden spikes or irregular rhythms with dizziness or shortness of breath — consult a doctor\n\nMeasurement tips:\n• Same time and posture (seated or supine) each day\n• Wait at least 5 minutes after caffeine, exercise, or a bath"
+            "value" : "Tracks your resting pulse over time\n\nCompare values within the same category (Rest / Pre-exercise / etc.) for meaningful trends\n\nTypical ranges:\n• Adult resting heart rate: 60–80 bpm\n• Bradycardia: under 50 bpm (often normal for trained athletes)\n• Tachycardia: over 100 bpm\n\nWhat to watch for:\n• Gradual decrease over weeks/months — sign of improving cardiovascular fitness\n• Several days running 5–10 bpm above your norm — possible fatigue, poor sleep, illness, or dehydration\n• Sudden spikes or irregular rhythms with dizziness or shortness of breath — consult a doctor\n\nMeasurement tips:\n• Same time and posture (seated or supine) each day\n• Wait at least 5 minutes after caffeine, exercise, or a bath"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "安静時心拍数の長期推移を見るためのグラフです。同じ「区分」（安静時／運動前後など）で比べると意味のある変化が読み取れます。\n\n一般的な目安：\n・成人の安静時心拍数：60〜80 bpm が標準的\n・徐脈：50 bpm 未満（鍛えている人では正常なこともあります）\n・頻脈：100 bpm 超\n\n注目ポイント：\n・安静時心拍数が数週間〜数ヶ月かけて徐々に下がる → 持久力の向上を示すサイン\n・普段より 5〜10 bpm 高い日が続く → 睡眠不足・疲労・体調不良・脱水などの可能性\n・急な上昇や乱れ、息切れ・めまいを伴う場合は医療機関にご相談ください\n\n測定のコツ：\n・毎日できるだけ同じ時間・同じ姿勢（座位 or 仰臥位）で\n・カフェイン・運動・入浴の直後は避け、5 分以上安静にしてから"
+            "value" : "安静時心拍数の長期推移を見るためのグラフです\n\n同じ「区分」（安静時／運動前後など）で比べると意味のある変化が読み取れます\n\n一般的な目安：\n・成人の安静時心拍数：60〜80 bpm が標準的\n・徐脈：50 bpm 未満（鍛えている人では正常なこともあります）\n・頻脈：100 bpm 超\n\n注目ポイント：\n・安静時心拍数が数週間〜数ヶ月かけて徐々に下がる → 持久力の向上を示すサイン\n・普段より 5〜10 bpm 高い日が続く → 睡眠不足・疲労・体調不良・脱水などの可能性\n・急な上昇や乱れ、息切れ・めまいを伴う場合は医療機関にご相談ください\n\n測定のコツ：\n・毎日できるだけ同じ時間・同じ姿勢（座位 or 仰臥位）で\n・カフェイン・運動・入浴の直後は避け、5 分以上安静にしてから"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "안정 시 심박수의 장기 추이를 보기 위한 그래프입니다. 같은 「구분」(안정 시／운동 전후 등)으로 비교하면 의미 있는 변화를 읽을 수 있습니다.\n\n일반적인 기준:\n・성인의 안정 시 심박수: 60~80 bpm이 표준적\n・서맥: 50 bpm 미만(단련된 사람은 정상일 수 있음)\n・빈맥: 100 bpm 초과\n\n주목할 점:\n・안정 시 심박수가 수 주~수개월에 걸쳐 서서히 내려감 → 지구력 향상의 신호\n・평소보다 5~10 bpm 높은 날이 이어짐 → 수면 부족·피로·컨디션 난조·탈수 등의 가능성\n・급한 상승이나 불규칙, 숨참·어지러움을 동반하면 의료기관에 상담하세요\n\n측정 요령:\n・매일 가능한 한 같은 시간·같은 자세(앉은 자세 또는 누운 자세)로\n・카페인·운동·목욕 직후는 피하고 5분 이상 안정을 취한 뒤"
+            "value" : "안정 시 심박수의 장기 추이를 보기 위한 그래프입니다\n\n같은 「구분」(안정 시／운동 전후 등)으로 비교하면 의미 있는 변화를 읽을 수 있습니다\n\n일반적인 기준:\n・성인의 안정 시 심박수: 60~80 bpm이 표준적\n・서맥: 50 bpm 미만(단련된 사람은 정상일 수 있음)\n・빈맥: 100 bpm 초과\n\n주목할 점:\n・안정 시 심박수가 수 주~수개월에 걸쳐 서서히 내려감 → 지구력 향상의 신호\n・평소보다 5~10 bpm 높은 날이 이어짐 → 수면 부족·피로·컨디션 난조·탈수 등의 가능성\n・급한 상승이나 불규칙, 숨참·어지러움을 동반하면 의료기관에 상담하세요\n\n측정 요령:\n・매일 가능한 한 같은 시간·같은 자세(앉은 자세 또는 누운 자세)로\n・카페인·운동·목욕 직후는 피하고 5분 이상 안정을 취한 뒤"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用於觀察安靜心率長期趨勢的圖表。在相同「類別」（安靜時／運動前後等）下比較，較能讀出有意義的變化。\n\n一般參考標準：\n・成人安靜心率：60～80 bpm 為標準\n・心搏過緩：低於 50 bpm（有鍛鍊者可能屬正常）\n・心搏過速：超過 100 bpm\n\n注意重點：\n・安靜心率在數週至數月間逐漸下降 → 心肺耐力提升的徵兆\n・連續數日比平常高 5～10 bpm → 可能為睡眠不足、疲勞、身體不適或脫水\n・出現急遽上升、心律不整並伴隨喘不過氣或頭暈時，請諮詢醫療院所\n\n測量要領：\n・每天盡量在相同時間、相同姿勢（坐姿或仰臥）測量\n・避開咖啡因、運動、洗澡後，靜坐休息 5 分鐘以上再測"
+            "value" : "用於觀察安靜心率長期趨勢的圖表\n\n在相同「類別」（安靜時／運動前後等）下比較，較能讀出有意義的變化\n\n一般參考標準：\n・成人安靜心率：60～80 bpm 為標準\n・心搏過緩：低於 50 bpm（有鍛鍊者可能屬正常）\n・心搏過速：超過 100 bpm\n\n注意重點：\n・安靜心率在數週至數月間逐漸下降 → 心肺耐力提升的徵兆\n・連續數日比平常高 5～10 bpm → 可能為睡眠不足、疲勞、身體不適或脫水\n・出現急遽上升、心律不整並伴隨喘不過氣或頭暈時，請諮詢醫療院所\n\n測量要領：\n・每天盡量在相同時間、相同姿勢（坐姿或仰臥）測量\n・避開咖啡因、運動、洗澡後，靜坐休息 5 分鐘以上再測"
           }
         }
       }
@@ -9323,25 +9323,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select L for the left arm or R for the right. Tap the selected button again to clear it."
+            "value" : "Select L for the left arm or R for the right\n\nTap the selected button again to clear it"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "測定した腕が左ならL、右ならRを選びます。選択中のボタンをもう一度押すと指定を解除できます"
+            "value" : "測定した腕が左ならL、右ならRを選びます\n\n選択中のボタンをもう一度押すと指定を解除できます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "왼팔은 L, 오른팔은 R을 선택하세요. 선택한 버튼을 다시 누르면 해제됩니다."
+            "value" : "왼팔은 L, 오른팔은 R을 선택하세요\n\n선택한 버튼을 다시 누르면 해제됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "左臂選 L，右臂選 R。再點一下已選取的按鈕即可取消。"
+            "value" : "左臂選 L，右臂選 R\n\n再點一下已選取的按鈕即可取消"
           }
         }
       }
@@ -9352,25 +9352,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each column saves the average of its entered values. Blank cells are ignored. A single entry is saved as is."
+            "value" : "Each column saves the average of its entered values\n\nBlank cells are ignored\n\nA single entry is saved as is"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "項目ごとに入力した値だけを平均して保存します。空欄は計算に含めません。1回だけ入力した項目はその値を使います"
+            "value" : "項目ごとに入力した値だけを平均して保存します\n\n空欄は計算に含めません\n\n1回だけ入力した項目はその値を使います"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "항목별로 입력한 값만 평균하여 저장합니다. 빈칸은 제외하며 한 번만 입력한 값은 그대로 저장합니다."
+            "value" : "항목별로 입력한 값만 평균하여 저장합니다\n\n빈칸은 제외하며 한 번만 입력한 값은 그대로 저장합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "各項目只計算已輸入數值的平均並儲存。空白欄位不計入，只輸入一次時會直接儲存該值。"
+            "value" : "各項目只計算已輸入數值的平均並儲存\n\n空白欄位不計入，只輸入一次時會直接儲存該值"
           }
         }
       }
@@ -9381,25 +9381,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap a year, month and day to review records. The calendar shows episode counts and the highest severity. It covers all dates regardless of the period chosen above."
+            "value" : "Tap a year, month and day to review records\n\nThe calendar shows episode counts and the highest severity\n\nIt covers all dates regardless of the period chosen above"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "年、月、日の順にタップして記録を確認します。発症件数と最も強かった程度を表示します。画面上部の期間を変えても、カレンダーは全期間を表示します"
+            "value" : "年、月、日の順にタップして記録を確認します\n\n発症件数と最も強かった程度を表示します\n\n画面上部の期間を変えても、カレンダーは全期間を表示します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "연도, 월, 일 순으로 눌러 기록을 확인하세요. 발생 건수와 가장 높은 강도를 표시합니다. 위에서 선택한 기간과 관계없이 달력에는 전체 기간이 표시됩니다."
+            "value" : "연도, 월, 일 순으로 눌러 기록을 확인하세요\n\n발생 건수와 가장 높은 강도를 표시합니다\n\n위에서 선택한 기간과 관계없이 달력에는 전체 기간이 표시됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "依序點選年、月、日查看記錄。日曆會顯示發作次數及最高嚴重程度，不受畫面上方所選期間限制。"
+            "value" : "依序點選年、月、日查看記錄\n\n日曆會顯示發作次數及最高嚴重程度，不受畫面上方所選期間限制"
           }
         }
       }
@@ -9410,25 +9410,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set a name and color for each category. When past records cannot predict a category, the default for that time of day is used."
+            "value" : "Set a name and color for each category\n\nWhen past records cannot predict a category, the default for that time of day is used"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "区分ごとに名前や色を決めます。過去の記録から区分を推定できない時間帯には、指定した初期値を使います"
+            "value" : "区分ごとに名前や色を決めます\n\n過去の記録から区分を推定できない時間帯には、指定した初期値を使います"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "구분별로 이름과 색을 정하세요. 이전 기록으로 구분을 추정할 수 없으면 해당 시간대의 기본값을 사용합니다."
+            "value" : "구분별로 이름과 색을 정하세요\n\n이전 기록으로 구분을 추정할 수 없으면 해당 시간대의 기본값을 사용합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "設定各分類的名稱與顏色。無法從歷史記錄推算分類時，會使用該時段的預設值。"
+            "value" : "設定各分類的名稱與顏色\n\n無法從歷史記錄推算分類時，會使用該時段的預設值"
           }
         }
       }
@@ -9439,25 +9439,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This option is preselected when you review two close entries. You can change it before saving."
+            "value" : "This option is preselected when you review two close entries\n\nYou can change it before saving"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "直前の記録とまとめるか確認するとき、最初に選ばれている方法です。保存前に別の方法に変更できます"
+            "value" : "直前の記録とまとめるか確認するとき、最初に選ばれている方法です\n\n保存前に別の方法に変更できます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "직전 기록과 합칠지 확인할 때 처음 선택되는 방식입니다. 저장 전에 바꿀 수 있습니다."
+            "value" : "직전 기록과 합칠지 확인할 때 처음 선택되는 방식입니다\n\n저장 전에 바꿀 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "確認是否合併前一筆記錄時，會預先選取這個方式。儲存前仍可更改。"
+            "value" : "確認是否合併前一筆記錄時，會預先選取這個方式\n\n儲存前仍可更改"
           }
         }
       }
@@ -9468,25 +9468,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standard deviation (SD) appears after two or more entries in a column. A smaller number means less variation among these readings."
+            "value" : "Standard deviation (SD) appears after two or more entries in a column\n\nA smaller number means less variation among these readings"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同じ項目に2回以上入力すると標準偏差（SD）が表示されます。値が小さいほど、今回の測定値のばらつきが小さいことを示します"
+            "value" : "同じ項目に2回以上入力すると標準偏差（SD）が表示されます\n\n値が小さいほど、今回の測定値のばらつきが小さいことを示します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "같은 항목에 두 번 이상 입력하면 표준편차(SD)가 표시됩니다. 작을수록 이번 측정값의 차이가 적습니다."
+            "value" : "같은 항목에 두 번 이상 입력하면 표준편차(SD)가 표시됩니다\n\n작을수록 이번 측정값의 차이가 적습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同一項目輸入兩次以上後會顯示標準差（SD）。數值越小，這次測量結果的差異越小。"
+            "value" : "同一項目輸入兩次以上後會顯示標準差（SD）\n\n數值越小，這次測量結果的差異越小"
           }
         }
       }
@@ -9497,25 +9497,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose PDF for printing, CSV for spreadsheets or JSON for data exchange. To back up all records and settings, export from Settings."
+            "value" : "Choose PDF for printing, CSV for spreadsheets or JSON for data exchange\n\nTo back up all records and settings, export from Settings"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一覧を印刷するならPDF、表計算にはCSV、データの受け渡しにはJSONを選びます。全記録と設定のバックアップは設定画面から書き出します"
+            "value" : "一覧を印刷するならPDF、表計算にはCSV、データの受け渡しにはJSONを選びます\n\n全記録と設定のバックアップは設定画面から書き出します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "인쇄는 PDF, 스프레드시트는 CSV, 데이터 교환은 JSON을 선택하세요. 모든 기록과 설정을 백업하려면 설정에서 내보내세요."
+            "value" : "인쇄는 PDF, 스프레드시트는 CSV, 데이터 교환은 JSON을 선택하세요\n\n모든 기록과 설정을 백업하려면 설정에서 내보내세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "列印請選 PDF，試算表請選 CSV，交換資料請選 JSON。若要備份所有記錄與設定，請從設定畫面匯出。"
+            "value" : "列印請選 PDF，試算表請選 CSV，交換資料請選 JSON\n\n若要備份所有記錄與設定，請從設定畫面匯出"
           }
         }
       }
@@ -9526,25 +9526,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Both dates are included. Measurements use the measurement date and symptoms use the onset date."
+            "value" : "Both dates are included\n\nMeasurements use the measurement date and symptoms use the onset date"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開始日と終了日の両方を含みます。測定は測定日時、症状は発症日時で判定します"
+            "value" : "開始日と終了日の両方を含みます\n\n測定は測定日時、症状は発症日時で判定します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "시작일과 종료일을 모두 포함합니다. 측정은 측정일, 증상은 발생일을 기준으로 합니다."
+            "value" : "시작일과 종료일을 모두 포함합니다\n\n측정은 측정일, 증상은 발생일을 기준으로 합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "包含開始日與結束日。測量依測量日期，症狀依發作日期判定。"
+            "value" : "包含開始日與結束日\n\n測量依測量日期，症狀依發作日期判定"
           }
         }
       }
@@ -9555,25 +9555,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Filter by type, category or symptom in the records list, then select the export period. Return to the list to change the filters."
+            "value" : "Filter by type, category or symptom in the records list, then select the export period\n\nReturn to the list to change the filters"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "先に記録一覧で種別・区分・症状を絞り込み、書き出す期間を選びます。対象を変えるときは一覧に戻ってフィルターを変更します"
+            "value" : "先に記録一覧で種別・区分・症状を絞り込み、書き出す期間を選びます\n\n対象を変えるときは一覧に戻ってフィルターを変更します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기록 목록에서 종류, 구분, 증상을 필터링한 뒤 내보낼 기간을 선택하세요. 필터를 바꾸려면 목록으로 돌아가세요."
+            "value" : "기록 목록에서 종류, 구분, 증상을 필터링한 뒤 내보낼 기간을 선택하세요\n\n필터를 바꾸려면 목록으로 돌아가세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "先在記錄列表依類型、分類或症狀篩選，再選擇匯出期間。要修改篩選條件，請返回列表。"
+            "value" : "先在記錄列表依類型、分類或症狀篩選，再選擇匯出期間\n\n要修改篩選條件，請返回列表"
           }
         }
       }
@@ -9584,25 +9584,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn on a metric to show its target line. Adjust the latest value if available by tapping the number or using the dial. Turning it off clears the target."
+            "value" : "Turn on a metric to show its target line\n\nAdjust the latest value if available by tapping the number or using the dial\n\nTurning it off clears the target"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目標線を表示したい項目をオンにします。直近の値があれば、その値から調整できます。数値をタップするかダイアルで変更します。オフにすると目標値が解除されます"
+            "value" : "目標線を表示したい項目をオンにします\n\n直近の値があれば、その値から調整できます\n\n数値をタップするかダイアルで変更します\n\nオフにすると目標値が解除されます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "목표선을 표시할 항목을 켜세요. 최근 값이 있으면 그 값에서 시작합니다. 숫자를 누르거나 다이얼로 조정하세요. 끄면 목표값이 해제됩니다."
+            "value" : "목표선을 표시할 항목을 켜세요\n\n최근 값이 있으면 그 값에서 시작합니다\n\n숫자를 누르거나 다이얼로 조정하세요\n\n끄면 목표값이 해제됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟要顯示目標線的項目。有最近記錄時會從該值開始。點選數字或使用轉盤調整，關閉後會清除目標值。"
+            "value" : "開啟要顯示目標線的項目\n\n有最近記錄時會從該值開始\n\n點選數字或使用轉盤調整，關閉後會清除目標值"
           }
         }
       }
@@ -9613,25 +9613,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This height is used to calculate BMI from weight. Tap the number to enter it or adjust the dial in 1 cm steps."
+            "value" : "This height is used to calculate BMI from weight\n\nTap the number to enter it or adjust the dial in 1 cm steps"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "体重からBMIを計算するときに使う身長です。数値をタップして入力するか、ダイアルで1cmずつ調整します"
+            "value" : "体重からBMIを計算するときに使う身長です\n\n数値をタップして入力するか、ダイアルで1cmずつ調整します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "체중으로 BMI를 계산할 때 쓰는 키입니다. 숫자를 눌러 입력하거나 다이얼로 1cm씩 조절하세요."
+            "value" : "체중으로 BMI를 계산할 때 쓰는 키입니다\n\n숫자를 눌러 입력하거나 다이얼로 1cm씩 조절하세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這是從體重計算 BMI 時使用的身高。點一下數字直接輸入，或用轉盤以 1 公分為單位調整。"
+            "value" : "這是從體重計算 BMI 時使用的身高\n\n點一下數字直接輸入，或用轉盤以 1 公分為單位調整"
           }
         }
       }
@@ -9642,25 +9642,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The 24-hour blood pressure chart plots readings by time of day. Turn on guide lines to mark wake time in green and bedtime in purple."
+            "value" : "The 24-hour blood pressure chart plots readings by time of day\n\nTurn on guide lines to mark wake time in green and bedtime in purple"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "血圧の24時間図では、測定した時刻ごとに点を表示します。補助線をオンにすると、起床時刻に緑、就寝時刻に紫の縦線が入ります"
+            "value" : "血圧の24時間図では、測定した時刻ごとに点を表示します\n\n補助線をオンにすると、起床時刻に緑、就寝時刻に紫の縦線が入ります"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "24시간 혈압 차트는 측정 시각별로 점을 표시합니다. 보조선을 켜면 기상 시각은 초록색, 취침 시각은 보라색 세로선으로 표시됩니다."
+            "value" : "24시간 혈압 차트는 측정 시각별로 점을 표시합니다\n\n보조선을 켜면 기상 시각은 초록색, 취침 시각은 보라색 세로선으로 표시됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "24 小時血壓圖依測量時間顯示資料點。開啟輔助線後，綠色垂直線代表起床時間，紫色代表就寢時間。"
+            "value" : "24 小時血壓圖依測量時間顯示資料點\n\n開啟輔助線後，綠色垂直線代表起床時間，紫色代表就寢時間"
           }
         }
       }
@@ -9671,25 +9671,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compact saves space by omitting extra whitespace. Pretty adds line breaks and indentation for readability. Both contain the same data."
+            "value" : "Compact saves space by omitting extra whitespace\n\nPretty adds line breaks and indentation for readability\n\nBoth contain the same data"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "コンパクトは余分な空白を省き、ファイルを小さくします。プリティは改行と字下げを入れて読みやすくします。保存される内容は同じです"
+            "value" : "コンパクトは余分な空白を省き、ファイルを小さくします\n\nプリティは改行と字下げを入れて読みやすくします\n\n保存される内容は同じです"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "컴팩트는 공백을 줄여 파일 크기를 줄입니다. 프리티는 줄바꿈과 들여쓰기로 읽기 쉽게 만듭니다. 저장되는 내용은 같습니다."
+            "value" : "컴팩트는 공백을 줄여 파일 크기를 줄입니다\n\n프리티는 줄바꿈과 들여쓰기로 읽기 쉽게 만듭니다\n\n저장되는 내용은 같습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "精簡格式會省略多餘空白以縮小檔案。美化格式會加入換行與縮排，方便閱讀。兩種格式的資料相同。"
+            "value" : "精簡格式會省略多餘空白以縮小檔案\n\n美化格式會加入換行與縮排，方便閱讀\n\n兩種格式的資料相同"
           }
         }
       }
@@ -9700,25 +9700,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In the daily average view, turn on mean blood pressure in analysis details to add a dashed purple line alongside the systolic and diastolic lines."
+            "value" : "In the daily average view, turn on mean blood pressure in analysis details to add a dashed purple line alongside the systolic and diastolic lines"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "血圧グラフで日ごとの平均を表示するとき、分析の詳細設定で平均血圧をオンにすると紫の破線が加わります。最高・最低血圧の線と見分けられます"
+            "value" : "血圧グラフで日ごとの平均を表示するとき、分析の詳細設定で平均血圧をオンにすると紫の破線が加わります\n\n最高・最低血圧の線と見分けられます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "일평균 보기에서 분석 상세 설정의 평균 혈압을 켜면 수축기·이완기 혈압 선과 구분되는 보라색 점선이 추가됩니다."
+            "value" : "일평균 보기에서 분석 상세 설정의 평균 혈압을 켜면 수축기·이완기 혈압 선과 구분되는 보라색 점선이 추가됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在每日平均檢視中，於分析詳細設定開啟平均血壓，即可用紫色虛線與收縮壓、舒張壓線區分。"
+            "value" : "在每日平均檢視中，於分析詳細設定開啟平均血壓，即可用紫色虛線與收縮壓、舒張壓線區分"
           }
         }
       }
@@ -9758,25 +9758,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose the intensity at the time of the record. Select None to record the absence of symptoms. Use the end time to record when symptoms stopped."
+            "value" : "Choose the intensity at the time of the record\n\nSelect None to record the absence of symptoms\n\nUse the end time to record when symptoms stopped"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記録する時点で感じた強さを選びます。症状がなかったことを残す場合は「なし」を選びます。治まった時刻は「終息」で記録します"
+            "value" : "記録する時点で感じた強さを選びます\n\n症状がなかったことを残す場合は「なし」を選びます\n\n治まった時刻は「終息」で記録します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기록 시점에 느낀 강도를 선택하세요. 증상이 없었다면 없음을 선택하세요. 증상이 사라진 시각은 종료 항목에 기록하세요."
+            "value" : "기록 시점에 느낀 강도를 선택하세요\n\n증상이 없었다면 없음을 선택하세요\n\n증상이 사라진 시각은 종료 항목에 기록하세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選擇記錄當時感受到的強度。若要記錄沒有症狀，請選「無」。症狀消失的時間請記在結束欄位。"
+            "value" : "選擇記錄當時感受到的強度\n\n若要記錄沒有症狀，請選「無」\n\n症狀消失的時間請記在結束欄位"
           }
         }
       }
@@ -9787,25 +9787,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The mean averages the values in the selected period. A smaller standard deviation (SD) means values cluster closer to the mean. Adjust the table display in analysis details."
+            "value" : "The mean averages the values in the selected period\n\nA smaller standard deviation (SD) means values cluster closer to the mean\n\nAdjust the table display in analysis details"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "平均値は選んだ期間の値をならしたものです。標準偏差（SD）が小さいほど、値は平均の近くに集まっています。分析の詳細設定で統計表の表示を切り替えられます"
+            "value" : "平均値は選んだ期間の値をならしたものです\n\n標準偏差（SD）が小さいほど、値は平均の近くに集まっています\n\n分析の詳細設定で統計表の表示を切り替えられます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "평균은 선택한 기간의 값을 평균한 것입니다. 표준편차(SD)가 작을수록 값이 평균에 가깝습니다. 분석 상세 설정에서 표 표시를 바꿀 수 있습니다."
+            "value" : "평균은 선택한 기간의 값을 평균한 것입니다\n\n표준편차(SD)가 작을수록 값이 평균에 가깝습니다\n\n분석 상세 설정에서 표 표시를 바꿀 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "平均值是所選期間內數值的平均。標準差（SD）越小，數值越集中在平均值附近。可於分析詳細設定調整表格顯示。"
+            "value" : "平均值是所選期間內數值的平均\n\n標準差（SD）越小，數值越集中在平均值附近\n\n可於分析詳細設定調整表格顯示"
           }
         }
       }
@@ -9816,25 +9816,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Episodes count onsets within the period. Two episodes on the same day count as two episodes but one day. An episode spanning multiple days counts on each affected day. Average duration includes only episodes with a known end time."
+            "value" : "Episodes count onsets within the period\n\nTwo episodes on the same day count as two episodes but one day\n\nAn episode spanning multiple days counts on each affected day\n\nAverage duration includes only episodes with a known end time"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "件数は期間内に発症した回数です。同じ日に2回発症すると2件、日数は1日です。日をまたいで続いた場合は、症状のあった日をそれぞれ数えます。平均持続時間には終息日時が分かる記録だけを使います"
+            "value" : "件数は期間内に発症した回数です\n\n同じ日に2回発症すると2件、日数は1日です\n\n日をまたいで続いた場合は、症状のあった日をそれぞれ数えます\n\n平均持続時間には終息日時が分かる記録だけを使います"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "건수는 기간 내에 증상이 시작된 횟수입니다. 같은 날 두 번 발생하면 2건, 1일입니다. 여러 날 지속되면 증상이 있었던 날을 각각 셉니다. 평균 지속 시간은 종료 시각을 아는 기록만 사용합니다."
+            "value" : "건수는 기간 내에 증상이 시작된 횟수입니다\n\n같은 날 두 번 발생하면 2건, 1일입니다\n\n여러 날 지속되면 증상이 있었던 날을 각각 셉니다\n\n평균 지속 시간은 종료 시각을 아는 기록만 사용합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "次數是期間內的發作次數。同一天發作兩次計為兩次、一天。若跨日持續，則分別計入有症狀的每一天。平均持續時間只採用已知結束時間的記錄。"
+            "value" : "次數是期間內的發作次數\n\n同一天發作兩次計為兩次、一天\n\n若跨日持續，則分別計入有症狀的每一天\n\n平均持續時間只採用已知結束時間的記錄"
           }
         }
       }
@@ -9845,25 +9845,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select one symptom per record. If it is missing, add it in the text field on the selection screen."
+            "value" : "Select one symptom per record\n\nIf it is missing, add it in the text field on the selection screen"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1件の記録につき症状を1つ選びます。候補にない症状は、選択画面の入力欄から追加できます"
+            "value" : "1件の記録につき症状を1つ選びます\n\n候補にない症状は、選択画面の入力欄から追加できます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기록마다 증상 하나를 선택하세요. 목록에 없으면 선택 화면의 입력란에서 추가할 수 있습니다."
+            "value" : "기록마다 증상 하나를 선택하세요\n\n목록에 없으면 선택 화면의 입력란에서 추가할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每筆記錄選擇一個症狀。若找不到，可在選擇畫面的輸入欄新增。"
+            "value" : "每筆記錄選擇一個症狀\n\n若找不到，可在選擇畫面的輸入欄新增"
           }
         }
       }
@@ -9874,25 +9874,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enable the moving average in analysis details to add an orange line. Each point averages the most recent seven or fewer daily means up to that date. Days without data are skipped."
+            "value" : "Enable the moving average in analysis details to add an orange line\n\nEach point averages the most recent seven or fewer daily means up to that date\n\nDays without data are skipped"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "分析の詳細設定で移動平均をオンにすると、体重グラフにオレンジの線が加わります。各点はその日を含む直近最大7日分の日別平均をならした値です。記録のない日は数えません"
+            "value" : "分析の詳細設定で移動平均をオンにすると、体重グラフにオレンジの線が加わります\n\n各点はその日を含む直近最大7日分の日別平均をならした値です\n\n記録のない日は数えません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "분석 상세 설정에서 이동 평균을 켜면 주황색 선이 표시됩니다. 각 점은 해당 날짜까지 기록이 있는 최근 최대 7일의 일평균을 평균한 값입니다."
+            "value" : "분석 상세 설정에서 이동 평균을 켜면 주황색 선이 표시됩니다\n\n각 점은 해당 날짜까지 기록이 있는 최근 최대 7일의 일평균을 평균한 값입니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在分析詳細設定開啟移動平均後，會顯示橘線。每個點是截至當天最近最多 7 個有記錄日的每日平均值再取平均。"
+            "value" : "在分析詳細設定開啟移動平均後，會顯示橘線\n\n每個點是截至當天最近最多 7 個有記錄日的每日平均值再取平均"
           }
         }
       }
@@ -9932,25 +9932,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reads and writes Health data. Adds, edits, and deletions sync (deletion only for records this app wrote). Imported records cannot be changed, but category and notes can be edited."
+            "value" : "Reads and writes Health data\n\nAdds, edits, and deletions sync (deletion only for records this app wrote)\n\nImported records cannot be changed, but category and notes can be edited"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "読み込みと書き込みを行います。追加・編集・削除を連携します（削除はこのアプリが書き込んだ記録のみ）。読み込んだ記録は変更できませんが、区分やメモの編集が可能です。"
+            "value" : "読み込みと書き込みを行います\n\n追加・編集・削除を連携します（削除はこのアプリが書き込んだ記録のみ）\n\n読み込んだ記録は変更できませんが、区分やメモの編集が可能です"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "읽기와 쓰기를 수행합니다. 추가·편집·삭제가 연동됩니다(삭제는 이 앱이 기록한 항목만). 불러온 기록은 변경할 수 없지만 구분과 메모는 편집할 수 있습니다."
+            "value" : "읽기와 쓰기를 수행합니다\n\n추가·편집·삭제가 연동됩니다(삭제는 이 앱이 기록한 항목만)\n\n불러온 기록은 변경할 수 없지만 구분과 메모는 편집할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同時讀取與寫入健康資料。新增、編輯與刪除皆會同步（刪除僅限本 App 寫入的記錄）。匯入的記錄無法變更，但可編輯類別與備註。"
+            "value" : "同時讀取與寫入健康資料\n\n新增、編輯與刪除皆會同步（刪除僅限本 App 寫入的記錄）\n\n匯入的記錄無法變更，但可編輯類別與備註"
           }
         }
       }
@@ -10164,25 +10164,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reads Health data from this date. It starts one year back, then uses the last 15 days. Reset if you need older Health data."
+            "value" : "Reads Health data from this date\n\nIt starts one year back, then uses the last 15 days\n\nReset if you need older Health data"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この日付以降のヘルスケア情報を読み取ります。最初は1年前ですが以後は15日前になります。もし15日より前のヘルスケア情報を読み込みたい時はリセットしてください。"
+            "value" : "この日付以降のヘルスケア情報を読み取ります\n\n最初は1年前ですが以後は15日前になります\n\nもし15日より前のヘルスケア情報を読み込みたい時はリセットしてください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 날짜 이후의 건강 정보를 읽어옵니다. 처음에는 1년 전이지만 이후에는 15일 전이 됩니다. 15일보다 이전의 건강 정보를 불러오려면 재설정하세요."
+            "value" : "이 날짜 이후의 건강 정보를 읽어옵니다\n\n처음에는 1년 전이지만 이후에는 15일 전이 됩니다\n\n15일보다 이전의 건강 정보를 불러오려면 재설정하세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "讀取此日期之後的健康資料。初次為一年前，之後為 15 天前。若需讀取 15 天前的資料請重設。"
+            "value" : "讀取此日期之後的健康資料\n\n初次為一年前，之後為 15 天前\n\n若需讀取 15 天前的資料請重設"
           }
         }
       }
@@ -10222,25 +10222,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Syncs with Apple Health. Adds, edits, and deletions sync (deletion only for records this app wrote)."
+            "value" : "Syncs with Apple Health\n\nAdds, edits, and deletions sync (deletion only for records this app wrote)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple標準のヘルスケアデータと連携します。追加・編集・削除を連携します（削除はこのアプリが書き込んだ記録のみ）。"
+            "value" : "Apple標準のヘルスケアデータと連携します\n\n追加・編集・削除を連携します（削除はこのアプリが書き込んだ記録のみ）"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple 기본 건강 데이터와 연동합니다. 추가·편집·삭제가 연동됩니다(삭제는 이 앱이 기록한 항목만)."
+            "value" : "Apple 기본 건강 데이터와 연동합니다\n\n추가·편집·삭제가 연동됩니다(삭제는 이 앱이 기록한 항목만)"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "與 Apple 健康資料同步。新增、編輯與刪除皆會同步（刪除僅限本 App 寫入的記錄）。"
+            "value" : "與 Apple 健康資料同步\n\n新增、編輯與刪除皆會同步（刪除僅限本 App 寫入的記錄）"
           }
         }
       }
@@ -10512,25 +10512,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Readable items cannot be shown because of privacy limits. Check them in Health."
+            "value" : "Readable items cannot be shown because of privacy limits\n\nCheck them in Health"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "読み込み対象は、プライバシー制限により取得できませんのでヘルスケア側で確認してください。"
+            "value" : "読み込み対象は、プライバシー制限により取得できませんのでヘルスケア側で確認してください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "읽기 대상은 개인정보 제한으로 가져올 수 없으므로 건강 앱에서 확인하세요."
+            "value" : "읽기 대상은 개인정보 제한으로 가져올 수 없으므로 건강 앱에서 확인하세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "因隱私限制無法顯示可讀取的項目，請於健康 App 中確認。"
+            "value" : "因隱私限制無法顯示可讀取的項目，請於健康 App 中確認"
           }
         }
       }
@@ -10541,25 +10541,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reads records from Health at startup. Deletions do not sync. Imported records cannot be changed, but category and notes can be edited."
+            "value" : "Reads records from Health at startup\n\nDeletions do not sync\n\nImported records cannot be changed, but category and notes can be edited"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "起動時にヘルスケアから記録を読み込みます。削除は連携されません。読み込んだ記録は変更できませんが、区分やメモの編集が可能です。"
+            "value" : "起動時にヘルスケアから記録を読み込みます\n\n削除は連携されません\n\n読み込んだ記録は変更できませんが、区分やメモの編集が可能です"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "시작 시 건강에서 기록을 불러옵니다. 삭제는 연동되지 않습니다. 불러온 기록은 변경할 수 없지만 구분과 메모는 편집할 수 있습니다."
+            "value" : "시작 시 건강에서 기록을 불러옵니다\n\n삭제는 연동되지 않습니다\n\n불러온 기록은 변경할 수 없지만 구분과 메모는 편집할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啟動時從健康匯入記錄。刪除不會同步。匯入的記錄無法變更，但可編輯類別與備註。"
+            "value" : "啟動時從健康匯入記錄\n\n刪除不會同步\n\n匯入的記錄無法變更，但可編輯類別與備註"
           }
         }
       }
@@ -10860,25 +10860,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Writes to Health when you save. Deleting a record also deletes this app's matching record in Health. If you change the time, it is added as a new record and the one at the old time remains, so check and delete it in Health."
+            "value" : "Writes to Health when you save\n\nDeleting a record also deletes this app's matching record in Health\n\nIf you change the time, it is added as a new record and the one at the old time remains, so check and delete it in Health"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記録を保存した時にヘルスケアへ書き込みます。記録を削除するとヘルスケア側のこのアプリの記録も削除します。編集で日時を変えた場合は新しい記録として追加され、前の日時の記録は残りますのでヘルスケア側で確認して削除してください。"
+            "value" : "記録を保存した時にヘルスケアへ書き込みます\n\n記録を削除するとヘルスケア側のこのアプリの記録も削除します\n\n編集で日時を変えた場合は新しい記録として追加され、前の日時の記録は残りますのでヘルスケア側で確認して削除してください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기록을 저장할 때 건강에 씁니다. 기록을 삭제하면 건강의 이 앱 기록도 삭제합니다. 편집으로 날짜·시간을 바꾸면 새 기록으로 추가되고 이전 날짜·시간의 기록은 남으므로 건강 앱에서 확인해 삭제하세요."
+            "value" : "기록을 저장할 때 건강에 씁니다\n\n기록을 삭제하면 건강의 이 앱 기록도 삭제합니다\n\n편집으로 날짜·시간을 바꾸면 새 기록으로 추가되고 이전 날짜·시간의 기록은 남으므로 건강 앱에서 확인해 삭제하세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "儲存記錄時寫入健康。刪除記錄時，也會刪除健康中本 App 的對應記錄。若編輯變更了日期時間，會以新記錄新增，原日期時間的記錄仍會保留，請於健康 App 確認並刪除。"
+            "value" : "儲存記錄時寫入健康\n\n刪除記錄時，也會刪除健康中本 App 的對應記錄\n\n若編輯變更了日期時間，會以新記錄新增，原日期時間的記錄仍會保留，請於健康 App 確認並刪除"
           }
         }
       }
@@ -10889,25 +10889,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap a cell to set the default category for each hour. The selected category is applied automatically when creating a new record."
+            "value" : "Tap a cell to set the default category for each hour\n\nThe selected category is applied automatically when creating a new record"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "時間ごとにタップして区分の初期値を設定します。新しい記録を追加するときに、その時刻に応じた区分が自動で選ばれます。"
+            "value" : "時間ごとにタップして区分の初期値を設定します\n\n新しい記録を追加するときに、その時刻に応じた区分が自動で選ばれます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "시간대별로 탭하여 구분의 초깃값을 설정합니다. 새 기록을 추가할 때 그 시각에 맞는 구분이 자동으로 선택됩니다."
+            "value" : "시간대별로 탭하여 구분의 초깃값을 설정합니다\n\n새 기록을 추가할 때 그 시각에 맞는 구분이 자동으로 선택됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "點選各時段以設定類別的預設值。新增記錄時會依當下時間自動選擇對應類別。"
+            "value" : "點選各時段以設定類別的預設值\n\n新增記錄時會依當下時間自動選擇對應類別"
           }
         }
       }
@@ -11092,25 +11092,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use Filter to show all records, measurements, or symptoms. Measurements can be narrowed by category, and symptoms by symptom name."
+            "value" : "Use Filter to show all records, measurements, or symptoms\n\nMeasurements can be narrowed by category, and symptoms by symptom name"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「フィルター」で、すべて・測定・症状を切り替えます。測定は区分、症状は症状名で絞り込めます"
+            "value" : "「フィルター」で、すべて・測定・症状を切り替えます\n\n測定は区分、症状は症状名で絞り込めます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "'필터'에서 전체, 측정, 증상을 전환합니다. 측정은 구분으로, 증상은 증상 이름으로 필터링할 수 있습니다."
+            "value" : "'필터'에서 전체, 측정, 증상을 전환합니다\n\n측정은 구분으로, 증상은 증상 이름으로 필터링할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用「篩選」切換全部、測量或症狀。測量可依類別篩選，症狀可依症狀名稱篩選。"
+            "value" : "使用「篩選」切換全部、測量或症狀\n\n測量可依類別篩選，症狀可依症狀名稱篩選"
           }
         }
       }
@@ -13704,6 +13704,122 @@
         }
       }
     },
+    "pdf.preview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレビュー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미리보기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預覽"
+          }
+        }
+      }
+    },
+    "pdf.print" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "印刷"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인쇄"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列印"
+          }
+        }
+      }
+    },
+    "pdf.print.failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't print"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "印刷できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인쇄하지 못했습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法列印"
+          }
+        }
+      }
+    },
+    "pdf.share" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享"
+          }
+        }
+      }
+    },
     "period.month" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14000,25 +14116,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap a tag to select it, or press and hold to edit.\n\nThe ones provided can be renamed just like the ones you add yourself."
+            "value" : "Tap a tag to select it, or press and hold to edit\n\nThe ones provided can be renamed just like the ones you add yourself"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "タグをタップで選択、長押しで編集できます\n\nあらかじめ用意したものも、自分で追加したものと同じように名前を変えられます。"
+            "value" : "タグをタップで選択、長押しで編集できます\n\nあらかじめ用意したものも、自分で追加したものと同じように名前を変えられます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "태그를 탭하면 선택, 길게 누르면 편집할 수 있습니다.\n\n미리 준비된 항목도 직접 추가한 항목과 똑같이 이름을 바꿀 수 있습니다."
+            "value" : "태그를 탭하면 선택, 길게 누르면 편집할 수 있습니다\n\n미리 준비된 항목도 직접 추가한 항목과 똑같이 이름을 바꿀 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "點一下標籤即可選擇，長按可編輯。\n\n預設項目也能像自行新增的項目一樣重新命名。"
+            "value" : "點一下標籤即可選擇，長按可編輯\n\n預設項目也能像自行新增的項目一樣重新命名"
           }
         }
       }
@@ -14088,7 +14204,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set the first measurement value and tap Add Reading\n  (If you tap Save here, the first value will be recorded)\n\nSet the second measurement value and tap Add Reading\n  The average will be shown\n    (If you tap Save here, the average of the two values will be recorded)\n\nSet the third measurement value and tap Add Reading\n  The average and standard deviation will be shown\n    (If you tap Save here, the average of the three values will be recorded)\n\nYou can continue in the same way up to five measurements to calculate and display the average\n\nIf you tap Cancel after making changes, you will be asked whether to discard them."
+            "value" : "Set the first measurement value and tap Add Reading\n  (If you tap Save here, the first value will be recorded)\n\nSet the second measurement value and tap Add Reading\n  The average will be shown\n    (If you tap Save here, the average of the two values will be recorded)\n\nSet the third measurement value and tap Add Reading\n  The average and standard deviation will be shown\n    (If you tap Save here, the average of the three values will be recorded)\n\nYou can continue in the same way up to five measurements to calculate and display the average\n\nIf you tap Cancel after making changes, you will be asked whether to discard them"
           }
         },
         "ja" : {
@@ -14815,25 +14931,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter readings one after another, tap Next to skip, then tap Save to record the average.\n\nYou can specify the arm used. Choose (L) for the left arm or (R) for the right arm\n\nTap the selected one again to clear it\n\nRecording your environment is optional. If you feel that temperature, air pressure or other environmental factors affect how you feel, recording them under Environment may help with analysis.\n\nAdd up to 5 measurements.\nYou can edit any value or remove a row.\n\nA smaller standard deviation (±SD) means the readings vary less and the average is more reliable.\n  Blue: low variation\n  Red: high variation (consider remeasuring)\n\nWhen ±SD is red, the reading causing most of the variation is also shown in red — a cue to remeasure or correct it."
+            "value" : "Enter readings one after another, tap Next to skip, then tap Save to record the average\n\nYou can specify the arm used\n\nChoose (L) for the left arm or (R) for the right arm\n\nTap the selected one again to clear it\n\nRecording your environment is optional\n\nIf you feel that temperature, air pressure or other environmental factors affect how you feel, recording them under Environment may help with analysis\n\nAdd up to 5 measurements\n\nYou can edit any value or remove a row\n\nA smaller standard deviation (±SD) means the readings vary less and the average is more reliable\n  Blue: low variation\n  Red: high variation (consider remeasuring)\n\nWhen ±SD is red, the reading causing most of the variation is also shown in red — a cue to remeasure or correct it"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "測定値を連続入力、「次へ」で飛ばし、最後に「保存」で平均値を記録します\n\n血圧の測定部位を指定できます。左腕ならば(L) 右腕ならば(R) を選択します\n\n選んだ方をもう一度押すと指定なしに戻ります\n\n環境の記録は任意です。気温や気圧などが体調に影響すると感じる場合は、「環境」から記録しておくと、分析に役立つ可能性があります\n\n最大5回まで測定を追加できます\n各値を修正し、行単位で取消ができます\n\n標準偏差(±SD)は小さいほど測定値のばらつきが少なく、平均値の信頼度が高い目安です\n　青：ばらつき少\n　赤：ばらつき大（測り直しを検討）\n\n±SDが赤いときは、ばらつきの主因になっている測定値も赤く表示します。測り直しや修正の目安にしてください"
+            "value" : "測定値を連続入力、「次へ」で飛ばし、最後に「保存」で平均値を記録します\n\n血圧の測定部位を指定できます\n\n左腕ならば(L) 右腕ならば(R) を選択します\n\n選んだ方をもう一度押すと指定なしに戻ります\n\n環境の記録は任意です\n\n気温や気圧などが体調に影響すると感じる場合は、「環境」から記録しておくと、分析に役立つ可能性があります\n\n最大5回まで測定を追加できます\n\n各値を修正し、行単位で取消ができます\n\n標準偏差(±SD)は小さいほど測定値のばらつきが少なく、平均値の信頼度が高い目安です\n　青：ばらつき少\n　赤：ばらつき大（測り直しを検討）\n\n±SDが赤いときは、ばらつきの主因になっている測定値も赤く表示します\n\n測り直しや修正の目安にしてください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "측정값을 연속 입력하고 「다음」으로 건너뛴 뒤, 마지막에 「저장」으로 평균값을 기록합니다\n\n혈압 측정 부위를 지정할 수 있습니다. 왼팔이면 (L) 오른팔이면 (R) 를 선택합니다\n\n선택한 쪽을 한 번 더 누르면 지정 없음으로 돌아갑니다\n\n환경 기록은 선택 사항입니다. 기온이나 기압 등이 컨디션에 영향을 준다고 느끼면 「환경」에서 기록해 두는 것이 분석에 도움이 될 수 있습니다\n\n최대 5회까지 측정을 추가할 수 있습니다\n각 값을 수정하고 행 단위로 취소할 수 있습니다\n\n표준편차(±SD)는 작을수록 측정값의 편차가 적어 평균값의 신뢰도가 높다는 기준입니다\n　파랑: 편차 적음\n　빨강: 편차 큼(재측정 검토)\n\n±SD가 빨간색일 때는 편차의 주된 원인이 되는 측정값도 빨간색으로 표시합니다. 재측정이나 수정의 기준으로 삼으세요"
+            "value" : "측정값을 연속 입력하고 「다음」으로 건너뛴 뒤, 마지막에 「저장」으로 평균값을 기록합니다\n\n혈압 측정 부위를 지정할 수 있습니다\n\n왼팔이면 (L) 오른팔이면 (R) 를 선택합니다\n\n선택한 쪽을 한 번 더 누르면 지정 없음으로 돌아갑니다\n\n환경 기록은 선택 사항입니다\n\n기온이나 기압 등이 컨디션에 영향을 준다고 느끼면 「환경」에서 기록해 두는 것이 분석에 도움이 될 수 있습니다\n\n최대 5회까지 측정을 추가할 수 있습니다\n\n각 값을 수정하고 행 단위로 취소할 수 있습니다\n\n표준편차(±SD)는 작을수록 측정값의 편차가 적어 평균값의 신뢰도가 높다는 기준입니다\n　파랑: 편차 적음\n　빨강: 편차 큼(재측정 검토)\n\n±SD가 빨간색일 때는 편차의 주된 원인이 되는 측정값도 빨간색으로 표시합니다\n\n재측정이나 수정의 기준으로 삼으세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "連續輸入測量值，用「下一步」略過，最後用「儲存」記錄平均值\n\n可指定血壓的測量部位。左臂選 (L) 右臂選 (R)\n\n再按一次已選的一側即可取消指定\n\n環境記錄為選填。若您覺得氣溫、氣壓等因素會影響身體狀況，可從「環境」記錄，可能有助於分析\n\n最多可新增 5 次測量\n可修改各數值，並以列為單位還原\n\n標準差(±SD)越小代表測量值離散越少、平均值越可靠\n　藍：離散小\n　紅：離散大（建議重新測量）\n\n當 ±SD 顯示紅色時，造成離散的主要測量值也會以紅色顯示，可作為重新測量或修正的參考"
+            "value" : "連續輸入測量值，用「下一步」略過，最後用「儲存」記錄平均值\n\n可指定血壓的測量部位\n\n左臂選 (L) 右臂選 (R)\n\n再按一次已選的一側即可取消指定\n\n環境記錄為選填\n\n若您覺得氣溫、氣壓等因素會影響身體狀況，可從「環境」記錄，可能有助於分析\n\n最多可新增 5 次測量\n\n可修改各數值，並以列為單位還原\n\n標準差(±SD)越小代表測量值離散越少、平均值越可靠\n　藍：離散小\n　紅：離散大（建議重新測量）\n\n當 ±SD 顯示紅色時，造成離散的主要測量值也會以紅色顯示，可作為重新測量或修正的參考"
           }
         }
       }
@@ -16903,25 +17019,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Light and Dark keep a fixed appearance. Automatic follows your device settings."
+            "value" : "Light and Dark keep a fixed appearance\n\nAutomatic follows your device settings"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ライトまたはダークを選ぶと、端末の外観が変わっても同じ表示を保ちます。自動では端末の外観に合わせます"
+            "value" : "ライトまたはダークを選ぶと、端末の外観が変わっても同じ表示を保ちます\n\n自動では端末の外観に合わせます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라이트와 다크는 선택한 모드를 유지합니다. 자동은 기기 설정을 따릅니다."
+            "value" : "라이트와 다크는 선택한 모드를 유지합니다\n\n자동은 기기 설정을 따릅니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "淺色與深色會維持所選外觀。自動會跟隨裝置設定。"
+            "value" : "淺色與深色會維持所選外觀\n\n自動會跟隨裝置設定"
           }
         }
       }
@@ -16961,7 +17077,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adjust the dial style and sensitivity for entering measurements."
+            "value" : "Adjust the dial style and sensitivity for entering measurements"
           }
         },
         "ja" : {
@@ -16973,13 +17089,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "측정값을 입력하는 다이얼의 디자인과 감도를 조절합니다."
+            "value" : "측정값을 입력하는 다이얼의 디자인과 감도를 조절합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "調整輸入測量值時的轉盤樣式與靈敏度。"
+            "value" : "調整輸入測量值時的轉盤樣式與靈敏度"
           }
         }
       }
@@ -16990,7 +17106,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn this on to open dial entry by touching and holding Measure on the records screen."
+            "value" : "Turn this on to open dial entry by touching and holding Measure on the records screen"
           }
         },
         "ja" : {
@@ -17002,13 +17118,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "켜면 기록 화면의 ‘측정’을 길게 눌러 다이얼 입력 화면을 열 수 있습니다."
+            "value" : "켜면 기록 화면의 ‘측정’을 길게 눌러 다이얼 입력 화면을 열 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟後，可在記錄畫面長按「測量」進入轉盤輸入畫面。"
+            "value" : "開啟後，可在記錄畫面長按「測量」進入轉盤輸入畫面"
           }
         }
       }
@@ -17019,25 +17135,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For dial entries saved within this interval, choose whether to keep both, keep the previous or new entry, or average them. Turn this off to save entries separately."
+            "value" : "For dial entries saved within this interval, choose whether to keep both, keep the previous or new entry, or average them\n\nTurn this off to save entries separately"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指定した時間内にダイアル式で続けて保存すると、両方を残すか、直前か今回の片方を残すか、平均を取るか確認します。毎回別々に保存する場合は「しない」を選びます"
+            "value" : "指定した時間内にダイアル式で続けて保存すると、両方を残すか、直前か今回の片方を残すか、平均を取るか確認します\n\n毎回別々に保存する場合は「しない」を選びます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지정한 시간 안에 다이얼로 연속 저장하면 두 기록 모두, 직전 기록, 이번 기록 또는 평균 중에서 선택합니다. 항상 따로 저장하려면 끄세요."
+            "value" : "지정한 시간 안에 다이얼로 연속 저장하면 두 기록 모두, 직전 기록, 이번 기록 또는 평균 중에서 선택합니다\n\n항상 따로 저장하려면 끄세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在指定時間內連續使用轉盤儲存時，可選擇保留兩筆、前一筆、本次記錄或平均值。若要一律分開儲存，請關閉此功能。"
+            "value" : "在指定時間內連續使用轉盤儲存時，可選擇保留兩筆、前一筆、本次記錄或平均值\n\n若要一律分開儲存，請關閉此功能"
           }
         }
       }
@@ -17077,25 +17193,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exports all records and settings (display, record screen, graphs, statistics, analysis layout, height, and goals) to a JSON file. Use it for backups or moving to another device. Device-specific settings such as Health integration are not included."
+            "value" : "Exports all records and settings (display, record screen, graphs, statistics, analysis layout, height, and goals) to a JSON file\n\nUse it for backups or moving to another device\n\nDevice-specific settings such as Health integration are not included"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "すべての記録と設定（表示・記録画面・グラフ・統計・分析の配置・身長・目標値）を JSON ファイルに書き出します。バックアップや他の端末への移行に使えます。ヘルスケア連携など端末ごとの設定は含みません。"
+            "value" : "すべての記録と設定（表示・記録画面・グラフ・統計・分析の配置・身長・目標値）を JSON ファイルに書き出します\n\nバックアップや他の端末への移行に使えます\n\nヘルスケア連携など端末ごとの設定は含みません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모든 기록과 설정(표시·기록 화면·그래프·통계·분석 배치·키·목표값)을 JSON 파일로 내보냅니다. 백업이나 다른 기기로의 이전에 사용할 수 있습니다. 건강 연동 등 기기별 설정은 포함하지 않습니다."
+            "value" : "모든 기록과 설정(표시·기록 화면·그래프·통계·분석 배치·키·목표값)을 JSON 파일로 내보냅니다\n\n백업이나 다른 기기로의 이전에 사용할 수 있습니다\n\n건강 연동 등 기기별 설정은 포함하지 않습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將所有記錄與設定（顯示、記錄畫面、圖表、統計、分析配置、身高與目標值）匯出為 JSON 檔案。可用於備份或轉移到其他裝置。不包含健康連動等各裝置專屬的設定。"
+            "value" : "將所有記錄與設定（顯示、記錄畫面、圖表、統計、分析配置、身高與目標值）匯出為 JSON 檔案\n\n可用於備份或轉移到其他裝置\n\n不包含健康連動等各裝置專屬的設定"
           }
         }
       }
@@ -17106,25 +17222,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Text size follows your iPhone settings.\n\nTap \"Settings app\" to open Settings, go back to the main list at the top left, then adjust it in Display & Brightness > Text Size.\n\nFor even larger text, turn on Accessibility > Display & Text Size > Larger Text.\n\nIf you previously chose Standard, Large, or Extra Large, choose Auto to follow this setting."
+            "value" : "Text size follows your iPhone settings\n\nTap \"Settings app\" to open Settings, go back to the main list at the top left, then adjust it in Display & Brightness > Text Size\n\nFor even larger text, turn on Accessibility > Display & Text Size > Larger Text\n\nIf you previously chose Standard, Large, or Extra Large, choose Auto to follow this setting"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文字サイズは iPhone の設定に従います。\n\n「設定アプリ」を押すと設定が開くので、左上で一覧に戻り、「画面表示と明るさ」→「テキストサイズを変更」で調整してください。\n\nさらに大きくするには、「アクセシビリティ」→「画面表示とテキストサイズ」→「さらに大きな文字」をオンにします。\n\n以前「標準／大／特大」を選んでいた場合は、「自動」にするとこの設定に従います。"
+            "value" : "文字サイズは iPhone の設定に従います\n\n「設定アプリ」を押すと設定が開くので、左上で一覧に戻り、「画面表示と明るさ」→「テキストサイズを変更」で調整してください\n\nさらに大きくするには、「アクセシビリティ」→「画面表示とテキストサイズ」→「さらに大きな文字」をオンにします\n\n以前「標準／大／特大」を選んでいた場合は、「自動」にするとこの設定に従います"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "글자 크기는 iPhone 설정을 따릅니다.\n\n\"설정 앱\"을 누르면 설정이 열리니, 왼쪽 위에서 목록으로 돌아가 \"디스플레이 및 밝기\" > \"텍스트 크기\"에서 조절해 주세요.\n\n더 크게 하려면 \"손쉬운 사용\" > \"디스플레이 및 텍스트 크기\" > \"더 큰 텍스트\"를 켭니다.\n\n이전에 표준, 크게, 아주 크게를 선택했다면 자동을 선택하면 이 설정을 따릅니다."
+            "value" : "글자 크기는 iPhone 설정을 따릅니다\n\n\"설정 앱\"을 누르면 설정이 열리니, 왼쪽 위에서 목록으로 돌아가 \"디스플레이 및 밝기\" > \"텍스트 크기\"에서 조절해 주세요\n\n더 크게 하려면 \"손쉬운 사용\" > \"디스플레이 및 텍스트 크기\" > \"더 큰 텍스트\"를 켭니다\n\n이전에 표준, 크게, 아주 크게를 선택했다면 자동을 선택하면 이 설정을 따릅니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文字大小依 iPhone 的設定。\n\n點一下「設定 App」即可開啟設定，請在左上角返回列表，再到「螢幕顯示與亮度」>「文字大小」調整。\n\n若要更大，請開啟「輔助使用」>「顯示與文字大小」>「放大文字」。\n\n若先前選擇了「標準／大／特大」，改選「自動」即可依此設定。"
+            "value" : "文字大小依 iPhone 的設定\n\n點一下「設定 App」即可開啟設定，請在左上角返回列表，再到「螢幕顯示與亮度」>「文字大小」調整\n\n若要更大，請開啟「輔助使用」>「顯示與文字大小」>「放大文字」\n\n若先前選擇了「標準／大／特大」，改選「自動」即可依此設定"
           }
         }
       }
@@ -17135,25 +17251,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imports records from a JSON backup. Records with the same date and time are overwritten. If the backup includes settings, you will be asked whether to restore them too."
+            "value" : "Imports records from a JSON backup\n\nRecords with the same date and time are overwritten\n\nIf the backup includes settings, you will be asked whether to restore them too"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JSON バックアップから記録を取り込みます。日時が同じ記録は上書きします。バックアップに設定が含まれている場合は、設定も復元するかを確認します。"
+            "value" : "JSON バックアップから記録を取り込みます\n\n日時が同じ記録は上書きします\n\nバックアップに設定が含まれている場合は、設定も復元するかを確認します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JSON 백업에서 기록을 가져옵니다. 일시가 같은 기록은 덮어씁니다. 백업에 설정이 포함되어 있으면 설정도 복원할지 확인합니다."
+            "value" : "JSON 백업에서 기록을 가져옵니다\n\n일시가 같은 기록은 덮어씁니다\n\n백업에 설정이 포함되어 있으면 설정도 복원할지 확인합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從 JSON 備份匯入記錄。日期時間相同的記錄會被覆寫。若備份包含設定，會詢問是否一併還原設定。"
+            "value" : "從 JSON 備份匯入記錄\n\n日期時間相同的記錄會被覆寫\n\n若備份包含設定，會詢問是否一併還原設定"
           }
         }
       }
@@ -17251,25 +17367,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deletes records older than 3 years to keep the app light."
+            "value" : "Deletes records older than 3 years to keep the app light"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3 年より古い記録を削除して、アプリ内の記録を整理します。"
+            "value" : "3 年より古い記録を削除して、アプリ内の記録を整理します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3년보다 오래된 기록을 삭제해 앱 안의 기록을 정리합니다."
+            "value" : "3년보다 오래된 기록을 삭제해 앱 안의 기록을 정리합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "刪除超過 3 年的舊記錄，讓 App 保持輕量。"
+            "value" : "刪除超過 3 年的舊記錄，讓 App 保持輕量"
           }
         }
       }
@@ -20092,25 +20208,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This chart shows the difference between blood pressure measured on your left and right arms, as a horizontal bar per date.\n\n• The center (0) means both sides are equal.\n• The farther the bar extends to the left, the higher the left (L); to the right, the higher the right (R).\n• Each date has two bars: the upper is the systolic (upper) difference, the lower is the diastolic (lower) difference.\n• The tick numbers show the size of the difference (mmHg).\n• Newer days appear at the top, showing your most recent records.\n\nFor an accurate comparison, measure both arms within 30 minutes of each other. Only left and right readings taken within 30 minutes are paired to compute the difference. Readings farther apart are not paired, since blood pressure changes over time would be mixed in."
+            "value" : "This chart shows the difference between blood pressure measured on your left and right arms, as a horizontal bar per date\n\n• The center (0) means both sides are equal\n• The farther the bar extends to the left, the higher the left (L); to the right, the higher the right (R)\n• Each date has two bars: the upper is the systolic (upper) difference, the lower is the diastolic (lower) difference\n• The tick numbers show the size of the difference (mmHg)\n• Newer days appear at the top, showing your most recent records\n\nFor an accurate comparison, measure both arms within 30 minutes of each other\n\nOnly left and right readings taken within 30 minutes are paired to compute the difference\n\nReadings farther apart are not paired, since blood pressure changes over time would be mixed in"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このグラフは、左腕と右腕で測った血圧の差を、日付ごとの横棒で表します。\n\n・中央（0）が「左右同じ」。\n・棒が左へ伸びるほど左（L）が高く、右へ伸びるほど右（R）が高いことを表します。\n・各日付に上下2本あり、上＝上の血圧（収縮期）、下＝下の血圧（拡張期）の差です。\n・目盛りの数字は左右差の大きさ（mmHg）。\n・新しい日が上に並び、直近の記録を表示します。\n\n正しく左右差を見るために、左右は30分以内に続けて測ってください。左右を30分以内に測った記録どうしを組にして差を計算します。30分より離れた記録は、時間による血圧の変動が混ざるため組にしません。"
+            "value" : "このグラフは、左腕と右腕で測った血圧の差を、日付ごとの横棒で表します\n\n・中央（0）が「左右同じ」\n・棒が左へ伸びるほど左（L）が高く、右へ伸びるほど右（R）が高いことを表します\n・各日付に上下2本あり、上＝上の血圧（収縮期）、下＝下の血圧（拡張期）の差です\n・目盛りの数字は左右差の大きさ（mmHg）\n・新しい日が上に並び、直近の記録を表示します\n\n正しく左右差を見るために、左右は30分以内に続けて測ってください\n\n左右を30分以内に測った記録どうしを組にして差を計算します\n\n30分より離れた記録は、時間による血圧の変動が混ざるため組にしません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 그래프는 왼팔과 오른팔에서 측정한 혈압의 차이를 날짜별 가로 막대로 나타냅니다.\n\n・가운데(0)가 「좌우 같음」입니다.\n・막대가 왼쪽으로 길수록 왼쪽(L)이 높고, 오른쪽으로 길수록 오른쪽(R)이 높음을 나타냅니다.\n・각 날짜에 위아래 2개가 있으며, 위＝수축기(위) 차이, 아래＝이완기(아래) 차이입니다.\n・눈금 숫자는 좌우 차이의 크기(mmHg)입니다.\n・새로운 날이 위에 오며 최근 기록을 표시합니다.\n\n좌우 차이를 정확히 보려면 좌우를 30분 이내에 이어서 측정하세요. 30분 이내에 측정한 좌우 기록끼리 짝을 지어 차이를 계산합니다. 30분보다 떨어진 기록은 시간에 따른 혈압 변동이 섞이므로 짝을 짓지 않습니다."
+            "value" : "이 그래프는 왼팔과 오른팔에서 측정한 혈압의 차이를 날짜별 가로 막대로 나타냅니다\n\n・가운데(0)가 「좌우 같음」입니다\n・막대가 왼쪽으로 길수록 왼쪽(L)이 높고, 오른쪽으로 길수록 오른쪽(R)이 높음을 나타냅니다\n・각 날짜에 위아래 2개가 있으며, 위＝수축기(위) 차이, 아래＝이완기(아래) 차이입니다\n・눈금 숫자는 좌우 차이의 크기(mmHg)입니다\n・새로운 날이 위에 오며 최근 기록을 표시합니다\n\n좌우 차이를 정확히 보려면 좌우를 30분 이내에 이어서 측정하세요\n\n30분 이내에 측정한 좌우 기록끼리 짝을 지어 차이를 계산합니다\n\n30분보다 떨어진 기록은 시간에 따른 혈압 변동이 섞이므로 짝을 짓지 않습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這張圖表以每日的橫條，顯示左臂與右臂測量血壓的差異。\n\n・中央（0）表示左右相同。\n・橫條越往左延伸表示左邊（L）越高，越往右延伸表示右邊（R）越高。\n・每個日期有上下兩條，上＝收縮壓（高壓）差，下＝舒張壓（低壓）差。\n・刻度數字為左右差的大小（mmHg）。\n・較新的日期排在上方，顯示最近的記錄。\n\n為了正確比較左右差，請在 30 分鐘內連續測量左右兩邊。系統會將 30 分鐘內測量的左右記錄配成一組來計算差異。相隔超過 30 分鐘的記錄不會配對，因為會混入血壓隨時間的變動。"
+            "value" : "這張圖表以每日的橫條，顯示左臂與右臂測量血壓的差異\n\n・中央（0）表示左右相同\n・橫條越往左延伸表示左邊（L）越高，越往右延伸表示右邊（R）越高\n・每個日期有上下兩條，上＝收縮壓（高壓）差，下＝舒張壓（低壓）差\n・刻度數字為左右差的大小（mmHg）\n・較新的日期排在上方，顯示最近的記錄\n\n為了正確比較左右差，請在 30 分鐘內連續測量左右兩邊\n\n系統會將 30 分鐘內測量的左右記錄配成一組來計算差異\n\n相隔超過 30 分鐘的記錄不會配對，因為會混入血壓隨時間的變動"
           }
         }
       }
@@ -21052,25 +21168,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn this on when the symptom has ended. Open the end date and choose Unknown if you do not know when it ended. Duration is calculated only when the end date is known."
+            "value" : "Turn this on when the symptom has ended\n\nOpen the end date and choose Unknown if you do not know when it ended\n\nDuration is calculated only when the end date is known"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "症状が治まったら「終息」をONにします。いつ治まったか分からない場合は終息日時を開いて「不明」を選びます。持続時間は終息日時が分かる記録だけで計算します。"
+            "value" : "症状が治まったら「終息」をONにします\n\nいつ治まったか分からない場合は終息日時を開いて「不明」を選びます\n\n持続時間は終息日時が分かる記録だけで計算します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "증상이 가라앉으면 '종식'을 켭니다. 언제 가라앉았는지 모르면 종식 일시를 열고 '알 수 없음'을 선택합니다. 지속 시간은 종식 일시를 아는 기록만으로 계산합니다."
+            "value" : "증상이 가라앉으면 '종식'을 켭니다\n\n언제 가라앉았는지 모르면 종식 일시를 열고 '알 수 없음'을 선택합니다\n\n지속 시간은 종식 일시를 아는 기록만으로 계산합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "症狀緩解後請開啟「結束」。若不知道何時緩解，請開啟結束日期時間並選擇「不明」。持續時間只以結束日期時間已知的記錄計算。"
+            "value" : "症狀緩解後請開啟「結束」\n\n若不知道何時緩解，請開啟結束日期時間並選擇「不明」\n\n持續時間只以結束日期時間已知的記錄計算"
           }
         }
       }
@@ -21081,25 +21197,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can record the conditions at onset. Recording them lets the analysis look for patterns. It is optional — try it if you notice that temperature or air pressure affects you.\n\nAutomatic weather data is available only in Japan."
+            "value" : "You can record the conditions at onset\n\nRecording them lets the analysis look for patterns\n\nIt is optional — try it if you notice that temperature or air pressure affects you\n\nAutomatic weather data is available only in Japan"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "発症時の環境情報を記録できます。記録すれば分析に使用して何らかの傾向が掴めるかも知れません。記録は任意ですが気温や気圧などの変化に自覚があるならばお試しください。\n\n気象データの自動取得は日本国内だけです。"
+            "value" : "発症時の環境情報を記録できます\n\n記録すれば分析に使用して何らかの傾向が掴めるかも知れません\n\n記録は任意ですが気温や気圧などの変化に自覚があるならばお試しください\n\n気象データの自動取得は日本国内だけです"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "발병 시의 환경 정보를 기록할 수 있습니다. 기록하면 분석에 활용하여 어떤 경향을 파악할 수 있을지도 모릅니다. 기록은 선택 사항이지만 기온이나 기압 변화를 느낀다면 시도해 보세요.\n\n기상 데이터 자동 가져오기는 일본 국내에서만 가능합니다."
+            "value" : "발병 시의 환경 정보를 기록할 수 있습니다\n\n기록하면 분석에 활용하여 어떤 경향을 파악할 수 있을지도 모릅니다\n\n기록은 선택 사항이지만 기온이나 기압 변화를 느낀다면 시도해 보세요\n\n기상 데이터 자동 가져오기는 일본 국내에서만 가능합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可記錄發作當時的環境資訊。記錄後便可用於分析，或許能找出某些傾向。記錄並非必填，但若您覺得氣溫或氣壓變化有影響，不妨試試。\n\n氣象資料自動取得僅限日本國內。"
+            "value" : "可記錄發作當時的環境資訊\n\n記錄後便可用於分析，或許能找出某些傾向\n\n記錄並非必填，但若您覺得氣溫或氣壓變化有影響，不妨試試\n\n氣象資料自動取得僅限日本國內"
           }
         }
       }
@@ -21110,25 +21226,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If you record the temperature around you at onset, it is used for analysis in preference to the outdoor temperature."
+            "value" : "If you record the temperature around you at onset, it is used for analysis in preference to the outdoor temperature"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "発症時の身近な温度を記録すれば、気温よりも優先して分析に使用します。"
+            "value" : "発症時の身近な温度を記録すれば、気温よりも優先して分析に使用します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "발병 당시 주변 온도를 기록하면, 기온보다 우선하여 분석에 사용합니다."
+            "value" : "발병 당시 주변 온도를 기록하면, 기온보다 우선하여 분석에 사용합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "若記錄發作當下身邊的溫度，分析時會優先採用該值，而非室外氣溫。"
+            "value" : "若記錄發作當下身邊的溫度，分析時會優先採用該值，而非室外氣溫"
           }
         }
       }
@@ -21139,25 +21255,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose what you did for the symptom (you can choose more than one). You can add things that are not in the list, such as medicine brand names, by typing a name.\n\nIf you did nothing, leave it unselected."
+            "value" : "Choose what you did for the symptom (you can choose more than one)\n\nYou can add things that are not in the list, such as medicine brand names, by typing a name\n\nIf you did nothing, leave it unselected"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "症状に対してとった対処を選んでください（複数可）。薬の商品名など一覧にないものは、名称を入力して追加できます。\n\n何もしなかったときは未選択のままで構いません。"
+            "value" : "症状に対してとった対処を選んでください（複数可）\n\n薬の商品名など一覧にないものは、名称を入力して追加できます\n\n何もしなかったときは未選択のままで構いません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "증상에 대해 취한 대처를 선택해 주세요(복수 선택 가능). 약 상품명처럼 목록에 없는 것은 명칭을 입력해 추가할 수 있습니다.\n\n아무것도 하지 않았다면 선택하지 않아도 됩니다."
+            "value" : "증상에 대해 취한 대처를 선택해 주세요(복수 선택 가능)\n\n약 상품명처럼 목록에 없는 것은 명칭을 입력해 추가할 수 있습니다\n\n아무것도 하지 않았다면 선택하지 않아도 됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請選擇針對症狀所採取的處置（可複選）。藥品商品名等清單中沒有的項目，可輸入名稱新增。\n\n若沒有做任何處置，保持未選擇即可。"
+            "value" : "請選擇針對症狀所採取的處置（可複選）\n\n藥品商品名等清單中沒有的項目，可輸入名稱新增\n\n若沒有做任何處置，保持未選擇即可"
           }
         }
       }
@@ -21168,25 +21284,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If something may have led up to the symptom, choose it (you can choose more than one). Recording this lets you look back in the \"Before onset\" chart in Analysis at which situations tend to come before an onset.\n\n\"Nothing comes to mind\" is selected by itself and cannot be renamed. If you close the sheet without choosing, it remains unselected. You can add situations that are not in the list by typing a name."
+            "value" : "If something may have led up to the symptom, choose it (you can choose more than one)\n\nRecording this lets you look back in the \"Before onset\" chart in Analysis at which situations tend to come before an onset\n\n\"Nothing comes to mind\" is selected by itself and cannot be renamed\n\nIf you close the sheet without choosing, it remains unselected\n\nYou can add situations that are not in the list by typing a name"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "発症する直前に思い当たる状況があれば選んでください（複数可）。記録しておくと、分析の「直前の状況」で、どんな状況のあとに発症しやすいかを振り返れます。\n\n「思い当たらない」は単独で選択され、名前は変更できません。何も選ばず閉じると未選択のままです。一覧にない状況は、名称を入力して追加できます。"
+            "value" : "発症する直前に思い当たる状況があれば選んでください（複数可）\n\n記録しておくと、分析の「直前の状況」で、どんな状況のあとに発症しやすいかを振り返れます\n\n「思い当たらない」は単独で選択され、名前は変更できません\n\n何も選ばず閉じると未選択のままです\n\n一覧にない状況は、名称を入力して追加できます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "증상 발생 직전에 짚이는 상황이 있으면 선택해 주세요(복수 선택 가능). 기록해 두면 분석의 '발생 직전 상황'에서 어떤 상황 뒤에 증상이 나타나기 쉬운지 돌아볼 수 있습니다.\n\n'짚이는 것 없음'은 단독으로 선택되며 이름을 변경할 수 없습니다. 아무것도 선택하지 않고 닫으면 미선택으로 남습니다. 목록에 없는 상황은 명칭을 입력해 추가할 수 있습니다."
+            "value" : "증상 발생 직전에 짚이는 상황이 있으면 선택해 주세요(복수 선택 가능)\n\n기록해 두면 분석의 '발생 직전 상황'에서 어떤 상황 뒤에 증상이 나타나기 쉬운지 돌아볼 수 있습니다\n\n'짚이는 것 없음'은 단독으로 선택되며 이름을 변경할 수 없습니다\n\n아무것도 선택하지 않고 닫으면 미선택으로 남습니다\n\n목록에 없는 상황은 명칭을 입력해 추가할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "若發作前有想到的狀況，請選擇（可複選）。記錄後，可在分析的「發作前的狀況」中回顧在哪些狀況之後容易發作。\n\n「想不到相關狀況」只能單獨選擇，且無法重新命名。未選擇任何項目就關閉時，會保持未選擇。清單中沒有的狀況，可輸入名稱新增。"
+            "value" : "若發作前有想到的狀況，請選擇（可複選）\n\n記錄後，可在分析的「發作前的狀況」中回顧在哪些狀況之後容易發作\n\n「想不到相關狀況」只能單獨選擇，且無法重新命名\n\n未選擇任何項目就關閉時，會保持未選擇\n\n清單中沒有的狀況，可輸入名稱新增"
           }
         }
       }

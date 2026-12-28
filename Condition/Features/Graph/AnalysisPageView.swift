@@ -26,6 +26,7 @@ struct AnalysisPageView: View {
   @State private var chartWidth: CGFloat = 390
   @State private var showSettings = false
   @State private var isExporting = false
+  @State private var previewFile: PDFPreviewFile?
   @State private var stagedPanelCount = AnalysisPageView.initialPanelCount
 
   private var period: GraphPeriod { settings.analysisLayout.period(in: page) }
@@ -198,6 +199,13 @@ struct AnalysisPageView: View {
           content
         } else {
           content.dynamicTypeSize(settings.fontScale.dynamicTypeSize)
+        }
+      }
+      .sheet(item: $previewFile) { file in
+        if settings.fontScale.followsSystem {
+          PDFPreviewSheet(file: file)
+        } else {
+          PDFPreviewSheet(file: file).dynamicTypeSize(settings.fontScale.dynamicTypeSize)
         }
       }
       // 区分のアイコン・名称・色を変えたときはページ全体を作り直す
@@ -440,21 +448,9 @@ struct AnalysisPageView: View {
           data: data
         )
       else { return }
-      presentShareSheet(url)
+      // 仕上がりを確認してから共有・印刷できるよう、プレビューを開く
+      previewFile = PDFPreviewFile(url: url)
     }
-  }
-
-  private func presentShareSheet(_ url: URL) {
-    guard
-      let scene = UIApplication.shared.connectedScenes
-        .compactMap({ $0 as? UIWindowScene })
-        .first(where: { $0.activationState == .foregroundActive }),
-      let root = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
-    else { return }
-    var top = root
-    while let presented = top.presentedViewController { top = presented }
-    top.present(
-      UIActivityViewController(activityItems: [url], applicationActivities: nil), animated: true)
   }
 }
 

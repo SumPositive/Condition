@@ -1346,6 +1346,7 @@ private struct ExportSheetView: View {
     @State private var format: ExportFormat = .pdf
     @State private var ascending: Bool = false
     @State private var isGenerating = false
+    @State private var previewFile: PDFPreviewFile?
     @State private var showExportCompletedAlert = false
     @State private var showExportFailedAlert = false
 
@@ -1515,6 +1516,14 @@ private struct ExportSheetView: View {
                 }
             }
             .overlay { if isGenerating { exportingOverlay } }
+            .sheet(item: $previewFile) { file in
+                if settings.fontScale.followsSystem {
+                    PDFPreviewSheet(file: file)
+                } else {
+                    PDFPreviewSheet(file: file)
+                        .dynamicTypeSize(settings.fontScale.dynamicTypeSize)
+                }
+            }
             .alert(
                 "export.completed.file",
                 isPresented: $showExportCompletedAlert
@@ -1560,6 +1569,12 @@ private struct ExportSheetView: View {
         guard !items.isEmpty else {
             isGenerating = false
             showExportFailedAlert = true
+            return
+        }
+        // PDF は仕上がりを確認してから共有・印刷できるよう、プレビューを開く
+        if format == .pdf, let url = items.first as? URL {
+            isGenerating = false
+            previewFile = PDFPreviewFile(url: url)
             return
         }
 
