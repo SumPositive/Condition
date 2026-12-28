@@ -691,7 +691,7 @@ struct JSONRoundTripTests {
         srcCtx.insert(r)
         try srcCtx.save()
 
-        let data = try RecordsJSONIO.export(records: [r], style: .pretty)
+        let data = try RecordsJSONIO.export(records: [r])
         #expect(!data.isEmpty)
 
         let destContainer = try makeInMemoryContainer()
@@ -781,7 +781,7 @@ struct JSONRoundTripTests {
         }
     }
 
-    @Test("compact / pretty の出力サイズは異なるが、再インポート結果は等価")
+    @Test("空白を省いて書き出し、以前の改行入りの形式も同じ結果で取り込める")
     @MainActor
     func compactPrettyEquivalence() throws {
         let container = try makeInMemoryContainer()
@@ -791,8 +791,11 @@ struct JSONRoundTripTests {
         }
         let records = try ctx.fetch(FetchDescriptor<BodyRecord>())
 
-        let compact = try RecordsJSONIO.export(records: records, style: .compact)
-        let pretty  = try RecordsJSONIO.export(records: records, style: .pretty)
+        let compact = try RecordsJSONIO.export(records: records)
+        // 以前は改行と字下げの入った形式も選べた
+        let pretty = try JSONSerialization.data(
+            withJSONObject: JSONSerialization.jsonObject(with: compact), options: [.prettyPrinted, .sortedKeys]
+        )
         #expect(compact.count < pretty.count)
 
         let c1 = try makeInMemoryContainer(); let cx1 = ModelContext(c1)
@@ -1433,7 +1436,7 @@ struct BpSideJSONTests {
         let srcCtx = ModelContext(container)
         let r = try seedRecord(srcCtx, daysAgo: 1, bpSide: side)
 
-        let data = try RecordsJSONIO.export(records: [r], style: .pretty)
+        let data = try RecordsJSONIO.export(records: [r])
         let destCtx = ModelContext(try makeInMemoryContainer())
         try RecordsJSONIO.importJSON(data, into: destCtx)
 
@@ -4105,5 +4108,54 @@ struct PeriodComparisonTests {
         #expect(result.symptomRows.count == 1)
         #expect(result.symptomRows[0].before == nil)
         #expect(result.symptomRows[0].difference == nil)
+    }
+}
+
+// MARK: - バックアップの保存先
+
+@MainActor
+@Suite("バックアップの保存先")
+struct BackupFolderTests {
+    private func makeFolder() -> URL {
+        FileManager.default.temporaryDirectory
+            .appending(path: "BackupFolderTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+    }
+
+    @Test("同じ秒に保存しても上書きせず、整理前の目印を見分け、JSON だけを並べる")
+    func saveAndList() throws {
+        let folder = makeFolder()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        #expect(try BackupFolder.files(in: folder).isEmpty)
+        let date = AppDateCalendar.gregorian.date(
+            from: DateComponents(year: 2026, month: 12, day: 26, hour: 9, minute: 5, second: 7)
+        )!
+        let first = try BackupFolder.save(Data("1".utf8), date: date, in: folder)
+        let second = try BackupFolder.save(Data("2".utf8), date: date, in: folder)
+        let archive = try BackupFolder.save(Data("3".utf8), date: date, isArchive: true, in: folder)
+        try Data("x".utf8).write(to: folder.appending(path: "memo.txt"))
+        #expect(first.lastPathComponent == "Backup_20261226_090507.json")
+        #expect(first != second)
+        #expect(try Data(contentsOf: first) == Data("1".utf8))
+        let files = try BackupFolder.files(in: folder)
+        #expect(files.count == 3)
+        #expect(files.filter(\.isArchive).map(\.name) == [archive.lastPathComponent])
+    }
+
+    @Test("保存したファイルに全件入っているときだけ、確かめられたとする")
+    func verifiesSavedFile() throws {
+        let folder = makeFolder()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let record = BodyRecord(dateTime: Date(timeIntervalSince1970: 1_700_000_000))
+        record.nBpHi_mmHg = 120
+        let symptom = SymptomRecord()
+        symptom.sSymptomID = "headache"
+        let data = try RecordsJSONIO.export(records: [record], symptoms: [symptom])
+        let url = try BackupFolder.save(data, in: folder)
+        #expect(BackupFolder.contains(records: 1, symptoms: 1, at: url))
+        #expect(!BackupFolder.contains(records: 2, symptoms: 1, at: url))
+        #expect(!BackupFolder.contains(records: 1, symptoms: 0, at: url))
+        let broken = try BackupFolder.save(data.dropLast(10), in: folder)
+        #expect(!BackupFolder.contains(records: 1, symptoms: 1, at: broken))
+        #expect(!BackupFolder.contains(records: 0, symptoms: 0, at: folder.appending(path: "none.json")))
     }
 }

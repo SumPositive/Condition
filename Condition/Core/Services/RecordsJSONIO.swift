@@ -7,31 +7,6 @@
 import Foundation
 import SwiftData
 
-// MARK: - エクスポート整形
-
-enum RecordJSONExportStyle: Int, CaseIterable, Identifiable {
-    case compact = 0
-    case pretty = 1
-
-    var id: Int { rawValue }
-
-    var titleKey: String {
-        switch self {
-        case .compact: return "settings.exportFormat.compact"
-        case .pretty:  return "settings.exportFormat.pretty"
-        }
-    }
-
-    var jsonOptions: JSONSerialization.WritingOptions {
-        switch self {
-        case .compact:
-            return [.sortedKeys]
-        case .pretty:
-            return [.prettyPrinted, .sortedKeys]
-        }
-    }
-}
-
 // MARK: - インポート JSON 形
 
 /// あとから足した項目の「キーが無い」と「null で空にする」を区別する。
@@ -329,14 +304,12 @@ enum RecordsJSONIO {
     /// 記録の配列を JSON データへシリアライズ。区分表示マスタも同梱する。
     /// - Parameters:
     ///   - records: 出力対象の `BodyRecord` 配列（目標値レコードは事前に除外しておくこと）
-    ///   - style: 整形スタイル
     ///   - categoryAppearances: 含める区分表示マスタ（nil の場合は省略）
     ///   - exportDate: メタデータ用の出力時刻（テスト容易性のため引数化、本番は `Date()`）
     /// - Throws: 一部の項目でも変換できない場合。欠けたバックアップを正常扱いで共有しないため
     static func export(
         records: [BodyRecord],
         symptoms: [SymptomRecord] = [],
-        style: RecordJSONExportStyle = .compact,
         categoryAppearances: [DateOptAppearance]? = nil,
         symptomTags: SymptomTagList? = nil,
         medicineTags: SymptomTagList? = nil,
@@ -427,7 +400,7 @@ enum RecordsJSONIO {
             envelope["settings"] = try jsonObject(settings)
         }
 
-        return try JSONSerialization.data(withJSONObject: envelope, options: style.jsonOptions)
+        return try JSONSerialization.data(withJSONObject: envelope, options: [.sortedKeys])
     }
 
     /// 症状1件の JSON オブジェクト。既存の "condition"/"conditionRaw" と同じく、

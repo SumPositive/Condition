@@ -8,7 +8,6 @@ import AZDial
 import UniformTypeIdentifiers
 import WebKit
 
-// RecordJSONExportStyle は Core/Services/RecordsJSONIO.swift に移動
 
 private struct SettingsPickerOption: Hashable, Identifiable {
     let id: Int
@@ -35,7 +34,6 @@ struct SettingsView: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
-    @AppStorage("settings.shareExportFormat") private var exportFormatRaw = RecordJSONExportStyle.compact.rawValue
     @State private var settings = AppSettings.shared
     // 廃止に向かう文字サイズの設定は、既定のまま使っている人には選択肢を出さない
     // （行を残して「設定アプリで変更できます」と示す）。
@@ -48,7 +46,19 @@ struct SettingsView: View {
     @State private var showSafari = false
     @State private var showDialSettings = false
     @State private var showImportPicker = false
-    @State private var showPruneOldRecordsConfirmSheet = false
+    /// バックアップを保存したあと、直近5年分だけをアプリに残すか
+    @AppStorage(UDefKeys.prunesAfterBackup) private var prunesAfterBackup = false
+    @State private var showPruneConfirmation = false
+    /// 保存前の確認に示す、整理で削除する件数
+    @State private var pruneCounts = (records: 0, symptoms: 0)
+    /// 保存できたバックアップ。続けて別のフォルダにも書き出せるようにする
+    @State private var savedBackup: SavedBackup?
+    @State private var exportingBackupURL: URL?
+    @State private var showBackupPicker = false
+    /// 一覧で選んだ操作。一覧を閉じてから実行する
+    @State private var pendingBackupSelection: BackupPickerSheet.Selection?
+    /// 復元してよいかを確かめているファイル
+    @State private var confirmingImport: URL?
     @State private var alertItem: SettingsAlertItem?
     /// 取り込んだバックアップに入っていた設定。反映するかを利用者に確かめている間だけ持つ
     @State private var pendingSettingsRestore: AppSettingsBackup?
@@ -82,7 +92,6 @@ struct SettingsView: View {
     }
     @State private var isAppearanceModeExpanded = false
     @State private var isFontScaleExpanded = false
-    @State private var isExportFormatExpanded = false
 
     private static let mergeWindowOptions = [
         SettingsPickerOption(id: 0, titleKey: "settings.merge.off"),
@@ -149,10 +158,6 @@ struct SettingsView: View {
         }
     }
 
-    private var exportFormat: RecordJSONExportStyle {
-        RecordJSONExportStyle(rawValue: exportFormatRaw) ?? .compact
-    }
-
     private var mergeWindowBinding: Binding<SettingsPickerOption> {
         Binding(
             get: {
@@ -170,16 +175,6 @@ struct SettingsView: View {
                 ConflictAction(rawValue: settings.mergeDefaultAction) ?? .useAverage
             },
             set: { settings.mergeDefaultAction = $0.rawValue }
-        )
-    }
-
-    private var exportFormatBinding: Binding<RecordJSONExportStyle> {
-        Binding(
-            get: {
-                // AppStorageの整数値を出力形式へ戻す
-                RecordJSONExportStyle(rawValue: exportFormatRaw) ?? .compact
-            },
-            set: { exportFormatRaw = $0.rawValue }
         )
     }
 
@@ -420,59 +415,79 @@ struct SettingsView: View {
                     }
                 }
 
-                // MARK: - 共有
+                // MARK: - バックアップ
                 Section("settings.panel.share") {
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 4) {
-                            Button {
-                                exportRecordsJSON()
-                            } label: {
-                                Label("settings.share.exportRecords", systemImage: "square.and.arrow.up")
-                            }
-                            .buttonStyle(.borderless)
-                            InlineHelpButton("settings.help.exportRecords", title: "settings.share.exportRecords")
+                    HStack(spacing: 4) {
+                        Button {
+                            prepareBackup()
+                        } label: {
+                            Label("settings.share.exportRecords", systemImage: "square.and.arrow.up")
                         }
-
-                        AZAdaptiveControlRow {
-                            HelpTitle(titleKey: "settings.exportFormat.title", helpKey: "guide.json")
-                                .font(.subheadline)
-                        } control: {
-                            // JSON形式も同じドロップダウンPickerで選ぶ
-                            AZDropdownPicker(
-                                options: RecordJSONExportStyle.allCases,
-                                selection: exportFormatBinding,
-                                isExpanded: $isExportFormatExpanded,
-                                minWidth: 150
-                            ) { style in
-                                Text(LocalizedStringKey(style.titleKey))
-                            }
+                        .buttonStyle(.borderless)
+                        // 整理で削除する記録があるときだけ、件数を示して確かめる
+                        .confirmationDialog(
+                            "settings.share.exportRecords",
+                            isPresented: $showPruneConfirmation,
+                            titleVisibility: .visible
+                        ) {
+                            Button("backup.prune.save", role: .destructive) { saveBackup(prunes: true) }
+                            Button("backup.prune.saveOnly") { saveBackup(prunes: false) }
+                            Button("action.cancel", role: .cancel) { }
+                        } message: {
+                            Text(verbatim: String(
+                                format: String(localized: "backup.prune.confirm"),
+                                pruneCounts.records, pruneCounts.symptoms
+                            ))
                         }
-                        .zIndex(isExportFormatExpanded ? 59 : 0)
-
+                        .alert(
+                            "backup.saved",
+                            isPresented: Binding(
+                                get: { savedBackup != nil },
+                                set: { if !$0 { savedBackup = nil } }
+                            ),
+                            presenting: savedBackup
+                        ) { backup in
+                            Button("action.ok", role: .cancel) { }
+                            Button("backup.export") {
+                                Task { @MainActor in
+                                    // 知らせのアラートが閉じてから、フォルダを選ぶ画面を開く
+                                    try? await Task.sleep(for: .milliseconds(350))
+                                    exportingBackupURL = backup.url
+                                }
+                            }
+                        } message: { backup in
+                            Text(verbatim: backup.message)
+                        }
+                        .backupExporter(url: $exportingBackupURL)
+                        InlineHelpButton("settings.help.exportRecords", title: "settings.share.exportRecords")
                     }
 
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 4) {
-                            Button {
-                                showImportPicker = true
-                            } label: {
-                                Label("settings.share.importRecords", systemImage: "square.and.arrow.down")
-                            }
-                            .buttonStyle(.borderless)
-                            InlineHelpButton("settings.help.importRecords", title: "settings.share.importRecords")
-                        }
-                    }
+                    HelpToggle(title: "backup.prune", help: "backup.prune.help", isOn: $prunesAfterBackup)
 
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 4) {
-                            Button {
-                                showPruneOldRecordsConfirmSheet = true
-                            } label: {
-                                Label("settings.share.pruneOldRecords", systemImage: "trash")
-                            }
-                            .buttonStyle(.borderless)
-                            InlineHelpButton("settings.help.pruneOldRecords", title: "settings.share.pruneOldRecords")
+                    HStack(spacing: 4) {
+                        Button {
+                            showBackupPicker = true
+                        } label: {
+                            Label("settings.share.importRecords", systemImage: "square.and.arrow.down")
                         }
+                        .buttonStyle(.borderless)
+                        // 同じ日時の記録を上書きするため、どこから選んだファイルでも確認してから復元する
+                        .alert(
+                            "backup.import.confirm",
+                            isPresented: Binding(
+                                get: { confirmingImport != nil },
+                                set: { if !$0 { confirmingImport = nil } }
+                            ),
+                            presenting: confirmingImport
+                        ) { url in
+                            Button("backup.import") { importRecordsJSON(from: url) }
+                            Button("action.cancel", role: .cancel) { }
+                        } message: { url in
+                            Text(verbatim: String(
+                                format: String(localized: "backup.import.confirm.message"), url.lastPathComponent
+                            ))
+                        }
+                        InlineHelpButton("settings.help.importRecords", title: "settings.share.importRecords")
                     }
                 }
 
@@ -549,10 +564,8 @@ struct SettingsView: View {
                 content.dynamicTypeSize(settings.fontScale.dynamicTypeSize)
             }
         }
-        .sheet(isPresented: $showPruneOldRecordsConfirmSheet) {
-            PruneOldRecordsConfirmSheet {
-                pruneOldRecords()
-            }
+        .sheet(isPresented: $showBackupPicker, onDismiss: openPendingBackupSelection) {
+            BackupPickerSheet { pendingBackupSelection = $0 }
         }
         .fileImporter(
             isPresented: $showImportPicker,
@@ -562,7 +575,7 @@ struct SettingsView: View {
             switch result {
             case .success(let urls):
                 guard let url = urls.first else { return }
-                importRecordsJSON(from: url)
+                confirmingImport = url
             case .failure(let error):
                 AppAnalytics.shared.record(error: error, name: "records_json_import_picker_failed")
                 alertItem = .raw(title: String(localized: "settings.share.errorTitle"), message: error.localizedDescription)
@@ -613,7 +626,44 @@ struct SettingsView: View {
         )
     }
 
-    private func exportRecordsJSON() {
+    // MARK: - バックアップ
+
+    /// 整理で削除する記録の境。これより前の記録は、保存できたと確かめてからアプリから削除する
+    private var pruneCutoff: Date {
+        AppDateCalendar.gregorian.date(byAdding: .year, value: -5, to: Date()) ?? .distantPast
+    }
+
+    /// 整理で削除する記録があれば件数を示して確かめ、なければすぐに保存する
+    private func prepareBackup() {
+        pruneCounts = (0, 0)
+        if prunesAfterBackup {
+            let cutoff = pruneCutoff
+            do {
+                pruneCounts = (
+                    try context.fetchCount(FetchDescriptor<BodyRecord>(
+                        predicate: #Predicate { $0.dateTime < cutoff && $0.dateTime < bodyRecordGoalDate }
+                    )),
+                    try context.fetchCount(FetchDescriptor<SymptomRecord>(
+                        predicate: #Predicate { $0.startAt < cutoff }
+                    ))
+                )
+            } catch {
+                // 件数を示せないまま削除の確認を済ませない
+                AppAnalytics.shared.record(error: error, name: "backup_prune_count_failed")
+                alertItem = .raw(title: String(localized: "settings.share.errorTitle"), message: error.localizedDescription)
+                return
+            }
+        }
+        if 0 < pruneCounts.records + pruneCounts.symptoms {
+            showPruneConfirmation = true
+        } else {
+            saveBackup(prunes: false)
+        }
+    }
+
+    /// 全記録をアプリ内のフォルダに保存する
+    private func saveBackup(prunes: Bool) {
+        let cutoff = pruneCutoff
         Task { @MainActor in
             isWorking = true
             progressMessage = String(localized: "settings.share.exportPreparing")
@@ -628,40 +678,78 @@ struct SettingsView: View {
             let symptomDescriptor = FetchDescriptor<SymptomRecord>(
                 sortBy: [SortDescriptor(\SymptomRecord.startAt)]
             )
-            let formatter = AppDateCalendar.formatter()
-            formatter.dateFormat = "yyyyMMdd_HHmmss"
-            let fileName = "Condition_\(formatter.string(from: Date())).json"
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
 
             do {
-                // 読み出しに失敗したら0件扱いで続けず中止する。欠けたバックアップを共有させないため
+                // 読み出しに失敗したら0件扱いで続けず中止する。欠けたバックアップを残さないため
                 let records = try context.fetch(descriptor)
                 let symptoms = try context.fetch(symptomDescriptor)
                 let data = try RecordsJSONIO.export(
                     records: records,
                     symptoms: symptoms,
-                    style: exportFormat,
                     categoryAppearances: RecordsJSONIO.normalizedDateOptAppearances(settings.dateOptAppearances),
                     symptomTags: settings.symptomTags,
                     medicineTags: settings.medicineTags,
                     triggerTags: settings.triggerTags,
                     settings: settings.makeBackup()
                 )
-                try data.write(to: url, options: Data.WritingOptions.atomic)
-                AppAnalytics.shared.logOperation("records_json_export", parameters: ["record_count": records.count])
-                progressMessage = String(localized: "settings.share.exportOpening")
-                await Task.yield()
-                presentShareSheet(
-                    url: url,
-                    summary: String(
-                        format: String(localized: "export.targetCount.both"),
-                        records.count, symptoms.count
-                    )
+                let url = try BackupFolder.save(data, isArchive: prunes)
+                AppAnalytics.shared.logOperation(
+                    "records_json_export",
+                    parameters: ["record_count": records.count]
                 )
+                let summary = String(
+                    format: String(localized: "export.targetCount.both"), records.count, symptoms.count
+                )
+                var lines = [url.lastPathComponent, summary]
+                if prunes {
+                    progressMessage = String(localized: "settings.share.prunePreparing")
+                    await Task.yield()
+                    // 保存したファイルに全件入っていると確かめられたときだけ、
+                    // そのファイルに書いた記録の中から古いものを削除する
+                    let expected = records.filter { $0.dateTime <= bodyRecordMaxDate }.count
+                    if BackupFolder.contains(records: expected, symptoms: symptoms.count, at: url) {
+                        lines += ["", pruneRecords(records, symptoms: symptoms, before: cutoff)]
+                    } else {
+                        lines += ["", String(localized: "backup.prune.skipped")]
+                    }
+                }
+                savedBackup = SavedBackup(url: url, message: lines.joined(separator: "\n"))
             } catch {
                 AppAnalytics.shared.record(error: error, name: "records_json_export_failed")
                 alertItem = .raw(title: String(localized: "settings.share.errorTitle"), message: error.localizedDescription)
             }
+        }
+    }
+
+    /// バックアップ済みの記録のうち、境より前のものを削除して結果の文を返す
+    private func pruneRecords(_ records: [BodyRecord], symptoms: [SymptomRecord], before cutoff: Date) -> String {
+        let targets = records.filter { $0.dateTime < cutoff }
+        let symptomTargets = symptoms.filter { $0.startAt < cutoff }
+        targets.forEach { context.delete($0) }
+        symptomTargets.forEach { context.delete($0) }
+        do {
+            try context.save()
+        } catch {
+            // 削除状態を巻き戻し、後続の autosave で一部だけ消える不整合を防ぐ
+            context.rollback()
+            AppAnalytics.shared.record(error: error, name: "old_records_prune_failed")
+            return String(localized: "backup.prune.skipped") + "\n" + error.localizedDescription
+        }
+        AppAnalytics.shared.logOperation(
+            "old_records_prune",
+            parameters: ["record_count": targets.count, "symptom_count": symptomTargets.count]
+        )
+        return String(
+            format: String(localized: "settings.share.pruneDoneMessageBoth"), targets.count, symptomTargets.count
+        )
+    }
+
+    private func openPendingBackupSelection() {
+        guard let selection = pendingBackupSelection else { return }
+        pendingBackupSelection = nil
+        switch selection {
+        case .file(let url): confirmingImport = url
+        case .other:         showImportPicker = true
         }
     }
 
@@ -763,103 +851,6 @@ struct SettingsView: View {
         }
     }
 
-    private func pruneOldRecords() {
-        Task { @MainActor in
-            isWorking = true
-            progressMessage = String(localized: "settings.share.prunePreparing")
-            progressHint = String(localized: "settings.share.pruneHint")
-            await Task.yield()
-            defer { isWorking = false }
-
-            let cutoff = AppDateCalendar.gregorian.date(byAdding: .year, value: -3, to: Date()) ?? Date()
-            let descriptor = FetchDescriptor<BodyRecord>(
-                predicate: #Predicate { $0.dateTime < cutoff && $0.dateTime < bodyRecordGoalDate }
-            )
-            // 「3年より古い記録」には症状も含める。発症日時で判定する
-            let symptomDescriptor = FetchDescriptor<SymptomRecord>(
-                predicate: #Predicate { $0.startAt < cutoff }
-            )
-
-            do {
-                // 削除は取り消せないので、両方の取得が済んでから始める。
-                // 片方でも取れなければ何も消さずにエラーを知らせる
-                let targets = try context.fetch(descriptor)
-                let symptomTargets = try context.fetch(symptomDescriptor)
-
-                for record in targets {
-                    context.delete(record)
-                }
-                for record in symptomTargets {
-                    context.delete(record)
-                }
-
-                try context.save()
-                AppAnalytics.shared.logOperation(
-                    "old_records_prune",
-                    parameters: ["record_count": targets.count, "symptom_count": symptomTargets.count]
-                )
-                alertItem = .raw(
-                    title: String(localized: "settings.share.pruneDoneTitle"),
-                    message: String(
-                        format: String(localized: "settings.share.pruneDoneMessageBoth"),
-                        targets.count, symptomTargets.count
-                    )
-                )
-            } catch {
-                // 取得に失敗した場合は何も消していない。
-                // 保存に失敗したら削除状態を巻き戻し、後続の autosave で一部だけ消える不整合を防ぐ
-                context.rollback()
-                AppAnalytics.shared.record(error: error, name: "old_records_prune_failed")
-                alertItem = .raw(title: String(localized: "settings.share.errorTitle"), message: error.localizedDescription)
-            }
-        }
-    }
-
-    /// - Parameter summary: 書き出しが済んだときに知らせる件数の内訳
-    private func presentShareSheet(url: URL, summary: String) {
-        guard let windowScene = UIApplication.shared.connectedScenes
-                .compactMap({ $0 as? UIWindowScene })
-                .first(where: { $0.activationState == .foregroundActive }),
-              let rootVC = windowScene.windows.first(where: { $0.isKeyWindow })?.rootViewController
-        else {
-            alertItem = .raw(
-                title: String(localized: "settings.share.errorTitle"),
-                message: String(localized: "settings.share.presenterUnavailable")
-            )
-            try? FileManager.default.removeItem(at: url)
-            return
-        }
-
-        var topVC = rootVC
-        while let presented = topVC.presentedViewController {
-            topVC = presented
-        }
-
-        let activityVC = UIActivityViewController(activityItems: [url], applicationActivities: nil)
-        // 共有シートは閉じるだけでは結果が分からないので、保存・送信の成否を知らせる。
-        // キャンセルは利用者の意思なので何も出さない
-        activityVC.completionWithItemsHandler = { _, completed, _, error in
-            try? FileManager.default.removeItem(at: url)
-            let message = error?.localizedDescription
-            Task { @MainActor in
-                // 共有シートが閉じてから出す（重ねて出すと表示されないことがある）
-                try? await Task.sleep(for: .milliseconds(350))
-                if let message {
-                    alertItem = .raw(
-                        title: String(localized: "export.failed.file"),
-                        message: message
-                    )
-                } else if completed {
-                    alertItem = .raw(
-                        title: String(localized: "export.completed.file"),
-                        message: summary
-                    )
-                }
-            }
-        }
-        topVC.present(activityVC, animated: true)
-    }
-
     private var progressOverlay: some View {
         ZStack {
             // 入出力処理中は背面操作を受け付けない
@@ -886,6 +877,12 @@ struct SettingsView: View {
 }
 
 private extension SettingsView {
+    struct SavedBackup {
+        let url: URL
+        /// ファイル名・件数と、整理した結果
+        let message: String
+    }
+
     struct SettingsAlertItem: Identifiable {
         let id = UUID()
         let title: String
@@ -898,58 +895,6 @@ private extension SettingsView {
 }
 
 // RecordImportEnvelope / RecordImportRecord は Core/Services/RecordsJSONIO.swift に移動
-
-// MARK: - 古い記録整理の確認シート
-
-private struct PruneOldRecordsConfirmSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    let onConfirm: () -> Void
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 20) {
-                    Text("settings.share.pruneConfirmTitle")
-                        .font(.title3.weight(.bold))
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity)
-
-                    Text("settings.share.pruneConfirmMessage")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity)
-
-                    VStack(spacing: 14) {
-                        Button(role: .destructive) {
-                            dismiss()
-                            onConfirm()
-                        } label: {
-                            Text("action.delete")
-                        }
-                        .buttonStyle(.bordered)
-
-                        Button("action.cancel") {
-                            dismiss()
-                        }
-                        .font(.title3.weight(.bold))
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
-                        .frame(maxWidth: .infinity)
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-                .padding(20)
-            }
-            .navigationBarTitleDisplayMode(.inline)
-        }
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
-    }
-}
-
 
 // MARK: - SafariView
 
