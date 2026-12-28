@@ -238,17 +238,13 @@ private struct GraphContentView: View {
                 }
                 .disabled(records.isEmpty || isExporting)
             }
-            // 図表の操作説明はヘッダから開く
-            ToolbarItem(placement: .topBarTrailing) {
-                ScreenHelpButton(title: Text("tab.graph")) {
+            // 図表の操作説明は画面名の右から開く
+            ToolbarItem(placement: .principal) {
+                ScreenTitleWithHelp(title: Text("tab.graph").font(.headline), helpTitle: Text("tab.graph")) {
                     HelpRow("chart.xyaxis.line", "help.graph")
                     HelpRow("slider.horizontal.3", "help.graph.settings")
                     HelpRow("square.and.arrow.up", "help.graph.export")
                 }
-            }
-            ToolbarItem(placement: .principal) {
-                Text("tab.graph")
-                    .font(.headline)
             }
         }
     }
@@ -957,14 +953,14 @@ struct BpChartView: View {
             }()
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline) {
-                    HelpTitle(titleKey: LocalizedStringKey(GraphKind.bp.title), helpKey: "guide.meanBP", symbol: "waveform.path.ecg")
+                    HelpTitle(titleKey: LocalizedStringKey(GraphKind.bp.title), helpKey: "guide.meanBP")
                         .font(.callout.weight(.semibold))
                     Spacer()
                     if let txt = bpRange { StatCell(label: "text.range", value: txt) }
                     Text("unit.mmHg").font(.callout.weight(.semibold)).foregroundStyle(Color.bpSystolic)
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    HelpTitle(titleKey: LocalizedStringKey(GraphKind.bp.title), helpKey: "guide.meanBP", symbol: "waveform.path.ecg")
+                    HelpTitle(titleKey: LocalizedStringKey(GraphKind.bp.title), helpKey: "guide.meanBP")
                         .font(.callout.weight(.semibold))
                     HStack {
                         if let txt = bpRange { StatCell(label: "text.range", value: txt) }
@@ -1177,7 +1173,7 @@ struct BpChartView: View {
                 }
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 // グラフ線の補足は、対象コントロールの右に置く
-                InlineHelpButton("graph.bpLineMode.appliesToPulse")
+                InlineHelpButton("graph.bpLineMode.appliesToPulse", title: "graph.bpLineMode")
                 Spacer(minLength: 0)
             }
         }
@@ -1289,7 +1285,7 @@ struct BpPpChartView: View {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("metric.pulsePressure").font(.callout.weight(.semibold))
-                    InlineHelpButton("graph.bpAvg.help")
+                    InlineHelpButton("graph.bpAvg.help", title: "metric.pulsePressure")
                     Spacer()
                     if let avg = avgPP { StatCell(label: "stat.avg", value: "\(avg)") }
                     if let mn = minPP, let mx = maxPP { StatCell(label: "text.range", value: "\(mn)–\(mx)") }
@@ -1298,7 +1294,7 @@ struct BpPpChartView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline) {
                         Text("metric.pulsePressure").font(.callout.weight(.semibold))
-                        InlineHelpButton("graph.bpAvg.help")
+                        InlineHelpButton("graph.bpAvg.help", title: "metric.pulsePressure")
                     }
                     HStack {
                         if let avg = avgPP { StatCell(label: "stat.avg", value: "\(avg)") }
@@ -1548,9 +1544,9 @@ struct LineChartView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(LocalizedStringKey(title)).font(.callout.weight(.semibold))
                     if kind == .pulse {
-                        InlineHelpButton("graph.pulse.help")
+                        InlineHelpButton("graph.pulse.help", title: LocalizedStringKey(title))
                     } else if kind == .weight {
-                        InlineHelpButton("guide.weight", title: "metric.weight", symbol: "chart.xyaxis.line")
+                        InlineHelpButton("guide.weight", title: "metric.weight")
                     }
                     Spacer()
                     if let avg = avgValue { StatCell(label: "stat.avg", value: "\(fmt(avg))") }
@@ -1561,9 +1557,9 @@ struct LineChartView: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text(LocalizedStringKey(title)).font(.callout.weight(.semibold))
                         if kind == .pulse {
-                            InlineHelpButton("graph.pulse.help")
+                            InlineHelpButton("graph.pulse.help", title: LocalizedStringKey(title))
                         } else if kind == .weight {
-                            InlineHelpButton("guide.weight", title: "metric.weight", symbol: "chart.xyaxis.line")
+                            InlineHelpButton("guide.weight", title: "metric.weight")
                         }
                     }
                     HStack {
@@ -1780,8 +1776,7 @@ struct BMIChartView: View {
                         showBMIInfo = true
                     } label: {
                         HStack(spacing: 4) {
-                            // ヘルプ系アイコンは？アイコンと同じサイズに揃える
-                            Image(systemName: "info.circle").font(.callout.weight(.semibold))
+                            HelpIcon()
                             Text(verbatim: bmiStandard.shortName)
                                 .font(.footnote)
                         }
@@ -2111,6 +2106,7 @@ struct BMIStandardsPopover: View {
         .scrollIndicators(.hidden)
         .frame(minWidth: 260)
         .presentationCompactAdaptation(.sheet)
+        .navigationTitle(Text(verbatim: standard.shortName))
         .helpSheetCloseToolbar()
         .presentationDetents([.height(graphInfoSheetHeight(contentHeight)), .large])
         .presentationDragIndicator(.visible)

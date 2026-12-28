@@ -110,9 +110,9 @@ struct SymptomPickerSheet: View {
             .navigationTitle(navigationTitleKey)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                // タグの選択と編集の違いをヘッダから確認できる
-                ToolbarItem(placement: .topBarTrailing) {
-                    ScreenHelpButton(title: Text(navigationTitleKey)) {
+                // タグの選択と編集の違いを画面名の右から確認できる
+                ToolbarItem(placement: .principal) {
+                    ScreenTitleWithHelp(title: Text(navigationTitleKey)) {
                         HelpRow("hand.tap", "picker.help.usage")
                     }
                 }

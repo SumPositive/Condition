@@ -217,7 +217,7 @@ struct SymptomEditView: View {
             // 終息の有無を従来どおりスイッチで選び、日時不明はカレンダーから指定する
             HStack(spacing: 8) {
                 // 終息後も日時不明の指定方法を確認できるようにする
-                HelpTitle(titleKey: "symptom.progress.finished", helpKey: "symptom.help.ended", symbol: "clock")
+                HelpTitle(titleKey: "symptom.progress.finished", helpKey: "symptom.help.ended")
                 Toggle("", isOn: Binding(
                     get: { vm.hasEnded },
                     set: { vm.setHasEnded($0) }
@@ -291,7 +291,7 @@ struct SymptomEditView: View {
                 horizontalPadding: 10,
                 optionSpacing: 2
             ) {
-                HelpTitle(titleKey: "symptom.severity", helpKey: "guide.severity", symbol: "chart.bar")
+                HelpTitle(titleKey: "symptom.severity", helpKey: "guide.severity")
                     .font(.subheadline)
             } label: { level in
                 Text(LocalizedStringKey(level.labelKey))
@@ -347,9 +347,9 @@ struct SymptomEditView: View {
 
     // MARK: - 選択行
 
-    /// 「見出し ＋ ⓘ ＋ 選択済みのタグ ＋ ＞」の1セル。タップでシートを開く。
+    /// 「見出し ＋ (?) ＋ 選択済みのタグ ＋ ＞」の1セル。タップでシートを開く。
     /// タグは表示専用（解除もシート側で行う）なので、セル全体で開く。
-    /// Button で包むと中の ⓘ のタップが親に吸われるため、環境の行と同じく onTapGesture にする
+    /// Button で包むと中の (?) のタップが親に吸われるため、環境の行と同じく onTapGesture にする
     private func selectionRow(
         title: LocalizedStringKey,
         chips: [(id: String, title: String, color: Color)],
@@ -361,7 +361,7 @@ struct SymptomEditView: View {
             Text(title)
                 .foregroundStyle(Color.primary)
                 .fixedSize(horizontal: true, vertical: false)
-            InlineHelpButton(help, title: title, symbol: "tag", tight: true)
+            InlineHelpButton(help, title: title, tight: true)
             Spacer(minLength: 4)
             if chips.isEmpty {
                 Text(emptyKey)
@@ -453,7 +453,7 @@ struct SymptomEditView: View {
             // ヘルプは Button の中に入れるとタップが親に吸われるので外に出す
             // 測定画面・環境シートと共通のアイコンを添える
             Label("environment.title", systemImage: "thermometer.sun")
-            InlineHelpButton("symptom.help.environment", tight: true)
+            InlineHelpButton("symptom.help.environment", title: "environment.title", tight: true)
             Spacer(minLength: 4)
             Text(environmentSummary)
                 .font(.footnote)
@@ -464,8 +464,8 @@ struct SymptomEditView: View {
                 .foregroundStyle(.tertiary)
         }
         // ラベルや余白を含めた行全体で開けるようにする。
-        // Button で包まず onTapGesture にするのは、中にある ⓘ の
-        // タップを親へ吸わせないため（Button なら ⓘ が先に受け取る）
+        // Button で包まず onTapGesture にするのは、中にある (?) の
+        // タップを親へ吸わせないため（Button なら (?) が先に受け取る）
         .contentShape(Rectangle())
         .onTapGesture { showEnvironmentSheet = true }
         .azFullWidthRow()

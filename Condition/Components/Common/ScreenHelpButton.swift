@@ -8,9 +8,24 @@ private struct ScreenHelpDetent: CustomPresentationDetent {
     }
 }
 
+/// ヘルプを開くボタンに共通の疑問符。
+/// 本文より目立たないよう、小さく細いグレーの線にそろえる
+struct HelpIcon: View {
+    var font: Font = .caption
+
+    var body: some View {
+        Image(systemName: "questionmark.circle")
+            .font(font.weight(.light))
+            // .secondary だと親もグレーのとき二重に薄くなるので、色で指定する
+            .foregroundStyle(Color.secondary)
+    }
+}
+
 /// ヘッダの疑問符から、画面ごとの操作説明を開く
 struct ScreenHelpButton<Content: View>: View {
     let title: Text
+    /// 画面名の下に置くとき、高さを詰める
+    var isCompact = false
     @ViewBuilder let content: () -> Content
     @State private var showsHelp = false
 
@@ -19,8 +34,9 @@ struct ScreenHelpButton<Content: View>: View {
             showsHelp = true
         } label: {
             // ヘルプは疑問符だけを表示し、名称は読み上げに残す
-            Image(systemName: "questionmark.circle")
-                .frame(minWidth: 34, minHeight: 32)
+            HelpIcon(font: .system(size: 14))
+                // 画面名の下では高さを詰めるぶん、押しやすいよう横幅を広めにとる
+                .frame(minWidth: isCompact ? 60 : 34, minHeight: isCompact ? 22 : 32)
                 .contentShape(Rectangle())
         }
         .accessibilityLabel(Text("button.help"))
@@ -34,6 +50,33 @@ struct ScreenHelpButton<Content: View>: View {
             // 初期表示では元のヘッダを残し、長い説明は上に引いて広げられるようにする
             .presentationDetents([.custom(ScreenHelpDetent.self), .large])
             .presentationDragIndicator(.visible)
+        }
+    }
+}
+
+/// ナビゲーションバー中央に置く、画面名とヘルプ。
+/// ヘルプは画面名の右に置き、左右のボタンで幅が足りない画面だけ下に置く
+struct ScreenTitleWithHelp<Content: View>: View {
+    /// 書体を指定した Text を渡すと、標準のタイトル書体より優先される
+    let title: Text
+    /// ヘルプシートの見出し。省略時は画面名と同じ
+    var helpTitle: Text? = nil
+    var placesHelpBelow = false
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        let layout = placesHelpBelow
+            ? AnyLayout(VStackLayout(spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 0))
+        layout {
+            title
+                // ナビゲーションバー標準のタイトルと同じ大きさ
+                .font(.system(size: 17, weight: .semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .accessibilityAddTraits(.isHeader)
+            ScreenHelpButton(title: helpTitle ?? title, isCompact: placesHelpBelow, content: content)
+                .buttonStyle(.borderless)
         }
     }
 }
@@ -61,33 +104,30 @@ struct HelpRow: View {
     }
 }
 
-/// 複数の画面で見出しと情報アイコンを同じ位置に並べる
+/// 複数の画面で見出しとヘルプの疑問符を同じ位置に並べる
 struct HelpTitle: View {
     let titleKey: LocalizedStringKey
     let helpKey: LocalizedStringKey
-    var symbol = "info.circle"
 
     var body: some View {
         HStack(spacing: 4) {
             Text(titleKey)
-            InlineHelpButton(helpKey, title: titleKey, symbol: symbol)
+            InlineHelpButton(helpKey, title: titleKey)
         }
     }
 }
 
-/// 項目の横には小さな情報アイコンを置き、短い説明は本文に合わせた高さで開く
+/// 項目の横には小さな疑問符を置き、短い説明は本文に合わせた高さで開く
 struct InlineHelpButton: View {
     let messageKey: LocalizedStringKey
     let tight: Bool
-    let title: LocalizedStringKey?
-    let symbol: String
+    /// シートのタイトル。何の説明か分かるよう、項目名を渡す
+    let title: LocalizedStringKey
     @State private var showsHelp = false
     @State private var sheetContentHeight: CGFloat = 220
 
-    init(_ messageKey: LocalizedStringKey, title: LocalizedStringKey? = nil,
-         symbol: String = "info.circle", tight: Bool = false) {
+    init(_ messageKey: LocalizedStringKey, title: LocalizedStringKey, tight: Bool = false) {
         self.title = title
-        self.symbol = symbol
         self.messageKey = messageKey
         self.tight = tight
     }
@@ -96,18 +136,18 @@ struct InlineHelpButton: View {
         Button {
             showsHelp = true
         } label: {
-            Image(systemName: "info.circle")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.accentColor)
-                .padding(tight ? 3 : 5)
+            HelpIcon()
+                // アイコンを小さくしたぶん余白を足し、押せる範囲を保つ
+                .padding(tight ? 4 : 6)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("button.help"))
-        .accessibilityValue(title.map { Text($0) } ?? Text(verbatim: ""))
+        .accessibilityValue(Text(title))
         .sheet(isPresented: $showsHelp) {
             ScrollView {
-                HelpRow(symbol, messageKey)
+                // 項目名はタイトルに出るので、本文にはアイコンを付けない
+                Text(messageKey)
                     .font(.body)
                     .foregroundStyle(Color.primary)
                     .lineLimit(nil)
@@ -120,7 +160,7 @@ struct InlineHelpButton: View {
             }
             // 見出しの大文字化や行数制限をシートに持ち込まない
             .textCase(nil)
-            .navigationTitle(Text(title ?? "button.help"))
+            .navigationTitle(Text(title))
             .helpSheetCloseToolbar()
             .presentationDetents([.height(min(sheetContentHeight + 128, 620)), .large])
             .presentationDragIndicator(.visible)

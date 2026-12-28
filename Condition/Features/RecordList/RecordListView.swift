@@ -177,12 +177,8 @@ struct RecordListView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    // 「記録」の代わりにアプリ名を少し小さく薄く表示する
-                    Text("app.name")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
+                    // 「記録」の代わりにアプリ名を小さく薄く表示し、その下にヘルプを添える。
+                    recordTitle
                 }
                 ToolbarItemGroup(placement: .topBarLeading) {
                     Button { showExportSheet = true } label: {
@@ -199,9 +195,9 @@ struct RecordListView: View {
                     categoryFilterMenu
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    recordHelp
                     demoButton
-                    newRecordMenu
+                    newSymptomButton
+                    newMeasurementButton
                 }
             }
             .onChange(of: scenePhase) { _, phase in
@@ -283,32 +279,47 @@ struct RecordListView: View {
         case dial
     }
 
-    /// 測定・症状・ダイアルの入口を1つの記録メニューへまとめる
-    private var newRecordMenu: some View {
-        Menu {
-            Button {
-                presentNewRecordSheet(.measurement)
-            } label: {
-                Label("records.add.measurement", systemImage: "text.badge.plus")
-            }
-            Button {
-                presentNewRecordSheet(.symptom)
-            } label: {
-                Label("records.add.symptom", systemImage: "at.badge.plus")
-            }
-            // ダイアル式は設定で有効にした場合だけ候補へ加える
-            if settings.useDialRecordEntry {
-                Divider()
+    /// 測定シートを直接開くボタン。
+    /// ダイアル式が有効なときだけ、長押しでダイアル式も選べるようにする
+    @ViewBuilder
+    private var newMeasurementButton: some View {
+        if settings.useDialRecordEntry {
+            Menu {
                 Button {
                     presentNewRecordSheet(.dial)
                 } label: {
                     Label("records.add.dial", systemImage: "plus.circle.fill")
                 }
+            } label: {
+                newMeasurementLabel
+            } primaryAction: {
+                presentNewRecordSheet(.measurement)
             }
+        } else {
+            Button {
+                presentNewRecordSheet(.measurement)
+            } label: {
+                newMeasurementLabel
+            }
+        }
+    }
+
+    private var newMeasurementLabel: some View {
+        ToolbarButtonLabel(
+            systemImage: "text.badge.plus",
+            captionKey: "records.toolbar.measurement"
+        )
+        .foregroundStyle(Color.blue)
+    }
+
+    /// 症状シートを直接開くボタン
+    private var newSymptomButton: some View {
+        Button {
+            presentNewRecordSheet(.symptom)
         } label: {
             ToolbarButtonLabel(
-                systemImage: "plus.circle.fill",
-                captionKey: "records.toolbar.add"
+                systemImage: "at.badge.plus",
+                captionKey: "records.toolbar.symptom"
             )
             .foregroundStyle(Color.blue)
         }
@@ -478,13 +489,25 @@ struct RecordListView: View {
     // MARK: - リスト
 
     // 実際のツールバーと同じ記号で記録操作を案内する
-    private var recordHelp: some View {
-        ScreenHelpButton(title: Text("tab.records")) {
-            Section("tab.records") {
-                HelpRow("plus.circle.fill", "help.record.add")
-                HelpRow("line.3.horizontal.decrease.circle", "help.record.filter")
-                HelpRow("hand.tap", "help.record.rest")
+    private var recordTitle: some View {
+        ScreenTitleWithHelp(
+            title: Text("app.name")
+                .font(.system(size: 15))
+                .foregroundStyle(.secondary),
+            helpTitle: Text("tab.records"),
+            placesHelpBelow: true
+        ) {
+            // 見出しはシートのタイトルと重なるので付けない。
+            // 説明は画面の左上から右下へ、目に入る順に並べる
+            Section {
                 HelpRow("square.and.arrow.up", "guide.exportScope")
+                HelpRow("line.3.horizontal.decrease.circle", "help.record.filter")
+                HelpRow("at.badge.plus", "help.record.symptom")
+                HelpRow("text.badge.plus", "help.record.measurement")
+                if settings.useDialRecordEntry {
+                    HelpRow("plus.circle.fill", "help.record.dial")
+                }
+                HelpRow("hand.tap", "help.record.rest")
             }
             Section("settings.analysis") {
                 ForEach(AnalysisPage.allCases) { page in
@@ -1412,7 +1435,7 @@ private struct ExportSheetView: View {
                         }
                     }
                 } header: {
-                    HelpTitle(titleKey: "export.filterCondition", helpKey: "guide.exportScope", symbol: "line.3.horizontal.decrease.circle")
+                    HelpTitle(titleKey: "export.filterCondition", helpKey: "guide.exportScope")
                 }
                 Section {
                     DatePicker("filter.start",
@@ -1422,7 +1445,7 @@ private struct ExportSheetView: View {
                                selection: $toDate, in: fromDate...,
                                displayedComponents: .date)
                 } header: {
-                    HelpTitle(titleKey: "filter.period", helpKey: "guide.exportPeriod", symbol: "calendar")
+                    HelpTitle(titleKey: "filter.period", helpKey: "guide.exportPeriod")
                 }
                 Section {
                     // 出力形式は同じ幅のラジオPickerで選ぶ
@@ -1455,7 +1478,7 @@ private struct ExportSheetView: View {
                         Text(LocalizedStringKey(option.titleKey))
                     }
                 } header: {
-                    HelpTitle(titleKey: "export.format", helpKey: "guide.exportFormat", symbol: "doc.text")
+                    HelpTitle(titleKey: "export.format", helpKey: "guide.exportFormat")
                 }
                 Section {
                     HStack {

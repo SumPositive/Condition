@@ -1671,25 +1671,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "These charts show onset counts and severity by environmental value. They alone cannot show trends or correlations. If you notice anything or have suggestions, please let us know."
+            "value" : "These charts show onset counts and severity by environmental value\n\nThey alone cannot show trends or correlations\n\nIf you notice anything or have suggestions, please let us know"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "環境値と発症の件数と程度を表示してみました。これだけで傾向や相関を示すことはできません。お気づきの点や提案があれば教えてください"
+            "value" : "環境値と発症の件数と程度を表示してみました\n\nこれだけで傾向や相関を示すことはできません\n\nお気づきの点や提案があれば教えてください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "환경값별 발생 횟수와 정도를 표시해 보았습니다. 이것만으로 경향이나 상관관계를 나타낼 수는 없습니다. 알아차린 점이나 제안이 있으면 알려 주세요"
+            "value" : "환경값별 발생 횟수와 정도를 표시해 보았습니다\n\n이것만으로 경향이나 상관관계를 나타낼 수는 없습니다\n\n알아차린 점이나 제안이 있으면 알려 주세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "嘗試依環境數值顯示發作次數與程度。僅憑此無法顯示趨勢或相關性。若有任何發現或建議，歡迎告訴我們"
+            "value" : "嘗試依環境數值顯示發作次數與程度\n\n僅憑此無法顯示趨勢或相關性\n\n若有任何發現或建議，歡迎告訴我們"
           }
         }
       }
@@ -2338,25 +2338,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can freely place measurement charts, statistics, and symptom panels on analysis pages. Each page displays its panels for one selected period and remembers that period."
+            "value" : "You can freely place measurement charts, statistics, and symptom panels on analysis pages. All panels on a page are shown for the selected period."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "分析ページには、測定グラフ・統計・症状の図表を自由に配置できます。ページごとに選んだ期間で図表をまとめて確認でき、期間はページごとに保存されます"
+            "value" : "分析ページには、測定グラフ・統計・症状の図表を自由に配置できます。選んだ期間で図表をまとめて確認できます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "분석 페이지에 측정 그래프, 통계, 증상 도표를 자유롭게 배치할 수 있습니다. 각 페이지에서 선택한 기간으로 도표를 함께 확인할 수 있으며 기간은 페이지별로 저장됩니다"
+            "value" : "분석 페이지에 측정 그래프, 통계, 증상 도표를 자유롭게 배치할 수 있습니다. 선택한 기간으로 도표를 함께 확인할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可在分析頁面自由配置測量圖表、統計與症狀圖表。每個頁面會以所選期間集中顯示圖表，並分別記住該期間"
+            "value" : "可在分析頁面自由配置測量圖表、統計與症狀圖表。可依所選期間集中查看圖表"
           }
         }
       }
@@ -3353,25 +3353,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shows how often each situation was recorded before onset. “Nothing comes to mind” and unselected entries are shown separately. This alone cannot show causes or correlations."
+            "value" : "Shows how often each situation was recorded before onset\n\n“Nothing comes to mind” and unselected entries are shown separately\n\nThis alone cannot show causes or correlations"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "発症の直前に記録した状況の件数です。「思い当たらない」と未選択は分けて表示します。これだけで原因や相関を示すことはできません"
+            "value" : "発症の直前に記録した状況の件数です\n\n「思い当たらない」と未選択は分けて表示します\n\nこれだけで原因や相関を示すことはできません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "발생 직전에 기록한 상황의 건수입니다. '짚이는 것 없음'과 미선택은 구분해서 표시합니다. 이것만으로 원인이나 상관관계를 나타낼 수는 없습니다"
+            "value" : "발생 직전에 기록한 상황의 건수입니다\n\n'짚이는 것 없음'과 미선택은 구분해서 표시합니다\n\n이것만으로 원인이나 상관관계를 나타낼 수는 없습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "發作前記錄的狀況次數。「想不到相關狀況」和未選擇會分開顯示。僅憑此無法顯示原因或相關性"
+            "value" : "發作前記錄的狀況次數\n\n「想不到相關狀況」和未選擇會分開顯示\n\n僅憑此無法顯示原因或相關性"
           }
         }
       }
@@ -9375,35 +9375,6 @@
         }
       }
     },
-    "guide.backup" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "To move to a new device, export all records and settings as JSON from Settings and import the file on the new device. Use the records list to share selected records."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "機種変更のときは設定画面から全記録と設定をJSONに書き出し、新しい端末で取り込みます。記録一覧からの書き出しは、選んだ記録の共有用です"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기기를 바꿀 때는 설정에서 모든 기록과 설정을 JSON으로 내보낸 뒤 새 기기에서 가져오세요. 일부 기록만 공유하려면 기록 목록에서 내보내세요."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "更換裝置時，請從設定將所有記錄與設定匯出為 JSON，再於新裝置匯入。若只想分享部分記錄，請從記錄列表匯出。"
-          }
-        }
-      }
-    },
     "guide.calendar" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9758,25 +9729,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select the measurements you use and put them in entry order. To start entering values immediately, set the measurement screen to open at launch."
+            "value" : "Choose the measurements you use and arrange them in the order you enter them"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "よく使う測定項目を選び、入力する順に並べます。起動時に測定画面を開くようにすると、すぐに入力を始められます"
+            "value" : "よく使う測定項目を選び、入力する順に並べます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "자주 쓰는 측정 항목을 선택하고 입력 순서대로 정렬하세요. 시작할 때 측정 화면이 열리도록 설정하면 바로 입력할 수 있습니다."
+            "value" : "자주 사용하는 측정 항목을 선택하고 입력하는 순서대로 배열합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選擇常用的測量項目並依輸入順序排列。將啟動畫面設為測量畫面，即可直接輸入。"
+            "value" : "選擇常用的測量項目，並依輸入順序排列"
           }
         }
       }
@@ -11057,31 +11028,60 @@
         }
       }
     },
-    "help.record.add" : {
+    "help.record.dial" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose Add Measurement or Add Symptom from Record. Dial Entry also appears when it is enabled in Settings."
+            "value" : "Touch and hold Measure to choose Dial Entry"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「記録」から「測定を追加」または「症状を追加」を選びます。設定で有効にしている場合は「ダイアル式」も表示されます"
+            "value" : "「測定」を長押しすると「ダイアル式」を選べます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "'기록'에서 '측정 추가' 또는 '증상 추가'를 선택합니다. 설정에서 활성화하면 '다이얼 방식'도 표시됩니다"
+            "value" : "'측정'을 길게 누르면 '다이얼 방식'을 선택할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從「記錄」選擇「新增測量」或「新增症狀」。在設定中啟用後也會顯示「轉盤式」"
+            "value" : "長按「測量」可選擇「轉盤式」"
+          }
+        }
+      }
+    },
+    "help.record.measurement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Measure to open the measurement entry screen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「測定」を押すと、測定の入力画面が開きます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'측정'을 누르면 측정 입력 화면이 열립니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點「測量」即可開啟測量輸入畫面"
           }
         }
       }
@@ -11140,6 +11140,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點一列記錄即可編輯\n\n若畫面右側被截斷，請捲動或將裝置轉為橫向"
+          }
+        }
+      }
+    },
+    "help.record.symptom" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Symptom to open the symptom entry screen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「症状」を押すと、症状の入力画面が開きます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'증상'을 누르면 증상 입력 화면이 열립니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點「症狀」即可開啟症狀輸入畫面"
           }
         }
       }
@@ -15273,35 +15302,6 @@
         }
       }
     },
-    "records.toolbar.add" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Record"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "記録"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기록"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "記錄"
-          }
-        }
-      }
-    },
     "records.toolbar.dialEntry" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16932,25 +16932,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose whether the three analysis pages share the same time range and symptom selection."
+            "value" : "Choose whether the three analysis pages share the same period and symptom selection, and set options such as guide lines on graphs"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3つの分析ページで、期間や選択した症状を共有するかどうかを設定します"
+            "value" : "3つの分析ページで期間や症状の選択をそろえるかどうかや、グラフに加える補助線などを設定します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "분석 페이지 세 개에서 기간과 선택한 증상을 공유할지 설정합니다."
+            "value" : "분석 페이지 세 개에서 기간과 증상 선택을 맞출지, 그래프에 보조선을 표시할지 등을 설정합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "設定三個分析頁面是否共用日期範圍與所選症狀。"
+            "value" : "設定三個分析頁面是否共用期間與症狀選擇，以及圖表輔助線等選項"
           }
         }
       }
@@ -16990,25 +16990,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn this on to add dial entry to the plus menu on the records screen."
+            "value" : "Turn this on to open dial entry by touching and holding Measure on the records screen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "オンにすると、記録画面の「＋」からダイアル式の入力画面を開けます"
+            "value" : "オンにすると、記録画面の「測定」の長押しからダイアル式の入力画面を開けます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "켜면 기록 화면의 ＋ 메뉴에서 다이얼 입력 화면을 열 수 있습니다."
+            "value" : "켜면 기록 화면의 ‘측정’을 길게 눌러 다이얼 입력 화면을 열 수 있습니다."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟後，可從記錄畫面的「＋」選單進入轉盤輸入畫面。"
+            "value" : "開啟後，可在記錄畫面長按「測量」進入轉盤輸入畫面。"
           }
         }
       }
@@ -17038,6 +17038,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在指定時間內連續使用轉盤儲存時，可選擇保留兩筆、前一筆、本次記錄或平均值。若要一律分開儲存，請關閉此功能。"
+          }
+        }
+      }
+    },
+    "settings.guide.overview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Customize the whole app here\n\nFor details about an item, tap (?) next to its name"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここでアプリ全体のカスタマイズを行います\n\n各項目の説明は、項目名の横にある (?) から開けます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여기에서 앱 전체를 사용자에 맞게 설정합니다\n\n각 항목의 설명은 항목 이름 옆의 (?)에서 볼 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此自訂整個 App 的設定\n\n各項目的說明，可點項目名稱旁的 (?) 查看"
           }
         }
       }

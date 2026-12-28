@@ -263,7 +263,7 @@ struct EnvironmentEditView: View {
             // 自動取得が国内だけであることをヘルプで読めるようにする
             HStack(spacing: 6) {
                 Text("environment.section.outdoor")
-                InlineHelpButton("environment.help.outdoor", tight: true)
+                InlineHelpButton("environment.help.outdoor", title: "environment.section.outdoor", tight: true)
                 Spacer(minLength: 0)
             }
         } footer: {
@@ -328,7 +328,7 @@ struct EnvironmentEditView: View {
             // 入力欄を見ただけでは分からないので、開いて読めるようにする
             HStack(spacing: 6) {
                 Text("symptom.section.indoor")
-                InlineHelpButton("symptom.help.indoor", tight: true)
+                InlineHelpButton("symptom.help.indoor", title: "symptom.section.indoor", tight: true)
                 Spacer(minLength: 0)
             }
         }

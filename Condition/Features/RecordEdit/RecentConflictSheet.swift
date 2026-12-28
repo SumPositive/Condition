@@ -234,7 +234,7 @@ struct RecentConflictSheet: View {
                 .padding(.top, 10)
                 .padding(.bottom, 4)
 
-                InlineHelpButton("conflict.help")
+                InlineHelpButton("conflict.help", title: "settings.merge.window")
             }
             .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { h in
                 let safeArea = (UIApplication.shared.connectedScenes

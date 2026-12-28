@@ -652,7 +652,7 @@ struct RecordEditView: View {
             if showsBpSideSegment {
                 HStack {
                     // ダイアル式でも測定した腕の選び方を確認できる
-                    HelpTitle(titleKey: "metric.bloodPressure.long", helpKey: "guide.arm", symbol: "hand.raised")
+                    HelpTitle(titleKey: "metric.bloodPressure.long", helpKey: "guide.arm")
                         .font(.callout)
                     Spacer(minLength: 8)
                     bpSideSegment
@@ -1031,7 +1031,7 @@ struct RecordEditView: View {
         HStack(spacing: 4) {
             averageAddButton(font: font)
             // 複数回測定の操作説明は、追加ボタンの右から開けるようにする
-            InlineHelpButton("record.average.add.help")
+            InlineHelpButton("record.average.add.help", title: "record.average.add")
         }
     }
 
@@ -1461,7 +1461,7 @@ struct DatePickerSheet: View {
 // MARK: - 睡眠（起床時の記録に付ける補助データ）
 
 /// 記録画面に置く補助データ（環境・睡眠）の行。タップで入力シートを開く。
-/// 見出しの右の ⓘ は、入れると何ができるかを説明するヘルプシートを開く
+/// 見出しの右の (?) は、入れると何ができるかを説明するヘルプシートを開く
 struct RecordAuxRow: View {
     let titleKey: LocalizedStringKey
     let systemImage: String
@@ -1484,8 +1484,8 @@ struct RecordAuxRow: View {
                     .fixedSize()
             }
             .buttonStyle(.plain)
-            // 入力項目の説明は情報アイコンから開く
-            InlineHelpButton(helpKey)
+            // 入力項目の説明はヘルプの疑問符から開く
+            InlineHelpButton(helpKey, title: titleKey)
             Button(action: action) {
                 HStack(spacing: 8) {
                     Spacer(minLength: 8)

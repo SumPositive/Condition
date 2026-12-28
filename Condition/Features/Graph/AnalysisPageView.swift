@@ -177,13 +177,9 @@ struct AnalysisPageView: View {
           .disabled(panels.isEmpty || isExporting)
         }
         ToolbarItem(placement: .principal) {
-          // 画面タイトルはアイコンを使わず分析名を明記する
-          Text(page.displayTitle(in: settings.analysisLayout))
-            .font(.headline)
-            .accessibilityLabel(page.accessibilityTitle(in: settings.analysisLayout))
+          pageTitleWithHelp
         }
         ToolbarItemGroup(placement: .primaryAction) {
-          pageHelp
           Button {
             showSettings = true
           } label: {
@@ -376,17 +372,19 @@ struct AnalysisPageView: View {
   }
 
   // ページ名を変更したときはヘルプのタイトルにも反映する
-  private var pageHelp: some View {
-    ScreenHelpButton(title: Text(page.displayTitle(in: settings.analysisLayout))) {
-      // 同期設定は複数の図表に影響するためページのヘルプにまとめる
-      HelpRow(page.tabSymbol, "analysis.page.help")
-      HelpRow("calendar", "analysis.details.syncPeriod.help")
-      // このページに症状の図表がある場合だけ、症状選択の同期を案内する
-      if visiblePanels.contains(where: { $0.isSymptomPanel }) {
-        HelpRow("link", "analysis.details.syncSymptomSelection.help")
-      }
-      HelpRow(AppSymbol.layout, "analysis.page.helpSettings")
+  private var pageTitleWithHelp: some View {
+    ScreenTitleWithHelp(
+      // 画面タイトルはアイコンを使わず分析名を明記する
+      title: Text(page.displayTitle(in: settings.analysisLayout))
+        .font(.headline)
+        .accessibilityLabel(page.accessibilityTitle(in: settings.analysisLayout)),
+      helpTitle: Text(page.displayTitle(in: settings.analysisLayout))
+    ) {
+      // 説明は画面の左上から右下へ、目に入る順に並べる。
+      // 期間・症状の同期はこの画面に無い設定なので、詳細設定のトグル横で説明する
       HelpRow("square.and.arrow.up", "analysis.page.helpExport")
+      HelpRow(AppSymbol.layout, "analysis.page.helpSettings")
+      HelpRow(page.tabSymbol, "analysis.page.help")
     }
   }
 
@@ -768,7 +766,7 @@ private struct AnalysisSymptomSummaryPanel: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
       // 件数と日数の数え方は集計欄の横で説明する
-      HelpTitle(titleKey: "analysis.symptomSummary", helpKey: "guide.summary", symbol: "calendar")
+      HelpTitle(titleKey: "analysis.symptomSummary", helpKey: "guide.summary")
         .font(.headline)
       AnalysisSymptomTargetPicker(
         options: symptomOptions,
@@ -863,7 +861,7 @@ private struct AnalysisSymptomCalendarPanel: View {
     VStack(alignment: .leading, spacing: 12) {
       // カレンダーは年・月・日で辿るため、上部の期間切り替えが効かないことを示す
       HStack(alignment: .firstTextBaseline, spacing: 8) {
-        HelpTitle(titleKey: "analysis.calendar", helpKey: "guide.calendar", symbol: "calendar")
+        HelpTitle(titleKey: "analysis.calendar", helpKey: "guide.calendar")
           .font(.headline)
         Spacer(minLength: 4)
         Text("analysis.calendar.periodFilterDisabled")
@@ -1685,7 +1683,7 @@ private struct AnalysisSymptomFrequencyPanel: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
-      HelpTitle(titleKey: "analysis.trend", helpKey: "analysis.trend.help", symbol: "chart.xyaxis.line")
+      HelpTitle(titleKey: "analysis.trend", helpKey: "analysis.trend.help")
         .font(.headline)
       AnalysisSymptomTargetPicker(
         options: symptomOptions,
@@ -1964,7 +1962,7 @@ private struct AnalysisSymptomEnvironmentPanel: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
-      Text("analysis.symptomEnvironment").font(.headline)
+      HelpTitle(titleKey: "analysis.symptomEnvironment", helpKey: "analysis.environment.note").font(.headline)
       AnalysisSymptomTargetPicker(
         options: symptomOptions,
         selection: $selectedSymptom
@@ -2016,10 +2014,6 @@ private struct AnalysisSymptomEnvironmentPanel: View {
         }
         chartLegend
       }
-
-      Text("analysis.environment.note")
-        .font(.footnote)
-        .foregroundStyle(.secondary)
     }
     .padding()
     .background(Color.analysisSymptomPanelBackground)
@@ -2205,7 +2199,7 @@ private struct AnalysisSymptomTriggerPanel: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
-      Text("analysis.trigger").font(.headline)
+      HelpTitle(titleKey: "analysis.trigger", helpKey: "analysis.trigger.note").font(.headline)
       AnalysisSymptomTargetPicker(
         options: symptomOptions,
         selection: $selectedSymptom
@@ -2222,10 +2216,6 @@ private struct AnalysisSymptomTriggerPanel: View {
         triggerBars(values)
         chartLegend
       }
-
-      Text("analysis.trigger.note")
-        .font(.footnote)
-        .foregroundStyle(.secondary)
     }
     .padding()
     .background(Color.analysisSymptomPanelBackground)
@@ -2444,7 +2434,7 @@ struct AnalysisLayoutSettingsView: View {
             Text("analysis.layout.hidden")
           }
           // 見出しから配置の操作方法を確認できる
-          InlineHelpButton("analysis.layout.help", tight: true)
+          InlineHelpButton("analysis.layout.help", title: "analysis.layout.title", tight: true)
         }
         .accessibilityElement(children: .contain)
       }

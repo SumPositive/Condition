@@ -172,17 +172,13 @@ private struct StatisticsContentView: View {
                     }
                     .disabled(targetRecords.isEmpty || isExporting)
                 }
-                // 図表の操作説明はヘッダから開く
-                ToolbarItem(placement: .topBarTrailing) {
-                    ScreenHelpButton(title: Text("tab.statistics")) {
+                // 図表の操作説明は画面名の右から開く
+                ToolbarItem(placement: .principal) {
+                    ScreenTitleWithHelp(title: Text("tab.statistics").font(.headline), helpTitle: Text("tab.statistics")) {
                         HelpRow("chart.bar", "help.statistics")
                         HelpRow("slider.horizontal.3", "help.statistics.settings")
                         HelpRow("square.and.arrow.up", "help.statistics.export")
                     }
-                }
-                ToolbarItem(placement: .principal) {
-                    Text("tab.statistics")
-                        .font(.headline)
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button { showSettings = true } label: {
@@ -489,9 +485,7 @@ struct BpJshView: View {
                         showJSHInfo = true
                     } label: {
                         HStack(spacing: 4) {
-                            Image(systemName: "info.circle")
-                                // ヘルプ系アイコンは？アイコンと同じサイズに揃える
-                                .font(.callout.weight(.semibold))
+                            HelpIcon()
                             Text(verbatim: standard.shortName)
                                 .font(.footnote)
                         }
@@ -779,6 +773,7 @@ struct BloodPressureStandardsPopover: View {
         .scrollIndicators(.hidden)
         .frame(minWidth: 300)
         .presentationCompactAdaptation(.sheet)
+        .navigationTitle(Text(verbatim: standard.shortName))
         .helpSheetCloseToolbar()
         .presentationDetents([.height(statisticsInfoSheetHeight(contentHeight)), .large])
         .presentationDragIndicator(.visible)
@@ -971,10 +966,8 @@ struct BpDateOptCorrView: View {
                     Button {
                         showInfo = true
                     } label: {
-                        Image(systemName: "info.circle")
-                            // ヘルプ系アイコンは？アイコンと同じサイズに揃える
-                            .font(.callout.weight(.semibold)).foregroundStyle(.secondary)
-                            .padding(.vertical, 6).padding(.horizontal, 4)
+                        HelpIcon()
+                            .padding(.vertical, 8).padding(.horizontal, 6)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -987,10 +980,8 @@ struct BpDateOptCorrView: View {
                         Button {
                             showInfo = true
                         } label: {
-                            Image(systemName: "info.circle")
-                                // ヘルプ系アイコンは？アイコンと同じサイズに揃える
-                                .font(.callout.weight(.semibold)).foregroundStyle(.secondary)
-                                .padding(.vertical, 6).padding(.horizontal, 4)
+                            HelpIcon()
+                                .padding(.vertical, 8).padding(.horizontal, 6)
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -1166,6 +1157,7 @@ private struct BpDateOptCorrInfoPopover: View {
         .scrollIndicators(.hidden)
         .frame(minWidth: 300)
         .presentationCompactAdaptation(.sheet)
+        .navigationTitle(Text("metric.bpByCategory"))
         .helpSheetCloseToolbar()
         .presentationDetents([.height(statisticsInfoSheetHeight(contentHeight)), .large])
         .presentationDragIndicator(.visible)
@@ -1207,7 +1199,7 @@ struct Bp24HChartView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             // 24時間図の点と縦線の意味を図のそばで説明する
-            HelpTitle(titleKey: "metric.bp24hDistribution", helpKey: "guide.hour", symbol: "clock")
+            HelpTitle(titleKey: "metric.bp24hDistribution", helpKey: "guide.hour")
                 .font(.title3)
                 .padding(.horizontal)
 
@@ -1276,7 +1268,7 @@ struct BpSummaryView: View {
         let loStd = standardDeviation(loValues)
 
         VStack(spacing: 8) {
-            HelpTitle(titleKey: "metric.bloodPressureSummary", helpKey: "guide.spread", symbol: "plusminus")
+            HelpTitle(titleKey: "metric.bloodPressureSummary", helpKey: "guide.spread")
                 .font(.title3)
 
             if validRecords.isEmpty {
@@ -1516,8 +1508,8 @@ struct BpLeftRightView: View {
             HStack(spacing: 4) {
                 Text("metric.bpLeftRight")
                     .font(.title3)
-                // 見出しの右に ⓘ を置き、グラフの見方（縦軸＝左右差・0基準・横軸＝日付）を説明する
-                InlineHelpButton("stat.bpLeftRight.help")
+                // 見出しの右に (?) を置き、グラフの見方（縦軸＝左右差・0基準・横軸＝日付）を説明する
+                InlineHelpButton("stat.bpLeftRight.help", title: "metric.bpLeftRight")
             }
             .frame(maxWidth: .infinity)
 
@@ -2125,7 +2117,6 @@ struct WeightBpScatterView: View {
     @Environment(\.chartExtraHeight) private var chartExtraHeight
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    @State private var showCorrelationInfo = false
 
     private struct Point: Identifiable {
         let id: Int
@@ -2205,18 +2196,8 @@ struct WeightBpScatterView: View {
                                 .foregroundColor(correlationColor(r))
                         )
                         .font(.caption.monospacedDigit())
-                        Button {
-                            showCorrelationInfo = true
-                        } label: {
-                            // 相関係数の補足は項目用の情報アイコンで示す
-                            Image(systemName: "info.circle")
-                                .font(.callout.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                                .padding(.vertical, 2).padding(.horizontal, 2)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(Text("button.help"))
+                        // 相関係数の補足はヘルプの疑問符から開く
+                        InlineHelpButton("chart.correlationR.help", title: "chart.correlationCoefficientRGuideAbsoluteValue")
                         Spacer(minLength: 0)
                     }
                     .padding(.horizontal)
@@ -2255,46 +2236,8 @@ struct WeightBpScatterView: View {
         .padding(.vertical, 8)
         .background(.background.secondary)
         .clipShape(RoundedRectangle(cornerRadius: 12))
-        .sheet(isPresented: $showCorrelationInfo) {
-            CorrelationRInfoPopover()
-        }
     }
 
-    /// 相関係数の意味を説明する詳細シート（睡眠 × 血圧でも使う）
-    fileprivate struct CorrelationRInfoPopover: View {
-        /// 説明文（睡眠 × 血圧では横軸に合わせた文にする）
-        let messageKey: LocalizedStringKey
-        @State private var contentHeight: CGFloat = 280
-
-        init(messageKey: LocalizedStringKey = "chart.correlationR.help") {
-            self.messageKey = messageKey
-        }
-
-        var body: some View {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text(messageKey)
-                        .font(.body)
-                        .foregroundStyle(.primary)
-                        .lineLimit(nil)
-                        .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 20)
-                        .padding(.top, 8)
-                        .padding(.bottom, 20)
-                }
-                .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { h in
-                    contentHeight = h
-                }
-            }
-            .scrollIndicators(.hidden)
-            .helpSheetCloseToolbar()
-            .presentationDetents([.height(statisticsInfoSheetHeight(contentHeight)), .large])
-            .presentationDragIndicator(.visible)
-            .presentationBackground(Color(.systemBackground))
-        }
-    }
 
     private func correlationColor(_ r: Double) -> Color {
         let abs = Swift.abs(r)
@@ -2322,7 +2265,6 @@ struct SleepBpScatterView: View {
     @Environment(\.chartExtraHeight) private var chartExtraHeight
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    @State private var showCorrelationInfo = false
 
     private struct Point: Identifiable {
         let id: Int
@@ -2463,18 +2405,8 @@ struct SleepBpScatterView: View {
                                 .foregroundColor(correlationColor(r))
                         )
                         .font(.caption.monospacedDigit())
-                        Button {
-                            showCorrelationInfo = true
-                        } label: {
-                            // 相関係数の補足は項目用の情報アイコンで示す
-                            Image(systemName: "info.circle")
-                                .font(.callout.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                                .padding(.vertical, 2).padding(.horizontal, 2)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(Text("button.help"))
+                        // 相関係数の補足はヘルプの疑問符から開く
+                        InlineHelpButton(helpKey, title: guideKey)
                         Spacer(minLength: 0)
                     }
                     .padding(.horizontal)
@@ -2529,9 +2461,6 @@ struct SleepBpScatterView: View {
         .padding(.vertical, 8)
         .background(.background.secondary)
         .clipShape(RoundedRectangle(cornerRadius: 12))
-        .sheet(isPresented: $showCorrelationInfo) {
-            WeightBpScatterView.CorrelationRInfoPopover(messageKey: helpKey)
-        }
     }
 
     private func correlationColor(_ r: Double) -> Color {
