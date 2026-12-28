@@ -203,7 +203,8 @@ struct AnalysisPageView: View {
           } label: {
             ToolbarButtonLabel(
               systemImage: "arrow.left.arrow.right",
-              captionKey: "analysis.toolbar.compare"
+              captionKey: "analysis.toolbar.compare",
+              showsPremiumMark: UsagePlanStore.shared.showsPremiumMark
             )
           }
           .disabled(UsagePlanStore.shared.isChecking)
@@ -432,7 +433,7 @@ struct AnalysisPageView: View {
       // 説明は画面の左上から右下へ、目に入る順に並べる。
       // 期間・症状の同期はこの画面に無い設定なので、詳細設定のトグル横で説明する
       HelpRow("square.and.arrow.up", "analysis.page.helpExport")
-      HelpRow("arrow.left.arrow.right", "analysis.page.helpCompare")
+      HelpRow("arrow.left.arrow.right", "analysis.page.helpCompare", isPremium: true)
       HelpRow(AppSymbol.layout, "analysis.page.helpSettings")
       HelpRow(page.tabSymbol, "analysis.page.help")
     }

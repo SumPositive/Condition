@@ -86,12 +86,15 @@ struct HelpRow: View {
     let symbol: String
     let message: LocalizedStringKey
     let color: Color
+    /// プレミアムの機能の説明には、本文の上にバッジを付ける
+    let isPremium: Bool
 
     /// color は、画面のボタンが青以外のときに同じ色を渡す
-    init(_ symbol: String, _ message: LocalizedStringKey, color: Color = .accentColor) {
+    init(_ symbol: String, _ message: LocalizedStringKey, color: Color = .accentColor, isPremium: Bool = false) {
         self.symbol = symbol
         self.message = message
         self.color = color
+        self.isPremium = isPremium
     }
 
     var body: some View {
@@ -100,8 +103,11 @@ struct HelpRow: View {
                 .foregroundStyle(color)
                 .frame(width: 28)
                 .accessibilityHidden(true)
-            Text(message)
-                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 4) {
+                if isPremium { PremiumBadge() }
+                Text(message)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(.vertical, 4)
     }

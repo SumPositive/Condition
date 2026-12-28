@@ -81,6 +81,7 @@
 		A1C0DE0000000000000000B5 /* PeriodComparisonTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A5 /* PeriodComparisonTable.swift */; };
 		A1C0DE0000000000000000B6 /* PeriodComparisonSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A6 /* PeriodComparisonSheet.swift */; };
 		A1C0DE0000000000000000B7 /* DateButtonRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A7 /* DateButtonRow.swift */; };
+		A1C0DE0000000000000000B8 /* PremiumBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A8 /* PremiumBadge.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -176,6 +177,7 @@
 		A1C0DE0000000000000000A5 /* PeriodComparisonTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodComparisonTable.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A6 /* PeriodComparisonSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodComparisonSheet.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A7 /* DateButtonRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateButtonRow.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000A8 /* PremiumBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumBadge.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -231,6 +233,7 @@
 				0A1A2B3C4D5E6F708192A3B3 /* AZPicker.swift */,
 				B7C41E920D3A5F68EA271B5C /* ScreenHelpButton.swift */,
 				D5E1A7304C8B4F2996E3B1C4 /* PDFPreviewSheet.swift */,
+				A1C0DE0000000000000000A8 /* PremiumBadge.swift */,
 				A1C0DE0000000000000000A7 /* DateButtonRow.swift */,
 				0A1A2B3C4D5E6F708192A3D1 /* EquipmentCandidateStore.swift */,
 				E674CD6C1A3BCD2A7D5D8EC3 /* NumpadValueText.swift */,
@@ -631,6 +634,7 @@
 				E88A92888F6AFD1FB7DFFC9F /* ModelContainer+Setup.swift in Sources */,
 				A3F2C8D14B9E0571CF823DEA /* ScreenHelpButton.swift in Sources */,
 				E6F2B8415D9C4A3AA7F4C2D5 /* PDFPreviewSheet.swift in Sources */,
+				A1C0DE0000000000000000B8 /* PremiumBadge.swift in Sources */,
 				A1C0DE0000000000000000B7 /* DateButtonRow.swift in Sources */,
 				A8B9C0D1E2F30002ABCDEF01 /* SymbolFallback.swift in Sources */,
 				20F1765DAAFD7152D5629C7C /* NumpadValueText.swift in Sources */,

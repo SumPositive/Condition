@@ -27,11 +27,7 @@ struct VisitReportRow: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 8)
-                if store.plan != .plus && !store.isChecking {
-                    Text("plan.plus")
-                        .font(.caption)
-                        .foregroundStyle(Color.accentColor)
-                }
+                if store.showsPremiumMark { PremiumBadge() }
             }
             .contentShape(Rectangle())
         }

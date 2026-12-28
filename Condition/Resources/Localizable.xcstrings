@@ -14,25 +14,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compare averages and symptoms between two periods (Premium)"
+            "value" : "Compare averages and symptoms between two periods"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2つの期間の平均や症状を並べて比べます（プレミアム）"
+            "value" : "2つの期間の平均や症状を並べて比べます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "두 기간의 평균과 증상을 나란히 비교합니다(프리미엄)"
+            "value" : "두 기간의 평균과 증상을 나란히 비교합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "並列比較兩段期間的平均和症狀（進階版）"
+            "value" : "並列比較兩段期間的平均和症狀"
           }
         }
       }
@@ -293,7 +293,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "兩段期間都沒有紀錄"
+            "value" : "兩段期間都沒有記錄"
           }
         }
       }
@@ -554,7 +554,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "症狀以出現的天數比較\n\n天數下方為紀錄次數"
+            "value" : "症狀以出現的天數比較\n\n天數下方為記錄次數"
           }
         }
       }
@@ -728,7 +728,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將開始日設為上次就診日，即可整理之後的變化\n\n不受紀錄列表篩選影響，包含期間內的所有紀錄"
+            "value" : "將開始日設為上次就診日，即可整理之後的變化\n\n不受記錄列表篩選影響，包含期間內的所有記錄"
           }
         }
       }
@@ -1261,25 +1261,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Changing plans never deletes records. You can export all records from Settings on any plan"
+            "value" : "Changing plans never deletes records"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プランを変えても記録は消えません。すべての記録の書き出しは、どのプランでも設定から行えます"
+            "value" : "プランを変えても記録は消えません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "플랜을 변경해도 기록은 삭제되지 않습니다. 모든 기록 내보내기는 어떤 플랜에서든 설정에서 할 수 있습니다"
+            "value" : "플랜을 변경해도 기록은 삭제되지 않습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "變更方案不會刪除記錄。任何方案都可從設定匯出所有記錄"
+            "value" : "變更方案不會刪除記錄"
           }
         }
       }
@@ -17501,7 +17501,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本報告彙整本人的紀錄（並非診斷）"
+            "value" : "本報告彙整本人的記錄（並非診斷）"
           }
         }
       }
@@ -17849,7 +17849,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此期間沒有紀錄"
+            "value" : "此期間沒有記錄"
           }
         }
       }
@@ -18168,7 +18168,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將血壓和症狀紀錄整理成一頁 A4 的 PDF"
+            "value" : "將血壓和症狀記錄整理成一頁 A4 的 PDF"
           }
         }
       }

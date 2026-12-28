@@ -46,6 +46,8 @@ struct UsagePlanSettingsRow: View {
                 Spacer()
                 if store.isChecking {
                     ProgressView()
+                } else if store.plan == .plus {
+                    PremiumBadge()
                 } else {
                     Text(store.plan.title).foregroundStyle(Color.accentColor)
                 }
@@ -176,7 +178,7 @@ struct UsagePlanSheet: View {
                     planRow(option)
                 }
                 .buttonStyle(.plain)
-                .disabled(store.plan == .plus || store.isChecking || store.isBusy)
+                .disabled(store.plan == .plus || !canChange)
             }
             premiumRow
         }
@@ -193,7 +195,7 @@ struct UsagePlanSheet: View {
                 planRow(.plus, price: product.displayPrice)
             }
             .buttonStyle(.plain)
-            .disabled(store.isBusy || store.isChecking || store.needsVerification)
+            .disabled(!isSelectable(.plus))
         } else {
             VStack(alignment: .trailing, spacing: 8) {
                 planRow(.plus)
@@ -221,31 +223,49 @@ struct UsagePlanSheet: View {
         }
     }
 
+    private var canChange: Bool { !store.isChecking && !store.isBusy }
+
+    /// 今のプランではなく、押せば切り替えや購入ができるか。
+    /// プレミアムは、販売情報を取得できるまで押せない
+    private func isSelectable(_ option: UsagePlan) -> Bool {
+        guard canChange, store.plan != .plus, store.plan != option else { return false }
+        return option != .plus || (store.product != nil && !store.needsVerification)
+    }
+
     private func planRow(_ option: UsagePlan, price: String? = nil) -> some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(option.title).font(.headline)
-                if let price {
-                    // 価格はストアから取得した現地通貨で示す
-                    Text(String(format: String(localized: "plan.once"), price))
-                        .font(.subheadline.bold())
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 4) {
+                // 各画面の印がこのプランを指すと分かるよう、同じ印を添える
+                if option == .plus {
+                    Image(systemName: PremiumBadge.symbolName).accessibilityHidden(true)
+                }
+                Text(option.title)
+                Spacer(minLength: 8)
+                // 補足文の幅が選択の有無で変わらないよう、チェックはタイトルの行に置く
+                if store.plan == option && !store.isChecking {
+                    Image(systemName: "checkmark.circle.fill")
                         .foregroundStyle(Color.accentColor)
                 }
-                ForEach(Array(option.details.enumerated()), id: \.offset) { _, detail in
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(verbatim: "•").accessibilityHidden(true)
-                        Text(detail).fixedSize(horizontal: false, vertical: true)
-                    }
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                }
             }
-            Spacer(minLength: 8)
-            if store.plan == option && !store.isChecking {
-                Image(systemName: "checkmark.circle.fill")
+            .font(.headline)
+            // 押して選べるプランは、名前を青くしてボタンだと分かるようにする
+            .foregroundStyle(isSelectable(option) ? Color.accentColor : Color.primary)
+            if let price {
+                // 価格はストアから取得した現地通貨で示す
+                Text(String(format: String(localized: "plan.once"), price))
+                    .font(.subheadline.bold())
                     .foregroundStyle(Color.accentColor)
             }
+            ForEach(Array(option.details.enumerated()), id: \.offset) { _, detail in
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(verbatim: "•").accessibilityHidden(true)
+                    Text(detail).fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(store.plan == option && !store.isChecking ? .isSelected : [])

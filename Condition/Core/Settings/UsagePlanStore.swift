@@ -120,6 +120,9 @@ final class UsagePlanStore {
     var isChecking: Bool { effectiveEntitlement == .checking }
     var needsVerification: Bool { effectiveEntitlement == .unverified }
 
+    /// プレミアム機能に目印を付けるか。購入済みの人と、購入の確認中には出さない
+    var showsPremiumMark: Bool { !isChecking && plan != .plus }
+
     /// 購入の確認が済むまで、また初期プランが決まるまでは広告を出さない
     var showsAds: Bool { effectiveEntitlement == .none && choice == .advertising }
 
