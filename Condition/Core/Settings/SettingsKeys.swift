@@ -144,6 +144,8 @@ enum UDefKeys {
     static let usagePlanChoice           = "UDEF_UsagePlanChoice"           // 無料の利用プラン UsagePlan.rawValue（購入状態は保存しない）
     static let visitReportName           = "UDEF_VisitReportName"           // 通院用レポートの氏名
     static let visitReportMemo           = "UDEF_VisitReportMemo"           // 通院用レポートの「医師に伝えたいこと」
+    static let comparisonBasis           = "UDEF_ComparisonBasis"           // 期間比較の相手 ComparisonBasis.rawValue
+    static let comparisonSplitDate       = "UDEF_ComparisonSplitDate"       // 期間比較の区切りの日（1970年からの秒数）
     static let debugPremium              = "UDEF_DebugPremium"              // DEBUG 専用：プレミアム扱いにする
     static let lastSwitchedToDial        = "UDEF_LastSwitchedToDial"        // 新しい測定で最後に切り替えた方式がダイアル式か（未切り替えなら値なし・端末ごと）
     static let sleepAutoFetch            = "UDEF_SleepAutoFetch"            // 起床時の睡眠をヘルスケアから自動取得する（既定 OFF）

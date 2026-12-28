@@ -4012,3 +4012,98 @@ struct VisitReportTests {
         #expect(result.omittedSymptoms == 0)
     }
 }
+
+// MARK: - 期間比較
+
+@MainActor
+@Suite("期間比較")
+struct PeriodComparisonTests {
+    private func date(_ year: Int, _ month: Int, _ day: Int, hour: Int = 0) -> Date {
+        AppDateCalendar.gregorian.date(from: DateComponents(year: year, month: month, day: day, hour: hour))!
+    }
+
+    private func pressure(_ at: Date, _ hi: Int, _ lo: Int) -> BodyRecord {
+        let record = BodyRecord(dateTime: at)
+        record.nBpHi_mmHg = hi
+        record.nBpLo_mmHg = lo
+        return record
+    }
+
+    private func symptom(_ id: String, _ start: Date, hours: Double) -> SymptomRecord {
+        let record = SymptomRecord()
+        record.sSymptomID = id
+        record.startAt = start
+        record.endAt = start.addingTimeInterval(hours * 3600)
+        record.nSeverity = SymptomSeverity.moderate.rawValue
+        return record
+    }
+
+    @Test("直前の期間は、重ならず同じ長さで隣り合う")
+    func previousPeriods() {
+        let result = ComparisonBasis.previous.periods(
+            days: 7, splitDate: date(2026, 1, 1), now: date(2026, 6, 30, hour: 21)
+        )
+        #expect(result.after == date(2026, 6, 24)...date(2026, 6, 30))
+        #expect(result.before == date(2026, 6, 17)...date(2026, 6, 23))
+    }
+
+    @Test("前年の同じ時期は、うるう日をまたいでも同じ長さになる")
+    func lastYearPeriods() {
+        let result = ComparisonBasis.lastYear.periods(
+            days: 30, splitDate: date(2026, 1, 1), now: date(2028, 3, 10, hour: 9)
+        )
+        #expect(result.after == date(2028, 2, 10)...date(2028, 3, 10))
+        #expect(result.before == date(2027, 2, 9)...date(2027, 3, 10))
+    }
+
+    @Test("区切りの日は後の期間に入り、日が浅ければ前の期間も縮める")
+    func splitPeriods() {
+        let now = date(2026, 6, 30, hour: 21)
+        let long = ComparisonBasis.split.periods(days: 7, splitDate: date(2026, 6, 10, hour: 15), now: now)
+        #expect(long.before == date(2026, 6, 3)...date(2026, 6, 9))
+        #expect(long.after == date(2026, 6, 10)...date(2026, 6, 16))
+        let short = ComparisonBasis.split.periods(days: 30, splitDate: date(2026, 6, 28), now: now)
+        #expect(short.before == date(2026, 6, 25)...date(2026, 6, 27))
+        #expect(short.after == date(2026, 6, 28)...date(2026, 6, 30))
+    }
+
+    @Test("差は後から前を引き、片方に記録がなければ出さない")
+    func differences() {
+        let now = date(2026, 6, 30, hour: 21)
+        let result = PeriodComparison(
+            records: [
+                pressure(date(2026, 6, 20, hour: 7), 140, 90),
+                pressure(date(2026, 6, 27, hour: 7), 130, 85),
+                pressure(date(2026, 6, 28, hour: 20), 120, 81),
+            ],
+            symptoms: [
+                symptom("a", date(2026, 6, 18, hour: 10), hours: 30),
+                symptom("b", date(2026, 6, 26, hour: 10), hours: 1),
+            ],
+            periods: ComparisonBasis.previous.periods(days: 7, splitDate: now, now: now),
+            goalSystolic: 135, goalDiastolic: 85, now: now
+        )
+        #expect(result.pressureRows.map(\.kind) == [
+            .pressure(nil), .pressure(.morning), .pressure(.evening), .goalRate,
+        ])
+        #expect(result.pressureRows[0].difference == [-15, -7])
+        #expect(result.pressureRows[2].before == nil)
+        #expect(result.pressureRows[2].difference == nil)
+        #expect(result.pressureRows[3].difference == [100])
+        #expect(result.symptomRows.map(\.kind) == [.symptom("a"), .symptom("b")])
+        #expect(result.symptomRows.map(\.difference) == [[-2], [1]])
+    }
+
+    @Test("使い始める前の期間は、症状0日ではなく記録なしとして扱う")
+    func beforeFirstRecord() {
+        let now = date(2026, 6, 30, hour: 21)
+        let result = PeriodComparison(
+            records: [], symptoms: [symptom("a", date(2026, 6, 26, hour: 10), hours: 1)],
+            periods: ComparisonBasis.previous.periods(days: 7, splitDate: now, now: now),
+            goalSystolic: 0, goalDiastolic: 0, now: now
+        )
+        #expect(result.symptomRows.count == 1)
+        #expect(result.symptomRows[0].before == nil)
+        #expect(result.symptomRows[0].difference == nil)
+    }
+}

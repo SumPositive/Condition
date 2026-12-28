@@ -56,6 +56,7 @@ struct VisitReport {
         let count: Int
         let first: Int
         let latest: Int
+        let average: Int
         let range: ClosedRange<Int>
         var change: Int { latest - first }
     }
@@ -88,6 +89,8 @@ struct VisitReport {
     /// グラフの横軸に並ぶ点の数と、1点あたりの日数
     let pointCount: Int
     let daysPerPoint: Int
+    /// 血圧のない記録も含めた、心拍数の平均と回数
+    let pulse: (average: Int, count: Int)?
     let trends: [TrendRow]
     let symptoms: [SymptomRow]
     /// 行数の上限で載せられなかった症状の種類数
@@ -102,6 +105,7 @@ struct VisitReport {
         to toDate: Date,
         goalSystolic: Int,
         goalDiastolic: Int,
+        symptomLimit: Int = VisitReport.maxSymptomRows,
         now: Date = Date(),
         calendar: Calendar = AppDateCalendar.gregorian
     ) {
@@ -176,11 +180,14 @@ struct VisitReport {
         }
 
         // MARK: 体重・体温など
+        let pulses = target.map(\.nPulse_bpm).filter { 0 < $0 }
+        pulse = pulses.isEmpty ? nil : (Self.average(pulses), pulses.count)
         func trend(_ metric: TrendRow.Metric, _ value: (BodyRecord) -> Int) -> TrendRow? {
             let values = target.map(value).filter { 0 < $0 }
             guard let first = values.first, let latest = values.last,
                   let low = values.min(), let high = values.max() else { return nil }
-            return TrendRow(metric: metric, count: values.count, first: first, latest: latest, range: low...high)
+            return TrendRow(metric: metric, count: values.count, first: first, latest: latest,
+                            average: Self.average(values), range: low...high)
         }
         trends = [
             trend(.weight) { $0.nWeight_10Kg },
@@ -211,8 +218,8 @@ struct VisitReport {
             )
         }
         .sorted { ($1.days, $1.count, $0.symptomID) < ($0.days, $0.count, $1.symptomID) }
-        symptoms = Array(rows.prefix(Self.maxSymptomRows))
-        omittedSymptoms = max(0, rows.count - Self.maxSymptomRows)
+        symptoms = Array(rows.prefix(symptomLimit))
+        omittedSymptoms = max(0, rows.count - symptomLimit)
     }
 
     private static func rounded(_ value: Double) -> Int { Int(value.rounded()) }

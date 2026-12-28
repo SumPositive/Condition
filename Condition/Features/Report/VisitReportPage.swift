@@ -307,7 +307,8 @@ struct VisitReportPage: View {
     }
 }
 
-private extension VisitReport.TrendRow.Metric {
+/// 期間比較の表でも使う
+extension VisitReport.TrendRow.Metric {
     var title: LocalizedStringResource {
         switch self {
         case .weight:         return "metric.weight"

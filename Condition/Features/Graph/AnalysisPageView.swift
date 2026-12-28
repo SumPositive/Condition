@@ -30,6 +30,7 @@ struct AnalysisPageView: View {
   @State private var stagedPanelCount = AnalysisPageView.initialPanelCount
 
   @State private var showUsagePlans = false
+  @State private var showComparison = false
 
   /// 利用プランで見られる長さに縮めた期間。選んである期間そのものは変えない
   private var period: GraphPeriod {
@@ -197,6 +198,16 @@ struct AnalysisPageView: View {
         }
         ToolbarItemGroup(placement: .primaryAction) {
           Button {
+            // 期間比較はプレミアムの機能なので、他のプランではプランを案内する
+            if UsagePlanStore.shared.plan == .plus { showComparison = true } else { showUsagePlans = true }
+          } label: {
+            ToolbarButtonLabel(
+              systemImage: "arrow.left.arrow.right",
+              captionKey: "analysis.toolbar.compare"
+            )
+          }
+          .disabled(UsagePlanStore.shared.isChecking)
+          Button {
             showSettings = true
           } label: {
             ToolbarButtonLabel(
@@ -217,6 +228,7 @@ struct AnalysisPageView: View {
         }
       }
       .sheet(isPresented: $showUsagePlans) { UsagePlanSheet() }
+      .sheet(isPresented: $showComparison) { PeriodComparisonSheet(period: period) }
       .sheet(item: $previewFile) { file in
         if settings.fontScale.followsSystem {
           PDFPreviewSheet(file: file)
@@ -420,6 +432,7 @@ struct AnalysisPageView: View {
       // 説明は画面の左上から右下へ、目に入る順に並べる。
       // 期間・症状の同期はこの画面に無い設定なので、詳細設定のトグル横で説明する
       HelpRow("square.and.arrow.up", "analysis.page.helpExport")
+      HelpRow("arrow.left.arrow.right", "analysis.page.helpCompare")
       HelpRow(AppSymbol.layout, "analysis.page.helpSettings")
       HelpRow(page.tabSymbol, "analysis.page.help")
     }

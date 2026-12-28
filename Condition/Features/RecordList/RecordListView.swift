@@ -1454,12 +1454,8 @@ private struct ExportSheetView: View {
                     HelpTitle(titleKey: "export.filterCondition", helpKey: "guide.exportScope")
                 }
                 Section {
-                    DatePicker("filter.start",
-                               selection: $fromDate, in: ...toDate,
-                               displayedComponents: .date)
-                    DatePicker("filter.end",
-                               selection: $toDate, in: fromDate...,
-                               displayedComponents: .date)
+                    DateButtonRow("filter.start", date: $fromDate, in: .distantPast...toDate)
+                    DateButtonRow("filter.end", date: $toDate, in: fromDate...(.distantFuture))
                 } header: {
                     HelpTitle(titleKey: "filter.period", helpKey: "guide.exportPeriod")
                 }

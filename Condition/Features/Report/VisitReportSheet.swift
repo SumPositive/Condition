@@ -64,8 +64,8 @@ struct VisitReportSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    DatePicker("filter.start", selection: $fromDate, in: ...toDate, displayedComponents: .date)
-                    DatePicker("filter.end", selection: $toDate, in: fromDate...max(fromDate, Date()), displayedComponents: .date)
+                    DateButtonRow("filter.start", date: $fromDate, in: .distantPast...toDate)
+                    DateButtonRow("filter.end", date: $toDate, in: fromDate...max(fromDate, Date()))
                 } header: {
                     HelpTitle(titleKey: "filter.period", helpKey: "guide.report.period")
                 }

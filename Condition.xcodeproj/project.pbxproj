@@ -77,6 +77,10 @@
 		A1C0DE0000000000000000B1 /* VisitReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A1 /* VisitReport.swift */; };
 		A1C0DE0000000000000000B2 /* VisitReportPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A2 /* VisitReportPage.swift */; };
 		A1C0DE0000000000000000B3 /* VisitReportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A3 /* VisitReportSheet.swift */; };
+		A1C0DE0000000000000000B4 /* PeriodComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A4 /* PeriodComparison.swift */; };
+		A1C0DE0000000000000000B5 /* PeriodComparisonTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A5 /* PeriodComparisonTable.swift */; };
+		A1C0DE0000000000000000B6 /* PeriodComparisonSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A6 /* PeriodComparisonSheet.swift */; };
+		A1C0DE0000000000000000B7 /* DateButtonRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A7 /* DateButtonRow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -168,6 +172,10 @@
 		A1C0DE0000000000000000A1 /* VisitReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitReport.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A2 /* VisitReportPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitReportPage.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A3 /* VisitReportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitReportSheet.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000A4 /* PeriodComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodComparison.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000A5 /* PeriodComparisonTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodComparisonTable.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000A6 /* PeriodComparisonSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodComparisonSheet.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000A7 /* DateButtonRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateButtonRow.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -207,6 +215,7 @@
 				332C7D7242BE0FB4EF8FAFFA /* AppConstants.swift */,
 				DB9225443B8D3A26F9D99025 /* BodyRecord.swift */,
 				A1C0DE0000000000000000A1 /* VisitReport.swift */,
+				A1C0DE0000000000000000A4 /* PeriodComparison.swift */,
 				9E16A771447D302CDF593C00 /* DateOpt.swift */,
 				C0D1E5A0B0C0000000000001 /* HealthStandards.swift */,
 			);
@@ -222,6 +231,7 @@
 				0A1A2B3C4D5E6F708192A3B3 /* AZPicker.swift */,
 				B7C41E920D3A5F68EA271B5C /* ScreenHelpButton.swift */,
 				D5E1A7304C8B4F2996E3B1C4 /* PDFPreviewSheet.swift */,
+				A1C0DE0000000000000000A7 /* DateButtonRow.swift */,
 				0A1A2B3C4D5E6F708192A3D1 /* EquipmentCandidateStore.swift */,
 				E674CD6C1A3BCD2A7D5D8EC3 /* NumpadValueText.swift */,
 				F94F81848EDD4DF598E8D585 /* EnvNumpadField.swift */,
@@ -285,6 +295,8 @@
 			isa = PBXGroup;
 			children = (
 				A11400000000000000000004 /* AnalysisPageView.swift */,
+				A1C0DE0000000000000000A5 /* PeriodComparisonTable.swift */,
+				A1C0DE0000000000000000A6 /* PeriodComparisonSheet.swift */,
 				4066E230081BA97894E9514C /* GraphView.swift */,
 			);
 			path = Graph;
@@ -619,6 +631,7 @@
 				E88A92888F6AFD1FB7DFFC9F /* ModelContainer+Setup.swift in Sources */,
 				A3F2C8D14B9E0571CF823DEA /* ScreenHelpButton.swift in Sources */,
 				E6F2B8415D9C4A3AA7F4C2D5 /* PDFPreviewSheet.swift in Sources */,
+				A1C0DE0000000000000000B7 /* DateButtonRow.swift in Sources */,
 				A8B9C0D1E2F30002ABCDEF01 /* SymbolFallback.swift in Sources */,
 				20F1765DAAFD7152D5629C7C /* NumpadValueText.swift in Sources */,
 				87396922841048858AC8AF6F /* EnvNumpadField.swift in Sources */,
@@ -628,6 +641,9 @@
 				A8B9C0D1E2F30001ABCDEF01 /* RecordsJSONIO.swift in Sources */,
 				1051435A3366B5694C9B71EC /* RecordListView.swift in Sources */,
 				A1C0DE0000000000000000B1 /* VisitReport.swift in Sources */,
+				A1C0DE0000000000000000B4 /* PeriodComparison.swift in Sources */,
+				A1C0DE0000000000000000B5 /* PeriodComparisonTable.swift in Sources */,
+				A1C0DE0000000000000000B6 /* PeriodComparisonSheet.swift in Sources */,
 				A1C0DE0000000000000000B2 /* VisitReportPage.swift in Sources */,
 				A1C0DE0000000000000000B3 /* VisitReportSheet.swift in Sources */,
 				26B161A5280A5687C622C649 /* SettingsView.swift in Sources */,
