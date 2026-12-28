@@ -58,11 +58,12 @@ struct SymptomEditView: View {
                         // Label はツールバー内だとアイコンだけに畳まれることがあるので、
                         // HStack で並べて必ずアイコンと文字の両方を出す
                         HStack(spacing: 4) {
-                            Image(systemName: "at.badge.plus")
+                            Image(systemName: RecordDomain.symptom.addIcon)
+                                .foregroundStyle(RecordDomain.symptom.addColor)
                             Text("symptom.edit.title")
                         }
                         .font(.headline)
-                        // シートのタイトルは通常のラベル色にする（他のシートと揃える）
+                        // 文字は通常のラベル色にし（他のシートと揃える）、アイコンだけ追加ボタンと同じ色にする
                         .foregroundStyle(Color.primary)
                         .lineLimit(1)
                         .fixedSize()

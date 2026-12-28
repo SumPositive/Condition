@@ -140,8 +140,8 @@ private struct RootSceneView: View {
                    settings.showNewRecordSheet = false
                    settings.newRecordSheetModified = false
                }) {
-            RecordEditView(
-                mode: .addNew,
+            NewMeasurementSheet(
+                startsWithDial: true,
                 onModifiedChanged: { settings.newRecordSheetModified = $0 }
             )
         }
@@ -152,7 +152,7 @@ private struct RootSceneView: View {
                    // 保険：シート閉じ完了時に状態を確実にリセット（戻り漏れの安全装置）
                    settings.showMeasurementAvgSheet = false
                }) {
-            MeasurementAverageView()
+            NewMeasurementSheet(startsWithDial: false)
         }
         // 症状メモの記録シートもルートレベルで呈示する（測定の2種と同じ扱い）
         .sheet(isPresented: Bindable(settings).showSymptomSheet,

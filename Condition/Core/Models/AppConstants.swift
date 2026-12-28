@@ -194,6 +194,14 @@ extension Color {
     static let bpSystolic  = Color(red: 0.90, green: 0.42, blue: 0.05)
     /// 下（拡張期）＝淡い琥珀
     static let bpDiastolic = Color(red: 0.88, green: 0.66, blue: 0.20)
+
+    /// 症状の追加ボタン（ワインレッド）。青い「測定」とはっきり分ける。
+    /// 一覧で「強い」に使う赤と紛れないよう暗めの紫寄りにし、暗い画面では明るくする
+    static let symptomAccent = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.85, green: 0.50, blue: 0.62, alpha: 1)
+            : UIColor(red: 0.55, green: 0.16, blue: 0.30, alpha: 1)
+    })
 }
 
 // MARK: - グラフ・統計設定

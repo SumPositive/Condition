@@ -230,26 +230,17 @@ struct ContentView: View {
     /// 記録タブから開く追加先メニュー
     private var recordTabMenu: some View {
         VStack(spacing: 0) {
-            recordTabMenuButton(
-                titleKey: "records.add.measurement",
-                systemImage: "text.badge.plus",
-                kind: .measurement
-            )
+            // 並びは記録画面右上のボタン（症状・測定）と同じにする
             recordTabMenuButton(
                 titleKey: "records.add.symptom",
-                systemImage: "at.badge.plus",
+                domain: .symptom,
                 kind: .symptom
             )
-            // ダイアル式は設定で有効な場合だけ表示する
-            if settings.useDialRecordEntry {
-                Divider()
-                    .padding(.horizontal)
-                recordTabMenuButton(
-                    titleKey: "records.add.dial",
-                    systemImage: "plus.circle.fill",
-                    kind: .dial
-                )
-            }
+            recordTabMenuButton(
+                titleKey: "records.add.measurement",
+                domain: .measurement,
+                kind: .measurement
+            )
         }
         .padding(.vertical, 8)
     }
@@ -257,7 +248,7 @@ struct ContentView: View {
     /// 吹き出し内の追加先ボタン
     private func recordTabMenuButton(
         titleKey: LocalizedStringKey,
-        systemImage: String,
+        domain: RecordDomain,
         kind: RecordSheetKind
     ) -> some View {
         Button {
@@ -268,8 +259,9 @@ struct ContentView: View {
             }
         } label: {
             HStack(spacing: 14) {
-                Image(systemName: systemImage)
+                Image(systemName: domain.addIcon)
                     .font(.title2)
+                    .foregroundStyle(domain.addColor)
                     .frame(width: 32)
                 // 吹き出しは幅が決まっているので、長い訳語でも欠けたり改行したりせず1行に収める
                 Text(titleKey)
@@ -321,18 +313,20 @@ struct ContentView: View {
     private enum RecordSheetKind {
         case measurement
         case symptom
-        case dial
     }
 
     /// 記録メニューで選んだ追加シートを開く
     private func presentRecordSheet(_ kind: RecordSheetKind) {
         switch kind {
         case .measurement:
-            settings.showMeasurementAvgSheet = true
+            // 記録画面の「測定」と同じ方式で開く
+            if settings.opensDialFromRecordList {
+                settings.showNewRecordSheet = true
+            } else {
+                settings.showMeasurementAvgSheet = true
+            }
         case .symptom:
             settings.showSymptomSheet = true
-        case .dial:
-            settings.showNewRecordSheet = true
         }
     }
 
@@ -340,7 +334,7 @@ struct ContentView: View {
     private func openMeasurementFromReminderIfNeeded() {
         guard settings.pendingReminderMeasurement else { return }
         settings.pendingReminderMeasurement = false
-        presentSheet(kind: .multi)
+        presentSheet(kind: settings.opensDialFromLaunch ? .single : .multi)
     }
 
     /// 起動（フォアグラウンド復帰）時アクションを実行する
@@ -352,7 +346,8 @@ struct ContentView: View {
             // ダイアル式が無効なら起動時に開けないので、複数平均式へ振り替える
             presentSheet(kind: settings.useDialRecordEntry ? .single : .multi)
         case .newMulti:
-            presentSheet(kind: .multi)
+            // 最後に切り替えた方式で開く
+            presentSheet(kind: settings.opensDialFromLaunch ? .single : .multi)
         case .newSymptom:
             presentSheet(kind: .symptom)
         case .records:

@@ -85,16 +85,19 @@ struct ScreenTitleWithHelp<Content: View>: View {
 struct HelpRow: View {
     let symbol: String
     let message: LocalizedStringKey
+    let color: Color
 
-    init(_ symbol: String, _ message: LocalizedStringKey) {
+    /// color は、画面のボタンが青以外のときに同じ色を渡す
+    init(_ symbol: String, _ message: LocalizedStringKey, color: Color = .accentColor) {
         self.symbol = symbol
         self.message = message
+        self.color = color
     }
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Image(systemName: symbol)
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(color)
                 .frame(width: 28)
                 .accessibilityHidden(true)
             Text(message)

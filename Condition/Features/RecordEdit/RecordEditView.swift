@@ -66,6 +66,81 @@ extension View {
     }
 }
 
+/// 新しい測定の入力シート。表形式とダイアル式を、シートを閉じずに入れ替える
+struct NewMeasurementSheet: View {
+    @State private var usesDial: Bool
+    private let onModifiedChanged: ((Bool) -> Void)?
+
+    init(startsWithDial: Bool, onModifiedChanged: ((Bool) -> Void)? = nil) {
+        _usesDial = State(initialValue: startsWithDial)
+        self.onModifiedChanged = onModifiedChanged
+    }
+
+    /// 旧ダイアル式を使わない設定なら、表形式からの切り替えは出さない
+    private var switchToDial: (() -> Void)? {
+        guard AppSettings.shared.useDialRecordEntry else { return nil }
+        return { switchEntry(toDial: true) }
+    }
+
+    /// 方式を入れ替え、次に測定を追加するときも同じ方式で開けるよう覚えておく
+    private func switchEntry(toDial: Bool) {
+        AppSettings.shared.lastSwitchedToDial = toDial
+        usesDial = toDial
+    }
+
+    var body: some View {
+        if usesDial {
+            RecordEditView(
+                mode: .addNew,
+                onModifiedChanged: onModifiedChanged,
+                onSwitchToTable: { switchEntry(toDial: false) }
+            )
+        } else {
+            MeasurementAverageView(onSwitchToDial: switchToDial)
+        }
+    }
+}
+
+/// 測定の入力シートのタイトル。表形式とダイアル式で同じ見た目にする
+struct MeasurementSheetTitle: View {
+    /// 読み上げでは、どのシートかが分かる名前を伝える
+    let accessibilityKey: LocalizedStringKey
+
+    var body: some View {
+        // アイコンだけでは何のシートか分からないので用途を文字で添える。
+        // Label はツールバー内だとアイコンだけに畳まれることがあるので HStack で並べる
+        HStack(spacing: 4) {
+            Image(systemName: RecordDomain.measurement.addIcon)
+                .foregroundStyle(RecordDomain.measurement.addColor)
+            Text("records.toolbar.measurement")
+        }
+        .font(.headline)
+        // 文字は通常のラベル色にし（他のシートと揃える）、アイコンだけ追加ボタンと同じ色にする
+        .foregroundStyle(Color.primary)
+        .lineLimit(1)
+        .fixedSize()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(accessibilityKey))
+    }
+}
+
+/// 保存ボタンの位置に出す、入力方式の切り替えボタン。
+/// 保存より目立たないよう細いグレーにする。確定操作の強調が付かないよう、
+/// 置き場所も confirmationAction ではなく topBarTrailing にする
+struct EntryStyleSwitchButton: View {
+    let titleKey: LocalizedStringKey
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(titleKey)
+                .font(.subheadline.weight(.light))
+                .foregroundStyle(Color.secondary)
+                .lineLimit(1)
+        }
+    }
+}
+
 struct RecordEditView: View {
 
     @Environment(\.modelContext) private var context
@@ -124,6 +199,11 @@ struct RecordEditView: View {
 
     private var isNewRecord: Bool {
         if case .addNew = vm.mode { return true }
+        return false
+    }
+
+    private var isGoalEdit: Bool {
+        if case .goalEdit = vm.mode { return true }
         return false
     }
 
@@ -283,12 +363,16 @@ struct RecordEditView: View {
     private let onHKImported: ((Int) -> Void)?
     /// 変更状態が変わるたびに呼ばれるコールバック（true=変更あり / false=変更なし or シート消滅）
     private let onModifiedChanged: ((Bool) -> Void)?
+    /// 表形式へ切り替える処理（新しい記録のシートだけが渡す）
+    private let onSwitchToTable: (() -> Void)?
     init(mode: EditMode,
          onHKImported: ((Int) -> Void)? = nil,
-         onModifiedChanged: ((Bool) -> Void)? = nil) {
+         onModifiedChanged: ((Bool) -> Void)? = nil,
+         onSwitchToTable: (() -> Void)? = nil) {
         _vm = State(initialValue: RecordEditViewModel(mode: mode))
         self.onHKImported = onHKImported
         self.onModifiedChanged = onModifiedChanged
+        self.onSwitchToTable = onSwitchToTable
     }
 
     /// 記録フォーム本体。body の式が長くなり型チェックが時間内に終わらなくなるため切り出す
@@ -475,18 +559,32 @@ struct RecordEditView: View {
             ScrollViewReader { proxy in
                 memoInputBehavior(recordForm, proxy: proxy)
             }
-            .navigationTitle(title)
+            // 測定では共通のタイトルを出す。破棄の確認中は表形式と同じくタイトルを隠すので、文字は渡さない
+            .navigationTitle(isGoalEdit ? title : "")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // 表形式と同じタイトルにする（目標値の編集は測定ではないので文字のタイトルのまま）
+                if !isDiscardArmed, !isGoalEdit {
+                    ToolbarItem(placement: .principal) {
+                        MeasurementSheetTitle(accessibilityKey: title)
+                    }
+                }
                 if !isDiscardArmed {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("action.save") {
-                            saveAndDismiss()
+                    // 新しい記録で何も入力していない間は、保存の代わりに表形式への切り替えを出す
+                    if let onSwitchToTable, !hasPendingChanges {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            EntryStyleSwitchButton(titleKey: "records.add.switchToTable", action: onSwitchToTable)
                         }
-                        .disabled((!vm.isModified && !isNewRecord) || conflictData != nil)
-                        .opacity(conflictData == nil ? 1 : 0)
-                        .bold()
-                        .tint(vm.isModified ? .accentColor : Color(.secondaryLabel))
+                    } else {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("action.save") {
+                                saveAndDismiss()
+                            }
+                            .disabled((!vm.isModified && !isNewRecord) || conflictData != nil)
+                            .opacity(conflictData == nil ? 1 : 0)
+                            .bold()
+                            .tint(vm.isModified ? .accentColor : Color(.secondaryLabel))
+                        }
                     }
                 }
                 ToolbarItem(placement: .cancellationAction) {

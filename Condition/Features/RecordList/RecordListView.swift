@@ -279,37 +279,18 @@ struct RecordListView: View {
         case dial
     }
 
-    /// 測定シートを直接開くボタン。
-    /// ダイアル式が有効なときだけ、長押しでダイアル式も選べるようにする
-    @ViewBuilder
+    /// 測定の入力を始めるボタン。
+    /// 旧ダイアル式を使う設定なら最後に切り替えた方式を、それ以外は表形式のシートを直接開く
     private var newMeasurementButton: some View {
-        if settings.useDialRecordEntry {
-            Menu {
-                Button {
-                    presentNewRecordSheet(.dial)
-                } label: {
-                    Label("records.add.dial", systemImage: "plus.circle.fill")
-                }
-            } label: {
-                newMeasurementLabel
-            } primaryAction: {
-                presentNewRecordSheet(.measurement)
-            }
-        } else {
-            Button {
-                presentNewRecordSheet(.measurement)
-            } label: {
-                newMeasurementLabel
-            }
+        Button {
+            presentNewRecordSheet(settings.opensDialFromRecordList ? .dial : .measurement)
+        } label: {
+            ToolbarButtonLabel(
+                systemImage: RecordDomain.measurement.addIcon,
+                captionKey: "records.toolbar.measurement"
+            )
+            .foregroundStyle(RecordDomain.measurement.addColor)
         }
-    }
-
-    private var newMeasurementLabel: some View {
-        ToolbarButtonLabel(
-            systemImage: "text.badge.plus",
-            captionKey: "records.toolbar.measurement"
-        )
-        .foregroundStyle(Color.blue)
     }
 
     /// 症状シートを直接開くボタン
@@ -318,10 +299,10 @@ struct RecordListView: View {
             presentNewRecordSheet(.symptom)
         } label: {
             ToolbarButtonLabel(
-                systemImage: "at.badge.plus",
+                systemImage: RecordDomain.symptom.addIcon,
                 captionKey: "records.toolbar.symptom"
             )
-            .foregroundStyle(Color.blue)
+            .foregroundStyle(RecordDomain.symptom.addColor)
         }
     }
 
@@ -400,7 +381,7 @@ struct RecordListView: View {
                         Text(categoryFilter?.displayName ?? String(localized: "filter.category.all"))
                     }
                 } icon: {
-                    Image(systemName: RecordDomain.measurement.icon)
+                    RecordDomain.measurement.menuIcon
                 }
             }
 
@@ -418,7 +399,7 @@ struct RecordListView: View {
                         Text(symptomFilter.map { symptomName($0) } ?? String(localized: "filter.symptom.all"))
                     }
                 } icon: {
-                    Image(systemName: RecordDomain.symptom.icon)
+                    RecordDomain.symptom.menuIcon
                 }
             }
         } label: {
@@ -502,10 +483,11 @@ struct RecordListView: View {
             Section {
                 HelpRow("square.and.arrow.up", "guide.exportScope")
                 HelpRow("line.3.horizontal.decrease.circle", "help.record.filter")
-                HelpRow("at.badge.plus", "help.record.symptom")
-                HelpRow("text.badge.plus", "help.record.measurement")
+                HelpRow(RecordDomain.symptom.addIcon, "help.record.symptom", color: RecordDomain.symptom.addColor)
                 if settings.useDialRecordEntry {
-                    HelpRow("plus.circle.fill", "help.record.dial")
+                    HelpRow(RecordDomain.measurement.addIcon, "help.record.dial")
+                } else {
+                    HelpRow(RecordDomain.measurement.addIcon, "help.record.measurement")
                 }
                 HelpRow("hand.tap", "help.record.rest")
             }

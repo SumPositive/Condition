@@ -265,8 +265,21 @@ struct MeasurementAverageView: View {
 
     private let maxTrials = MeasurementSampleSet.maxTrials
 
-    init(record: BodyRecord? = nil) {
+    /// ダイアル式へ切り替える処理（旧ダイアル式を使う設定の、新しい記録だけが渡す）
+    private let onSwitchToDial: (() -> Void)?
+    /// 自動で決めた日時・区分。利用者が変えたかどうかの比較に使う
+    @State private var automaticDateTime: Date?
+    @State private var automaticDateOpt: DateOpt?
+
+    init(record: BodyRecord? = nil, onSwitchToDial: (() -> Void)? = nil) {
         self.record = record
+        self.onSwitchToDial = onSwitchToDial
+    }
+
+    /// 切り替えると入力は引き継がれないので、何も変えていない間だけ切り替えられる
+    private var canSwitchToDial: Bool {
+        record == nil && !hasUnsavedChanges && bpSide == .unknown
+            && dateTime == automaticDateTime && dateOpt == automaticDateOpt
     }
 
     // MARK: 表示する列
@@ -363,19 +376,7 @@ struct MeasurementAverageView: View {
             .toolbar {
                 if !isDiscardArmed {
                     ToolbarItem(placement: .principal) {
-                        // アイコンだけでは何のシートか分からないので用途を文字で添える。
-                        // Label はツールバー内だとアイコンだけに畳まれることがあるので HStack で並べる
-                        HStack(spacing: 4) {
-                            Image(systemName: "text.badge.plus")
-                            Text("records.toolbar.measurement")
-                        }
-                        .font(.headline)
-                        // シートのタイトルは通常のラベル色にする（他のシートと揃える）
-                        .foregroundStyle(Color.primary)
-                        .lineLimit(1)
-                        .fixedSize()
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(Text("record.measurementAvg.title"))
+                        MeasurementSheetTitle(accessibilityKey: "record.measurementAvg.title")
                     }
                 }
                 ToolbarItem(placement: .cancellationAction) {
@@ -391,10 +392,17 @@ struct MeasurementAverageView: View {
                     .tint(isDiscardArmed ? .red : .accentColor)
                 }
                 if !isDiscardArmed {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("action.save") { saveAndDismiss() }
-                            .disabled(!hasAnyValue || (record != nil && !hasUnsavedChanges))
-                            .bold()
+                    // 新しい記録で何も入力していない間は、保存の代わりにダイアル式への切り替えを出す
+                    if let onSwitchToDial, canSwitchToDial {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            EntryStyleSwitchButton(titleKey: "records.add.switchToDial", action: onSwitchToDial)
+                        }
+                    } else {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("action.save") { saveAndDismiss() }
+                                .disabled(!hasAnyValue || (record != nil && !hasUnsavedChanges))
+                                .bold()
+                        }
                     }
                 }
                 // 削除は「次へ」ボタンの真上に赤背景で配置（sideNextButtonWithToggle）
@@ -1454,6 +1462,8 @@ struct MeasurementAverageView: View {
                 }
             }
         }
+        automaticDateTime = dateTime
+        automaticDateOpt = dateOpt
         loadFirstTrialDefaultsFromRecent()
     }
 

@@ -379,6 +379,8 @@ struct SettingsView: View {
                     }
                 }
                 .onChange(of: settings.useDialRecordEntry) { _, isOn in
+                    // ON にし直したら、記録画面の「測定」はダイアル式から始める
+                    if isOn { settings.lastSwitchedToDial = nil }
                     // OFF にすると「記録をまとめる」の行ごと消えるので、
                     // 開いたままのドロップダウンを閉じておく
                     if !isOn {

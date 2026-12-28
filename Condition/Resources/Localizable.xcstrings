@@ -11034,25 +11034,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touch and hold Measure to choose Dial Entry"
+            "value" : "Tap Measure to open the entry screen in the style you last switched to (dial or table)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「測定」を長押しすると「ダイアル式」を選べます"
+            "value" : "「測定」を押すと、最後に切り替えた方式（ダイアル式か表形式）の入力画面が開きます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "'측정'을 길게 누르면 '다이얼 방식'을 선택할 수 있습니다"
+            "value" : "'측정'을 누르면 마지막으로 전환한 방식(다이얼 또는 표)의 입력 화면이 열립니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "長按「測量」可選擇「轉盤式」"
+            "value" : "點「測量」會以上次切換的方式（轉盤式或表格式）開啟輸入畫面"
           }
         }
       }
@@ -15273,35 +15273,6 @@
         }
       }
     },
-    "records.add.dial" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dial Entry"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダイアル式"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다이얼 방식"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "轉盤式"
-          }
-        }
-      }
-    },
     "records.add.measurement" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15327,6 +15298,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新增測量"
+          }
+        }
+      }
+    },
+    "records.add.switchToDial" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To Dial"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダイアル式へ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다이얼로"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轉盤式"
+          }
+        }
+      }
+    },
+    "records.add.switchToTable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To Table"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表形式へ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "표 형식으로"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表格式"
           }
         }
       }
@@ -17106,25 +17135,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn this on to open dial entry by touching and holding Measure on the records screen"
+            "value" : "When on, Measure on the records screen opens the dial entry screen\n\nBefore you enter anything, you can switch with To Table or To Dial at the top right\n\nThe next time you add a measurement, it opens in the style you last switched to\n\nWhen off, the table entry screen always opens"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "オンにすると、記録画面の「測定」の長押しからダイアル式の入力画面を開けます"
+            "value" : "オンにすると、記録画面の「測定」でダイアル式の入力画面が開きます\n\n入力を始める前なら、右上の「表形式へ」「ダイアル式へ」で切り替えられます\n\n次に追加するときは、最後に切り替えた方式で開きます\n\nオフにすると、いつも表形式の入力画面が開きます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "켜면 기록 화면의 ‘측정’을 길게 눌러 다이얼 입력 화면을 열 수 있습니다"
+            "value" : "켜면 기록 화면의 '측정'에서 다이얼 방식 입력 화면이 열립니다\n\n입력을 시작하기 전에는 오른쪽 위의 '표 형식으로' '다이얼로'로 전환할 수 있습니다\n\n다음에 추가할 때는 마지막으로 전환한 방식으로 열립니다\n\n끄면 항상 표 형식 입력 화면이 열립니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟後，可在記錄畫面長按「測量」進入轉盤輸入畫面"
+            "value" : "開啟後，點記錄畫面的「測量」會開啟轉盤式輸入畫面\n\n開始輸入前，可用右上角的「表格式」「轉盤式」切換\n\n下次新增時，會以上次切換的方式開啟\n\n關閉後，一律開啟表格式輸入畫面"
           }
         }
       }
@@ -19251,25 +19280,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Also use dial-style for measurements"
+            "value" : "Use the old dial entry"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "測定記録にダイアル式も利用する"
+            "value" : "旧ダイアル式を使用する"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "측정 기록에 다이얼식도 사용"
+            "value" : "이전 다이얼 방식 사용"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "測量記錄也使用轉盤式"
+            "value" : "使用舊版轉盤式"
           }
         }
       }

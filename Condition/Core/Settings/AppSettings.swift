@@ -650,6 +650,28 @@ final class AppSettings {
         didSet { ud.set(useDialRecordEntry, forKey: UDefKeys.useDialRecordEntry) }
     }
 
+    /// 新しい測定のシートで最後に切り替えた方式がダイアル式か。一度も切り替えていなければ nil
+    var lastSwitchedToDial: Bool? {
+        didSet {
+            if let lastSwitchedToDial {
+                ud.set(lastSwitchedToDial, forKey: UDefKeys.lastSwitchedToDial)
+            } else {
+                ud.removeObject(forKey: UDefKeys.lastSwitchedToDial)
+            }
+        }
+    }
+
+    /// 記録画面の「測定」と記録タブ再タップの「測定を追加」でダイアル式を開くか。切り替えたことがなければダイアル式で始める
+    var opensDialFromRecordList: Bool {
+        useDialRecordEntry && (lastSwitchedToDial ?? true)
+    }
+
+    /// 起動時アクション・測定時刻の通知でダイアル式を開くか。
+    /// 切り替えたことがなければ、これまでどおり表形式で開く
+    var opensDialFromLaunch: Bool {
+        useDialRecordEntry && (lastSwitchedToDial ?? false)
+    }
+
     /// 既存の利用者はダイアル式を ON で始め、これまでの記録方法を使い続けられるようにする。
     /// 記録の無い新規インストールは OFF。利用者が選び済み（保存値あり）なら触らない。
     /// 一度決めたら保存するので、判定は最初の一回だけ
@@ -763,6 +785,7 @@ final class AppSettings {
             mergeDefaultAction = ud.integer(forKey: UDefKeys.mergeDefaultAction)
         }
         useDialRecordEntry = ud.bool(forKey: UDefKeys.useDialRecordEntry)
+        lastSwitchedToDial = ud.object(forKey: UDefKeys.lastSwitchedToDial) as? Bool
         sleepAutoFetch = ud.bool(forKey: UDefKeys.sleepAutoFetch)
         reminderDateOpts = (ud.array(forKey: UDefKeys.reminderDateOpts) as? [Int]) ?? []
         if let domain = RecordDomain(rawValue: ud.integer(forKey: SettingsKeys.settRecordDomain)) {
