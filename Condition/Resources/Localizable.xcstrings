@@ -275,25 +275,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Export to a Folder"
+            "value" : "Export to Another Location"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "フォルダを指定して書き出す"
+            "value" : "別の場所に書き出す"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "폴더를 지정해 내보내기"
+            "value" : "다른 위치로 내보내기"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "匯出到指定資料夾"
+            "value" : "匯出到其他位置"
           }
         }
       }
@@ -484,13 +484,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記録を整理する"
+            "value" : "記録を整理"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기록 정리하기"
+            "value" : "기록 정리"
           }
         },
         "zh-Hant" : {
@@ -20354,25 +20354,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saves all records and settings (display, record screen, graphs, statistics, analysis layout, height, and goals) as a JSON file inside the app\n\nOther apps can’t see the file, and you can pick it from a list when restoring\n\nDeleting the app also deletes its backups. Before changing devices or deleting the app, use “Export to a Folder” to keep a copy elsewhere\n\nDevice-specific settings such as Health integration are not included"
+            "value" : "Saves all records and settings (display, record screen, graphs, statistics, analysis layout, height, and goals) as a JSON file inside the app\n\nOther apps can’t see the file, and you can pick it from a list when restoring\n\nDeleting the app also deletes its backups. Before changing devices or deleting the app, use “Export to Another Location” to keep a copy outside the app\n\nDevice-specific settings such as Health integration are not included"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "すべての記録と設定（表示・記録画面・グラフ・統計・分析の配置・身長・目標値）を JSON ファイルにして、アプリ内に保存します\n\n保存したファイルは他のアプリからは見えず、復元するときに一覧から選べます\n\nアプリを削除するとバックアップも消えます。機種変更やアプリの削除に備えるときは、「フォルダを指定して書き出す」で別の場所にも保存してください\n\nヘルスケア連携など端末ごとの設定は含みません"
+            "value" : "すべての記録と設定（表示・記録画面・グラフ・統計・分析の配置・身長・目標値）を JSON ファイルにして、アプリ内に保存します\n\n保存したファイルは他のアプリからは見えず、復元するときに一覧から選べます\n\nアプリを削除するとバックアップも消えます。機種変更やアプリの削除に備えるときは、「別の場所に書き出す」でアプリの外にも保存してください\n\nヘルスケア連携など端末ごとの設定は含みません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모든 기록과 설정(표시·기록 화면·그래프·통계·분석 배치·키·목표값)을 JSON 파일로 만들어 앱 안에 저장합니다\n\n저장한 파일은 다른 앱에서 보이지 않으며, 복원할 때 목록에서 고를 수 있습니다\n\n앱을 삭제하면 백업도 지워집니다. 기기 변경이나 앱 삭제에 대비할 때는 ‘폴더를 지정해 내보내기’로 다른 곳에도 저장하세요\n\n건강 연동 등 기기별 설정은 포함하지 않습니다"
+            "value" : "모든 기록과 설정(표시·기록 화면·그래프·통계·분석 배치·키·목표값)을 JSON 파일로 만들어 앱 안에 저장합니다\n\n저장한 파일은 다른 앱에서 보이지 않으며, 복원할 때 목록에서 고를 수 있습니다\n\n앱을 삭제하면 백업도 지워집니다. 기기 변경이나 앱 삭제에 대비할 때는 ‘다른 위치로 내보내기’로 앱 밖에도 저장하세요\n\n건강 연동 등 기기별 설정은 포함하지 않습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將所有記錄與設定（顯示、記錄畫面、圖表、統計、分析配置、身高與目標值）製成 JSON 檔案，儲存在 App 內\n\n其他 App 看不到儲存的檔案，還原時可從列表選擇\n\n刪除 App 時備份也會一併刪除。更換裝置或刪除 App 前，請用「匯出到指定資料夾」另存到其他位置\n\n不包含健康連動等各裝置專屬的設定"
+            "value" : "將所有記錄與設定（顯示、記錄畫面、圖表、統計、分析配置、身高與目標值）製成 JSON 檔案，儲存在 App 內\n\n其他 App 看不到儲存的檔案，還原時可從列表選擇\n\n刪除 App 時備份也會一併刪除。更換裝置或刪除 App 前，請用「匯出到其他位置」另存到 App 外\n\n不包含健康連動等各裝置專屬的設定"
           }
         }
       }
@@ -20412,25 +20412,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose a backup saved in the app from the list to restore it\n\nUse “Choose from Another Location” for exported files or earlier backups\n\nRecords with the same date and time are overwritten, and missing records are added\n\nIf the backup includes settings, you will be asked whether to restore them too\n\nUse the button at the right of each backup to export it to a folder, share it, or delete it"
+            "value" : "Choose a backup saved in the app from the list to restore it\n\nUse “Choose from Another Location” for exported files or earlier backups\n\nRecords with the same date and time are overwritten, and missing records are added\n\nIf the backup includes settings, you will be asked whether to restore them too\n\nUse the button at the right of each backup to export it to another location, share it, or delete it"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アプリ内に保存したバックアップを一覧から選んで復元します\n\nアプリの外に書き出したファイルや、以前のバックアップは「ほかの場所から選ぶ」で選べます\n\n日時が同じ記録は上書きし、無い記録は追加します\n\nバックアップに設定が含まれている場合は、設定も復元するかを確認します\n\n一覧の右のボタンから、フォルダを指定した書き出し・共有・削除ができます"
+            "value" : "アプリ内に保存したバックアップを一覧から選んで復元します\n\nアプリの外に書き出したファイルや、以前のバックアップは「ほかの場所から選ぶ」で選べます\n\n日時が同じ記録は上書きし、無い記録は追加します\n\nバックアップに設定が含まれている場合は、設定も復元するかを確認します\n\n一覧の右のボタンから、別の場所への書き出し・共有・削除ができます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "앱 안에 저장한 백업을 목록에서 골라 복원합니다\n\n앱 밖으로 내보낸 파일이나 이전 백업은 ‘다른 위치에서 선택’으로 고를 수 있습니다\n\n일시가 같은 기록은 덮어쓰고, 없는 기록은 추가합니다\n\n백업에 설정이 포함되어 있으면 설정도 복원할지 확인합니다\n\n목록 오른쪽 버튼으로 폴더 지정 내보내기·공유·삭제를 할 수 있습니다"
+            "value" : "앱 안에 저장한 백업을 목록에서 골라 복원합니다\n\n앱 밖으로 내보낸 파일이나 이전 백업은 ‘다른 위치에서 선택’으로 고를 수 있습니다\n\n일시가 같은 기록은 덮어쓰고, 없는 기록은 추가합니다\n\n백업에 설정이 포함되어 있으면 설정도 복원할지 확인합니다\n\n목록 오른쪽 버튼으로 다른 위치로 내보내기·공유·삭제를 할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從列表選擇儲存在 App 內的備份進行還原\n\n匯出到 App 外的檔案或先前的備份，可用「從其他位置選擇」\n\n日期時間相同的記錄會被覆寫，沒有的記錄會新增\n\n若備份包含設定，會詢問是否一併還原設定\n\n可用列表右側的按鈕匯出到指定資料夾、分享或刪除"
+            "value" : "從列表選擇儲存在 App 內的備份進行還原\n\n匯出到 App 外的檔案或先前的備份，可用「從其他位置選擇」\n\n日期時間相同的記錄會被覆寫，沒有的記錄會新增\n\n若備份包含設定，會詢問是否一併還原設定\n\n可用列表右側的按鈕匯出到其他位置、分享或刪除"
           }
         }
       }

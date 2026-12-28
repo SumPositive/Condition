@@ -4133,7 +4133,7 @@ struct BackupFolderTests {
         let second = try BackupFolder.save(Data("2".utf8), date: date, in: folder)
         let archive = try BackupFolder.save(Data("3".utf8), date: date, isArchive: true, in: folder)
         try Data("x".utf8).write(to: folder.appending(path: "memo.txt"))
-        #expect(first.lastPathComponent == "Backup_20261226_090507.json")
+        #expect(first.lastPathComponent == "Vitalin_20261226_090507.json")
         #expect(first != second)
         #expect(try Data(contentsOf: first) == Data("1".utf8))
         let files = try BackupFolder.files(in: folder)

@@ -58,12 +58,13 @@ enum BackupFolder {
         return envelope.records.count == records && (envelope.symptoms?.count ?? 0) == symptoms
     }
 
-    /// ファイル名は端末の言語・暦の設定に左右されず、西暦の数字で付ける
+    /// 外に書き出しても何のアプリのファイルか分かるよう、英語のアプリ名で始める。
+    /// 端末の言語・暦の設定に左右されず、西暦の数字で付ける
     static func fileName(for date: Date) -> String {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.dateFormat = "yyyyMMdd_HHmmss"
-        return "Backup_\(formatter.string(from: date))"
+        return "Vitalin_\(formatter.string(from: date))"
     }
 }

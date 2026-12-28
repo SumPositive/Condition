@@ -417,52 +417,61 @@ struct SettingsView: View {
 
                 // MARK: - バックアップ
                 Section("settings.panel.share") {
-                    HStack(spacing: 4) {
-                        Button {
-                            prepareBackup()
-                        } label: {
-                            Label("settings.share.exportRecords", systemImage: "square.and.arrow.up")
-                        }
-                        .buttonStyle(.borderless)
-                        // 整理で削除する記録があるときだけ、件数を示して確かめる
-                        .confirmationDialog(
-                            "settings.share.exportRecords",
-                            isPresented: $showPruneConfirmation,
-                            titleVisibility: .visible
-                        ) {
-                            Button("backup.prune.save", role: .destructive) { saveBackup(prunes: true) }
-                            Button("backup.prune.saveOnly") { saveBackup(prunes: false) }
-                            Button("action.cancel", role: .cancel) { }
-                        } message: {
-                            Text(verbatim: String(
-                                format: String(localized: "backup.prune.confirm"),
-                                pruneCounts.records, pruneCounts.symptoms
-                            ))
-                        }
-                        .alert(
-                            "backup.saved",
-                            isPresented: Binding(
-                                get: { savedBackup != nil },
-                                set: { if !$0 { savedBackup = nil } }
-                            ),
-                            presenting: savedBackup
-                        ) { backup in
-                            Button("action.ok", role: .cancel) { }
-                            Button("backup.export") {
-                                Task { @MainActor in
-                                    // 知らせのアラートが閉じてから、フォルダを選ぶ画面を開く
-                                    try? await Task.sleep(for: .milliseconds(350))
-                                    exportingBackupURL = backup.url
-                                }
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(spacing: 4) {
+                            Button {
+                                prepareBackup()
+                            } label: {
+                                Label("settings.share.exportRecords", systemImage: "square.and.arrow.up")
                             }
-                        } message: { backup in
-                            Text(verbatim: backup.message)
+                            .buttonStyle(.borderless)
+                            // 整理で削除する記録があるときだけ、件数を示して確かめる
+                            .confirmationDialog(
+                                "settings.share.exportRecords",
+                                isPresented: $showPruneConfirmation,
+                                titleVisibility: .visible
+                            ) {
+                                Button("backup.prune.save", role: .destructive) { saveBackup(prunes: true) }
+                                Button("backup.prune.saveOnly") { saveBackup(prunes: false) }
+                                Button("action.cancel", role: .cancel) { }
+                            } message: {
+                                Text(verbatim: String(
+                                    format: String(localized: "backup.prune.confirm"),
+                                    pruneCounts.records, pruneCounts.symptoms
+                                ))
+                            }
+                            .alert(
+                                "backup.saved",
+                                isPresented: Binding(
+                                    get: { savedBackup != nil },
+                                    set: { if !$0 { savedBackup = nil } }
+                                ),
+                                presenting: savedBackup
+                            ) { backup in
+                                Button("action.ok", role: .cancel) { }
+                                Button("backup.export") {
+                                    Task { @MainActor in
+                                        // 知らせのアラートが閉じてから、フォルダを選ぶ画面を開く
+                                        try? await Task.sleep(for: .milliseconds(350))
+                                        exportingBackupURL = backup.url
+                                    }
+                                }
+                            } message: { backup in
+                                Text(verbatim: backup.message)
+                            }
+                            .backupExporter(url: $exportingBackupURL)
+                            InlineHelpButton("settings.help.exportRecords", title: "settings.share.exportRecords")
                         }
-                        .backupExporter(url: $exportingBackupURL)
-                        InlineHelpButton("settings.help.exportRecords", title: "settings.share.exportRecords")
-                    }
 
-                    HelpToggle(title: "backup.prune", help: "backup.prune.help", isOn: $prunesAfterBackup)
+                        // バックアップのときに働く設定なので、同じセルの右に寄せて添える
+                        HStack(spacing: 8) {
+                            Spacer(minLength: 0)
+                            HelpTitle(titleKey: "backup.prune", helpKey: "backup.prune.help")
+                                .font(.subheadline)
+                            Toggle("backup.prune", isOn: $prunesAfterBackup)
+                                .labelsHidden()
+                        }
+                    }
 
                     HStack(spacing: 4) {
                         Button {
