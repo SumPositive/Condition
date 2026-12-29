@@ -18,7 +18,7 @@ enum BackupFolder {
     struct File: Identifiable, Equatable {
         let url: URL
         let modified: Date?
-        /// 外の保存先で、中身がまだ端末に届いていないか
+        /// 別の保存先で、中身がまだ端末に届いていないか
         var needsDownload = false
         var id: URL { url }
         var name: String { url.lastPathComponent }

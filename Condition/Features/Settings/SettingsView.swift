@@ -343,11 +343,13 @@ struct SettingsView: View {
                                 presenting: savedBackup
                             ) { backup in
                                 Button("action.ok", role: .cancel) { }
-                                Button("backup.export") {
-                                    Task { @MainActor in
-                                        // 知らせのアラートが閉じてから、フォルダを選ぶ画面を開く
-                                        try? await Task.sleep(for: .milliseconds(350))
-                                        exportingBackupURL = backup.url
+                                if backup.offersCopy {
+                                    Button("backup.export") {
+                                        Task { @MainActor in
+                                            // 知らせのアラートが閉じてから、フォルダを選ぶ画面を開く
+                                            try? await Task.sleep(for: .milliseconds(350))
+                                            exportingBackupURL = backup.url
+                                        }
                                     }
                                 }
                             } message: { backup in
@@ -606,7 +608,8 @@ struct SettingsView: View {
                     format: String(localized: "export.targetCount.both"), records.count, symptoms.count
                 )
                 var lines = [url.lastPathComponent, summary]
-                if let result = await saveToExternalFolder(url) { lines += ["", result] }
+                let externalResult = await saveToExternalFolder(url)
+                if let externalResult { lines += ["", externalResult] }
                 if prunes {
                     progressMessage = String(localized: "settings.share.prunePreparing")
                     await Task.yield()
@@ -619,7 +622,9 @@ struct SettingsView: View {
                         lines += ["", String(localized: "backup.prune.skipped")]
                     }
                 }
-                savedBackup = SavedBackup(url: url, message: lines.joined(separator: "\n"))
+                savedBackup = SavedBackup(
+                    url: url, message: lines.joined(separator: "\n"), offersCopy: externalResult == nil
+                )
             } catch {
                 AppAnalytics.shared.record(error: error, name: "records_json_export_failed")
                 alertItem = .raw(title: String(localized: "settings.share.errorTitle"), message: error.localizedDescription)
@@ -627,14 +632,10 @@ struct SettingsView: View {
         }
     }
 
-    /// プレミアムで外の保存先を選んであれば、そこにも保存して結果の文を返す。
+    /// 別の保存先を選んであれば、そこにも保存して結果の文を返す。
     /// 失敗しても、アプリ内のバックアップは残っているので続ける
     private func saveToExternalFolder(_ file: URL) async -> String? {
         guard let selection = ExternalBackupFolder.Selection(stored: externalBackupFolder) else { return nil }
-        let store = UsagePlanStore.shared
-        // 起動直後の購入の確認中でも、プレミアムの人の保存を飛ばさない
-        if store.isChecking { await store.refreshEntitlement() }
-        guard store.plan == .plus else { return nil }
         progressMessage = String(localized: "backup.external.saving")
         do {
             let updated = try await Task.detached(priority: .userInitiated) {
@@ -817,6 +818,8 @@ private extension SettingsView {
         let url: URL
         /// ファイル名・件数と、整理した結果
         let message: String
+        /// 別の保存先を選んでいないときだけ、コピーのボタンを出す
+        let offersCopy: Bool
     }
 
     struct SettingsAlertItem: Identifiable {

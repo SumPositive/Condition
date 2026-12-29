@@ -1,5 +1,5 @@
 // ExternalBackupRow.swift
-// 外の保存先（プレミアム）を選ぶ行。プレミアムでなければプランの選択へ案内する
+// 別の保存先を選ぶ行
 
 import SwiftUI
 import UniformTypeIdentifiers
@@ -7,9 +7,7 @@ import UniformTypeIdentifiers
 struct ExternalBackupRow: View {
     @AppStorage(UDefKeys.externalBackupFolder) private var stored: Data?
     @State private var showsPicker = false
-    @State private var showsPlans = false
     @State private var errorMessage: String?
-    private let store = UsagePlanStore.shared
 
     private var selection: ExternalBackupFolder.Selection? { .init(stored: stored) }
 
@@ -19,10 +17,8 @@ struct ExternalBackupRow: View {
             HelpTitle(titleKey: "backup.external", helpKey: "backup.external.help")
             control
                 .buttonStyle(.borderless)
-                .disabled(store.isChecking)
         }
         .font(.subheadline)
-        .sheet(isPresented: $showsPlans) { UsagePlanSheet() }
         .fileImporter(isPresented: $showsPicker, allowedContentTypes: [.folder]) { result in
             do {
                 stored = try ExternalBackupFolder.select(try result.get()).stored
@@ -44,9 +40,7 @@ struct ExternalBackupRow: View {
 
     @ViewBuilder
     private var control: some View {
-        if store.showsPremiumMark {
-            Button { showsPlans = true } label: { PremiumBadge() }
-        } else if let selection {
+        if let selection {
             Menu {
                 Button { showsPicker = true } label: { Label("backup.external.change", systemImage: "folder") }
                 Button(role: .destructive) {

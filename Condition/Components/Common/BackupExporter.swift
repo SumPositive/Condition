@@ -56,7 +56,7 @@ private struct BackupExporter: ViewModifier {
                     errorMessage = error.localizedDescription
                 }
             }
-            .alert("export.completed.file", isPresented: $isCompleted) {
+            .alert("backup.exported", isPresented: $isCompleted) {
                 Button("action.ok", role: .cancel) { }
             }
             .alert(

@@ -1,12 +1,12 @@
 // BackupPickerSheet.swift
-// アプリ内と外の保存先のバックアップを新しい順に並べ、復元・削除をする
+// アプリ内と別の保存先のバックアップを新しい順に並べ、復元・削除をする
 
 import SwiftUI
 
 /// 復元するファイルの場所
 enum BackupSource {
     case file(URL)
-    /// 外の保存先にあるファイル。フォルダごとの許可が要るので、名前で指定して読む
+    /// 別の保存先にあるファイル。フォルダごとの許可が要るので、名前で指定して読む
     case external(name: String, folder: ExternalBackupFolder.Selection)
 
     var name: String {
@@ -36,13 +36,12 @@ struct BackupPickerSheet: View {
     @State private var deleting: BackupFolder.File?
     @State private var deleteError: String?
     @AppStorage(UDefKeys.externalBackupFolder) private var storedExternalFolder: Data?
-    /// 外の保存先のファイル。読み込みが済むまでは nil
+    /// 別の保存先のファイル。読み込みが済むまでは nil
     @State private var externalFiles: Result<[BackupFolder.File], Error>?
-    private let store = UsagePlanStore.shared
 
-    /// プレミアムで選んである外の保存先
+    /// 選んである別の保存先
     private var externalFolder: ExternalBackupFolder.Selection? {
-        store.plan == .plus ? .init(stored: storedExternalFolder) : nil
+        .init(stored: storedExternalFolder)
     }
 
     private var externalNames: Set<String> {

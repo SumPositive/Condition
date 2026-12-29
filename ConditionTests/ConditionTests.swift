@@ -4345,7 +4345,7 @@ struct BackupFolderTests {
         #expect(!BackupFolder.contains(records: 0, symptoms: 0, at: folder.appending(path: "none.json")))
     }
 
-    @Test("外の保存先にも同じ内容を保存し、同じ名前があっても上書きしない")
+    @Test("別の保存先にも同じ内容を保存し、同じ名前があっても上書きしない")
     func externalFolder() throws {
         let folder = makeFolder()
         let outside = makeFolder()
