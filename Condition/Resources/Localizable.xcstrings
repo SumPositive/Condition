@@ -9551,323 +9551,6 @@
         }
       }
     },
-    "conflict.action.keepBoth" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Both"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "両方"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "둘 다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "兩者"
-          }
-        }
-      }
-    },
-    "conflict.action.keepPrevious" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Previous"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直前"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "직전"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "前次"
-          }
-        }
-      }
-    },
-    "conflict.action.useAverage" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Average"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "平均"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "평균"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "平均"
-          }
-        }
-      }
-    },
-    "conflict.action.useNew" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Current"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今回"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이번"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本次"
-          }
-        }
-      }
-    },
-    "conflict.average" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Average"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "平均"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "평균"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "平均"
-          }
-        }
-      }
-    },
-    "conflict.help" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose which values to keep in the record"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "どの値を記録に残すのか選択してください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기록에 남길 값을 선택하세요"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請選擇要保留於記錄中的數值"
-          }
-        }
-      }
-    },
-    "conflict.item" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Item"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "項目"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "항목"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "項目"
-          }
-        }
-      }
-    },
-    "conflict.message" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A record was made within the past %lld minutes."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld分以内に記録された値があります"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld분 이내에 기록된 값이 있습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 分鐘內已有記錄的數值"
-          }
-        }
-      }
-    },
-    "conflict.new" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Current"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今回"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이번"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本次"
-          }
-        }
-      }
-    },
-    "conflict.previous" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Previous"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直前"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "직전"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "前次"
-          }
-        }
-      }
-    },
-    "conflict.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recent Record Found"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直近の記録があります"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "최근 기록이 있습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "找到最近的記錄"
-          }
-        }
-      }
-    },
     "demo.addedOneYear" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11817,25 +11500,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select L for the left arm or R for the right\n\nTap the selected button again to clear it"
+            "value" : "Choosing the arm is optional\n\nSelect L for the left arm or R for the right\n\nTap the selected button again to clear it\n\nMeasure both arms within 30 minutes and save them as separate records to see the difference in “Left–Right BP Difference” in Analysis"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "測定した腕が左ならL、右ならRを選びます\n\n選択中のボタンをもう一度押すと指定を解除できます"
+            "value" : "血圧部位の指定は任意です\n\n測定した腕が左ならL、右ならRを選びます\n\n選択中のボタンをもう一度押すと指定を解除できます\n\n左腕と右腕を30分以内に測り、別々の記録として保存すると、分析の「血圧の左右差」に差が表示されます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "왼팔은 L, 오른팔은 R을 선택하세요\n\n선택한 버튼을 다시 누르면 해제됩니다"
+            "value" : "혈압 부위 지정은 선택 사항입니다\n\n왼팔은 L, 오른팔은 R을 선택하세요\n\n선택한 버튼을 다시 누르면 해제됩니다\n\n왼팔과 오른팔을 30분 이내에 측정하여 각각 다른 기록으로 저장하면 분석의 ‘혈압 좌우차’에 차이가 표시됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "左臂選 L，右臂選 R\n\n再點一下已選取的按鈕即可取消"
+            "value" : "血壓部位可選填\n\n左臂選 L，右臂選 R\n\n再點一下已選取的按鈕即可取消\n\n在 30 分鐘內測量左臂與右臂，並分別儲存為不同記錄，分析的「血壓左右差」就會顯示差異"
           }
         }
       }
@@ -11923,35 +11606,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定各分類的名稱與顏色\n\n無法從歷史記錄推算分類時，會使用該時段的預設值"
-          }
-        }
-      }
-    },
-    "guide.defaultAction" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This option is preselected when you review two close entries\n\nYou can change it before saving"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直前の記録とまとめるか確認するとき、最初に選ばれている方法です\n\n保存前に別の方法に変更できます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "직전 기록과 합칠지 확인할 때 처음 선택되는 방식입니다\n\n저장 전에 바꿀 수 있습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確認是否合併前一筆記錄時，會預先選取這個方式\n\n儲存前仍可更改"
           }
         }
       }
@@ -13493,60 +13147,31 @@
         }
       }
     },
-    "help.record.dial" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap Measure to open the entry screen in the style you last switched to (dial or table)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「測定」を押すと、最後に切り替えた方式（ダイアル式か表形式）の入力画面が開きます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "'측정'을 누르면 마지막으로 전환한 방식(다이얼 또는 표)의 입력 화면이 열립니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點「測量」會以上次切換的方式（轉盤式或表格式）開啟輸入畫面"
-          }
-        }
-      }
-    },
     "help.record.measurement" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap Measure to open the measurement entry screen"
+            "value" : "Tap Measure to open the entry screen in the style you last chose\n\nBefore you enter anything, you can choose Table or Dial at the top right"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「測定」を押すと、測定の入力画面が開きます"
+            "value" : "「測定」を押すと、最後に選んだ方式の入力画面が開きます\n\n入力を始める前なら、右上で「表形式」か「ダイアル式」を選べます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "'측정'을 누르면 측정 입력 화면이 열립니다"
+            "value" : "'측정'을 누르면 마지막으로 선택한 방식의 입력 화면이 열립니다\n\n입력을 시작하기 전에는 오른쪽 위에서 '표 형식'이나 '다이얼'을 선택할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "點「測量」即可開啟測量輸入畫面"
+            "value" : "點「測量」會以上次選擇的方式開啟輸入畫面\n\n開始輸入前，可在右上角選擇「表格式」或「轉盤式」"
           }
         }
       }
@@ -16634,64 +16259,6 @@
         }
       }
     },
-    "record.average.add" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Reading"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "測定を追加"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "측정 추가"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新增測量"
-          }
-        }
-      }
-    },
-    "record.average.add.help" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set the first measurement value and tap Add Reading\n  (If you tap Save here, the first value will be recorded)\n\nSet the second measurement value and tap Add Reading\n  The average will be shown\n    (If you tap Save here, the average of the two values will be recorded)\n\nSet the third measurement value and tap Add Reading\n  The average and standard deviation will be shown\n    (If you tap Save here, the average of the three values will be recorded)\n\nYou can continue in the same way up to five measurements to calculate and display the average\n\nIf you tap Cancel after making changes, you will be asked whether to discard them"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1回目の測定値をセットしてタップ\n　（ここで保存をタップすれば1回目の値が記録されます）\n\n2回目の測定値をセットしてタップ\n　平均値が表示されます\n　　（ここで保存をタップすれば2回の平均値が記録されます）\n\n3回目の測定値をセットしてタップ\n　平均値と標準偏差が表示されます\n　　（ここで保存をタップすれば3回の平均値が記録されます）\n\n最大5回まで同様に平均値を求めて表示します\n\n変更後にキャンセルすると、変更を取り消すか確認します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1회차 측정값을 설정하고 탭\n　(여기서 저장을 탭하면 1회차 값이 기록됩니다)\n\n2회차 측정값을 설정하고 탭\n　평균값이 표시됩니다\n　　(여기서 저장을 탭하면 2회의 평균값이 기록됩니다)\n\n3회차 측정값을 설정하고 탭\n　평균값과 표준편차가 표시됩니다\n　　(여기서 저장을 탭하면 3회의 평균값이 기록됩니다)\n\n최대 5회까지 같은 방식으로 평균값을 구해 표시합니다\n\n변경 후 취소를 탭하면 변경 사항을 취소할지 확인합니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定第 1 次測量值後點一下\n　（在此點儲存，會記錄第 1 次的數值）\n\n設定第 2 次測量值後點一下\n　會顯示平均值\n　　（在此點儲存，會記錄 2 次的平均值）\n\n設定第 3 次測量值後點一下\n　會顯示平均值與標準差\n　　（在此點儲存，會記錄 3 次的平均值）\n\n最多可用同樣方式計算並顯示至 5 次的平均值\n\n變更後點取消時，會確認是否要捨棄變更"
-          }
-        }
-      }
-    },
     "record.average.resultFormat" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16717,64 +16284,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "平均 %@"
-          }
-        }
-      }
-    },
-    "record.average.standardDeviationFormat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SD %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "標準偏差 %@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "표준편차 %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "標準差 %@"
-          }
-        }
-      }
-    },
-    "record.average.undoLast" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Undo >"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消 >"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "취소 >"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還原 >"
           }
         }
       }
@@ -17738,6 +17247,122 @@
         }
       }
     },
+    "record.trial.addAnother" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measure again"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう1回測る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 번 더 측정"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再量一次"
+          }
+        }
+      }
+    },
+    "record.trial.format" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No. %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld回目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld회차"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%lld次"
+          }
+        }
+      }
+    },
+    "record.trial.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap (＋) to measure again and record the average of up to 5 readings\n\nThe large number on each dial is the reading for the selected number\n\nTap a number to go back and correct that reading\n\nThe reading you are entering is included in the average, so just tap Save when you finish\n\nA reading you added with (＋) but have not changed is left out of the average\n\nIf it was the same as the one before, tap (＋) again to count it\n\nTo leave out an item you did not measure this time, turn off its switch\n\nThe trash button removes the selected reading\n\nWith 3 or more readings, the standard deviation (±SD) is shown; smaller means less variation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "（＋）を押すと、続けて測った値を最大5回まで入力し、平均を記録できます\n\nダイアルの大きな数字は、選んでいる回の測定値です\n\n数字を押すと、その回に戻って直せます\n\n入力中の回も平均に含めるので、測り終えたらそのまま「保存」を押します\n\n（＋）で増やしただけで何も変えていない回は、平均に含めません\n\n前の回と同じ値だったときは、もう一度（＋）を押すと平均に含めます\n\nその回に測らなかった項目は、スイッチをオフにすると平均から外れます\n\nゴミ箱のボタンは、選んでいる回を取り消します\n\n3回以上測ると、標準偏差(±SD)も表示します。小さいほどばらつきが少ない目安です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "（＋）를 누르면 이어서 측정한 값을 최대 5회까지 입력해 평균을 기록할 수 있습니다\n\n다이얼의 큰 숫자는 선택한 회차의 측정값입니다\n\n숫자를 누르면 그 회차로 돌아가 수정할 수 있습니다\n\n입력 중인 회차도 평균에 포함되므로, 측정이 끝나면 바로 「저장」을 누르세요\n\n（＋）로 추가만 하고 바꾸지 않은 회차는 평균에 포함되지 않습니다\n\n이전 회차와 같은 값이었다면 （＋）를 한 번 더 누르면 포함됩니다\n\n그 회차에 측정하지 않은 항목은 스위치를 끄면 평균에서 제외됩니다\n\n휴지통 버튼은 선택한 회차를 취소합니다\n\n3회 이상 측정하면 표준편차(±SD)도 표시되며, 작을수록 편차가 적다는 기준입니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點（＋）可接著輸入最多 5 次測量值，並記錄平均值\n\n轉盤上的大數字是所選次數的測量值\n\n點數字可回到該次修正\n\n輸入中的這一次也會計入平均，量完後直接點「儲存」即可\n\n只用（＋）新增而未變更的次數，不會計入平均\n\n若與前一次數值相同，再點一次（＋）即可計入\n\n該次未測量的項目，關閉開關後就不會計入平均\n\n垃圾桶按鈕會取消所選的那一次\n\n測量 3 次以上時會顯示標準差(±SD)，越小代表離散越少"
+          }
+        }
+      }
+    },
+    "record.trial.remove" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this reading"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この回を取り消す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 회차 취소"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消這一次"
+          }
+        }
+      }
+    },
     "records.add.measurement" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17767,25 +17392,54 @@
         }
       }
     },
-    "records.add.switchToDial" : {
+    "records.add.style" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To Dial"
+            "value" : "Entry style"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ダイアル式へ"
+            "value" : "入力方式"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다이얼로"
+            "value" : "입력 방식"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入方式"
+          }
+        }
+      }
+    },
+    "records.add.style.dial" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dial"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダイアル式"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다이얼"
           }
         },
         "zh-Hant" : {
@@ -17796,25 +17450,25 @@
         }
       }
     },
-    "records.add.switchToTable" : {
+    "records.add.style.table" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To Table"
+            "value" : "Table"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "表形式へ"
+            "value" : "表形式"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "표 형식으로"
+            "value" : "표 형식"
           }
         },
         "zh-Hant" : {
@@ -20609,64 +20263,6 @@
         }
       }
     },
-    "settings.guide.dialEntry" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When on, Measure on the records screen opens the dial entry screen\n\nBefore you enter anything, you can switch with To Table or To Dial at the top right\n\nThe next time you add a measurement, it opens in the style you last switched to\n\nWhen off, the table entry screen always opens"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "オンにすると、記録画面の「測定」でダイアル式の入力画面が開きます\n\n入力を始める前なら、右上の「表形式へ」「ダイアル式へ」で切り替えられます\n\n次に追加するときは、最後に切り替えた方式で開きます\n\nオフにすると、いつも表形式の入力画面が開きます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "켜면 기록 화면의 '측정'에서 다이얼 방식 입력 화면이 열립니다\n\n입력을 시작하기 전에는 오른쪽 위의 '표 형식으로' '다이얼로'로 전환할 수 있습니다\n\n다음에 추가할 때는 마지막으로 전환한 방식으로 열립니다\n\n끄면 항상 표 형식 입력 화면이 열립니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟後，點記錄畫面的「測量」會開啟轉盤式輸入畫面\n\n開始輸入前，可用右上角的「表格式」「轉盤式」切換\n\n下次新增時，會以上次切換的方式開啟\n\n關閉後，一律開啟表格式輸入畫面"
-          }
-        }
-      }
-    },
-    "settings.guide.merge" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For dial entries saved within this interval, choose whether to keep both, keep the previous or new entry, or average them\n\nTurn this off to save entries separately"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "指定した時間内にダイアル式で続けて保存すると、両方を残すか、直前か今回の片方を残すか、平均を取るか確認します\n\n毎回別々に保存する場合は「しない」を選びます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지정한 시간 안에 다이얼로 연속 저장하면 두 기록 모두, 직전 기록, 이번 기록 또는 평균 중에서 선택합니다\n\n항상 따로 저장하려면 끄세요"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在指定時間內連續使用轉盤儲存時，可選擇保留兩筆、前一筆、本次記錄或平均值\n\n若要一律分開儲存，請關閉此功能"
-          }
-        }
-      }
-    },
     "settings.guide.overview" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20812,35 +20408,6 @@
         }
       }
     },
-    "settings.help.merge" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "When a new record is saved within the configured time window, choose how to handle the two records\n\nBoth: Record both entries\nPrevious: Record the first entry\nCurrent: Record the second entry\nAverage: Record the average of the two entries\n\n\nNote: This feature will probably no longer be needed now that Add Reading exists. If you do not need it, set this to Off."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定した時間内に新しい記録が保存されたとき、2つの記録を次から選択します\n\n両方：2つとも記録します\n直前：1つ目を記録します\n今回：2つ目を記録します\n平均：2つの平均値を記録します\n\n\n※「測定を追加」や「複数測定」機能の登場により本機能は不要になると思います。不要ならば「しない」に設定します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "설정한 시간 내에 새 기록이 저장되었을 때 두 기록을 다음에서 선택합니다\n\n둘 다: 두 개 모두 기록합니다\n직전: 첫 번째를 기록합니다\n이번: 두 번째를 기록합니다\n평균: 두 값의 평균을 기록합니다\n\n\n※「측정 추가」나 「여러 번 측정」 기능의 등장으로 본 기능은 불필요해질 것으로 생각됩니다. 필요 없으면 「사용 안 함」으로 설정합니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在設定的時間內儲存新記錄時，可從下列方式選擇如何處理兩筆記錄\n\n兩者：兩筆都記錄\n前次：記錄第一筆\n本次：記錄第二筆\n平均：記錄兩者的平均值\n\n\n※隨著「新增測量」與「多次測量」功能推出，本功能可能已不再需要。若不需要請設為「不使用」"
-          }
-        }
-      }
-    },
     "settings.help.openNewRecordOnForeground" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20866,35 +20433,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開啟後，返回 App 時會自動開啟新記錄畫面\n\n但若正在編輯記錄，則不會有任何動作"
-          }
-        }
-      }
-    },
-    "settings.help.useDialRecordEntry" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The original entry screen, where every item is set with a dial. We now recommend the multi-measurement averaging screen instead."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "初期からある、全項目をダイアルで入力できる記録画面のことです。今は複数平均式の記録画面をおすすめしています。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "처음부터 있던, 모든 항목을 다이얼로 입력하는 기록 화면입니다. 현재는 여러 번 측정 평균 방식의 기록 화면을 권장합니다."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這是最初就有的記錄畫面，所有項目都以轉盤輸入。目前建議使用多次測量平均的記錄畫面。"
           }
         }
       }
@@ -21359,208 +20897,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "統計"
-          }
-        }
-      }
-    },
-    "settings.merge.5min" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5 min"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5分"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5분"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5 分鐘"
-          }
-        }
-      }
-    },
-    "settings.merge.10min" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10 min"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10分"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10분"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10 分鐘"
-          }
-        }
-      }
-    },
-    "settings.merge.15min" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "15 min"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "15分"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "15분"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "15 分鐘"
-          }
-        }
-      }
-    },
-    "settings.merge.30min" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "30 min"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "30分"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "30분"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "30 分鐘"
-          }
-        }
-      }
-    },
-    "settings.merge.defaultAction" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Default choice"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "初期選択"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "초기 선택"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "預設選項"
-          }
-        }
-      }
-    },
-    "settings.merge.off" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Off"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "しない"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사용 안 함"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不使用"
-          }
-        }
-      }
-    },
-    "settings.merge.window" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consolidate records"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "記録をまとめる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기록 통합"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "合併記錄"
           }
         }
       }
@@ -22518,35 +21854,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定"
-          }
-        }
-      }
-    },
-    "settings.useDialRecordEntry" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use the old dial entry"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "旧ダイアル式を使用する"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이전 다이얼 방식 사용"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用舊版轉盤式"
           }
         }
       }

@@ -57,7 +57,6 @@
 		B68F280BDEBE26963A9DFDAD /* JMAWeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41B20B872236BE49A53CEAA /* JMAWeatherService.swift */; };
 		B8D42E6F90315C7BAE23F5A2 /* UsagePlanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C31D5E8F204B6A9D12E4F1 /* UsagePlanStore.swift */; };
 		C0D1E5A0B0C0000000000002 /* HealthStandards.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D1E5A0B0C0000000000001 /* HealthStandards.swift */; };
-		C31B57052FB944B10090CAEC /* RecentConflictSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C31B57042FB944B10090CAEC /* RecentConflictSheet.swift */; };
 		C3562DCE2FFBAB9D00539096 /* SnapshotSeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3562DCC2FFBAB8300539096 /* SnapshotSeed.swift */; };
 		C38A3C042FD69C4D00AC7390 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C38A3C032FD69C4D00AC7390 /* GoogleService-Info.plist */; };
 		C38A3E372FDEDB1400AC7390 /* MeasurementAverageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C38A3E362FDEDB1400AC7390 /* MeasurementAverageView.swift */; };
@@ -153,7 +152,6 @@
 		D5E1A7304C8B4F2996E3B1C4 /* PDFPreviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFPreviewSheet.swift; sourceTree = "<group>"; };
 		BD57646916144BACB4857013 /* MeasurementMemoSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeasurementMemoSheet.swift; sourceTree = "<group>"; };
 		C0D1E5A0B0C0000000000001 /* HealthStandards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStandards.swift; sourceTree = "<group>"; };
-		C31B57042FB944B10090CAEC /* RecentConflictSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentConflictSheet.swift; sourceTree = "<group>"; };
 		C3562DBF2FFBA90300539096 /* ConditionUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ConditionUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C3562DCC2FFBAB8300539096 /* SnapshotSeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotSeed.swift; sourceTree = "<group>"; };
 		C38A3C032FD69C4D00AC7390 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -404,7 +402,6 @@
 			children = (
 				C38A3E362FDEDB1400AC7390 /* MeasurementAverageView.swift */,
 				BD57646916144BACB4857013 /* MeasurementMemoSheet.swift */,
-				C31B57042FB944B10090CAEC /* RecentConflictSheet.swift */,
 				2C5B54F260937D2BF7A3B8E0 /* RecordEditView.swift */,
 				037CD7BBB175D96B6BA9D41C /* RecordEditViewModel.swift */,
 			);
@@ -642,7 +639,6 @@
 				D6C3A1A72F3E9B12734FC1FB /* GraphView.swift in Sources */,
 				A11400000000000000000001 /* AnalysisLayout.swift in Sources */,
 				A11400000000000000000003 /* AnalysisPageView.swift in Sources */,
-				C31B57052FB944B10090CAEC /* RecentConflictSheet.swift in Sources */,
 				22D5E84A1E28C0A1784D9244 /* HealthKitService.swift in Sources */,
 				2CCB75F6B884B4807D49F2DD /* SettingsKeys.swift in Sources */,
 				CC257634A8AF415F5F40872E /* MigrationService.swift in Sources */,

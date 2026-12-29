@@ -138,9 +138,7 @@ enum UDefKeys {
     static let settingsMigratedFromKVS = "UDEF_SettingsMigratedFromKVS" // 旧KVS設定の移行済みフラグ
     static let openNewRecordOnForeground = "UDEF_OpenNewRecordOnForeground" // 旧：フォアグランド復帰時に新しい記録を開く（launchActionへ移行済み）
     static let launchAction              = "UDEF_LaunchAction"              // 起動時に開く画面 LaunchAction.rawValue
-    static let mergeWindowMinutes        = "UDEF_MergeWindowMinutes"        // 記録をまとめる時間（分）0=しない
-    static let mergeDefaultAction        = "UDEF_MergeDefaultAction"        // 衝突解決の初期選択 ConflictAction.rawValue
-    static let useDialRecordEntry        = "UDEF_UseDialRecordEntry"        // 新しい記録（ダイアル式）を使う（新規は OFF・既存の利用者は ON）
+    static let useDialRecordEntry        = "UDEF_UseDialRecordEntry"        // 方式を選ぶ前の「測定」をダイアル式で始める（新規は OFF・既存の利用者は ON。旧設定スイッチ）
     static let usagePlanChoice           = "UDEF_UsagePlanChoice"           // 無料の利用プラン UsagePlan.rawValue（購入状態は保存しない）
     static let visitReportName           = "UDEF_VisitReportName"           // 通院用レポートの氏名
     static let visitReportMemo           = "UDEF_VisitReportMemo"           // 通院用レポートの「医師に伝えたいこと」
@@ -149,7 +147,7 @@ enum UDefKeys {
     static let prunesAfterBackup         = "UDEF_PrunesAfterBackup"         // バックアップ後に直近5年分へ整理する
     static let externalBackupFolder      = "UDEF_ExternalBackupFolder"      // 外の保存先 ExternalBackupFolder.Selection（端末ごと）
     static let debugPremium              = "UDEF_DebugPremium"              // DEBUG 専用：プレミアム扱いにする
-    static let lastSwitchedToDial        = "UDEF_LastSwitchedToDial"        // 新しい測定で最後に切り替えた方式がダイアル式か（未切り替えなら値なし・端末ごと）
+    static let lastSwitchedToDial        = "UDEF_LastSwitchedToDial"        // 新しい測定で最後に選んだ方式がダイアル式か（未選択なら値なし）
     static let sleepAutoFetch            = "UDEF_SleepAutoFetch"            // 起床時の睡眠をヘルスケアから自動取得する（既定 OFF）
     static let reminderDateOpts          = "UDEF_ReminderDateOpts"          // 測定時刻を通知する区分 DateOpt.rawValue の一覧
 }

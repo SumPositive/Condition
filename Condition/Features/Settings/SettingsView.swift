@@ -9,11 +9,6 @@ import UniformTypeIdentifiers
 import WebKit
 
 
-private struct SettingsPickerOption: Hashable, Identifiable {
-    let id: Int
-    let titleKey: String
-}
-
 /// ヘルプの疑問符のタップで設定値を切り替えないよう、スイッチとは別に置く
 private struct HelpToggle: View {
     let title: LocalizedStringKey
@@ -39,7 +34,7 @@ struct SettingsView: View {
     // （行を残して「設定アプリで変更できます」と示す）。
     // 新規インストールでは表示されず、既定から変えている既存の利用者だけが見て戻せる。
     // 画面を作った時点で決めるので、既定へ戻しても開いている間は消えず、次に開いたときから隠れる。
-    // 「起動時に開く」と「ダイアル式」は常に表示する（いったん隠したが、OFF から戻せなくなるため戻した）
+    // 「起動時に開く」は常に表示する（いったん隠したが、OFF から戻せなくなるため戻した）
     @State private var showsFontScale = AppSettings.shared.fontScale != .system
     @State private var healthKit = HealthKitService.shared
     @State private var showHKSettings = false
@@ -68,12 +63,9 @@ struct SettingsView: View {
     @State private var isWorking = false
     @State private var progressMessage = ""
     @State private var progressHint = ""
-    @State private var isMergeWindowExpanded = false
-    @State private var isMergeDefaultActionExpanded = false
     @State private var isLaunchActionExpanded = false
 
-    /// 起動時アクションの選択肢。ダイアル式が無効なら「新しい記録（単発）」は選ばせない。
-    /// 選択済みのまま無効にした場合も、その項目だけは残して選択が消えないようにする
+    /// 起動時アクションの選択肢
     private var availableLaunchActions: [LaunchAction] {
         // 選択肢から外した値は、読み込み時に「何もしない」へ戻している
         LaunchAction.selectableCases
@@ -93,14 +85,6 @@ struct SettingsView: View {
     }
     @State private var isAppearanceModeExpanded = false
     @State private var isFontScaleExpanded = false
-
-    private static let mergeWindowOptions = [
-        SettingsPickerOption(id: 0, titleKey: "settings.merge.off"),
-        SettingsPickerOption(id: 5, titleKey: "settings.merge.5min"),
-        SettingsPickerOption(id: 10, titleKey: "settings.merge.10min"),
-        SettingsPickerOption(id: 15, titleKey: "settings.merge.15min"),
-        SettingsPickerOption(id: 30, titleKey: "settings.merge.30min"),
-    ]
 
     private var aboutURL: URL {
         let urlString = "https://docs.azukid.com/\(manualLocaleDirectory)/sumpo/Condition/condition.html"
@@ -157,26 +141,6 @@ struct SettingsView: View {
         default:
             return "xLarge"
         }
-    }
-
-    private var mergeWindowBinding: Binding<SettingsPickerOption> {
-        Binding(
-            get: {
-                // 保存値をAZPicker用の選択肢へ変換する
-                Self.mergeWindowOptions.first { $0.id == settings.mergeWindowMinutes } ?? Self.mergeWindowOptions[2]
-            },
-            set: { settings.mergeWindowMinutes = $0.id }
-        )
-    }
-
-    private var mergeDefaultActionBinding: Binding<ConflictAction> {
-        Binding(
-            get: {
-                // 保存値をConflictActionへ戻して選択状態を作る
-                ConflictAction(rawValue: settings.mergeDefaultAction) ?? .useAverage
-            },
-            set: { settings.mergeDefaultAction = $0.rawValue }
-        )
     }
 
     // 画面全体の役割だけを短く伝え、個別の説明は各項目の横に置く
@@ -315,77 +279,6 @@ struct SettingsView: View {
                                 }
                             }
                         }
-                    }
-
-                    // ダイアル式の記録画面を使うか。
-                    // ヘルプは Toggle のラベルに入れるとタップがトグルに吸われるので外に出す
-                    HStack {
-                        HelpTitle(
-                            titleKey: "settings.useDialRecordEntry",
-                            helpKey: "settings.guide.dialEntry"
-                        )
-                        .font(.subheadline)
-                        Spacer(minLength: 8)
-                        Toggle("", isOn: $settings.useDialRecordEntry)
-                            .labelsHidden()
-                    }
-
-                    // 記録をまとめる（衝突検出）は、ダイアル式で1件ずつ入力したときに
-                    // 直前の記録と突き合わせるための設定なので、ダイアル式がOFFなら出さない
-                    if settings.useDialRecordEntry {
-                        VStack(alignment: .leading, spacing: 8) {
-                            AZAdaptiveControlRow {
-                                HelpTitle(
-                                    titleKey: "settings.merge.window",
-                                    helpKey: "settings.guide.merge"
-                                )
-                                    .font(.subheadline)
-                            } control: {
-                                // 記録をまとめる時間は共通のドロップダウンPickerで選ぶ
-                                AZDropdownPicker(
-                                    options: Self.mergeWindowOptions,
-                                    selection: mergeWindowBinding,
-                                    isExpanded: $isMergeWindowExpanded,
-                                    minWidth: 150
-                                ) { option in
-                                    Text(LocalizedStringKey(option.titleKey))
-                                }
-                            }
-                            .zIndex(isMergeWindowExpanded ? 61 : 0)
-                            if settings.mergeWindowMinutes != 0 {
-                                AZAdaptiveControlRow {
-                                    HelpTitle(titleKey: "settings.merge.defaultAction", helpKey: "guide.defaultAction")
-                                        .font(.subheadline)
-                                } control: {
-                                    // 衝突時の初期選択も同じドロップダウンPickerで選ぶ
-                                    AZDropdownPicker(
-                                        options: ConflictAction.allCases,
-                                        selection: mergeDefaultActionBinding,
-                                        isExpanded: $isMergeDefaultActionExpanded,
-                                        minWidth: 170
-                                    ) { action in
-                                        Text(action.labelKey)
-                                    }
-                                }
-                                .zIndex(isMergeDefaultActionExpanded ? 60 : 0)
-                            }
-                        }
-                    }
-                }
-                .onChange(of: settings.mergeWindowMinutes) { _, newValue in
-                    // 「しない」の時は非表示行のドロップダウンを閉じる
-                    if newValue == 0 {
-                        isMergeDefaultActionExpanded = false
-                    }
-                }
-                .onChange(of: settings.useDialRecordEntry) { _, isOn in
-                    // ON にし直したら、記録画面の「測定」はダイアル式から始める
-                    if isOn { settings.lastSwitchedToDial = nil }
-                    // OFF にすると「記録をまとめる」の行ごと消えるので、
-                    // 開いたままのドロップダウンを閉じておく
-                    if !isOn {
-                        isMergeWindowExpanded = false
-                        isMergeDefaultActionExpanded = false
                     }
                 }
                 .onAppear { if healthKit.isAvailable { healthKit.checkAuthorization() } }

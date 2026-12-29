@@ -34,6 +34,7 @@ struct MeasurementMemo: Equatable {
 /// 記録画面に置くメモの行
 struct MeasurementMemoRow: View {
     let memo: MeasurementMemo
+    var isTile = false
     let action: () -> Void
 
     var body: some View {
@@ -46,6 +47,7 @@ struct MeasurementMemoRow: View {
             // 注意フラグはシート内のトグルと同じオレンジの旗で示す
             summarySymbol: memo.caution ? "flag.fill" : nil,
             summarySymbolColor: .orange,
+            isTile: isTile,
             action: action
         )
     }

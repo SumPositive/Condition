@@ -102,6 +102,18 @@ struct MeasurementSampleSet: Codable, Equatable {
     var temp: [Int?] = []
     var bodyFat: [Int?] = []
     var skMuscle: [Int?] = []
+    /// ダイアル式で保存したか。修正を同じ方式で開くために残す（nil はこの印ができる前の記録）
+    var usesDial: Bool? = nil
+
+    /// 修正をダイアル式で開くか。印の無い記録（2.8.0〜2.10）は、各回の値の残り方で見分ける。
+    /// 表形式は、測らなかった項目も回数分の nil で埋める。ダイアル式は nil を書かず、測らなかった項目を空のまま残す。
+    /// 7項目すべてを同じ回数測った記録は区別できないので、表形式で開く
+    var opensInDial: Bool {
+        if let usesDial { return usesDial }
+        let columns = [bpHi, bpLo, pulse, weight, temp, bodyFat, skMuscle]
+        guard hasAnyValue, !columns.contains(where: { $0.contains(nil) }) else { return false }
+        return 1 < Set(columns.map(\.count)).count
+    }
 
     var trialCount: Int {
         [bpHi, bpLo, pulse, weight, temp, bodyFat, skMuscle]
@@ -124,7 +136,8 @@ struct MeasurementSampleSet: Codable, Equatable {
             weight: Self.limited(weight, spec: MeasureRange.weight),
             temp: Self.limited(temp, spec: MeasureRange.temp),
             bodyFat: Self.limited(bodyFat, spec: MeasureRange.bodyFat),
-            skMuscle: Self.limited(skMuscle, spec: MeasureRange.skMuscle)
+            skMuscle: Self.limited(skMuscle, spec: MeasureRange.skMuscle),
+            usesDial: usesDial
         )
     }
 

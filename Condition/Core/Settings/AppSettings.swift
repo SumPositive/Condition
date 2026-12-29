@@ -618,16 +618,6 @@ final class AppSettings {
         didSet { ud.set(launchAction.rawValue, forKey: UDefKeys.launchAction) }
     }
 
-    // MARK: - 記録をまとめる（衝突検出設定）
-    /// 直前記録との衝突を検出する時間しきい値（分）。0=しない
-    var mergeWindowMinutes: Int = 0 {
-        didSet { ud.set(mergeWindowMinutes, forKey: UDefKeys.mergeWindowMinutes) }
-    }
-    /// 衝突解決の初期選択 (ConflictAction.rawValue)
-    var mergeDefaultAction: Int = ConflictAction.useAverage.rawValue {
-        didSet { ud.set(mergeDefaultAction, forKey: UDefKeys.mergeDefaultAction) }
-    }
-
     // MARK: - 睡眠の自動取得
     /// 区分1（起床時）の記録で、ヘルスケアの睡眠を自動で取得する（既定 OFF）。
     /// ヘルスケアの許可は端末ごとなので、バックアップには含めない
@@ -644,13 +634,14 @@ final class AppSettings {
     var pendingReminderMeasurement = false
 
     // MARK: - ダイアル式の測定記録
-    /// 初期からあるダイアル式の記録画面を使うか。新規インストールは OFF で、記録は複数平均式と症状の2つに絞る。
-    /// OFF のときは一覧のボタンだけでなく、記録タブ再タップと起動時アクションの経路も塞ぐ
+    /// 方式をまだ選んでいない人が、記録画面の「測定」をダイアル式で始めるか。
+    /// 以前は設定のスイッチだった値で、新規インストールは表形式、既存の利用者はこれまでの状態で始める。
+    /// 方式は測定シートの右上で選ぶので、スイッチは廃止した
     var useDialRecordEntry: Bool = false {
         didSet { ud.set(useDialRecordEntry, forKey: UDefKeys.useDialRecordEntry) }
     }
 
-    /// 新しい測定のシートで最後に切り替えた方式がダイアル式か。一度も切り替えていなければ nil
+    /// 新しい測定のシートで最後に選んだ方式がダイアル式か。一度も選んでいなければ nil
     var lastSwitchedToDial: Bool? {
         didSet {
             if let lastSwitchedToDial {
@@ -661,19 +652,19 @@ final class AppSettings {
         }
     }
 
-    /// 記録画面の「測定」と記録タブ再タップの「測定を追加」でダイアル式を開くか。切り替えたことがなければダイアル式で始める
+    /// 記録画面の「測定」と記録タブ再タップの「測定を追加」でダイアル式を開くか
     var opensDialFromRecordList: Bool {
-        useDialRecordEntry && (lastSwitchedToDial ?? true)
+        lastSwitchedToDial ?? useDialRecordEntry
     }
 
     /// 起動時アクション・測定時刻の通知でダイアル式を開くか。
-    /// 切り替えたことがなければ、これまでどおり表形式で開く
+    /// 選んだことがなければ、これまでどおり表形式で開く
     var opensDialFromLaunch: Bool {
-        useDialRecordEntry && (lastSwitchedToDial ?? false)
+        lastSwitchedToDial ?? false
     }
 
-    /// 既存の利用者はダイアル式を ON で始め、これまでの記録方法を使い続けられるようにする。
-    /// 記録の無い新規インストールは OFF。利用者が選び済み（保存値あり）なら触らない。
+    /// 既存の利用者はダイアル式で始め、これまでの記録方法を使い続けられるようにする。
+    /// 記録の無い新規インストールは表形式。利用者が選び済み（保存値あり）なら触らない。
     /// 一度決めたら保存するので、判定は最初の一回だけ
     func applyDialRecordEntryDefaultIfNeeded(hasRecords: Bool) {
         guard ud.object(forKey: UDefKeys.useDialRecordEntry) == nil else { return }
@@ -778,12 +769,6 @@ final class AppSettings {
         }
         // 選択肢から外した値（ダイアル式・分析ページ）は「何もしない」に戻す
         launchAction = launchAction.selectableOrNone
-        if ud.object(forKey: UDefKeys.mergeWindowMinutes) != nil {
-            mergeWindowMinutes = ud.integer(forKey: UDefKeys.mergeWindowMinutes)
-        }
-        if ud.object(forKey: UDefKeys.mergeDefaultAction) != nil {
-            mergeDefaultAction = ud.integer(forKey: UDefKeys.mergeDefaultAction)
-        }
         useDialRecordEntry = ud.bool(forKey: UDefKeys.useDialRecordEntry)
         lastSwitchedToDial = ud.object(forKey: UDefKeys.lastSwitchedToDial) as? Bool
         sleepAutoFetch = ud.bool(forKey: UDefKeys.sleepAutoFetch)
@@ -1057,8 +1042,8 @@ struct AppSettingsBackup: Codable, Equatable {
     // 記録
     var launchAction: Int?
     var useDialRecordEntry: Bool?
-    var mergeWindowMinutes: Int?
-    var mergeDefaultAction: Int?
+    /// 測定シートで最後に選んだ方式がダイアル式か（選んでいなければ nil）
+    var lastSwitchedToDial: Bool?
     /// 旧版の「区分を推定する」。推定は常に行うようになったので、読み込んでも使わない
     var estimateDateOpt: Bool?
     var recordFieldOrder: [Int]?
@@ -1116,8 +1101,7 @@ struct AppSettingsBackup: Codable, Equatable {
         dialTuning = value(.dialTuning)
         launchAction = value(.launchAction)
         useDialRecordEntry = value(.useDialRecordEntry)
-        mergeWindowMinutes = value(.mergeWindowMinutes)
-        mergeDefaultAction = value(.mergeDefaultAction)
+        lastSwitchedToDial = value(.lastSwitchedToDial)
         estimateDateOpt = value(.estimateDateOpt)
         recordFieldOrder = value(.recordFieldOrder)
         hiddenFields = value(.hiddenFields)
@@ -1163,8 +1147,7 @@ extension AppSettings {
         b.dialTuning = dialTuning
         b.launchAction = launchAction.rawValue
         b.useDialRecordEntry = useDialRecordEntry
-        b.mergeWindowMinutes = mergeWindowMinutes
-        b.mergeDefaultAction = mergeDefaultAction
+        b.lastSwitchedToDial = lastSwitchedToDial
         b.recordFieldOrder = graphPanelOrder
         b.hiddenFields = hiddenFields
         b.dateOptHourMap = dateOptHourMap
@@ -1215,8 +1198,7 @@ extension AppSettings {
 
         if let raw = b.launchAction, let v = LaunchAction(rawValue: raw) { launchAction = v.selectableOrNone }
         if let v = b.useDialRecordEntry { useDialRecordEntry = v }
-        if let v = b.mergeWindowMinutes, Self.mergeWindowChoices.contains(v) { mergeWindowMinutes = v }
-        if let raw = b.mergeDefaultAction, ConflictAction(rawValue: raw) != nil { mergeDefaultAction = raw }
+        if let v = b.lastSwitchedToDial { lastSwitchedToDial = v }
         let recordFields = GraphKind.allCases.filter(\.isRecordField).map(\.rawValue)
         if let v = b.recordFieldOrder, !v.isEmpty {
             graphPanelOrder = Self.normalizedOrder(v, allowed: recordFields)
@@ -1310,9 +1292,6 @@ extension AppSettings {
     static func isAcceptableGoal(_ value: Int, spec: MeasureSpec) -> Bool {
         value == 0 || (spec.min...spec.max).contains(value)
     }
-
-    /// 記録をまとめる時間の選択肢（設定画面のプルダウンと同じ）
-    static let mergeWindowChoices: Set<Int> = [0, 5, 10, 15, 30]
 
     /// 表示順を正規化する。この版に無い値と重複を除き（先に出た方を残す）、
     /// 足りない項目は allowed の順で末尾に補う

@@ -368,6 +368,20 @@ struct MeasurementSampleTests {
         #expect(noPlaceholder == 130)
     }
 
+    @Test("「次へ」は項目を順に進み、最後の項目では次の回へ進む")
+    func nextCellDestination() {
+        func next(_ column: Int, _ trial: Int, trials: Int) -> MeasurementNextCellLogic.Destination {
+            MeasurementNextCellLogic.destination(
+                columnIndex: column, trial: trial, columnCount: 3, trialCount: trials, maxTrials: 5
+            )
+        }
+        #expect(next(0, 0, trials: 1) == .cell(columnIndex: 1, trial: 0))
+        #expect(next(2, 0, trials: 2) == .cell(columnIndex: 0, trial: 1))
+        #expect(next(2, 1, trials: 2) == .newTrial)
+        // 最大回数まで入れたら先頭へ戻す
+        #expect(next(2, 4, trials: 5) == .cell(columnIndex: 0, trial: 0))
+    }
+
     @Test("編集直後は未変更で値や入力に差があると変更済みになる")
     func editChangeDetection() {
         let initial = MeasurementAverageChangeLogic.hasUnsavedChanges(
@@ -457,25 +471,133 @@ struct MeasurementSampleTests {
         #expect(indices == [0, 1])
     }
 
+    @Test("増やしただけで触っていない回は平均にも試行値にも含めない")
+    @MainActor
+    func untouchedTrialIsIgnored() throws {
+        let context = ModelContext(try makeInMemoryContainer())
+        let viewModel = RecordEditViewModel(mode: .addNew)
+        viewModel.nBpHi_mmHg = 120
+        viewModel.addTrial()
+
+        try viewModel.save(context: context)
+
+        let saved = try #require(context.fetch(FetchDescriptor<BodyRecord>()).first)
+        #expect(saved.nBpHi_mmHg == 120)
+        #expect(saved.measurementSampleSet == nil)
+    }
+
+    @Test("前の回に戻って直しても、各回の値が混ざらない")
+    @MainActor
+    func selectingTrialKeepsReadingsSeparate() {
+        let viewModel = RecordEditViewModel(mode: .addNew)
+        viewModel.nBpHi_mmHg = 120
+        viewModel.addTrial()
+        viewModel.nBpHi_mmHg = 130
+        viewModel.selectTrial(0)
+        #expect(viewModel.nBpHi_mmHg == 120)
+        viewModel.nBpHi_mmHg = 124
+        viewModel.selectTrial(1)
+        #expect(viewModel.nBpHi_mmHg == 130)
+        #expect(DialTrialLogic.values(for: .bpHi, in: viewModel.currentTrials) == [124, 130])
+
+        viewModel.removeActiveTrial()
+        #expect(viewModel.trials.count == 1)
+        #expect(viewModel.nBpHi_mmHg == 124)
+    }
+
+    @Test("ダイアル式で保存した複数回の記録は、各回の値をダイアル式で直せる")
+    @MainActor
+    func dialRecordReopensWithTrials() throws {
+        let context = ModelContext(try makeInMemoryContainer())
+        let viewModel = RecordEditViewModel(mode: .addNew)
+        viewModel.weightEnabled = true
+        viewModel.nWeight_10Kg = 675
+        viewModel.nBpHi_mmHg = 120
+        viewModel.addTrial()
+        viewModel.weightEnabled = false
+        viewModel.nBpHi_mmHg = 130
+        try viewModel.save(context: context)
+        let saved = try #require(context.fetch(FetchDescriptor<BodyRecord>()).first)
+        #expect(saved.measurementSampleSet?.usesDial == true)
+
+        let editor = RecordEditViewModel(mode: .edit(saved))
+        #expect(!editor.isModified)
+        #expect(editor.trials.count == 2)
+        #expect(editor.nBpHi_mmHg == 120)
+        editor.selectTrial(1)
+        #expect(editor.nBpHi_mmHg == 130)
+        #expect(!editor.weightEnabled)
+        editor.nBpHi_mmHg = 124
+        try editor.save(context: context)
+        #expect(saved.nBpHi_mmHg == 122)
+        #expect(saved.nWeight_10Kg == 675)
+        #expect(saved.measurementSampleSet?.bpHi == [120, 124])
+    }
+
+    @Test("印の無い以前の記録も、保存した方式を見分けて開く")
+    func opensLegacySamplesInOriginalStyle() {
+        // ダイアル式：測らなかった項目は空
+        #expect(MeasurementSampleSet(bpHi: [120, 122], bpLo: [80, 82]).opensInDial)
+        #expect(MeasurementSampleSet(bpHi: [120, 122], weight: [675]).opensInDial)
+        // 表形式：測らなかった項目は回数分の nil
+        let empty: [Int?] = [nil, nil]
+        #expect(!MeasurementSampleSet(
+            bpHi: [120, 122], bpLo: [80, 82], pulse: empty, weight: empty,
+            temp: empty, bodyFat: empty, skMuscle: empty
+        ).opensInDial)
+        // 印があれば、残り方に関係なく従う
+        #expect(!MeasurementSampleSet(bpHi: [120, 122], usesDial: false).opensInDial)
+        #expect(MeasurementSampleSet(bpHi: [120, nil], usesDial: true).opensInDial)
+    }
+
+    @Test("各回の平均と合わない以前の記録は、メモだけ直しても値が変わらない")
+    @MainActor
+    func legacyMismatchKeepsRecordedValue() throws {
+        let context = ModelContext(try makeInMemoryContainer())
+        let record = BodyRecord(dateTime: Date(), dateOpt: .cat02)
+        // 1回目だけ追加し、2回目の 130 は追加せずに保存した記録
+        record.nBpHi_mmHg = 130
+        record.measurementSampleSet = MeasurementSampleSet(bpHi: [120])
+        context.insert(record)
+
+        let editor = RecordEditViewModel(mode: .edit(record))
+        #expect(editor.nBpHi_mmHg == 130)
+        editor.sNote1 = "memo"
+        try editor.save(context: context)
+        #expect(record.nBpHi_mmHg == 130)
+        #expect(record.measurementSampleSet?.bpHi == [120])
+    }
+
+    @Test("スイッチをオフにした項目は、その回だけ平均から外す")
+    @MainActor
+    func disabledItemIsExcludedOnlyInThatTrial() {
+        let viewModel = RecordEditViewModel(mode: .addNew)
+        viewModel.weightEnabled = true
+        viewModel.nWeight_10Kg = 675
+        viewModel.nBpHi_mmHg = 120
+        viewModel.addTrial()
+        viewModel.weightEnabled = false
+        viewModel.nBpHi_mmHg = 123
+        let trials = viewModel.currentTrials
+        #expect(DialTrialLogic.values(for: .weight, in: trials) == [675])
+        #expect(DialTrialLogic.average(DialTrialLogic.values(for: .bpHi, in: trials)) == 122)
+        #expect(DialTrialLogic.sampleSet(trials)?.weight == [675, nil])
+    }
+
     @Test("記録編集ViewModelから平均値と各測定値を保存できる")
     @MainActor
     func recordEditViewModelStoresSamples() throws {
         let container = try makeInMemoryContainer()
         let context = ModelContext(container)
         let viewModel = RecordEditViewModel(mode: .addNew)
-        viewModel.nBpHi_mmHg = 121
-        viewModel.nBpLo_mmHg = 81
+        viewModel.nBpHi_mmHg = 120
+        viewModel.nBpLo_mmHg = 80
         viewModel.bpHiEnabled = true
         viewModel.bpLoEnabled = true
-        viewModel.measurementSampleSet = MeasurementSampleSet(
-            bpHi: [120, 122],
-            bpLo: [80, 82],
-            pulse: [],
-            weight: [],
-            temp: [],
-            bodyFat: [],
-            skMuscle: []
-        )
+        viewModel.addTrial()
+        // 最後の回は（＋）を押さずに保存しても平均に含める
+        viewModel.nBpHi_mmHg = 122
+        viewModel.nBpLo_mmHg = 82
 
         try viewModel.save(context: context)
 
@@ -3465,6 +3587,7 @@ struct SettingsBackupTests {
         backup.fontScale = AppFontScale.large.rawValue
         backup.launchAction = LaunchAction.records.rawValue
         backup.useDialRecordEntry = true
+        backup.lastSwitchedToDial = false
         backup.dateOptHourMap = Array(repeating: DateOpt.cat02.rawValue, count: 24)
         backup.graphHeightOverrides = ["0": 40]
         backup.graphBMITall = 172

@@ -360,10 +360,10 @@ struct ContentView: View {
         case .none:
             return
         case .newSingle:
-            // ダイアル式が無効なら起動時に開けないので、複数平均式へ振り替える
-            presentSheet(kind: settings.useDialRecordEntry ? .single : .multi)
+            // 以前の選択肢。読み込み時に外しているが、残っていれば「測定」と同じ方式で開く
+            presentSheet(kind: settings.opensDialFromRecordList ? .single : .multi)
         case .newMulti:
-            // 最後に切り替えた方式で開く
+            // 最後に選んだ方式で開く
             presentSheet(kind: settings.opensDialFromLaunch ? .single : .multi)
         case .newSymptom:
             presentSheet(kind: .symptom)

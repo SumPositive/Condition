@@ -231,7 +231,7 @@ struct RecordListView: View {
                 settings.freezeLegacyDateOptDefaultsIfNeeded(hasRecords: isExistingUser)
                 // 期間の同期を足した版で、既存の利用者の各ページの期間が変わらないよう同期 OFF で始める（初回のみ）
                 settings.applyAnalysisPeriodSyncDefaultIfNeeded(hasRecords: isExistingUser)
-                // ダイアル式は既存の利用者だけ ON で始める（新規インストールは OFF・初回のみ）
+                // 方式を選ぶまでは、既存の利用者はダイアル式、新規インストールは表形式で始める（初回のみ）
                 settings.applyDialRecordEntryDefaultIfNeeded(hasRecords: isExistingUser)
                 if hkService.needsAutoImport {
                     hkService.needsAutoImport = false
@@ -300,7 +300,7 @@ struct RecordListView: View {
     }
 
     /// 測定の入力を始めるボタン。
-    /// 旧ダイアル式を使う設定なら最後に切り替えた方式を、それ以外は表形式のシートを直接開く
+    /// 測定シートで最後に選んだ方式を直接開く
     private var newMeasurementButton: some View {
         Button {
             presentNewRecordSheet(settings.opensDialFromRecordList ? .dial : .measurement)
@@ -352,8 +352,8 @@ struct RecordListView: View {
 
     @ViewBuilder
     private func editRecordSheet(record: BodyRecord) -> some View {
-        if record.measurementSampleSet != nil {
-            // 複数回測定の記録は元の測定値を専用表で修正する
+        if let set = record.measurementSampleSet, !set.opensInDial {
+            // 表形式で保存した記録は表形式で、ダイアル式で保存した記録はダイアル式で修正する
             MeasurementAverageView(record: record)
         } else {
             RecordEditView(
@@ -504,11 +504,7 @@ struct RecordListView: View {
                 HelpRow("square.and.arrow.up", "guide.exportScope")
                 HelpRow("line.3.horizontal.decrease.circle", "help.record.filter")
                 HelpRow(RecordDomain.symptom.addIcon, "help.record.symptom", color: RecordDomain.symptom.addColor)
-                if settings.useDialRecordEntry {
-                    HelpRow(RecordDomain.measurement.addIcon, "help.record.dial")
-                } else {
-                    HelpRow(RecordDomain.measurement.addIcon, "help.record.measurement")
-                }
+                HelpRow(RecordDomain.measurement.addIcon, "help.record.measurement")
                 HelpRow("hand.tap", "help.record.rest")
             }
             Section("settings.analysis") {

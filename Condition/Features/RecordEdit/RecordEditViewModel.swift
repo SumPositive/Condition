@@ -11,6 +11,103 @@ enum EditMode {
     case goalEdit
 }
 
+/// ダイアル式で複数回測れる項目
+enum MeasurementAverageField: CaseIterable, Hashable {
+    case bpHi
+    case bpLo
+    case pulse
+    case weight
+    case temp
+    case bodyFat
+    case skMuscle
+}
+
+/// ダイアル式の1回分の測定
+struct DialTrial: Equatable, Identifiable {
+    struct Reading: Equatable {
+        var value: Int
+        var isEnabled: Bool
+    }
+
+    let id = UUID()
+    var readings: [MeasurementAverageField: Reading] = [:]
+    /// 値かスイッチを変えたか。（＋）で増やしただけの回は前の回の写しなので、平均に含めない
+    var isTouched = false
+}
+
+/// ダイアル式の複数回測定の計算
+enum DialTrialLogic {
+    /// 平均に含める回の位置。1回目は常に含め、2回目以降は触った回だけを含める
+    static func countedIndices(_ trials: [DialTrial]) -> [Int] {
+        trials.indices.filter { $0 == 0 || trials[$0].isTouched }
+    }
+
+    /// 平均に含める値（スイッチがオフの項目は、その回だけ除く）
+    static func values(for field: MeasurementAverageField, in trials: [DialTrial]) -> [Int] {
+        countedIndices(trials).compactMap { index in
+            guard let reading = trials[index].readings[field], reading.isEnabled else { return nil }
+            return reading.value
+        }
+    }
+
+    /// 四捨五入した平均。値が無ければ nil
+    static func average(_ values: [Int]) -> Int? {
+        guard !values.isEmpty else { return nil }
+        return (values.reduce(0, +) + values.count / 2) / values.count
+    }
+
+    /// 平均と一緒に保存する各回の値。測定した回が1回だけなら、ふつうの記録として扱うので nil
+    static func sampleSet(_ trials: [DialTrial]) -> MeasurementSampleSet? {
+        let kept = countedIndices(trials).filter { index in
+            trials[index].readings.values.contains(where: \.isEnabled)
+        }
+        guard 1 < kept.count else { return nil }
+        func column(_ field: MeasurementAverageField) -> [Int?] {
+            kept.map { index in
+                guard let reading = trials[index].readings[field], reading.isEnabled else { return nil }
+                return reading.value
+            }
+        }
+        return MeasurementSampleSet(
+            bpHi: column(.bpHi),
+            bpLo: column(.bpLo),
+            pulse: column(.pulse),
+            weight: column(.weight),
+            temp: column(.temp),
+            bodyFat: column(.bodyFat),
+            skMuscle: column(.skMuscle),
+            usesDial: true
+        )
+    }
+
+    /// 保存済みの各回を戻す。その回に測っていない項目はスイッチをオフにし、値は記録の値から始める。
+    /// 各回の平均が記録の値（recorded）と合わないときは nil。以前のダイアル式では、最後の値を追加せずに
+    /// 保存するとこうなるので、回に分けて開くと記録の値が変わってしまう
+    static func trials(
+        from set: MeasurementSampleSet,
+        recorded: [MeasurementAverageField: DialTrial.Reading]
+    ) -> [DialTrial]? {
+        let columns: [MeasurementAverageField: [Int?]] = [
+            .bpHi: set.bpHi, .bpLo: set.bpLo, .pulse: set.pulse, .weight: set.weight,
+            .temp: set.temp, .bodyFat: set.bodyFat, .skMuscle: set.skMuscle,
+        ]
+        var result = (0..<min(set.trialCount, MeasurementSampleSet.maxTrials)).map { _ in
+            DialTrial(readings: recorded, isTouched: true)
+        }
+        for (field, reading) in recorded {
+            var values = columns[field] ?? []
+            // 回を足した後でオンにした項目は各回の値が無いので、1回目に測ったものとして残す
+            if reading.isEnabled, !values.contains(where: { $0 != nil }) { values = [reading.value] }
+            guard (average(values.compactMap { $0 }) ?? 0) == (reading.isEnabled ? reading.value : 0) else { return nil }
+            for index in result.indices {
+                let value = index < values.count ? values[index] : nil
+                result[index].readings[field] = .init(value: value ?? reading.value, isEnabled: value != nil)
+            }
+        }
+        return result.isEmpty ? nil : result
+    }
+}
+
 @Observable
 @MainActor
 final class RecordEditViewModel {
@@ -26,24 +123,24 @@ final class RecordEditViewModel {
     /// 睡眠（起床時の区分だけで入力・保存する）
     var sleep: SleepEntry = SleepEntry() { didSet { markModified() } }
 
-    var nBpHi_mmHg: Int          { didSet { markModified() } }
-    var nBpLo_mmHg: Int          { didSet { markModified() } }
+    var nBpHi_mmHg: Int          { didSet { markMeasured(nBpHi_mmHg != oldValue) } }
+    var nBpLo_mmHg: Int          { didSet { markMeasured(nBpLo_mmHg != oldValue) } }
     /// 血圧の測定箇所（左右）
     var bpSide: BpSide           { didSet { markModified() } }
-    var nPulse_bpm: Int          { didSet { markModified() } }
-    var nTemp_10c: Int           { didSet { markModified() } }
-    var nWeight_10Kg: Int        { didSet { markModified() } }
-    var nBodyFat_10p: Int        { didSet { markModified() } }
-    var nSkMuscle_10p: Int       { didSet { markModified() } }
+    var nPulse_bpm: Int          { didSet { markMeasured(nPulse_bpm != oldValue) } }
+    var nTemp_10c: Int           { didSet { markMeasured(nTemp_10c != oldValue) } }
+    var nWeight_10Kg: Int        { didSet { markMeasured(nWeight_10Kg != oldValue) } }
+    var nBodyFat_10p: Int        { didSet { markMeasured(nBodyFat_10p != oldValue) } }
+    var nSkMuscle_10p: Int       { didSet { markMeasured(nSkMuscle_10p != oldValue) } }
 
     // MARK: - 入力有効フラグ
-    var bpHiEnabled:    Bool     { didSet { markModified() } }
-    var bpLoEnabled:    Bool     { didSet { markModified() } }
-    var pulseEnabled:   Bool     { didSet { markModified() } }
-    var weightEnabled:  Bool     { didSet { markModified() } }
-    var tempEnabled:    Bool     { didSet { markModified() } }
-    var bodyFatEnabled: Bool     { didSet { markModified() } }
-    var skMuscleEnabled: Bool    { didSet { markModified() } }
+    var bpHiEnabled:    Bool     { didSet { markMeasured(bpHiEnabled != oldValue) } }
+    var bpLoEnabled:    Bool     { didSet { markMeasured(bpLoEnabled != oldValue) } }
+    var pulseEnabled:   Bool     { didSet { markMeasured(pulseEnabled != oldValue) } }
+    var weightEnabled:  Bool     { didSet { markMeasured(weightEnabled != oldValue) } }
+    var tempEnabled:    Bool     { didSet { markMeasured(tempEnabled != oldValue) } }
+    var bodyFatEnabled: Bool     { didSet { markMeasured(bodyFatEnabled != oldValue) } }
+    var skMuscleEnabled: Bool    { didSet { markMeasured(skMuscleEnabled != oldValue) } }
 
     // MARK: - 状態
     var isModified: Bool = false
@@ -53,8 +150,12 @@ final class RecordEditViewModel {
     var errorMessage: String?
     var isLoadingFromHK: Bool = false
     var dataSource: RecordDataSource = .appInput
-    /// 「測定を追加」で蓄積した最大5回分の測定値
-    var measurementSampleSet: MeasurementSampleSet?
+    /// 各回の測定。表示中の回の値は上の編集フィールドが持つので、読むときは currentTrials を使う
+    private(set) var trials: [DialTrial] = [DialTrial()]
+    /// ダイアルに表示して入力している回の位置
+    private(set) var activeTrial = 0
+    /// 各回の値を画面に出せない記録の修正中か（loadSavedTrials を参照）
+    private var keepsSavedSamples = false
     /// ヘルスケア由来の記録は、日時と値を固定する。
     var isHealthRecord: Bool {
         dataSource == .hkImport || dataSource == .hkModified
@@ -147,12 +248,114 @@ final class RecordEditViewModel {
             bodyFatEnabled   = true
             skMuscleEnabled  = true
         }
+
+        loadSavedTrials()
+    }
+
+    /// ダイアル式で複数回測った記録の修正では、1回目を表示した状態に戻す。
+    /// 値を直せないヘルスケア由来の記録では、平均のまま表示する
+    private func loadSavedTrials() {
+        guard !isHealthRecord, let set = originalRecord?.measurementSampleSet else { return }
+        guard let saved = DialTrialLogic.trials(from: set, recorded: activeReadings) else {
+            // 記録の値をそのまま1回分として表示し、測定値を直さない限り各回の値も残す
+            keepsSavedSamples = true
+            return
+        }
+        trials = saved
+        activeTrial = 0
+        loadActiveReadings()
     }
 
     // MARK: - isModified ヘルパー
 
     private func markModified() {
         if !suppressModified { isModified = true }
+    }
+
+    /// 測定値かスイッチが変わったとき。表示中の回を、測定した回として扱う
+    private func markMeasured(_ isChanged: Bool) {
+        markModified()
+        if isChanged, !suppressModified, !trials[activeTrial].isTouched {
+            trials[activeTrial].isTouched = true
+        }
+    }
+
+    // MARK: - 複数回の測定
+
+    /// 表示中の回に編集フィールドの値を反映した、すべての回
+    var currentTrials: [DialTrial] {
+        var result = trials
+        result[activeTrial].readings = activeReadings
+        return result
+    }
+
+    var canAddTrial: Bool {
+        !valuesLocked && trials.count < MeasurementSampleSet.maxTrials
+    }
+
+    /// 次の回を増やして入力対象にする。値とスイッチは表示中の回から写す
+    func addTrial() {
+        guard canAddTrial else { return }
+        var updated = currentTrials
+        // 触らずに（＋）を押したときは、前の回と同じ値だったものとして確定する
+        updated[activeTrial].isTouched = true
+        updated.append(DialTrial(readings: activeReadings))
+        trials = updated
+        activeTrial = updated.count - 1
+        isModified = true
+    }
+
+    /// 別の回を表示して直せるようにする
+    func selectTrial(_ index: Int) {
+        guard trials.indices.contains(index), index != activeTrial else { return }
+        trials = currentTrials
+        activeTrial = index
+        loadActiveReadings()
+    }
+
+    /// 表示中の回を取り消す。1回だけのときは何もしない
+    func removeActiveTrial() {
+        guard 1 < trials.count else { return }
+        var updated = currentTrials
+        updated.remove(at: activeTrial)
+        activeTrial = min(activeTrial, updated.count - 1)
+        trials = updated
+        loadActiveReadings()
+        isModified = true
+    }
+
+    /// 記録に保存する値。複数回なら平均、測定していなければ 0
+    private func recordedValue(_ field: MeasurementAverageField) -> Int {
+        DialTrialLogic.average(DialTrialLogic.values(for: field, in: currentTrials)) ?? 0
+    }
+
+    private var activeReadings: [MeasurementAverageField: DialTrial.Reading] {
+        [
+            .bpHi: .init(value: nBpHi_mmHg, isEnabled: bpHiEnabled),
+            .bpLo: .init(value: nBpLo_mmHg, isEnabled: bpLoEnabled),
+            .pulse: .init(value: nPulse_bpm, isEnabled: pulseEnabled),
+            .weight: .init(value: nWeight_10Kg, isEnabled: weightEnabled),
+            .temp: .init(value: nTemp_10c, isEnabled: tempEnabled),
+            .bodyFat: .init(value: nBodyFat_10p, isEnabled: bodyFatEnabled),
+            .skMuscle: .init(value: nSkMuscle_10p, isEnabled: skMuscleEnabled),
+        ]
+    }
+
+    /// 表示中の回の値を編集フィールドへ読み込む（利用者の入力ではないので、触った扱いにしない）
+    private func loadActiveReadings() {
+        suppressModified = true
+        defer { suppressModified = false }
+        for (field, reading) in trials[activeTrial].readings {
+            switch field {
+            case .bpHi:     (nBpHi_mmHg, bpHiEnabled) = (reading.value, reading.isEnabled)
+            case .bpLo:     (nBpLo_mmHg, bpLoEnabled) = (reading.value, reading.isEnabled)
+            case .pulse:    (nPulse_bpm, pulseEnabled) = (reading.value, reading.isEnabled)
+            case .weight:   (nWeight_10Kg, weightEnabled) = (reading.value, reading.isEnabled)
+            case .temp:     (nTemp_10c, tempEnabled) = (reading.value, reading.isEnabled)
+            case .bodyFat:  (nBodyFat_10p, bodyFatEnabled) = (reading.value, reading.isEnabled)
+            case .skMuscle: (nSkMuscle_10p, skMuscleEnabled) = (reading.value, reading.isEnabled)
+            }
+        }
     }
 
     // MARK: - 前回値ロード（旧 setE2recordPrev 相当）
@@ -213,15 +416,7 @@ final class RecordEditViewModel {
             bodyFatEnabled   = 0 < p.nBodyFat_10p
             skMuscleEnabled  = 0 < p.nSkMuscle_10p
 
-            // 区分の決定（優先順位: まとめ時間内の直前区分 ＞ 共通の区分判定）
             dateOpt = AppSettings.shared.resolvedDateOpt(for: now)
-            let windowMinutes = AppSettings.shared.mergeWindowMinutes
-            if windowMinutes > 0 {
-                let diff = now.timeIntervalSince(p.dateTime)
-                if diff >= 0, diff <= TimeInterval(windowMinutes) * 60 {
-                    dateOpt = p.dateOpt
-                }
-            }
         }
     }
 
@@ -258,7 +453,7 @@ final class RecordEditViewModel {
         dateTime = Date()
         dateOpt  = AppSettings.shared.resolvedDateOpt(for: dateTime)   // 前回値が無い場合の区分
         suppressModified = false
-        // 区分（まとめ時間内の直前区分／推定）と前回値を新しい時刻基準で取り直す。
+        // 区分と前回値を新しい時刻基準で取り直す。
         // loadPreviousValues が内部で再度 suppressModified を立てるため isModified は false のまま。
         loadPreviousValues(context: context)
     }
@@ -407,172 +602,6 @@ final class RecordEditViewModel {
         return Date(timeIntervalSinceReferenceDate: (secs / 60).rounded(.down) * 60)
     }
 
-    // MARK: - 直近の衝突検出と解決
-
-    /// 新規追加モードのとき、設定で指定された時間内の直前記録との衝突情報を返す。
-    /// 設定が「しない」(0分) または重なる項目がなければ nil。
-    func findRecentConflict(context: ModelContext) -> RecentConflict? {
-        guard case .addNew = mode else { return nil }
-        let windowMinutes = AppSettings.shared.mergeWindowMinutes
-        guard windowMinutes > 0 else { return nil }
-        let threshold: TimeInterval = TimeInterval(windowMinutes) * 60
-
-        let now = dateTime
-        let descriptor = FetchDescriptor<BodyRecord>(
-            predicate: #Predicate { $0.dateTime < now && $0.dateTime < bodyRecordGoalDate },
-            sortBy: [SortDescriptor(\BodyRecord.dateTime, order: .reverse)]
-        )
-        guard let prev = (try? context.fetch(descriptor))?.first else { return nil }
-        let diff = now.timeIntervalSince(prev.dateTime)
-        guard diff >= 0, diff <= threshold else { return nil }
-
-        let settings = AppSettings.shared
-        let hidden = Set(settings.hiddenFields)
-        let newBpHi   = bpHiEnabled      ? nBpHi_mmHg    : 0
-        let newBpLo   = bpLoEnabled      ? nBpLo_mmHg    : 0
-        let newPulse  = pulseEnabled     ? nPulse_bpm    : 0
-        let newTemp   = tempEnabled      ? nTemp_10c     : 0
-        let newWeight = weightEnabled    ? nWeight_10Kg  : 0
-        let newBF     = bodyFatEnabled   ? nBodyFat_10p  : 0
-        let newSK     = skMuscleEnabled  ? nSkMuscle_10p : 0
-
-        func valuesFor(_ field: ConflictField) -> (Int, Int) {
-            switch field {
-            case .bpHi:     return (prev.nBpHi_mmHg,    newBpHi)
-            case .bpLo:     return (prev.nBpLo_mmHg,    newBpLo)
-            case .pulse:    return (prev.nPulse_bpm,    newPulse)
-            case .temp:     return (prev.nTemp_10c,     newTemp)
-            case .weight:   return (prev.nWeight_10Kg,  newWeight)
-            case .bodyFat:  return (prev.nBodyFat_10p,  newBF)
-            case .skMuscle: return (prev.nSkMuscle_10p, newSK)
-            }
-        }
-
-        // 記録入力画面と同じ順序：settings.graphPanelOrder に従う
-        let orderedFields: [ConflictField] = settings.graphPanelOrder
-            .compactMap { GraphKind(rawValue: $0) }
-            .flatMap { kind -> [ConflictField] in
-                switch kind {
-                case .bp:       return [.bpHi, .bpLo]
-                case .pulse:    return [.pulse]
-                case .temp:     return [.temp]
-                case .weight:   return [.weight]
-                case .bodyFat:  return [.bodyFat]
-                case .skMuscle: return [.skMuscle]
-                default:        return []
-                }
-            }
-
-        var items: [ConflictItem] = []
-        for field in orderedFields {
-            // 非表示項目は除外
-            guard !hidden.contains(field.graphKind.rawValue) else { continue }
-            let (p, n) = valuesFor(field)
-            // どちらかに値があれば表示（消えるという誤解を防ぐ）
-            guard p > 0 || n > 0 else { continue }
-            items.append(ConflictItem(field: field, prevValue: p, newValue: n))
-        }
-
-        guard !items.isEmpty else { return nil }
-        return RecentConflict(previous: prev, items: items)
-    }
-
-    /// 衝突の解決を適用する。
-    func resolveConflict(_ action: ConflictAction, previous: BodyRecord, context: ModelContext) throws {
-        switch action {
-        case .keepPrevious:
-            // 両方に値があれば直前を優先、片方のみなら値のあるほうを採用（新規のみフィールドも失われない）
-            try overwritePrevious(previous, mode: .preferPrev, context: context)
-        case .keepBoth:
-            try save(context: context)
-        case .useNew:
-            try overwritePrevious(previous, mode: .preferNew, context: context)
-        case .useAverage:
-            try overwritePrevious(previous, mode: .average, context: context)
-        }
-    }
-
-    /// 直前レコードの上書きモード
-    private enum MergeMode { case preferPrev, preferNew, average }
-
-    /// 直前レコードを上書きする。両方に値がある項目の扱いは mode に従う。
-    /// 片方のみに値がある項目は値のあるほうを採用。
-    private func overwritePrevious(_ prev: BodyRecord, mode: MergeMode, context: ModelContext) throws {
-        isSaving = true
-        defer { isSaving = false }
-
-        let hidden = Set(AppSettings.shared.hiddenFields)
-        let newBpHi   = bpHiEnabled      ? nBpHi_mmHg    : 0
-        let newBpLo   = bpLoEnabled      ? nBpLo_mmHg    : 0
-        let newPulse  = pulseEnabled     ? nPulse_bpm    : 0
-        let newTemp   = tempEnabled      ? nTemp_10c     : 0
-        let newWeight = weightEnabled    ? nWeight_10Kg  : 0
-        let newBF     = bodyFatEnabled   ? nBodyFat_10p  : 0
-        let newSK     = skMuscleEnabled  ? nSkMuscle_10p : 0
-
-        func merge(_ p: Int, _ n: Int) -> Int {
-            if p > 0, n > 0 {
-                switch mode {
-                case .preferPrev: return p
-                case .preferNew:  return n
-                case .average:    return (p + n) / 2
-                }
-            }
-            return max(p, n)   // 片方のみ → 値のあるほう
-        }
-        func apply(_ f: ConflictField, prev p: Int, new n: Int) -> Int {
-            // 非表示項目は直前値をそのまま維持
-            if hidden.contains(f.graphKind.rawValue) { return p }
-            return merge(p, n)
-        }
-
-        prev.nBpHi_mmHg    = apply(.bpHi,     prev: prev.nBpHi_mmHg,    new: newBpHi)
-        prev.nBpLo_mmHg    = apply(.bpLo,     prev: prev.nBpLo_mmHg,    new: newBpLo)
-        prev.nPulse_bpm    = apply(.pulse,    prev: prev.nPulse_bpm,    new: newPulse)
-        prev.nTemp_10c     = apply(.temp,     prev: prev.nTemp_10c,     new: newTemp)
-        prev.nWeight_10Kg  = apply(.weight,   prev: prev.nWeight_10Kg,  new: newWeight)
-        prev.nBodyFat_10p  = apply(.bodyFat,  prev: prev.nBodyFat_10p,  new: newBF)
-        prev.nSkMuscle_10p = apply(.skMuscle, prev: prev.nSkMuscle_10p, new: newSK)
-
-        // 統合後の値は元の試行値だけでは再現できないため通常記録として扱う
-        prev.measurementSampleSet = nil
-
-        // メモ・装備：新しい記録が入力済みなら上書き、空なら直前を残す
-        let n1 = sNote1.trimmingCharacters(in: .newlines)
-        let n2 = sNote2.trimmingCharacters(in: .newlines)
-        let eq = sEquipment.trimmingCharacters(in: .newlines)
-        if !n1.isEmpty { prev.sNote1     = n1 }
-        if !n2.isEmpty { prev.sNote2     = n2 }
-        if !eq.isEmpty { prev.sEquipment = eq }
-        // 注意フラグ・区分：新しい値で上書き
-        prev.bCaution = bCaution
-        prev.dateOpt  = dateOpt
-        // 睡眠：新しい記録が入力済みなら上書きし、起床時以外になったら外す
-        if sleep.hasAnyValue { prev.sleepEntry = sleep.normalized(recordDate: prev.dateTime) }
-        if dateOpt != SleepEntry.dateOpt { prev.sleepEntry = SleepEntry() }
-
-        // dataSource を「修正済み」へ
-        switch prev.dataSource {
-        case .appInput: prev.dataSource = .appModified
-        case .hkImport: prev.dataSource = .hkModified
-        default: break
-        }
-
-        do {
-            try context.save()
-        } catch {
-            // 保存に失敗したら、上書き済みの直前レコード（prev の各フィールド）を巻き戻す。
-            // 再試行時に汚染された状態から保存されるのを防ぐ。
-            context.rollback()
-            throw error
-        }
-        isModified = false
-        // 平均値・直前優先では実測値と異なる可能性があるため HealthKit には書き戻さない
-        if mode == .preferNew {
-            writeToHealthKitIfAutomatic()
-        }
-    }
-
     // MARK: - 削除
 
     func delete(record: BodyRecord, context: ModelContext) throws {
@@ -600,17 +629,21 @@ final class RecordEditViewModel {
         record.sNote1        = sNote1.trimmingCharacters(in: .newlines)
         record.sNote2        = sNote2.trimmingCharacters(in: .newlines)
         record.sEquipment    = sEquipment.trimmingCharacters(in: .newlines)
-        record.nBpHi_mmHg    = bpHiEnabled      ? nBpHi_mmHg   : 0
-        record.nBpLo_mmHg    = bpLoEnabled      ? nBpLo_mmHg   : 0
+        record.nBpHi_mmHg    = recordedValue(.bpHi)
+        record.nBpLo_mmHg    = recordedValue(.bpLo)
         // 左右は血圧固有。血圧を両方測っていない記録には付けない。
-        record.bpSide = (bpHiEnabled || bpLoEnabled) ? bpSide : .unknown
-        record.nPulse_bpm    = pulseEnabled     ? nPulse_bpm   : 0
-        record.nTemp_10c     = tempEnabled      ? nTemp_10c    : 0
-        record.nWeight_10Kg  = weightEnabled    ? nWeight_10Kg  : 0
-        record.nBodyFat_10p  = bodyFatEnabled   ? nBodyFat_10p  : 0
-        record.nSkMuscle_10p = skMuscleEnabled  ? nSkMuscle_10p : 0
+        record.bpSide = (0 < record.nBpHi_mmHg || 0 < record.nBpLo_mmHg) ? bpSide : .unknown
+        record.nPulse_bpm    = recordedValue(.pulse)
+        record.nTemp_10c     = recordedValue(.temp)
+        record.nWeight_10Kg  = recordedValue(.weight)
+        record.nBodyFat_10p  = recordedValue(.bodyFat)
+        record.nSkMuscle_10p = recordedValue(.skMuscle)
         // 複数回測定時だけ元の試行値を平均値と一緒に保存する
-        record.measurementSampleSet = measurementSampleSet
+        // （ヘルスケア由来の記録は値を固定するので、残っている各回の値にも触れない）
+        let leavesSamples = keepsSavedSamples && trials.count == 1 && !trials[0].isTouched
+        if !isHealthRecord, !leavesSamples {
+            record.measurementSampleSet = DialTrialLogic.sampleSet(currentTrials)
+        }
         // 睡眠は起床時の区分だけに残す
         record.sleepEntry = dateOpt == SleepEntry.dateOpt
             ? sleep.normalized(recordDate: record.dateTime)
@@ -657,15 +690,17 @@ final class RecordEditViewModel {
 
     private func currentHealthKitValues() -> HealthKitValues {
         let hidden = Set(AppSettings.shared.hiddenFields)
-        func active(_ kind: GraphKind, _ flag: Bool) -> Bool { flag && !hidden.contains(kind.rawValue) }
+        func active(_ kind: GraphKind, _ field: MeasurementAverageField) -> Int {
+            hidden.contains(kind.rawValue) ? 0 : recordedValue(field)
+        }
         return HealthKitValues(
             date:    dateTime,
-            bpHi:    active(.bp,      bpHiEnabled)      ? nBpHi_mmHg   : 0,
-            bpLo:    active(.bp,      bpLoEnabled)      ? nBpLo_mmHg   : 0,
-            pulse:   active(.pulse,   pulseEnabled)     ? nPulse_bpm   : 0,
-            temp:    active(.temp,    tempEnabled)      ? nTemp_10c    : 0,
-            weight:  active(.weight,  weightEnabled)    ? nWeight_10Kg  : 0,
-            bodyFat: active(.bodyFat, bodyFatEnabled)   ? nBodyFat_10p  : 0
+            bpHi:    active(.bp, .bpHi),
+            bpLo:    active(.bp, .bpLo),
+            pulse:   active(.pulse, .pulse),
+            temp:    active(.temp, .temp),
+            weight:  active(.weight, .weight),
+            bodyFat: active(.bodyFat, .bodyFat)
         )
     }
 

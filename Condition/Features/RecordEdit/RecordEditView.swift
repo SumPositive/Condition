@@ -6,16 +6,6 @@ import SwiftData
 import AZDial
 import HealthKit
 
-private enum MeasurementAverageField: Hashable {
-    case bpHi
-    case bpLo
-    case pulse
-    case weight
-    case temp
-    case bodyFat
-    case skMuscle
-}
-
 /// 入力シート復帰時に記録日時の確認が必要かを判定する
 enum ForegroundRecordDateCheck {
     static let threshold: TimeInterval = 30 * 60
@@ -66,6 +56,18 @@ extension View {
     }
 }
 
+/// 新しい測定の入力方式
+enum MeasurementEntryStyle: CaseIterable {
+    case table, dial
+
+    var titleKey: LocalizedStringKey {
+        switch self {
+        case .table: return "records.add.style.table"
+        case .dial:  return "records.add.style.dial"
+        }
+    }
+}
+
 /// 新しい測定の入力シート。表形式とダイアル式を、シートを閉じずに入れ替える
 struct NewMeasurementSheet: View {
     @State private var usesDial: Bool
@@ -76,16 +78,10 @@ struct NewMeasurementSheet: View {
         self.onModifiedChanged = onModifiedChanged
     }
 
-    /// 旧ダイアル式を使わない設定なら、表形式からの切り替えは出さない
-    private var switchToDial: (() -> Void)? {
-        guard AppSettings.shared.useDialRecordEntry else { return nil }
-        return { switchEntry(toDial: true) }
-    }
-
     /// 方式を入れ替え、次に測定を追加するときも同じ方式で開けるよう覚えておく
-    private func switchEntry(toDial: Bool) {
-        AppSettings.shared.lastSwitchedToDial = toDial
-        usesDial = toDial
+    private func select(_ style: MeasurementEntryStyle) {
+        AppSettings.shared.lastSwitchedToDial = style == .dial
+        usesDial = style == .dial
     }
 
     var body: some View {
@@ -93,10 +89,10 @@ struct NewMeasurementSheet: View {
             RecordEditView(
                 mode: .addNew,
                 onModifiedChanged: onModifiedChanged,
-                onSwitchToTable: { switchEntry(toDial: false) }
+                onSelectEntryStyle: select
             )
         } else {
-            MeasurementAverageView(onSwitchToDial: switchToDial)
+            MeasurementAverageView(onSelectEntryStyle: select)
         }
     }
 }
@@ -124,20 +120,35 @@ struct MeasurementSheetTitle: View {
     }
 }
 
-/// 保存ボタンの位置に出す、入力方式の切り替えボタン。
+/// 保存ボタンの位置に出す、入力方式のプルダウン。いまの方式の名前を表示する。
 /// 保存より目立たないよう細いグレーにする。確定操作の強調が付かないよう、
 /// 置き場所も confirmationAction ではなく topBarTrailing にする
-struct EntryStyleSwitchButton: View {
-    let titleKey: LocalizedStringKey
-    let action: () -> Void
+struct EntryStylePicker: View {
+    let selected: MeasurementEntryStyle
+    let onSelect: (MeasurementEntryStyle) -> Void
 
     var body: some View {
-        Button(action: action) {
-            Text(titleKey)
-                .font(.subheadline.weight(.light))
-                .foregroundStyle(Color.secondary)
-                .lineLimit(1)
+        Menu {
+            Picker("records.add.style", selection: Binding(
+                get: { selected },
+                set: { onSelect($0) }
+            )) {
+                ForEach(MeasurementEntryStyle.allCases, id: \.self) { style in
+                    Text(style.titleKey).tag(style)
+                }
+            }
+        } label: {
+            HStack(spacing: 3) {
+                Text(selected.titleKey)
+                    .font(.subheadline.weight(.light))
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.caption2.weight(.light))
+            }
+            .foregroundStyle(Color.secondary)
+            .lineLimit(1)
         }
+        .accessibilityLabel(Text("records.add.style"))
+        .accessibilityValue(Text(selected.titleKey))
     }
 }
 
@@ -157,14 +168,14 @@ struct RecordEditView: View {
     @State private var vm: RecordEditViewModel
     @State private var showDatePicker = false
     @State private var showDeleteAlert = false
-    @State private var conflictData: RecentConflict? = nil
     // 編集で日時を同じ「分」の別記録に重ねようとしたときの警告
     @State private var showSameMinuteAlert = false
     // 削除に失敗したレコード（非nilの間はリトライ/キャンセルのアラートを表示）
     @State private var deleteFailedRecord: BodyRecord? = nil
     @State private var isDateOptExpanded = false
-    @State private var measurementSamples: [MeasurementAverageField: [Int]] = [:]
-    @State private var showsFloatingAverageAddButton = false
+    /// 「測定値」の見出しがスクロールで隠れているか。隠れている間は回数の並びを画面の上端に浮かせる
+    @State private var isTrialHeaderHidden = false
+    @ScaledMetric(relativeTo: .callout) private var scaledTrialCircleSize: CGFloat = 26
     /// 変更破棄の2回目のタップを待っているか
     @State private var isDiscardArmed = false
     /// 変更破棄の確認状態を一定時間後に戻す
@@ -207,15 +218,11 @@ struct RecordEditView: View {
         return false
     }
 
-    private var hasAverageSamples: Bool {
-        // 測定追加後は平均計算中として扱い、不用意な閉じ操作を抑止する
-        measurementSamples.values.contains { !$0.isEmpty }
-    }
+    /// 測定の追加も isModified に含まれる
+    private var hasPendingChanges: Bool { vm.isModified }
 
-    /// 通常の編集と平均計算中の測定値をまとめて未保存変更として扱う
-    private var hasPendingChanges: Bool {
-        vm.isModified || hasAverageSamples
-    }
+    /// 何回も測って平均できるか（目標値と、値を直せないヘルスケア由来の記録では出さない）
+    private var allowsMultipleTrials: Bool { !isGoalEdit && !vm.valuesLocked }
 
     private var dateOptCandidates: [DateOpt] {
         // 新規作成では未使用区分を出さず、編集では過去記録の区分を戻せるよう全件表示する
@@ -364,15 +371,15 @@ struct RecordEditView: View {
     /// 変更状態が変わるたびに呼ばれるコールバック（true=変更あり / false=変更なし or シート消滅）
     private let onModifiedChanged: ((Bool) -> Void)?
     /// 表形式へ切り替える処理（新しい記録のシートだけが渡す）
-    private let onSwitchToTable: (() -> Void)?
+    private let onSelectEntryStyle: ((MeasurementEntryStyle) -> Void)?
     init(mode: EditMode,
          onHKImported: ((Int) -> Void)? = nil,
          onModifiedChanged: ((Bool) -> Void)? = nil,
-         onSwitchToTable: (() -> Void)? = nil) {
+         onSelectEntryStyle: ((MeasurementEntryStyle) -> Void)? = nil) {
         _vm = State(initialValue: RecordEditViewModel(mode: mode))
         self.onHKImported = onHKImported
         self.onModifiedChanged = onModifiedChanged
-        self.onSwitchToTable = onSwitchToTable
+        self.onSelectEntryStyle = onSelectEntryStyle
     }
 
     /// 記録フォーム本体。body の式が長くなり型チェックが時間内に終わらなくなるため切り出す
@@ -381,20 +388,13 @@ struct RecordEditView: View {
             hkImportSection
             dateSection
             // 各測定項目（体重・血圧・脈拍…）を独立したカード（Section）として並べ、
-            // 項目ごとに1セルに見えるようにする。見出しと「測定を追加」は先頭カードに載せる。
+            // 項目ごとに1セルに見えるようにする。見出しと回数の並びは先頭カードに載せる。
             ForEach(Array(orderedRecordFields.enumerated()), id: \.element.rawValue) { index, kind in
                 Section {
                     fieldRow(for: kind)
                 } header: {
                     if index == 0 {
-                        HStack(alignment: .center, spacing: 8) {
-                            Text("record.measurements")
-                            if !showsFloatingAverageAddButton {
-                                Spacer(minLength: 8)
-                                // 英語表示などで見出しと重ならないよう、通常ボタンは右寄せにする
-                                averageAddHeaderControl(font: .caption.weight(.semibold))
-                            }
-                        }
+                        measurementHeader
                     }
                 }
             }
@@ -499,6 +499,21 @@ struct RecordEditView: View {
         recordFormContent
             // 測定項目カード（Section）どうしの間隔を区切り線程度まで詰め、セルが密に並んで見えるようにする
             .listSectionSpacing(2)
+            .coordinateSpace(.named(Self.formSpace))
+            // 2回目以降は、見出しが隠れるまでスクロールしても回を選べるように上端へ浮かせる
+            .overlay(alignment: .top) {
+                if isTrialHeaderHidden, allowsMultipleTrials, 1 < vm.trials.count {
+                    trialSelector
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 4)
+                        .background {
+                            Capsule()
+                                .fill(.regularMaterial)
+                                .shadow(color: .black.opacity(0.14), radius: 10, y: 4)
+                        }
+                        .padding(.top, 4)
+                }
+            }
             // スクロールでの終了は標準の挙動に任せる（指の動きに追従して閉じる）
             .scrollDismissesKeyboard(.interactively)
             // メモ欄（AZMemoEditor）外のタップは AZMemoEditor 側のウィンドウ監視が閉じる。
@@ -570,18 +585,17 @@ struct RecordEditView: View {
                     }
                 }
                 if !isDiscardArmed {
-                    // 新しい記録で何も入力していない間は、保存の代わりに表形式への切り替えを出す
-                    if let onSwitchToTable, !hasPendingChanges {
+                    // 新しい記録で何も入力していない間は、保存の代わりに入力方式の選択を出す
+                    if let onSelectEntryStyle, !hasPendingChanges {
                         ToolbarItem(placement: .topBarTrailing) {
-                            EntryStyleSwitchButton(titleKey: "records.add.switchToTable", action: onSwitchToTable)
+                            EntryStylePicker(selected: .dial, onSelect: onSelectEntryStyle)
                         }
                     } else {
                         ToolbarItem(placement: .confirmationAction) {
                             Button("action.save") {
                                 saveAndDismiss()
                             }
-                            .disabled((!vm.isModified && !isNewRecord) || conflictData != nil)
-                            .opacity(conflictData == nil ? 1 : 0)
+                            .disabled(!vm.isModified && !isNewRecord)
                             .bold()
                             .tint(vm.isModified ? .accentColor : Color(.secondaryLabel))
                         }
@@ -608,11 +622,6 @@ struct RecordEditView: View {
             .sheet(isPresented: $showSleepSheet) {
                 SleepEditSheet(entry: vm.sleep, recordDate: vm.dateTime) { updated in
                     if updated != vm.sleep { vm.sleep = updated }
-                }
-            }
-            .sheet(item: $conflictData) { conflict in
-                RecentConflictSheet(conflict: conflict) { action in
-                    handleConflictAction(action, previous: conflict.previous)
                 }
             }
             .alert("record.sameMinute.title", isPresented: $showSameMinuteAlert) {
@@ -682,11 +691,6 @@ struct RecordEditView: View {
                 memoScrollTask?.cancel()
                 discardResetTask?.cancel()
                 sleepAutoTask?.cancel()
-            }
-        }
-        .overlay(alignment: .top) {
-            if showsFloatingAverageAddButton {
-                floatingAverageAddButton
             }
         }
         // .sheet で提示されるため、AppのdynamicTypeSize環境値が引き継がれないことがある
@@ -1019,6 +1023,10 @@ struct RecordEditView: View {
                     tuning: AppSettings.shared.dialTuning
                 )
                 .disabled(locked)
+                // 回ごとに作り直し、前の回で回したダイアルの惰性が別の回の値を変えないようにする
+                .id(vm.trials[vm.activeTrial].id)
+            }
+            if 1 < vm.trials.count {
                 averageStatusRow(for: averageField, decimals: decimals)
             }
         }
@@ -1026,75 +1034,61 @@ struct RecordEditView: View {
         .padding(.vertical, 4)
     }
 
+    /// ほかの回の値と、入力中の回も含めた平均
     @ViewBuilder
     private func averageStatusRow(
         for field: MeasurementAverageField,
         decimals: Int
     ) -> some View {
-        if let samples = measurementSamples[field], !samples.isEmpty {
-            HStack(alignment: .center, spacing: 16) {
-                Spacer(minLength: 0)
-                VStack(alignment: .leading, spacing: 2) {
-                    ForEach(Array(samples.enumerated()), id: \.offset) { index, sample in
-                        HStack(spacing: 5) {
-                            if index == samples.count - 1 {
-                                Button("record.average.undoLast") {
-                                    removeLastAverageSample(for: field)
-                                }
-                                .buttonStyle(.borderless)
-                                .font(.caption)
-                                .foregroundStyle(.red)
-                                .padding(.trailing, 4)
-                            } else {
-                                // 最終行だけボタンを出しても番号と数値の桁位置が揃うよう幅を確保する
-                                Text("record.average.undoLast")
-                                    .font(.caption)
-                                    .padding(.trailing, 4)
-                                    .hidden()
-                            }
-                            Image(systemName: sampleIconName(index + 1))
-                                .symbolRenderingMode(.hierarchical)
-                                .frame(width: 18, alignment: .trailing)
-                            averageNumberText(sample, decimals: decimals)
+        let trials = vm.currentTrials
+        let others = DialTrialLogic.countedIndices(trials).compactMap { index -> (index: Int, value: Int)? in
+            guard index != vm.activeTrial,
+                  let reading = trials[index].readings[field], reading.isEnabled else { return nil }
+            return (index, reading.value)
+        }
+        let values = DialTrialLogic.values(for: field, in: trials)
+        if !others.isEmpty {
+            HStack(alignment: .top, spacing: 12) {
+                AZFlowLayout(spacing: 12, rowSpacing: 4, alignment: .leading) {
+                    ForEach(others, id: \.index) { other in
+                        HStack(spacing: 4) {
+                            Image(systemName: sampleIconName(other.index + 1))
+                            Text(formattedMeasurement(other.value, decimals: decimals))
                         }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text(trialName(other.index)))
+                        .accessibilityValue(Text(formattedMeasurement(other.value, decimals: decimals)))
                     }
                 }
-                .fixedSize(horizontal: true, vertical: false)
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text(
-                        String(
-                            format: String(localized: "record.average.resultFormat"),
-                            formattedMeasurement(averageValue(samples), decimals: decimals)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                // 平均に含める値が2つ以上そろってから出す
+                if 2 <= values.count, let average = DialTrialLogic.average(values) {
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text(
+                            String(
+                                format: String(localized: "record.average.resultFormat"),
+                                formattedMeasurement(average, decimals: decimals)
+                            )
                         )
-                    )
-                    if 3 <= samples.count {
-                        HStack(alignment: .firstTextBaseline, spacing: 4) {
-                            Text("stat.standardDeviation.short")
-                                .font(.caption)
-                            Text(formattedMeasurement(standardDeviation(samples), decimals: decimals))
+                        .fontWeight(.semibold)
+                        if 3 <= values.count {
+                            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                                Text("stat.standardDeviation.short")
+                                    .font(.caption)
+                                Text(formattedMeasurement(standardDeviation(values), decimals: decimals))
+                            }
+                            .foregroundStyle(standardDeviationColor(standardDeviation(values), for: field))
                         }
-                        .foregroundStyle(standardDeviationColor(standardDeviation(samples), for: field))
                     }
+                    .fixedSize(horizontal: true, vertical: false)
                 }
-                .monospacedDigit()
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
             }
             .font(.callout)
-            .foregroundStyle(.secondary)
-            .frame(maxWidth: .infinity, alignment: .trailing)
+            .monospacedDigit()
+            .lineLimit(1)
+            .padding(.top, 4)
         }
-    }
-
-    private func averageNumberText(_ value: Int, decimals: Int) -> some View {
-        ZStack(alignment: .trailing) {
-            Text(averageNumberPlaceholder(decimals: decimals))
-                .hidden()
-            Text(formattedMeasurement(value, decimals: decimals))
-                .lineLimit(1)
-        }
-        .monospacedDigit()
-        .fixedSize(horizontal: true, vertical: false)
     }
 
     /// 値・単位・トグルをまとめた横並びコントロール
@@ -1123,148 +1117,122 @@ struct RecordEditView: View {
         }
     }
 
-    // MARK: - 測定の追加（複数回測定の平均）
+    // MARK: - 複数回の測定
 
-    private func averageAddHeaderControl(font: Font) -> some View {
+    nonisolated private static let formSpace = "recordForm"
+
+    /// 文字が大きい設定で5回分を並べても、1行に収まる大きさまでにする
+    private var trialCircleSize: CGFloat { min(scaledTrialCircleSize, 32) }
+
+    private func trialName(_ index: Int) -> String {
+        String(format: String(localized: "record.trial.format"), index + 1)
+    }
+
+    /// 「測定値」の見出しと、回数の並び
+    private var measurementHeader: some View {
         HStack(spacing: 4) {
-            averageAddButton(font: font)
-            // 複数回測定の操作説明は、追加ボタンの右から開けるようにする
-            InlineHelpButton("record.average.add.help", title: "record.average.add")
+            Text("record.measurements")
+            if allowsMultipleTrials {
+                InlineHelpButton("record.trial.help", title: "record.trial.addAnother")
+                Spacer(minLength: 4)
+                trialSelector
+            }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .textCase(nil)
+        .onGeometryChange(for: Bool.self) { proxy in
+            proxy.frame(in: .named(Self.formSpace)).maxY < 8
+        } action: { isHidden in
+            withAnimation(.easeInOut(duration: 0.15)) { isTrialHeaderHidden = isHidden }
         }
     }
 
-    private func averageAddButton(font: Font) -> some View {
-        Button("record.average.add") {
-            addAverageSamples()
+    /// 測った回の数字と（＋）。数字を押すとその回を直せる
+    private var trialSelector: some View {
+        HStack(spacing: 4) {
+            if 1 < vm.trials.count {
+                removeTrialButton
+                    .padding(.trailing, 4)
+                ForEach(vm.trials.indices, id: \.self) { index in
+                    trialButton(index)
+                }
+            }
+            if vm.canAddTrial {
+                addTrialButton
+            }
         }
-        .font(font)
-        .padding(.horizontal, 18)
-        .padding(.vertical, 5)
-        .background {
-            // 小さなボタンでも押しやすいようカプセル状の面を持たせる
-            Capsule()
-                .fill(canAddAverageSample ? Color.accentColor.opacity(0.12) : Color(.systemFill))
-        }
-        .contentShape(Capsule())
-        .disabled(!canAddAverageSample)
+        // リストの見出しやカプセルの中で、並びごと1つのボタンとして扱われないようにする
+        .buttonStyle(.borderless)
     }
 
-    private var floatingAverageAddButton: some View {
-        averageAddButton(font: .callout.weight(.semibold))
-            .padding(.horizontal, 10)
+    private func trialButton(_ index: Int) -> some View {
+        let isActive = index == vm.activeTrial
+        return Button {
+            vm.selectTrial(index)
+        } label: {
+            Text(verbatim: "\(index + 1)")
+                .font(.system(size: trialCircleSize * 0.55, weight: isActive ? .semibold : .regular))
+                .foregroundStyle(isActive ? Color.white : Color.accentColor)
+                .frame(width: trialCircleSize, height: trialCircleSize)
+                .background {
+                    if isActive {
+                        Circle().fill(Color.accentColor)
+                    } else {
+                        Circle().strokeBorder(Color.accentColor.opacity(0.5), lineWidth: 1)
+                    }
+                }
+                .padding(.vertical, 6)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(Text(trialName(index)))
+        .accessibilityAddTraits(isActive ? .isSelected : [])
+    }
+
+    private var addTrialButton: some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.15)) { vm.addTrial() }
+            AppAnalytics.shared.logOperation(
+                "measurement_average_add",
+                parameters: ["next_count": vm.trials.count]
+            )
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "plus.circle")
+                    .font(.system(size: trialCircleSize * 0.8, weight: .light))
+                    .frame(width: trialCircleSize, height: trialCircleSize)
+                // 数字が並ぶ2回目以降は（＋）だけで分かるので、文字は1回目だけ添える
+                if vm.trials.count == 1 {
+                    Text("record.trial.addAnother")
+                        .font(.callout)
+                }
+            }
+            .foregroundStyle(Color.accentColor)
             .padding(.vertical, 6)
-            .background {
-                // スクロール上の入力欄と重なっても押しやすく見えるよう浮かせる
-                Capsule()
-                    .fill(.regularMaterial)
-                    .shadow(color: .black.opacity(0.14), radius: 10, y: 4)
-            }
-            // NavigationStack全体を基準にして、インラインタイトル直下へ寄せる
-            .padding(.top, 74)
-            .opacity(canAddAverageSample ? 1 : 0.55)
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel(Text("record.trial.addAnother"))
     }
 
-    private var averageInputFields: [MeasurementAverageField] {
-        if vm.valuesLocked {
-            return []
+    /// 表示中の回を取り消す。誤って押さないよう、（＋）と反対の端に小さく淡く置く
+    private var removeTrialButton: some View {
+        Button(role: .destructive) {
+            withAnimation(.easeInOut(duration: 0.15)) { vm.removeActiveTrial() }
+            AppAnalytics.shared.logOperation(
+                "measurement_average_undo",
+                parameters: ["remaining_count": vm.trials.count]
+            )
+        } label: {
+            Image(systemName: "trash")
+                .font(.system(size: trialCircleSize * 0.46))
+                .foregroundStyle(Color.red)
+                .frame(width: trialCircleSize, height: trialCircleSize)
+                .background(Circle().fill(Color.red.opacity(0.1)))
+                .padding(.vertical, 6)
+                .contentShape(Rectangle())
         }
-        var fields: [MeasurementAverageField] = []
-        if vm.bpHiEnabled {
-            fields.append(.bpHi)
-        }
-        if vm.bpLoEnabled {
-            fields.append(.bpLo)
-        }
-        if vm.pulseEnabled {
-            fields.append(.pulse)
-        }
-        if vm.weightEnabled {
-            fields.append(.weight)
-        }
-        if vm.tempEnabled {
-            fields.append(.temp)
-        }
-        if vm.bodyFatEnabled {
-            fields.append(.bodyFat)
-        }
-        if vm.skMuscleEnabled {
-            fields.append(.skMuscle)
-        }
-        return fields
-    }
-
-    private var canAddAverageSample: Bool {
-        averageInputFields.contains { field in
-            (measurementSamples[field]?.count ?? 0) < 5
-        }
-    }
-
-    private func addAverageSamples() {
-        let currentMaxCount = measurementSamples.values.map(\.count).max() ?? 0
-        showsFloatingAverageAddButton = true
-        for field in averageInputFields {
-            var samples = measurementSamples[field] ?? []
-            if 5 <= samples.count {
-                continue
-            }
-            samples.append(measurementValue(for: field))
-            measurementSamples[field] = samples
-            setMeasurementValue(averageValue(samples), for: field)
-        }
-        AppAnalytics.shared.logOperation(
-            "measurement_average_add",
-            parameters: ["field_count": averageInputFields.count, "next_count": currentMaxCount + 1]
-        )
-    }
-
-    private func removeLastAverageSample(for field: MeasurementAverageField) {
-        guard var samples = measurementSamples[field],
-              let removed = samples.popLast()
-        else { return }
-
-        AppAnalytics.shared.logOperation(
-            "measurement_average_undo",
-            parameters: ["field": field.analyticsName, "remaining_count": samples.count]
-        )
-        if samples.isEmpty {
-            measurementSamples[field] = nil
-            setMeasurementValue(removed, for: field)
-        } else {
-            measurementSamples[field] = samples
-            setMeasurementValue(averageValue(samples), for: field)
-        }
-    }
-
-    private func measurementValue(for field: MeasurementAverageField) -> Int {
-        switch field {
-        case .bpHi: return vm.nBpHi_mmHg
-        case .bpLo: return vm.nBpLo_mmHg
-        case .pulse: return vm.nPulse_bpm
-        case .weight: return vm.nWeight_10Kg
-        case .temp: return vm.nTemp_10c
-        case .bodyFat: return vm.nBodyFat_10p
-        case .skMuscle: return vm.nSkMuscle_10p
-        }
-    }
-
-    private func setMeasurementValue(_ value: Int, for field: MeasurementAverageField) {
-        switch field {
-        case .bpHi: vm.nBpHi_mmHg = value
-        case .bpLo: vm.nBpLo_mmHg = value
-        case .pulse: vm.nPulse_bpm = value
-        case .weight: vm.nWeight_10Kg = value
-        case .temp: vm.nTemp_10c = value
-        case .bodyFat: vm.nBodyFat_10p = value
-        case .skMuscle: vm.nSkMuscle_10p = value
-        }
-    }
-
-    private func averageValue(_ samples: [Int]) -> Int {
-        if samples.isEmpty {
-            return 0
-        }
-        let sum = samples.reduce(0, +)
-        return (sum + samples.count / 2) / samples.count
+        .accessibilityLabel(Text("record.trial.remove"))
+        .accessibilityValue(Text(trialName(vm.activeTrial)))
     }
 
     private func sampleIconName(_ index: Int) -> String {
@@ -1312,10 +1280,6 @@ struct RecordEditView: View {
             green: 0.48 * (1.0 - progress),
             blue: 1.0 * (1.0 - progress)
         )
-    }
-
-    private func averageNumberPlaceholder(decimals: Int) -> String {
-        decimals == 0 ? "999" : "999.9"
     }
 
     private func formattedMeasurement(_ value: Int, decimals: Int) -> String {
@@ -1378,26 +1342,6 @@ struct RecordEditView: View {
 
     // MARK: - 保存
 
-    /// 「測定を追加」の試行値を永続化用モデルへ変換する
-    private func syncMeasurementSamplesToViewModel() {
-        guard hasAverageSamples else {
-            vm.measurementSampleSet = nil
-            return
-        }
-        func optionalValues(_ field: MeasurementAverageField) -> [Int?] {
-            (measurementSamples[field] ?? []).map { Optional.some($0) }
-        }
-        vm.measurementSampleSet = MeasurementSampleSet(
-            bpHi: optionalValues(.bpHi),
-            bpLo: optionalValues(.bpLo),
-            pulse: optionalValues(.pulse),
-            weight: optionalValues(.weight),
-            temp: optionalValues(.temp),
-            bodyFat: optionalValues(.bodyFat),
-            skMuscle: optionalValues(.skMuscle)
-        )
-    }
-
     private func deleteRecord(_ record: BodyRecord) {
         do {
             try vm.delete(record: record, context: context)
@@ -1414,21 +1358,15 @@ struct RecordEditView: View {
     }
 
     private func saveAndDismiss() {
-        // 衝突処理で別レコードへ保存する場合にも試行値を引き継ぐ
-        syncMeasurementSamplesToViewModel()
         // 編集で日時を同じ「分」の別記録へ重ねようとしたら、保存せず警告して分をズラすよう促す
         if vm.hasSameMinuteConflict(context: context) {
             showSameMinuteAlert = true
             return
         }
-        // 新規追加で「記録をまとめる」時間内に衝突があればシート表示
-        if let conflict = vm.findRecentConflict(context: context) {
-            conflictData = conflict
-            return
-        }
         do {
             try vm.save(context: context)
             AppAnalytics.shared.logOperation("record_save", parameters: ["mode": vm.mode.analyticsName])
+            if isNewRecord { AppAnalytics.shared.logMeasurementAdd(usesDial: true) }
             dismiss()
         } catch {
             AppAnalytics.shared.record(error: error, name: "record_save_failed", parameters: ["mode": vm.mode.analyticsName])
@@ -1436,28 +1374,6 @@ struct RecordEditView: View {
         }
     }
 
-    private func handleConflictAction(_ action: ConflictAction, previous: BodyRecord) {
-        do {
-            try vm.resolveConflict(action, previous: previous, context: context)
-            AppAnalytics.shared.logOperation(
-                "record_conflict_resolve",
-                parameters: ["action": action.rawValue]
-            )
-            // RecordEditView を閉じれば上の衝突シートも SwiftUI が自動で閉じる
-            // 手動で conflictData = nil と dismiss() を併用すると二重 dismiss となり、
-            // 親シートの isPresented バインディングが false に戻らず再表示できなくなる
-            dismiss()
-        } catch {
-            AppAnalytics.shared.record(
-                error: error,
-                name: "record_conflict_resolve_failed",
-                parameters: ["action": action.rawValue]
-            )
-            vm.errorMessage = error.localizedDescription
-            // エラー時のみ衝突シートを閉じてエラーメッセージを見せる
-            conflictData = nil
-        }
-    }
 }
 
 private extension EditMode {
@@ -1466,20 +1382,6 @@ private extension EditMode {
         case .addNew: return "add_new"
         case .edit: return "edit"
         case .goalEdit: return "goal_edit"
-        }
-    }
-}
-
-private extension MeasurementAverageField {
-    var analyticsName: String {
-        switch self {
-        case .bpHi: return "bp_systolic"
-        case .bpLo: return "bp_diastolic"
-        case .pulse: return "pulse"
-        case .weight: return "weight"
-        case .temp: return "temperature"
-        case .bodyFat: return "body_fat"
-        case .skMuscle: return "skeletal_muscle"
         }
     }
 }
@@ -1571,9 +1473,55 @@ struct RecordAuxRow: View {
     /// 値の前に添えるアイコン（メモの注意フラグなど）
     var summarySymbol: String? = nil
     var summarySymbolColor: Color = .secondary
+    /// 横に並べる枠として、見出しの下に値を置く形にする（表形式の測定シート）
+    var isTile = false
     let action: () -> Void
 
     var body: some View {
+        if isTile { tile } else { row }
+    }
+
+    private var tile: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 4) {
+                    Image(systemName: systemImage)
+                    Text(titleKey)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                }
+                .font(.subheadline)
+                .foregroundStyle(Color.primary)
+                // 右上に重ねるヘルプの分を空ける
+                .padding(.trailing, 20)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    if let summarySymbol {
+                        Image(systemName: summarySymbol)
+                            .foregroundStyle(summarySymbolColor)
+                    }
+                    Text(summary)
+                        .foregroundStyle(hasValue ? Color.primary : Color.secondary)
+                        .lineLimit(3)
+                        .minimumScaleFactor(0.7)
+                        .multilineTextAlignment(.leading)
+                }
+                .font(.caption)
+            }
+            .padding(8)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(Color(.secondarySystemBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        // ヘルプのボタンを入力シートのボタンに入れ子にしないよう、上に重ねる
+        .overlay(alignment: .topTrailing) {
+            InlineHelpButton(helpKey, title: titleKey)
+                .padding(2)
+        }
+    }
+
+    private var row: some View {
         // ヘルプのボタンを入力シートのボタンに入れ子にしないよう、見出しと値を別のボタンにする
         HStack(spacing: 8) {
             Button(action: action) {
@@ -1612,6 +1560,7 @@ struct RecordAuxRow: View {
 /// 記録画面に置く睡眠の行
 struct SleepEntryRow: View {
     let entry: SleepEntry
+    var isTile = false
     let action: () -> Void
 
     var body: some View {
@@ -1623,6 +1572,7 @@ struct SleepEntryRow: View {
             helpKey: "sleep.help",
             // 開始と時間を1行に収め、長いときは縮小する
             summaryLineLimit: 1,
+            isTile: isTile,
             action: action
         )
     }

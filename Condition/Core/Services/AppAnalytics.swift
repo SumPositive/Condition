@@ -50,6 +50,11 @@ final class AppAnalytics {
         logEvent("operation", parameters: merged)
     }
 
+    /// 測定を新しく保存したときの入力方式。管理画面で設定なしに回数と人数を比べられるよう、方式ごとのイベントにする。
+    func logMeasurementAdd(usesDial: Bool) {
+        logEvent(usesDial ? "measurement_add_dial" : "measurement_add_table", parameters: [:])
+    }
+
     func logSettingsSnapshot(settings: AppSettings, reason: String) {
         let snapshot = settingsSnapshot(settings)
         let signature = snapshot
@@ -121,8 +126,6 @@ final class AppAnalytics {
             "appearance_mode": settings.appearanceMode.rawValue,
             "font_scale": settings.fontScale.rawValue,
             "launch_action": settings.launchAction.rawValue,
-            "merge_window_minutes": settings.mergeWindowMinutes,
-            "merge_default_action": settings.mergeDefaultAction,
             "dial_style": settings.dialStyle,
             "hidden_record_fields": settings.hiddenFields.count,
             "hidden_graph_panels": settings.graphHiddenPanels.count,

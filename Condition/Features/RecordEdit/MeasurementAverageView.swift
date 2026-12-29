@@ -49,6 +49,15 @@ private enum AvgColumn: Hashable, CaseIterable {
 
     var hasDecimal: Bool { spec.decimals > 0 }
 
+    /// 入力枠の基準の幅。桁数に合わせて詰め、一度に見える項目を増やす
+    var baseWidth: CGFloat {
+        switch self {
+        case .bpHi, .bpLo, .pulse:       return 50  // 3桁の整数
+        case .weight:                    return 60  // 100kg 以上でも小数まで読める幅
+        case .temp, .bodyFat, .skMuscle: return 54  // 2桁＋小数1桁
+        }
+    }
+
     /// 永続化モデルからこの列の測定値を取得する
     func values(in set: MeasurementSampleSet) -> [Int?] {
         switch self {
@@ -168,6 +177,25 @@ enum MeasurementSampleDialLogic {
     }
 }
 
+/// 「次へ」で進む先を決める。ボタンに出す行き先と、実際に進む先を食い違わせないため1か所で決める
+enum MeasurementNextCellLogic {
+    enum Destination: Equatable {
+        case cell(columnIndex: Int, trial: Int)
+        /// 回数を1つ増やし、その先頭へ進む
+        case newTrial
+    }
+
+    static func destination(
+        columnIndex: Int, trial: Int, columnCount: Int, trialCount: Int, maxTrials: Int
+    ) -> Destination {
+        if columnIndex + 1 < columnCount { return .cell(columnIndex: columnIndex + 1, trial: trial) }
+        if trial + 1 < trialCount { return .cell(columnIndex: 0, trial: trial + 1) }
+        if trialCount < maxTrials { return .newTrial }
+        // 末尾なら先頭へ戻す
+        return .cell(columnIndex: 0, trial: 0)
+    }
+}
+
 /// 新規作成と編集で保存前確認の要否を判定する
 enum MeasurementAverageChangeLogic {
     static func hasUnsavedChanges(
@@ -190,6 +218,7 @@ struct MeasurementAverageView: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var systemTypeSize
 
     @State private var settings = AppSettings.shared
 
@@ -265,19 +294,19 @@ struct MeasurementAverageView: View {
 
     private let maxTrials = MeasurementSampleSet.maxTrials
 
-    /// ダイアル式へ切り替える処理（旧ダイアル式を使う設定の、新しい記録だけが渡す）
-    private let onSwitchToDial: (() -> Void)?
+    /// 入力方式を選んだときの処理（新しい記録だけが渡す）
+    private let onSelectEntryStyle: ((MeasurementEntryStyle) -> Void)?
     /// 自動で決めた日時・区分。利用者が変えたかどうかの比較に使う
     @State private var automaticDateTime: Date?
     @State private var automaticDateOpt: DateOpt?
 
-    init(record: BodyRecord? = nil, onSwitchToDial: (() -> Void)? = nil) {
+    init(record: BodyRecord? = nil, onSelectEntryStyle: ((MeasurementEntryStyle) -> Void)? = nil) {
         self.record = record
-        self.onSwitchToDial = onSwitchToDial
+        self.onSelectEntryStyle = onSelectEntryStyle
     }
 
     /// 切り替えると入力は引き継がれないので、何も変えていない間だけ切り替えられる
-    private var canSwitchToDial: Bool {
+    private var canSelectEntryStyle: Bool {
         record == nil && !hasUnsavedChanges && bpSide == .unknown
             && dateTime == automaticDateTime && dateOpt == automaticDateOpt
     }
@@ -392,10 +421,10 @@ struct MeasurementAverageView: View {
                     .tint(isDiscardArmed ? .red : .accentColor)
                 }
                 if !isDiscardArmed {
-                    // 新しい記録で何も入力していない間は、保存の代わりにダイアル式への切り替えを出す
-                    if let onSwitchToDial, canSwitchToDial {
+                    // 新しい記録で何も入力していない間は、保存の代わりに入力方式の選択を出す
+                    if let onSelectEntryStyle, canSelectEntryStyle {
                         ToolbarItem(placement: .topBarTrailing) {
-                            EntryStyleSwitchButton(titleKey: "records.add.switchToDial", action: onSwitchToDial)
+                            EntryStylePicker(selected: .table, onSelect: onSelectEntryStyle)
                         }
                     } else {
                         ToolbarItem(placement: .confirmationAction) {
@@ -661,9 +690,9 @@ struct MeasurementAverageView: View {
                             // 表のスクロール範囲を圧迫しないこの行にまとめる。血圧列が無ければ非表示。
                             addTrialAndBpSideRow
                                 .padding(.top, 2)
-                            Divider().padding(.vertical, 4)
                             // 1回だけの測定では平均もばらつきも意味を持たないので、2回目を足したときに出す
                             if 2 <= trialCount {
+                                Divider().padding(.vertical, 4)
                                 summaryRow(metric: .average)
                                 summaryRow(metric: .standardDeviation)
                             }
@@ -673,7 +702,9 @@ struct MeasurementAverageView: View {
                         .padding(.horizontal, 12)
                         .padding(.vertical, 10)
                     }
-                    .scrollIndicators(.hidden)
+                    // 右に続きの項目があることに気づけるよう、開いたときに目印を一度見せる
+                    .scrollIndicators(.visible)
+                    .scrollIndicatorsFlash(onAppear: true)
                     // 標準偏差の下に、環境・睡眠・メモの行を置く
                     memoSection
                         .padding(.horizontal, 12)
@@ -685,23 +716,35 @@ struct MeasurementAverageView: View {
             .onChange(of: focused) { _, newValue in
                 // フォーカス移動先が見切れているときだけ最小限の横スクロールで寄せる
                 guard let cell = newValue else { return }
-                withAnimation(.easeOut(duration: 0.18)) {
-                    proxy.scrollTo(cell, anchor: nil)
+                Task { @MainActor in
+                    // 回数を足した直後は新しい行がまだ並んでいないので、配置を待ってから寄せる
+                    try? await Task.sleep(for: .milliseconds(50))
+                    guard focused == cell else { return }
+                    withAnimation(.easeOut(duration: 0.18)) {
+                        proxy.scrollTo(cell, anchor: nil)
+                    }
                 }
             }
         }
     }
 
     // 文字サイズに応じて列幅・行高さも少し大きくなるようにする
-    @ScaledMetric(relativeTo: .footnote) private var trialLabelWidth: CGFloat = 40
-    @ScaledMetric(relativeTo: .callout) private var cellWidth: CGFloat = 72
+    // 左端は (?)・回数・（＋）を縦1列にそろえる幅。4項目が画面幅に収まるよう詰める
+    @ScaledMetric(relativeTo: .footnote) private var trialLabelWidth: CGFloat = 26
+    /// 右端の取消ボタンの列幅
+    private let removeColumnWidth: CGFloat = 24
+    @ScaledMetric(relativeTo: .callout) private var cellWidthScale: CGFloat = 1
     // 行を詰めて一度に見える回数を増やす（数値の文字は title3 のまま収まる高さ）
     @ScaledMetric(relativeTo: .callout) private var cellHeight: CGFloat = 32
+
+    private func cellWidth(_ column: AvgColumn) -> CGFloat {
+        column.baseWidth * cellWidthScale
+    }
 
     private var headerRow: some View {
         HStack(spacing: 6) {
             // 表の左上から入力方法を確認できるようにする
-            InlineHelpButton("record.measurementAvg.help", title: "records.toolbar.measurement")
+            InlineHelpButton("record.measurementAvg.help", title: "records.toolbar.measurement", tight: true)
                 .frame(width: trialLabelWidth, height: 24)
             ForEach(columns, id: \.self) { col in
                 Text(col.title)
@@ -709,9 +752,9 @@ struct MeasurementAverageView: View {
                     .foregroundStyle(col.color)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
-                    .frame(width: cellWidth, height: 24)
+                    .frame(width: cellWidth(col), height: 24)
             }
-            Color.clear.frame(width: 28)
+            Color.clear.frame(width: removeColumnWidth)
         }
     }
 
@@ -720,7 +763,7 @@ struct MeasurementAverageView: View {
             Text("\(trial + 1)")
                 .font(.footnote.bold().monospacedDigit())
                 .foregroundStyle(.secondary)
-                .frame(width: trialLabelWidth, alignment: .trailing)
+                .frame(width: trialLabelWidth)
             ForEach(columns, id: \.self) { col in
                 cellButton(column: col, trial: trial)
             }
@@ -732,7 +775,7 @@ struct MeasurementAverageView: View {
                     .foregroundStyle(canRemoveTrial(at: trial) ? .red : Color(.tertiaryLabel))
             }
             .buttonStyle(.plain)
-            .frame(width: 28, height: cellHeight)
+            .frame(width: removeColumnWidth, height: cellHeight)
             .disabled(!canRemoveTrial(at: trial))
         }
     }
@@ -766,7 +809,7 @@ struct MeasurementAverageView: View {
                     .minimumScaleFactor(0.5)
                     .padding(.horizontal, 4)
             }
-            .frame(width: cellWidth, height: cellHeight)
+            .frame(width: cellWidth(column), height: cellHeight)
         }
         .buttonStyle(.plain)
         .id(cell)
@@ -874,16 +917,19 @@ struct MeasurementAverageView: View {
         return columns.contains { samples[$0]?[trial] != nil }
     }
 
+    private func trialTitle(_ trial: Int) -> String {
+        String(format: String(localized: "record.trial.format"), trial + 1)
+    }
+
     private var addTrialButton: some View {
         Button {
             addTrial()
         } label: {
-            HStack(spacing: 0) {
-                // アイコンの中心を左上のヘルプと同じ列に置く
-                Image(systemName: "plus.circle.fill")
-                    .frame(width: trialLabelWidth)
-            }
-            .font(.callout.weight(.semibold))
+            // 上の (?) と回数の真下に置く。列が細いぶん、押せる範囲は外側へ広げる
+            Image(systemName: "plus.circle")
+                .font(.system(size: trialLabelWidth * 0.62))
+                .frame(width: trialLabelWidth, height: cellHeight)
+                .contentShape(Rectangle().inset(by: -6))
         }
         .buttonStyle(.borderless)
         .accessibilityLabel(Text("record.measurementAvg.addTrial"))
@@ -906,14 +952,14 @@ struct MeasurementAverageView: View {
             .foregroundStyle(.secondary)
             .lineLimit(1)
             .minimumScaleFactor(0.5)
-            .frame(width: trialLabelWidth, alignment: .trailing)
+            .frame(width: trialLabelWidth)
             ForEach(columns, id: \.self) { col in
                 summaryCell(column: col, metric: metric)
             }
             // 取消列の空きに置いて測定値の列幅を保つ
             InlineHelpButton(metric == .average ? "guide.average" : "guide.deviation",
                              title: metric == .average ? "stat.avg" : "stat.standardDeviation.short", tight: true)
-                .frame(width: 28)
+                .frame(width: removeColumnWidth)
         }
     }
 
@@ -934,7 +980,8 @@ struct MeasurementAverageView: View {
                 }
             case .standardDeviation:
                 if values.count >= 2, let sd = standardDeviation(values) {
-                    Text(ValueFormatter.format(sd, decimals: column.spec.decimals))
+                    // 0 は未入力と同じ空文字に整形されるので、ばらつきなしの 0 は自分で書く
+                    Text(verbatim: sd == 0 ? "0" : ValueFormatter.format(sd, decimals: column.spec.decimals))
                         .font(.callout.monospacedDigit())
                         .foregroundStyle(sdColor(sd, column: column))
                 } else {
@@ -946,7 +993,7 @@ struct MeasurementAverageView: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.5)
-        .frame(width: cellWidth, height: metric == .average ? 30 : 24)
+        .frame(width: cellWidth(column), height: metric == .average ? 30 : 24)
     }
 
     // MARK: 基準の区分 行
@@ -1002,7 +1049,7 @@ struct MeasurementAverageView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
-                    .frame(width: trialLabelWidth, alignment: .trailing)
+                    .frame(width: trialLabelWidth)
                 ForEach(categorySlots, id: \.self) { slot in
                     let category: HealthCategory? = switch slot.column {
                     case .bpHi where slot.spansBpLo: bp
@@ -1034,11 +1081,12 @@ struct MeasurementAverageView: View {
                         }
                     }
                     .frame(
-                        width: slot.spansBpLo ? cellWidth * 2 + 6 : cellWidth,
+                        width: slot.spansBpLo
+                            ? cellWidth(.bpHi) + 6 + cellWidth(.bpLo) : cellWidth(slot.column),
                         height: 34
                     )
                 }
-                Color.clear.frame(width: 28)
+                Color.clear.frame(width: removeColumnWidth)
             }
             .sheet(item: $standardInfo) { kind in
                 switch kind {
@@ -1101,45 +1149,43 @@ struct MeasurementAverageView: View {
         }
     }
 
-    /// 標準偏差の下に置く、環境・睡眠・メモの行
+    /// 標準偏差の下に置く、環境・睡眠・メモ。縦の場所を取らないよう等幅で横に並べる
     private var memoSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        // 文字がとても大きい設定では3等分に収まらないので、縦に並べる
+        // アプリの文字サイズ設定は body の外側で掛けるので、ここでは設定から求める
+        let typeSize = settings.fontScale.followsSystem ? systemTypeSize : settings.fontScale.dynamicTypeSize
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 8))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 8))
+        return VStack(alignment: .leading, spacing: 8) {
             Divider()
-            // 環境は睡眠と同じ形の行で、メモの上に置く
-            RecordAuxRow(
-                titleKey: "environment.title",
-                systemImage: "thermometer.sun",
-                summary: environmentSummary.isEmpty ? String(localized: "sleep.notEntered") : environmentSummary,
-                hasValue: !environmentSummary.isEmpty,
-                helpKey: "record.environment.help"
-            ) {
-                commitInputText()
-                showEnvironmentSheet = true
-            }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 10)
-            .background(Color(.secondarySystemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
-            // 睡眠は起床時の区分だけで入力する
-            if dateOpt == SleepEntry.dateOpt {
-                SleepEntryRow(entry: sleep) {
+            layout {
+                RecordAuxRow(
+                    titleKey: "environment.title",
+                    systemImage: "thermometer.sun",
+                    summary: environmentSummary.isEmpty ? String(localized: "sleep.notEntered") : environmentSummary,
+                    hasValue: !environmentSummary.isEmpty,
+                    helpKey: "record.environment.help",
+                    isTile: true
+                ) {
                     commitInputText()
-                    showSleepSheet = true
+                    showEnvironmentSheet = true
                 }
-                .padding(.horizontal, 8)
-                .padding(.vertical, 10)
-                .background(Color(.secondarySystemBackground))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                // 睡眠は起床時の区分だけで入力する
+                if dateOpt == SleepEntry.dateOpt {
+                    SleepEntryRow(entry: sleep, isTile: true) {
+                        commitInputText()
+                        showSleepSheet = true
+                    }
+                }
+                // 入力はシートで行う
+                MeasurementMemoRow(memo: memo, isTile: true) {
+                    commitInputText()
+                    showMemoSheet = true
+                }
             }
-            // メモも環境・睡眠と同じ形の行にし、入力はシートで行う
-            MeasurementMemoRow(memo: memo) {
-                commitInputText()
-                showMemoSheet = true
-            }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 10)
-            .background(Color(.secondarySystemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            // 値の行数が違っても、枠の高さは一番高いものにそろえる
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -1191,20 +1237,22 @@ struct MeasurementAverageView: View {
     private let keypadSpacing: CGFloat = 8
     private var keypadHeight: CGFloat { 4 * keypadButtonH + 3 * keypadSpacing }
 
-    /// 「次へ」ボタン本体の真上に、修正時は削除ボタン（赤い円形）、新規追加時は左右切り替えトグルを配置。
+    /// 「次へ」ボタン本体の真上に、修正時は削除ボタン（淡い赤の小さな円形）、新規追加時は左右切り替えトグルを配置。
     private func sideNextButtonWithToggle(width: CGFloat) -> some View {
         sideNextButton(width: width)
             .overlay(alignment: .top) {
                 if record != nil {
-                    // 修正時：削除ボタン（ダイアル行の高さの赤い円形）
+                    // 修正時：削除ボタン。目立って誤って押されないよう、小さく淡い円にする（押せる範囲は広く保つ）
                     Button(role: .destructive) {
                         showDeleteAlert = true
                     } label: {
                         Image(systemName: "trash")
-                            .font(.callout.weight(.semibold))
-                            .foregroundStyle(.white)
+                            .font(.system(size: 13))
+                            .foregroundStyle(Color.red)
+                            .frame(width: 28, height: 28)
+                            .background(Circle().fill(Color.red.opacity(0.1)))
                             .frame(width: deleteButtonSize, height: deleteButtonSize)
-                            .background(Circle().fill(Color.red))
+                            .contentShape(Circle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text("record.delete.button"))
@@ -1233,7 +1281,7 @@ struct MeasurementAverageView: View {
             }
     }
 
-    /// 削除ボタン（円形）の直径。ダイアル行の高さに収める。
+    /// 削除ボタンの押せる範囲の直径。ダイアル行の高さに収める。
     private var deleteButtonSize: CGFloat { dialRowHeight - 6 }
     /// 左右切り替えトグルの高さ（ダイアル行の高さ＋間隔に収める）
     private let toggleButtonHeight: CGFloat = 34
@@ -1252,7 +1300,15 @@ struct MeasurementAverageView: View {
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                     .multilineTextAlignment(.center)
+                // 押すとどこへ進むかも見せる
+                if let nextDestinationText {
+                    nextDestinationText
+                        .font(.caption2)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
             }
+            .padding(.horizontal, 4)
             .frame(width: width, height: keypadHeight)
             .foregroundStyle(enabled ? Color.accentColor : Color(.tertiaryLabel))
             .background(
@@ -1427,8 +1483,7 @@ struct MeasurementAverageView: View {
     private func refreshDateForForeground() {
         guard record == nil, !hasAnyValue, !hasAnyMemoInput, inputText.isEmpty else { return }
         dateTime = Date()
-        dateOpt  = settings.resolvedDateOpt(for: dateTime)   // 直前の記録が無い場合の区分
-        // 開いた直後と同じ手順で、まとめ時間内の直前区分／推定により区分を取り直し、参考値も更新する。
+        // 開いた直後と同じ手順で区分を取り直し、参考値も更新する
         loadInitialDateOpt()
     }
 
@@ -1442,26 +1497,11 @@ struct MeasurementAverageView: View {
         dateOpt = settings.resolvedDateOpt(for: dateTime)
     }
 
-    /// 区分の初期値を決める（まとめ時間内の直前区分 ＞ 共通の区分判定）。
+    /// 区分の初期値を共通の区分判定で決める。
     /// 続いて、決定した区分で1ヶ月以内の直近記録があれば1回目の初期値として読み込む。
     private func loadInitialDateOpt() {
-        let now = dateTime
-        dateOpt = settings.resolvedDateOpt(for: now)
-        // まとめ時間内に直前の記録があれば、その区分を優先する
-        let windowMinutes = settings.mergeWindowMinutes
-        if 0 < windowMinutes {
-            var latest = FetchDescriptor<BodyRecord>(
-                predicate: #Predicate<BodyRecord> { $0.dateTime < now && $0.dateTime < bodyRecordGoalDate },
-                sortBy: [SortDescriptor(\BodyRecord.dateTime, order: .reverse)]
-            )
-            latest.fetchLimit = 1
-            if let prev = (try? context.fetch(latest))?.first {
-                let diff = now.timeIntervalSince(prev.dateTime)
-                if 0 <= diff, diff <= TimeInterval(windowMinutes) * 60 {
-                    dateOpt = prev.dateOpt
-                }
-            }
-        }
+        // 「記録をまとめる」はダイアル式だけの設定なので、直前の記録の区分は引き継がない
+        dateOpt = settings.resolvedDateOpt(for: dateTime)
         automaticDateTime = dateTime
         automaticDateOpt = dateOpt
         loadFirstTrialDefaultsFromRecent()
@@ -1661,18 +1701,33 @@ struct MeasurementAverageView: View {
         if !outlierTrials(for: cell.column).isEmpty {
             flashKeypadWarning()
         }
-        if idx + 1 < columns.count {
-            focused = AvgCell(column: columns[idx + 1], trial: cell.trial)
-        } else if cell.trial + 1 < trialCount {
-            focused = AvgCell(column: columns[0], trial: cell.trial + 1)
-        } else if trialCount < maxTrials {
+        switch nextDestination(columnIndex: idx, trial: cell.trial) {
+        case .cell(let columnIndex, let trial):
+            focused = AvgCell(column: columns[columnIndex], trial: trial)
+        case .newTrial:
             addTrial()
             return
-        } else {
-            // 末尾なら先頭へ戻す
-            focused = AvgCell(column: columns[0], trial: 0)
         }
         inputText = ""
+    }
+
+    private func nextDestination(columnIndex: Int, trial: Int) -> MeasurementNextCellLogic.Destination {
+        MeasurementNextCellLogic.destination(
+            columnIndex: columnIndex, trial: trial,
+            columnCount: columns.count, trialCount: trialCount, maxTrials: maxTrials
+        )
+    }
+
+    /// 「次へ」で進む先。同じ回の中なら項目名、回が変わるなら何回目かを示す
+    private var nextDestinationText: Text? {
+        guard let cell = focused, let index = columns.firstIndex(of: cell.column) else { return nil }
+        switch nextDestination(columnIndex: index, trial: cell.trial) {
+        case .cell(let columnIndex, let trial):
+            return trial == cell.trial
+                ? Text(columns[columnIndex].title) : Text(verbatim: trialTitle(trial))
+        case .newTrial:
+            return Text(verbatim: trialTitle(trialCount))
+        }
     }
 
     // MARK: キャンセル
@@ -1824,7 +1879,8 @@ struct MeasurementAverageView: View {
             weight: compactedSamples(for: .weight, keeping: keptTrials),
             temp: compactedSamples(for: .temp, keeping: keptTrials),
             bodyFat: compactedSamples(for: .bodyFat, keeping: keptTrials),
-            skMuscle: compactedSamples(for: .skMuscle, keeping: keptTrials)
+            skMuscle: compactedSamples(for: .skMuscle, keeping: keptTrials),
+            usesDial: false
         )
 
         if record == nil {
@@ -1837,6 +1893,7 @@ struct MeasurementAverageView: View {
                 // 画面上の行数ではなく、実際に測定値が入っていた行数を記録する
                 parameters: ["trial_count": keptTrials.count]
             )
+            if record == nil { AppAnalytics.shared.logMeasurementAdd(usesDial: false) }
             // 通常記録と同じく HealthKit へ書き戻す（設定が有効な場合）
             if settings.hkEnabled,
                HKSyncDirection(rawValue: settings.hkDirection)?.canWrite == true {
