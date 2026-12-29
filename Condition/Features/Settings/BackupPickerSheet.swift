@@ -1,11 +1,30 @@
 // BackupPickerSheet.swift
-// アプリ内のバックアップを新しい順に並べ、復元・書き出し・削除をする
+// アプリ内と外の保存先のバックアップを新しい順に並べ、復元・削除をする
 
 import SwiftUI
 
+/// 復元するファイルの場所
+enum BackupSource {
+    case file(URL)
+    /// 外の保存先にあるファイル。フォルダごとの許可が要るので、名前で指定して読む
+    case external(name: String, folder: ExternalBackupFolder.Selection)
+
+    var name: String {
+        switch self {
+        case .file(let url):         return url.lastPathComponent
+        case .external(let name, _): return name
+        }
+    }
+
+    var isExternal: Bool {
+        if case .external = self { return true }
+        return false
+    }
+}
+
 struct BackupPickerSheet: View {
     enum Selection {
-        case file(URL)
+        case source(BackupSource)
         /// ほかの場所から選ぶ
         case other
     }
@@ -16,8 +35,20 @@ struct BackupPickerSheet: View {
     @State private var loadError: String?
     @State private var deleting: BackupFolder.File?
     @State private var deleteError: String?
-    /// フォルダを指定して書き出すファイル
-    @State private var exportingURL: URL?
+    @AppStorage(UDefKeys.externalBackupFolder) private var storedExternalFolder: Data?
+    /// 外の保存先のファイル。読み込みが済むまでは nil
+    @State private var externalFiles: Result<[BackupFolder.File], Error>?
+    private let store = UsagePlanStore.shared
+
+    /// プレミアムで選んである外の保存先
+    private var externalFolder: ExternalBackupFolder.Selection? {
+        store.plan == .plus ? .init(stored: storedExternalFolder) : nil
+    }
+
+    private var externalNames: Set<String> {
+        guard externalFolder != nil, case .success(let list) = externalFiles else { return [] }
+        return Set(list.map(\.name))
+    }
 
     var body: some View {
         NavigationStack {
@@ -34,6 +65,7 @@ struct BackupPickerSheet: View {
                 } header: {
                     Text("backup.list")
                 }
+                if let externalFolder { externalSection(externalFolder) }
                 Section {
                     // アプリの外に書き出したファイルや、ほかの端末から受け取ったファイルも選べる
                     Button {
@@ -57,7 +89,7 @@ struct BackupPickerSheet: View {
                 }
             }
             .onAppear(perform: reload)
-            .backupExporter(url: $exportingURL)
+            .task(id: externalFolder) { await loadExternalFiles() }
             .alert(
                 "backup.delete.confirm",
                 isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
@@ -67,7 +99,7 @@ struct BackupPickerSheet: View {
                 Button("action.cancel", role: .cancel) { }
             } message: { file in
                 // アプリに残っていない記録の控えを、気づかずに消さないようにする
-                Text(verbatim: file.isArchive
+                Text(verbatim: file.isArchive && !externalNames.contains(file.name)
                     ? file.name + "\n\n" + String(localized: "backup.delete.archiveWarning") : file.name)
             }
             .alert(
@@ -82,58 +114,92 @@ struct BackupPickerSheet: View {
         .azAppFontScale()
     }
 
-    private func row(_ file: BackupFolder.File, isLatest: Bool) -> some View {
-        HStack(spacing: 8) {
-            Button {
-                onSelect(.file(file.url))
-                dismiss()
-            } label: {
-                VStack(alignment: .leading, spacing: 3) {
+    /// 同じファイルを二重に並べないよう、アプリ内に無いものだけを出す。
+    /// いざというときの控えなので、ここからは削除できないようにする
+    private func externalSection(_ folder: ExternalBackupFolder.Selection) -> some View {
+        Section {
+            switch externalFiles {
+            case nil:
+                ProgressView().frame(maxWidth: .infinity)
+            case .success(let list):
+                let names = Set(files.map(\.name))
+                let others = list.filter { !names.contains($0.name) }
+                if others.isEmpty {
+                    Text("backup.external.none").foregroundStyle(.secondary)
+                }
+                ForEach(others) { file in
+                    selectButton(file, source: .external(name: file.name, folder: folder), isLatest: false)
+                        .buttonStyle(.borderless)
+                        .foregroundStyle(.primary)
+                }
+            case .failure(let error):
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("backup.external.unavailable")
+                    Text(verbatim: error.localizedDescription).font(.footnote)
+                }
+                .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text(verbatim: String(format: String(localized: "backup.external.list"), folder.name))
+        }
+    }
+
+    private func selectButton(_ file: BackupFolder.File, source: BackupSource, isLatest: Bool) -> some View {
+        Button {
+            onSelect(.source(source))
+            dismiss()
+        } label: {
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 6) {
                     if let modified = file.modified {
                         Text(verbatim: Self.dateText(modified))
                             .font(.body.weight(.medium))
                             .monospacedDigit()
                     }
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    // 選ぶと端末へ読み込むので、時間がかかることを印で示す
+                    if file.needsDownload {
+                        Image(systemName: "icloud.and.arrow.down")
+                            .foregroundStyle(.secondary)
+                            .accessibilityLabel(Text("backup.external.download"))
+                    }
+                }
+                let isSavedOutside = externalNames.contains(file.name) && !source.isExternal
+                if isLatest || file.isArchive || isSavedOutside {
+                    HStack(spacing: 8) {
                         if isLatest { mark("backup.latest", .accentColor) }
                         if file.isArchive { mark("backup.archive", .orange) }
-                        Text(verbatim: file.name)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .truncationMode(.middle)
+                        if isSavedOutside { mark("backup.external.both", .green) }
                     }
                 }
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
+                Text(verbatim: file.name)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .truncationMode(.middle)
             }
-            Menu {
-                Button {
-                    exportingURL = file.url
-                } label: {
-                    Label("backup.export", systemImage: "folder")
-                }
-                ShareLink(item: file.url) {
-                    Label("backup.share", systemImage: "square.and.arrow.up")
-                }
-                // 最新のバックアップは誤って消さないよう、削除を出さない
-                if !isLatest {
-                    Button(role: .destructive) {
-                        deleting = file
-                    } label: {
-                        Label("action.delete", systemImage: "trash")
-                    }
-                }
-            } label: {
-                Image(systemName: "ellipsis.circle")
-                    .foregroundStyle(Color.accentColor)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .accessibilityLabel(Text("backup.actions"))
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
         }
-        // 同じ行の選択とメニューのタップを分ける
+    }
+
+    private func row(_ file: BackupFolder.File, isLatest: Bool) -> some View {
+        HStack(spacing: 8) {
+            selectButton(file, source: .file(file.url), isLatest: isLatest)
+            // 最新のバックアップは誤って消さないよう、削除アイコンを置かない
+            if !isLatest {
+                Button {
+                    deleting = file
+                } label: {
+                    Image(systemName: "trash")
+                        .foregroundStyle(.red)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel(Text("action.delete"))
+            }
+        }
+        // 同じ行の選択と削除のタップを分ける
         .buttonStyle(.borderless)
         .foregroundStyle(.primary)
     }
@@ -142,13 +208,22 @@ struct BackupPickerSheet: View {
         Text(key)
             .font(.caption.weight(.semibold))
             .foregroundStyle(color)
-            .fixedSize()
     }
 
     private static func dateText(_ date: Date) -> String {
         let formatter = AppDateCalendar.formatter()
         formatter.setLocalizedDateFormatFromTemplate("yMdHms")
         return formatter.string(from: date)
+    }
+
+    private func loadExternalFiles() async {
+        externalFiles = nil
+        guard let folder = externalFolder else { return }
+        let result = await Task.detached(priority: .userInitiated) {
+            Result { try ExternalBackupFolder.files(in: folder) }
+        }.value
+        guard !Task.isCancelled else { return }
+        externalFiles = result
     }
 
     private func reload() {

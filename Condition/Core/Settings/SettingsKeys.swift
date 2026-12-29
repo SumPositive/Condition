@@ -147,6 +147,7 @@ enum UDefKeys {
     static let comparisonBasis           = "UDEF_ComparisonBasis"           // 期間比較の相手 ComparisonBasis.rawValue
     static let comparisonSplitDate       = "UDEF_ComparisonSplitDate"       // 期間比較の区切りの日（1970年からの秒数）
     static let prunesAfterBackup         = "UDEF_PrunesAfterBackup"         // バックアップ後に直近5年分へ整理する
+    static let externalBackupFolder      = "UDEF_ExternalBackupFolder"      // 外の保存先 ExternalBackupFolder.Selection（端末ごと）
     static let debugPremium              = "UDEF_DebugPremium"              // DEBUG 専用：プレミアム扱いにする
     static let lastSwitchedToDial        = "UDEF_LastSwitchedToDial"        // 新しい測定で最後に切り替えた方式がダイアル式か（未切り替えなら値なし・端末ごと）
     static let sleepAutoFetch            = "UDEF_SleepAutoFetch"            // 起床時の睡眠をヘルスケアから自動取得する（既定 OFF）

@@ -4158,4 +4158,65 @@ struct BackupFolderTests {
         #expect(!BackupFolder.contains(records: 1, symptoms: 1, at: broken))
         #expect(!BackupFolder.contains(records: 0, symptoms: 0, at: folder.appending(path: "none.json")))
     }
+
+    @Test("外の保存先にも同じ内容を保存し、同じ名前があっても上書きしない")
+    func externalFolder() throws {
+        let folder = makeFolder()
+        let outside = makeFolder()
+        defer {
+            try? FileManager.default.removeItem(at: folder)
+            try? FileManager.default.removeItem(at: outside)
+        }
+        try FileManager.default.createDirectory(at: outside, withIntermediateDirectories: true)
+        let file = try BackupFolder.save(Data("1".utf8), in: folder)
+        let selection = try ExternalBackupFolder.select(outside)
+        #expect(selection.name == outside.lastPathComponent)
+        #expect(ExternalBackupFolder.Selection(stored: selection.stored) == selection)
+        #expect(ExternalBackupFolder.Selection(stored: Data("x".utf8)) == nil)
+
+        _ = try ExternalBackupFolder.copy(file, to: selection)
+        let copied = outside.appending(path: file.lastPathComponent)
+        #expect(try Data(contentsOf: copied) == Data("1".utf8))
+        try Data("other".utf8).write(to: copied)
+        _ = try ExternalBackupFolder.copy(file, to: selection)
+        #expect(try Data(contentsOf: copied) == Data("other".utf8))
+        #expect(try BackupFolder.files(in: outside).count == 2)
+
+        // 途中までしか書けなければ失敗とし、書きかけを残さない
+        let before = Set(try FileManager.default.contentsOfDirectory(atPath: outside.path))
+        #expect((try? ExternalBackupFolder.copy(file, to: selection) { _, url in
+            try Data().write(to: url)
+        }) == nil)
+        #expect(Set(try FileManager.default.contentsOfDirectory(atPath: outside.path)) == before)
+
+        // 保存中に抜かれて残った古い書きかけは、次の保存で片付ける。新しいものは別の端末が使っているかもしれないので残す
+        let abandoned = outside.appending(path: "Vitalin_1.json.AAAAAA.partial")
+        let active = outside.appending(path: "Vitalin_2.json.BBBBBB.partial")
+        try Data().write(to: abandoned)
+        try Data().write(to: active)
+        try FileManager.default.setAttributes(
+            [.modificationDate: Date(timeIntervalSinceNow: -7200)], ofItemAtPath: abandoned.path
+        )
+        let another = try BackupFolder.save(
+            Data("2".utf8), date: Date(timeIntervalSince1970: 1_700_000_000), in: folder
+        )
+        _ = try ExternalBackupFolder.copy(another, to: selection)
+        #expect(!FileManager.default.fileExists(atPath: abandoned.path))
+        #expect(FileManager.default.fileExists(atPath: active.path))
+
+        // 一覧には、このアプリのバックアップだけを出す
+        try Data().write(to: outside.appending(path: "Packlin_20261226_090507.json"))
+        let waiting = "Vitalin_20261225_090507.json"
+        try Data().write(to: outside.appending(path: ".\(waiting).icloud"))
+        let listed = try ExternalBackupFolder.files(in: selection)
+        #expect(listed.count == 4)
+        #expect(listed.filter(\.needsDownload).map(\.name) == [waiting])
+        #expect(try ExternalBackupFolder.read(file.lastPathComponent, in: selection) == Data("other".utf8))
+
+        // 保存先が無くなっていたら失敗を伝え、アプリ内のファイルには触れない
+        try FileManager.default.removeItem(at: outside)
+        #expect((try? ExternalBackupFolder.copy(file, to: selection)) == nil)
+        #expect((try? ExternalBackupFolder.files(in: selection)) == nil)
+        #expect(try Data(contentsOf: file) == Data("1".utf8))
+    }
 }

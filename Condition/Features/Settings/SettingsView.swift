@@ -48,6 +48,7 @@ struct SettingsView: View {
     @State private var showImportPicker = false
     /// バックアップを保存したあと、直近5年分だけをアプリに残すか
     @AppStorage(UDefKeys.prunesAfterBackup) private var prunesAfterBackup = false
+    @AppStorage(UDefKeys.externalBackupFolder) private var externalBackupFolder: Data?
     @State private var showPruneConfirmation = false
     /// 保存前の確認に示す、整理で削除する件数
     @State private var pruneCounts = (records: 0, symptoms: 0)
@@ -58,7 +59,7 @@ struct SettingsView: View {
     /// 一覧で選んだ操作。一覧を閉じてから実行する
     @State private var pendingBackupSelection: BackupPickerSheet.Selection?
     /// 復元してよいかを確かめているファイル
-    @State private var confirmingImport: URL?
+    @State private var confirmingImport: BackupSource?
     @State private var alertItem: SettingsAlertItem?
     /// 取り込んだバックアップに入っていた設定。反映するかを利用者に確かめている間だけ持つ
     @State private var pendingSettingsRestore: AppSettingsBackup?
@@ -471,6 +472,8 @@ struct SettingsView: View {
                             Toggle("backup.prune", isOn: $prunesAfterBackup)
                                 .labelsHidden()
                         }
+
+                        ExternalBackupRow()
                     }
 
                     HStack(spacing: 4) {
@@ -488,12 +491,12 @@ struct SettingsView: View {
                                 set: { if !$0 { confirmingImport = nil } }
                             ),
                             presenting: confirmingImport
-                        ) { url in
-                            Button("backup.import") { importRecordsJSON(from: url) }
+                        ) { source in
+                            Button("backup.import") { importRecordsJSON(from: source) }
                             Button("action.cancel", role: .cancel) { }
-                        } message: { url in
+                        } message: { source in
                             Text(verbatim: String(
-                                format: String(localized: "backup.import.confirm.message"), url.lastPathComponent
+                                format: String(localized: "backup.import.confirm.message"), source.name
                             ))
                         }
                         InlineHelpButton("settings.help.importRecords", title: "settings.share.importRecords")
@@ -584,7 +587,7 @@ struct SettingsView: View {
             switch result {
             case .success(let urls):
                 guard let url = urls.first else { return }
-                confirmingImport = url
+                confirmingImport = .file(url)
             case .failure(let error):
                 AppAnalytics.shared.record(error: error, name: "records_json_import_picker_failed")
                 alertItem = .raw(title: String(localized: "settings.share.errorTitle"), message: error.localizedDescription)
@@ -710,6 +713,7 @@ struct SettingsView: View {
                     format: String(localized: "export.targetCount.both"), records.count, symptoms.count
                 )
                 var lines = [url.lastPathComponent, summary]
+                if let result = await saveToExternalFolder(url) { lines += ["", result] }
                 if prunes {
                     progressMessage = String(localized: "settings.share.prunePreparing")
                     await Task.yield()
@@ -727,6 +731,29 @@ struct SettingsView: View {
                 AppAnalytics.shared.record(error: error, name: "records_json_export_failed")
                 alertItem = .raw(title: String(localized: "settings.share.errorTitle"), message: error.localizedDescription)
             }
+        }
+    }
+
+    /// プレミアムで外の保存先を選んであれば、そこにも保存して結果の文を返す。
+    /// 失敗しても、アプリ内のバックアップは残っているので続ける
+    private func saveToExternalFolder(_ file: URL) async -> String? {
+        guard let selection = ExternalBackupFolder.Selection(stored: externalBackupFolder) else { return nil }
+        let store = UsagePlanStore.shared
+        // 起動直後の購入の確認中でも、プレミアムの人の保存を飛ばさない
+        if store.isChecking { await store.refreshEntitlement() }
+        guard store.plan == .plus else { return nil }
+        progressMessage = String(localized: "backup.external.saving")
+        do {
+            let updated = try await Task.detached(priority: .userInitiated) {
+                try ExternalBackupFolder.copy(file, to: selection)
+            }.value
+            externalBackupFolder = updated.stored
+            AppAnalytics.shared.logOperation("external_backup")
+            return String(format: String(localized: "backup.external.saved"), updated.name)
+        } catch {
+            AppAnalytics.shared.record(error: error, name: "external_backup_failed")
+            return String(format: String(localized: "backup.external.failed"), selection.name)
+                + "\n" + error.localizedDescription
         }
     }
 
@@ -757,12 +784,26 @@ struct SettingsView: View {
         guard let selection = pendingBackupSelection else { return }
         pendingBackupSelection = nil
         switch selection {
-        case .file(let url): confirmingImport = url
-        case .other:         showImportPicker = true
+        case .source(let source): confirmingImport = source
+        case .other:              showImportPicker = true
         }
     }
 
-    private func importRecordsJSON(from url: URL) {
+    private func backupData(from source: BackupSource) async throws -> Data {
+        switch source {
+        case .file(let url):
+            let startedAccessing = url.startAccessingSecurityScopedResource()
+            defer { if startedAccessing { url.stopAccessingSecurityScopedResource() } }
+            return try Data(contentsOf: url)
+        case .external(let name, let folder):
+            // 端末に届くまで待つことがあるので、画面を止めずに読む
+            return try await Task.detached(priority: .userInitiated) {
+                try ExternalBackupFolder.read(name, in: folder)
+            }.value
+        }
+    }
+
+    private func importRecordsJSON(from source: BackupSource) {
         Task { @MainActor in
             isWorking = true
             progressMessage = String(localized: "settings.share.importPreparing")
@@ -770,15 +811,8 @@ struct SettingsView: View {
             await Task.yield()
             defer { isWorking = false }
 
-            let startedAccessing = url.startAccessingSecurityScopedResource()
-            defer {
-                if startedAccessing {
-                    url.stopAccessingSecurityScopedResource()
-                }
-            }
-
             do {
-                let data = try Data(contentsOf: url)
+                let data = try await backupData(from: source)
                 let result = try RecordsJSONIO.importJSON(data, into: context)
                 if let categoryAppearances = result.categoryAppearances {
                     // バックアップに同梱された区分表示マスタを復元する

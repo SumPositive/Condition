@@ -66,35 +66,6 @@
         }
       }
     },
-    "backup.actions" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Backup actions"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "バックアップの操作"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "백업 작업"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "備份操作"
-          }
-        }
-      }
-    },
     "backup.archive" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -294,6 +265,383 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "匯出到其他位置"
+          }
+        }
+      }
+    },
+    "backup.external" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also Save To"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外の保存先"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "외부 저장 위치"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外部儲存位置"
+          }
+        }
+      }
+    },
+    "backup.external.both" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also saved outside"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外にも保存済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "외부에도 저장됨"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也已存到外部"
+          }
+        }
+      }
+    },
+    "backup.external.change" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Folder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダを変える"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더 변경"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更換資料夾"
+          }
+        }
+      }
+    },
+    "backup.external.choose" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Folder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダを選ぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더 선택"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇資料夾"
+          }
+        }
+      }
+    },
+    "backup.external.download" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloads when selected"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選ぶと端末に読み込みます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택하면 기기로 다운로드합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇後會下載到裝置"
+          }
+        }
+      }
+    },
+    "backup.external.failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t save to “%@”. The backup in the app has been kept"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外の保存先「%@」には保存できませんでした。アプリ内のバックアップは残っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "외부 저장 위치 ‘%@’에는 저장하지 못했습니다. 앱 안의 백업은 남아 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法儲存到外部儲存位置「%@」。App 內的備份仍保留"
+          }
+        }
+      }
+    },
+    "backup.external.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each time you use “Back Up All Records”, the same file is also saved to the folder you choose\n\nYou can choose any location shown in the Files app. The file contains health records, so choose a place you don’t share with others\n\nIf saving there fails, the backup in the app is still kept\n\nFiles saved there are not deleted automatically. Remove the ones you don’t need in the Files app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「全記録をバックアップ」のたびに、選んだフォルダにも同じファイルを保存します\n\nファイルアプリに表示される場所から選べます。健康の記録が入るので、他の人と共有していない場所を選んでください\n\n外の保存先に保存できなかったときも、アプリ内のバックアップは残ります\n\n外に保存したファイルは自動では消えません。不要なものはファイルアプリで削除してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘모든 기록 백업’을 할 때마다 선택한 폴더에도 같은 파일을 저장합니다\n\n파일 앱에 표시되는 위치에서 고를 수 있습니다. 건강 기록이 들어 있으므로 다른 사람과 공유하지 않는 위치를 선택하세요\n\n외부 저장 위치에 저장하지 못해도 앱 안의 백업은 남습니다\n\n외부에 저장한 파일은 자동으로 지워지지 않습니다. 필요 없는 파일은 파일 앱에서 삭제하세요"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次「備份所有記錄」時，也會將相同檔案儲存到所選資料夾\n\n可選擇「檔案」App 中顯示的位置。檔案包含健康記錄，請選擇未與他人共享的位置\n\n即使無法儲存到外部儲存位置，App 內的備份仍會保留\n\n儲存在外部的檔案不會自動刪除，不需要的檔案請在「檔案」App 中刪除"
+          }
+        }
+      }
+    },
+    "backup.external.list" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only in “%@”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外の保存先「%@」にだけあるファイル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "외부 저장 위치 ‘%@’에만 있는 파일"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "僅在外部儲存位置「%@」的檔案"
+          }
+        }
+      }
+    },
+    "backup.external.none" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No files are only outside the app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外にだけあるファイルはありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "외부에만 있는 파일은 없습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有僅存在外部的檔案"
+          }
+        }
+      }
+    },
+    "backup.external.saved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also saved to “%@”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外の保存先「%@」にも保存しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "외부 저장 위치 ‘%@’에도 저장했습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也已儲存到外部儲存位置「%@」"
+          }
+        }
+      }
+    },
+    "backup.external.saving" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saving to the external folder..."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外の保存先に保存中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "외부 저장 위치에 저장하는 중…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在儲存到外部儲存位置..."
+          }
+        }
+      }
+    },
+    "backup.external.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop Saving Here"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外への保存をやめる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "외부 저장 중지"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止儲存到外部"
+          }
+        }
+      }
+    },
+    "backup.external.unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open the external folder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外の保存先を開けませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "외부 저장 위치를 열지 못했습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法開啟外部儲存位置"
           }
         }
       }
@@ -671,35 +1019,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已儲存備份"
-          }
-        }
-      }
-    },
-    "backup.share" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share (AirDrop, Mail, etc.)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "共有（AirDrop・メールなど）"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "공유(AirDrop, 메일 등)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分享（AirDrop、郵件等）"
           }
         }
       }
@@ -1454,6 +1773,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "顯示所有期間的記錄"
+          }
+        }
+      }
+    },
+    "plan.detail.backup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also save every backup to a folder you choose outside the app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップのたびに、選んだ外の保存先にも保存できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "백업할 때마다 선택한 외부 저장 위치에도 저장할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次備份時，也可儲存到所選的外部儲存位置"
           }
         }
       }
@@ -20354,25 +20702,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saves all records and settings (display, record screen, graphs, statistics, analysis layout, height, and goals) as a JSON file inside the app\n\nOther apps can’t see the file, and you can pick it from a list when restoring\n\nDeleting the app also deletes its backups. Before changing devices or deleting the app, use “Export to Another Location” to keep a copy outside the app\n\nDevice-specific settings such as Health integration are not included"
+            "value" : "Saves all records and settings (display, record screen, graphs, statistics, analysis layout, height, and goals) as a JSON file inside the app\n\nOther apps can’t see the file, and you can pick it from a list when restoring\n\nDeleting the app also deletes its backups. Before changing devices or deleting the app, use “Export to Another Location” to keep a copy outside the app\n\nWith Premium, choose a folder outside the app once and every backup is saved there too\n\nDevice-specific settings such as Health integration are not included"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "すべての記録と設定（表示・記録画面・グラフ・統計・分析の配置・身長・目標値）を JSON ファイルにして、アプリ内に保存します\n\n保存したファイルは他のアプリからは見えず、復元するときに一覧から選べます\n\nアプリを削除するとバックアップも消えます。機種変更やアプリの削除に備えるときは、「別の場所に書き出す」でアプリの外にも保存してください\n\nヘルスケア連携など端末ごとの設定は含みません"
+            "value" : "すべての記録と設定（表示・記録画面・グラフ・統計・分析の配置・身長・目標値）を JSON ファイルにして、アプリ内に保存します\n\n保存したファイルは他のアプリからは見えず、復元するときに一覧から選べます\n\nアプリを削除するとバックアップも消えます。機種変更やアプリの削除に備えるときは、「別の場所に書き出す」でアプリの外にも保存してください\n\nプレミアムでは、外の保存先を一度選んでおくと、バックアップのたびにそこにも保存します\n\nヘルスケア連携など端末ごとの設定は含みません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모든 기록과 설정(표시·기록 화면·그래프·통계·분석 배치·키·목표값)을 JSON 파일로 만들어 앱 안에 저장합니다\n\n저장한 파일은 다른 앱에서 보이지 않으며, 복원할 때 목록에서 고를 수 있습니다\n\n앱을 삭제하면 백업도 지워집니다. 기기 변경이나 앱 삭제에 대비할 때는 ‘다른 위치로 내보내기’로 앱 밖에도 저장하세요\n\n건강 연동 등 기기별 설정은 포함하지 않습니다"
+            "value" : "모든 기록과 설정(표시·기록 화면·그래프·통계·분석 배치·키·목표값)을 JSON 파일로 만들어 앱 안에 저장합니다\n\n저장한 파일은 다른 앱에서 보이지 않으며, 복원할 때 목록에서 고를 수 있습니다\n\n앱을 삭제하면 백업도 지워집니다. 기기 변경이나 앱 삭제에 대비할 때는 ‘다른 위치로 내보내기’로 앱 밖에도 저장하세요\n\n프리미엄에서는 외부 저장 위치를 한 번 선택해 두면 백업할 때마다 그곳에도 저장합니다\n\n건강 연동 등 기기별 설정은 포함하지 않습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將所有記錄與設定（顯示、記錄畫面、圖表、統計、分析配置、身高與目標值）製成 JSON 檔案，儲存在 App 內\n\n其他 App 看不到儲存的檔案，還原時可從列表選擇\n\n刪除 App 時備份也會一併刪除。更換裝置或刪除 App 前，請用「匯出到其他位置」另存到 App 外\n\n不包含健康連動等各裝置專屬的設定"
+            "value" : "將所有記錄與設定（顯示、記錄畫面、圖表、統計、分析配置、身高與目標值）製成 JSON 檔案，儲存在 App 內\n\n其他 App 看不到儲存的檔案，還原時可從列表選擇\n\n刪除 App 時備份也會一併刪除。更換裝置或刪除 App 前，請用「匯出到其他位置」另存到 App 外\n\n使用進階版時，只要選擇一次外部儲存位置，每次備份都會同時儲存到該處\n\n不包含健康連動等各裝置專屬的設定"
           }
         }
       }
@@ -20412,25 +20760,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose a backup saved in the app from the list to restore it\n\nUse “Choose from Another Location” for exported files or earlier backups\n\nRecords with the same date and time are overwritten, and missing records are added\n\nIf the backup includes settings, you will be asked whether to restore them too\n\nUse the button at the right of each backup to export it to another location, share it, or delete it"
+            "value" : "Choose a backup saved in the app from the list to restore it\n\nIf you’ve chosen an external folder with Premium, files that are only there are listed too\n\nUse “Choose from Another Location” for exported files or earlier backups\n\nRecords with the same date and time are overwritten, and missing records are added\n\nIf the backup includes settings, you will be asked whether to restore them too\n\nUse the button at the right to delete older backups"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アプリ内に保存したバックアップを一覧から選んで復元します\n\nアプリの外に書き出したファイルや、以前のバックアップは「ほかの場所から選ぶ」で選べます\n\n日時が同じ記録は上書きし、無い記録は追加します\n\nバックアップに設定が含まれている場合は、設定も復元するかを確認します\n\n一覧の右のボタンから、別の場所への書き出し・共有・削除ができます"
+            "value" : "アプリ内に保存したバックアップを一覧から選んで復元します\n\nプレミアムで外の保存先を選んでいるときは、外にだけあるファイルも一覧に出ます\n\nアプリの外に書き出したファイルや、以前のバックアップは「ほかの場所から選ぶ」で選べます\n\n日時が同じ記録は上書きし、無い記録は追加します\n\nバックアップに設定が含まれている場合は、設定も復元するかを確認します\n\n一覧の右のボタンから、古いバックアップを削除できます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "앱 안에 저장한 백업을 목록에서 골라 복원합니다\n\n앱 밖으로 내보낸 파일이나 이전 백업은 ‘다른 위치에서 선택’으로 고를 수 있습니다\n\n일시가 같은 기록은 덮어쓰고, 없는 기록은 추가합니다\n\n백업에 설정이 포함되어 있으면 설정도 복원할지 확인합니다\n\n목록 오른쪽 버튼으로 다른 위치로 내보내기·공유·삭제를 할 수 있습니다"
+            "value" : "앱 안에 저장한 백업을 목록에서 골라 복원합니다\n\n프리미엄에서 외부 저장 위치를 선택했다면 외부에만 있는 파일도 목록에 표시됩니다\n\n앱 밖으로 내보낸 파일이나 이전 백업은 ‘다른 위치에서 선택’으로 고를 수 있습니다\n\n일시가 같은 기록은 덮어쓰고, 없는 기록은 추가합니다\n\n백업에 설정이 포함되어 있으면 설정도 복원할지 확인합니다\n\n목록 오른쪽 버튼으로 오래된 백업을 삭제할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從列表選擇儲存在 App 內的備份進行還原\n\n匯出到 App 外的檔案或先前的備份，可用「從其他位置選擇」\n\n日期時間相同的記錄會被覆寫，沒有的記錄會新增\n\n若備份包含設定，會詢問是否一併還原設定\n\n可用列表右側的按鈕匯出到其他位置、分享或刪除"
+            "value" : "從列表選擇儲存在 App 內的備份進行還原\n\n使用進階版並已選擇外部儲存位置時，也會列出僅存在外部的檔案\n\n匯出到 App 外的檔案或先前的備份，可用「從其他位置選擇」\n\n日期時間相同的記錄會被覆寫，沒有的記錄會新增\n\n若備份包含設定，會詢問是否一併還原設定\n\n可用列表右側的按鈕刪除較舊的備份"
           }
         }
       }

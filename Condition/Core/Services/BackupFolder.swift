@@ -5,6 +5,7 @@ import Foundation
 
 enum BackupFolder {
     static let fileExtension = "json"
+    static let namePrefix = "Vitalin_"
     /// 古い記録をアプリから削除する前に保存したファイルの目印
     private static let archiveSuffix = "_Archive"
 
@@ -17,6 +18,8 @@ enum BackupFolder {
     struct File: Identifiable, Equatable {
         let url: URL
         let modified: Date?
+        /// 外の保存先で、中身がまだ端末に届いていないか
+        var needsDownload = false
         var id: URL { url }
         var name: String { url.lastPathComponent }
         /// アプリから削除した古い記録が入っているか
@@ -65,6 +68,6 @@ enum BackupFolder {
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.dateFormat = "yyyyMMdd_HHmmss"
-        return "Vitalin_\(formatter.string(from: date))"
+        return "\(namePrefix)\(formatter.string(from: date))"
     }
 }
