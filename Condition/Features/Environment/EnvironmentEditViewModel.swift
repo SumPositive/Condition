@@ -53,8 +53,12 @@ final class EnvironmentEditViewModel {
     private var isApplyingFetched = false
     private var isLoading = true
 
-    init(snapshot: EnvironmentSnapshot, recordDate: Date) {
+    /// 利用プランの取得元。テストでは端末の購入状態や検証用の切り替えに左右されないものを渡す
+    private let planStore: UsagePlanStore
+
+    init(snapshot: EnvironmentSnapshot, recordDate: Date, planStore: UsagePlanStore = .shared) {
         self.recordDate = recordDate
+        self.planStore = planStore
         // 0℃・0% も有効値なので、値ではなく入力有無フラグで空欄かを決める
         tempText = Self.decimalText(snapshot.temp_10c, scale: 1, isSet: snapshot.isTempSet)
         humidityText = snapshot.isHumiditySet ? "\(snapshot.humidity_p)" : ""
@@ -223,7 +227,7 @@ final class EnvironmentEditViewModel {
         // 制限は気象データの取得に対するもの。端末の気圧計だけなら掛けない。
         // 広告を見たあと取得に失敗した場合も、成功するまでは見直しを求めない
         if !offersWeatherFetch || hasWatchedAd { return .open }
-        return Self.weatherGate(plan: UsagePlanStore.shared.plan, lastFetchAt: lastFetchAt)
+        return Self.weatherGate(plan: planStore.plan, lastFetchAt: lastFetchAt)
     }
 
     var needsAdToFetch: Bool { weatherGate == .needsAd }

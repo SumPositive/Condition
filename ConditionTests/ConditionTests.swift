@@ -2922,8 +2922,18 @@ struct SymptomTriggerTests {
         // 1時間以内に取得済み＝本来は広告が必要な状態にする
         UserDefaults.standard.set(Date(), forKey: key)
 
-        let vm = EnvironmentEditViewModel(snapshot: EnvironmentSnapshot(), recordDate: Date())
-        #expect(vm.weatherGate != .open)
+        // 端末がプレミアム（検証用の切り替えを含む）でも、広告付きとして確かめる
+        let suite = "adRewardKeepsUntilFetchSucceeds"
+        let planDefaults = UserDefaults(suiteName: suite)!
+        planDefaults.removePersistentDomain(forName: suite)
+        defer { planDefaults.removePersistentDomain(forName: suite) }
+
+        let vm = EnvironmentEditViewModel(
+            snapshot: EnvironmentSnapshot(),
+            recordDate: Date(),
+            planStore: UsagePlanStore(defaults: planDefaults)
+        )
+        #expect(vm.weatherGate == .needsAd)
 
         vm.grantAdReward()
         // 視聴済みなら、通信失敗後の再試行でも広告経路に入らない
@@ -4134,7 +4144,7 @@ struct VisitReportTests {
         #expect(result.symptoms.map(\.symptomID) == ["a", "b"])
         #expect(result.symptoms[0].count == 2)
         #expect(result.symptoms[0].days == 2)
-        #expect(result.symptoms[0].averageDuration == 25 * 3600)
+        #expect(result.symptoms[0].averageDuration == TimeInterval(25 * 3600))
         #expect(result.omittedSymptoms == 0)
     }
 }
