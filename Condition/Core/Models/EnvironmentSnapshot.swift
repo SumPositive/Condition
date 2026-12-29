@@ -32,8 +32,11 @@ struct EnvironmentSnapshot: Codable, Equatable, Sendable {
     /// 観測値の時刻。アメダスは10分ごとなので記録時刻とは少しずれる
     var observedAt: Date? = nil
 
-    // MARK: - 端末の気圧計（現地気圧。観測所の海面気圧とは別物）
+    // MARK: - 室内（いま居るところ）の気圧。端末の気圧計で測るか手で入力する（観測所の海面気圧とは別物）
     var devicePressure_10hpa: Int = 0
+    /// 手で入力した値なら true、それ以外は nil。
+    /// 測定記録では JSON で保存するので、項目の無い以前の記録も読めるよう省略可能にする
+    var isDevicePressureTyped: Bool? = nil
 
     // MARK: - 室内（外気を上書きせず並存させる）
     var indoorTemp_10c: Int = 0

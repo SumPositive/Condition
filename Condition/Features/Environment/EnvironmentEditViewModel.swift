@@ -1,5 +1,5 @@
 // EnvironmentEditViewModel.swift
-// 環境シート（天候・室内・端末気圧）の入力状態。測定・症状で共用する
+// 環境シート（室内・天候）の入力状態。測定・症状で共用する
 
 import Foundation
 import SwiftUI
@@ -23,9 +23,11 @@ final class EnvironmentEditViewModel {
     // MARK: - 室内（外気を上書きしない）
     var indoorTempText: String
     var indoorHumidityText: String
-
-    // MARK: - 端末の気圧計
-    private(set) var devicePressure_10hpa: Int
+    /// いま居るところの気圧。端末の気圧計で測った値か、手で入力した値
+    var indoorPressureText: String {
+        didSet { markEdited(&indoorPressureTyped, oldValue, indoorPressureText) }
+    }
+    private var indoorPressureTyped: Bool
 
     // MARK: - 取得元・観測所
     private(set) var source: SymptomWeatherSource
@@ -47,7 +49,12 @@ final class EnvironmentEditViewModel {
     // MARK: - 表示状態
     var isFetching = false
     private(set) var isFetchingDevicePressure = false
+    /// 気象データを取得できなかった理由
     var errorMessage: String?
+    /// 室内の気圧を測れなかった理由
+    private(set) var pressureErrorMessage: String?
+    /// 開いたときの自動入力を済ませたか（シートを開いている間に繰り返さない）
+    private var didFillOnOpen = false
 
     /// 取得結果を流し込んでいる間は「手で触った」と見なさない
     private var isApplyingFetched = false
@@ -68,7 +75,10 @@ final class EnvironmentEditViewModel {
         indoorTempText = snapshot.isIndoorTempSet
             ? Self.decimalText(snapshot.indoorTemp_10c, scale: 1, isSet: true) : ""
         indoorHumidityText = snapshot.isIndoorHumiditySet ? "\(snapshot.indoorHumidity_p)" : ""
-        devicePressure_10hpa = snapshot.devicePressure_10hpa
+        indoorPressureText = Self.decimalText(
+            snapshot.devicePressure_10hpa, scale: 1, isSet: snapshot.devicePressure_10hpa > 0
+        )
+        indoorPressureTyped = snapshot.isDevicePressureTyped ?? false
         source = snapshot.source
         stationID = snapshot.stationID
         pressureStationID = snapshot.pressureStationID
@@ -112,7 +122,7 @@ final class EnvironmentEditViewModel {
         Locale.current.region?.identifier == "JP" || TimeZone.current.identifier == "Asia/Tokyo"
     }
 
-    /// 気象データの自動取得を出すか（国外では出さず、端末気圧と手入力にする）
+    /// 気象データの自動取得を出すか（国外では出さず、手入力にする）
     var offersWeatherFetch: Bool { Self.isLikelyInJapan }
 
     var canFetchJMA: Bool {
@@ -184,11 +194,6 @@ final class EnvironmentEditViewModel {
         source = .jma
     }
 
-    /// 屋外の気象データと端末気圧をまとめて取る。
-    ///
-    /// 1つのボタンから呼ぶので、取れないものは黙って飛ばす。
-    /// 端末気圧は「今」しか測れず（気圧計は過去に遡れない）、
-    /// 過去日時の記録では気象データだけが入る
     // MARK: - 取得の間隔制限
 
     /// 最後に気象データの取得に成功した時刻（端末ローカル）
@@ -224,7 +229,6 @@ final class EnvironmentEditViewModel {
     }
 
     var weatherGate: WeatherGate {
-        // 制限は気象データの取得に対するもの。端末の気圧計だけなら掛けない。
         // 広告を見たあと取得に失敗した場合も、成功するまでは見直しを求めない
         if !offersWeatherFetch || hasWatchedAd { return .open }
         return Self.weatherGate(plan: planStore.plan, lastFetchAt: lastFetchAt)
@@ -238,8 +242,8 @@ final class EnvironmentEditViewModel {
         return date
     }
 
-    /// 今ボタンを押して気象データが取れるか。待ち時間中は端末の気圧だけを測る
-    var fetchesWeatherNow: Bool { offersWeatherFetch && weatherWaitingUntil == nil }
+    /// 今ボタンを押して気象データが取れるか
+    var canFetchWeatherNow: Bool { canFetchJMA && weatherWaitingUntil == nil }
 
     /// 広告の視聴が済んだ扱いにする。シートを閉じるまで有効。
     /// 視聴1回で取得の成功1回ぶん。通信失敗などで取れなかったときは使い切らず、
@@ -250,42 +254,66 @@ final class EnvironmentEditViewModel {
         hasWatchedAd = true
     }
 
-    func fetchAll() async {
-        // 広告の表示中に時間外へ変わった場合も自動取得しない
-        guard canAutomaticallyFetch else {
-            errorMessage = String(localized: "environment.help.manualOnly")
-            return
-        }
+    /// 屋外の気象データを取得する（取得ボタンから呼ぶ）
+    func fetchWeather() async {
         // 広告を1回見たぶんは、気象データの取得に成功した時点で使い切る
-        if fetchesWeatherNow, await fetchFromJMA() {
+        if await fetchFromJMA() {
             hasWatchedAd = false
-        }
-        // 気象データ側でエラーが出ていても端末気圧は独立して測れるので続ける
-        if canFetchDevicePressure {
-            let weatherError = errorMessage
-            await fetchDevicePressure()
-            // 端末気圧が成功しても、先に出た気象データのエラーは消さない
-            if errorMessage == nil { errorMessage = weatherError }
         }
     }
 
-    /// まとめて取得できるものが1つでもあるか
-    var canFetchAny: Bool { (canFetchJMA && fetchesWeatherNow) || canFetchDevicePressure }
+    /// 自動取得のスイッチを出すか（プレミアムだけ）
+    var allowsWeatherAutoFetch: Bool { offersWeatherFetch && planStore.plan == .plus }
+
+    /// シートを開いたときと、スイッチをオンにしたときに気象データを取得するか。屋外の値が1つでも入っていれば、変えないよう取得しない
+    var fetchesWeatherAutomatically: Bool {
+        allowsWeatherAutoFetch && AppSettings.shared.weatherAutoFetch && canFetchWeatherNow
+            && tempText.isEmpty && humidityText.isEmpty && pressureText.isEmpty
+    }
+
+    /// 取得ボタンを出すか。自動取得がオンなら要らないが、失敗したときはやり直せるように出す
+    var showsWeatherFetchButton: Bool {
+        guard allowsWeatherAutoFetch, AppSettings.shared.weatherAutoFetch else { return true }
+        return errorMessage != nil
+    }
+
+    /// シートを開いたときに、自動で入れられる値を入れる。
+    /// 位置情報とモーションの許可を求める画面が重ならないよう、順に行う
+    func fillOnOpen() async {
+        guard !didFillOnOpen else { return }
+        didFillOnOpen = true
+        await measureIndoorPressureOnOpen()
+        if fetchesWeatherAutomatically { await fetchWeather() }
+    }
+
+    /// シートを開いたときに、室内の気圧が空なら端末の気圧計で測って入れる。
+    /// 利用者の操作ではないので、測れなくても理由は出さない（「測る」を押せば分かる）
+    private func measureIndoorPressureOnOpen() async {
+        guard canFetchDevicePressure, indoorPressureText.isEmpty else { return }
+        await fetchDevicePressure()
+        pressureErrorMessage = nil
+    }
 
     func fetchDevicePressure() async {
         guard !isFetchingDevicePressure else { return }
         isFetchingDevicePressure = true
-        errorMessage = nil
+        pressureErrorMessage = nil
         defer { isFetchingDevicePressure = false }
         // 時間外は端末の現在値を過去や未来の記録へ入れない
         guard canAutomaticallyFetch else {
-            errorMessage = String(localized: "environment.help.manualOnly")
+            pressureErrorMessage = String(localized: "environment.help.manualOnly")
             return
         }
         do {
-            devicePressure_10hpa = try await DevicePressureService.currentPressure_10hpa()
+            let pressure = try await DevicePressureService.currentPressure_10hpa()
+            // 測っている間に手で入力したら、そちらを優先する
+            guard indoorPressureText.isEmpty else { return }
+            isApplyingFetched = true
+            defer { isApplyingFetched = false }
+            indoorPressureText = Self.decimalText(pressure, scale: 1, isSet: true)
+            indoorPressureTyped = false
         } catch {
-            errorMessage = error.localizedDescription
+            pressureErrorMessage = error.localizedDescription
         }
     }
 
@@ -308,7 +336,9 @@ final class EnvironmentEditViewModel {
         result.pressure_10hpa = Self.clamped(pressure, SymptomLimits.pressureRange_10hpa)
         result.place = String(trimmedPlace.prefix(SymptomLimits.weatherPlaceMaxLength))
         result.weatherSymbol = weatherSymbol
-        result.devicePressure_10hpa = devicePressure_10hpa
+        let indoorPressure = Self.scaledInt(indoorPressureText, scale: 1, SymptomLimits.pressureRange_10hpa)
+        result.devicePressure_10hpa = indoorPressure ?? 0
+        result.isDevicePressureTyped = indoorPressureTyped && !indoorPressureText.isEmpty ? true : nil
 
         result.isIndoorTempSet = indoorTemp != nil
         result.indoorTemp_10c = Self.clamped(indoorTemp, SymptomLimits.tempRange_10c)

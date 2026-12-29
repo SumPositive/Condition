@@ -2190,12 +2190,9 @@ private enum SymptomExportText {
         var indoor: [String] = []
         if r.bIndoorTempSet { indoor.append("\(decimal(r.nIndoorTemp_10c))℃") }
         if r.bIndoorHumiditySet { indoor.append("\(r.nIndoorHumidity_p)%") }
+        if r.nDevicePressure_10hpa != 0 { indoor.append("\(decimal(r.nDevicePressure_10hpa))hPa") }
         if !indoor.isEmpty {
             parts.append(String(localized: "environment.summary.indoorLabel") + " " + indoor.joined(separator: " "))
-        }
-        if r.nDevicePressure_10hpa != 0 {
-            parts.append(String(localized: "environment.summary.deviceLabel")
-                + " \(decimal(r.nDevicePressure_10hpa))hPa")
         }
         return parts.joined(separator: " ")
     }

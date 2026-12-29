@@ -1666,6 +1666,7 @@ struct SleepEditSheet: View {
         NavigationStack {
             Form {
                 Section {
+                    fetchCell
                     HStack(spacing: 8) {
                         Text("sleep.start")
                         Spacer(minLength: 8)
@@ -1676,27 +1677,6 @@ struct SleepEditSheet: View {
                         Spacer(minLength: 8)
                         durationPicker
                     }
-                }
-                Section {
-                    Button {
-                        fetchFromHealthKit()
-                    } label: {
-                        HStack(spacing: 8) {
-                            Label("sleep.fetch", systemImage: "heart.text.square")
-                            Spacer(minLength: 8)
-                            if isLoading { ProgressView() }
-                        }
-                    }
-                    .disabled(isLoading || !HealthKitService.shared.isAvailable)
-                } footer: {
-                    Text(fetchMessageKey)
-                        .foregroundStyle(fetchMessageColor)
-                }
-                Section {
-                    Toggle("sleep.autoFetch", isOn: autoFetchBinding)
-                        .disabled(!HealthKitService.shared.isAvailable)
-                } footer: {
-                    Text("sleep.autoFetch.footer")
                 }
             }
             // 中身の高さ＋上下の余白（ナビバー・セーフエリア）をシートの高さにする。
@@ -1709,18 +1689,21 @@ struct SleepEditSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    HStack(spacing: 4) {
-                        // 記録画面の睡眠行と共通のアイコンで表示する
-                        Image(systemName: "bed.double")
-                        Text("sleep.title")
+                    HStack(spacing: 2) {
+                        HStack(spacing: 4) {
+                            // 記録画面の睡眠行と共通のアイコンで表示する
+                            Image(systemName: "bed.double")
+                            Text("sleep.title")
+                        }
+                        .font(.headline)
+                        // シートのタイトルは通常のラベル色にする（他のシートと揃える）
+                        .foregroundStyle(Color.primary)
+                        .lineLimit(1)
+                        .fixedSize()
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text("sleep.title"))
+                        InlineHelpButton("sleep.help", title: "sleep.title")
                     }
-                    .font(.headline)
-                    // シートのタイトルは通常のラベル色にする（他のシートと揃える）
-                    .foregroundStyle(Color.primary)
-                    .lineLimit(1)
-                    .fixedSize()
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(Text("sleep.title"))
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     // 環境シートと同じ下向き矢印で閉じる。反映は onDisappear に任せ、スワイプで閉じた場合と揃える
@@ -1802,20 +1785,82 @@ struct SleepEditSheet: View {
 
     // MARK: ヘルスケアから取得
 
-    private var fetchMessageKey: LocalizedStringKey {
+    /// 取得結果の案内（取得する前は出さない。説明はヘルプで読める）
+    private var fetchMessageKey: LocalizedStringKey? {
         switch fetchResult {
         case .found:    return "sleep.fetch.found"
         case .notFound: return "sleep.fetch.notFound"
         case .failed:   return "sleep.fetch.failed"
-        case nil:       return "sleep.fetch.footer"
+        case nil:       return nil
         }
     }
 
-    private var fetchMessageColor: Color {
+    /// 最後の取得で睡眠データを得られなかったか
+    private var didFailToFetch: Bool {
         switch fetchResult {
-        case .notFound, .failed: return .orange
-        default:                 return .secondary
+        case .notFound, .failed: return true
+        default:                 return false
         }
+    }
+
+    /// 取得ボタンを出すか。自動取得がオンで値も入っていれば要らない。
+    /// 自動取得は新しい記録でだけ働くので、値が空のときや取得できなかったときは出す
+    private var showsFetchButton: Bool {
+        !AppSettings.shared.sleepAutoFetch || didFailToFetch
+            || draft.start == nil || draft.minutes == 0
+    }
+
+    /// 取得ボタンと自動取得のスイッチ。環境シートの屋外と同じく、値の先頭に1つのセルとして置く
+    private var fetchCell: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if showsFetchButton {
+                fetchButton
+            }
+            if let fetchMessageKey {
+                Text(fetchMessageKey)
+                    .font(.footnote)
+                    .foregroundStyle(didFailToFetch ? .orange : .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            HStack(spacing: 6) {
+                // ボタンを隠している間は、取得中であることをここで示す
+                if isLoading, !showsFetchButton { ProgressView() }
+                Spacer(minLength: 8)
+                // ボタンに添える設定なので、見出しとスイッチを右端に寄せる
+                Toggle("environment.autoFetch", isOn: autoFetchBinding)
+                    .fixedSize()
+                    .disabled(!HealthKitService.shared.isAvailable)
+            }
+            .font(.subheadline)
+            .padding(.top, showsFetchButton ? 4 : 0)
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var fetchButton: some View {
+        Button {
+            fetchFromHealthKit()
+        } label: {
+            HStack(spacing: 8) {
+                if isLoading {
+                    ProgressView().tint(.white)
+                } else {
+                    Image(systemName: "heart.text.square")
+                }
+                Text("sleep.fetch")
+                    .fontWeight(.semibold)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .foregroundStyle(.white)
+            .padding(.vertical, 11)
+            .padding(.horizontal, 20)
+            .frame(maxWidth: .infinity)
+            .background(HealthKitService.shared.isAvailable ? Color.accentColor : .gray)
+            .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .disabled(isLoading || !HealthKitService.shared.isAvailable)
     }
 
     private func fetchFromHealthKit() {

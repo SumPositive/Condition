@@ -1986,25 +1986,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fetch weather data anytime"
+            "value" : "Fetch weather data anytime, or automatically"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "気象データをいつでも取得できます"
+            "value" : "気象データをいつでも取得でき、自動取得もできます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "날씨 데이터를 언제든지 가져올 수 있습니다"
+            "value" : "날씨 데이터를 언제든지, 자동으로도 가져올 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "隨時可取得氣象資料"
+            "value" : "隨時可取得氣象資料，也可自動取得"
           }
         }
       }
@@ -3933,25 +3933,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Device pressure"
+            "value" : "Indoor pressure"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "端末気圧"
+            "value" : "室内気圧"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기기 기압"
+            "value" : "실내 기압"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "裝置氣壓"
+            "value" : "室內氣壓"
           }
         }
       }
@@ -9754,89 +9754,60 @@
         }
       }
     },
-    "environment.device.fetch" : {
+    "environment.autoFetch" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Get"
+            "value" : "Fetch automatically"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "取得する"
+            "value" : "自動取得"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가져오기"
+            "value" : "자동 가져오기"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "取得"
+            "value" : "自動取得"
           }
         }
       }
     },
-    "environment.device.measurePressure" : {
+    "environment.device.measure" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Measure pressure with this iPhone"
+            "value" : "Measure"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この iPhone で気圧を測る"
+            "value" : "測る"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 iPhone으로 기압 측정"
+            "value" : "측정"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用這支 iPhone 測量氣壓"
-          }
-        }
-      }
-    },
-    "environment.device.pressure" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pressure (hPa)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "気圧(hPa)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기압(hPa)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "氣壓(hPa)"
+            "value" : "測量"
           }
         }
       }
@@ -9963,54 +9934,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Weather data can be fetched automatically only in Japan, from the Japan Meteorological Agency (AMeDAS)\n\nIt is available when the record time is within 3 hours of now; about 9 days of past data are published\n\nOutside Japan, enter outdoor values manually\n\nOn devices with a barometer, you can still measure the local pressure"
+            "value" : "In Japan, you can fetch the temperature, humidity and pressure from a station near you (Japan Meteorological Agency, AMeDAS)\n\nFetching is available when the record time is within 3 hours of now\n\nIn some places, nearby stations do not observe humidity or pressure, so some values may be missing\n\nAt some times, the latest observations are not published yet, so they may not be available\n\nFetching fails when you are offline or location access is not allowed\n\nIf it fails, try again later or enter the values by hand\n\nOutside Japan, fetching is not available, so enter the values by hand\n\nWith Premium, turn on “Fetch automatically” to fetch when you open this sheet\n\nIt does not fetch automatically if outdoor values are already entered\n\nTo fetch again, turn off “Fetch automatically” to show the button"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "気象データを自動で取得できるのは日本国内だけです（気象庁アメダス）\n\n記録日時が現在から3時間以内のときに取得でき、公開されている過去のデータは約9日分です\n\n日本国外では、屋外の値を手入力してください\n\n気圧計のある端末なら、その場の気圧は測れます"
+            "value" : "日本国内では、いま居るところに近い観測所の気温・湿度・気圧を取得できます（気象庁アメダス）\n\n取得できるのは、記録日時が現在から3時間以内のときです\n\n場所によっては、近くの観測所で湿度や気圧を観測していないため、一部の値が入らないことがあります\n\n時間によっては、最新の観測値がまだ公開されていないため、取得できないことがあります\n\n通信できないときや、位置情報を許可していないときは取得に失敗します\n\n取得できなかったときは、時間をおいてやり直すか、手で入力してください\n\n日本国外では取得できないので、手で入力してください\n\nプレミアムで「自動取得」をオンにすると、この画面を開いたときに自動で取得します\n\n屋外の値がすでに入っているときは、自動では取得しません\n\n取り直すときは、「自動取得」をオフにすると取得ボタンが出ます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기상 데이터를 자동으로 가져올 수 있는 것은 일본 국내뿐입니다(일본 기상청 AMeDAS)\n\n기록 일시가 현재로부터 3시간 이내일 때 가져올 수 있으며, 공개된 과거 데이터는 약 9일분입니다\n\n일본 국외에서는 실외 값을 직접 입력해 주세요\n\n기압계가 있는 기기라면 현재 위치의 기압은 측정할 수 있습니다"
+            "value" : "일본 국내에서는 지금 있는 곳과 가까운 관측소의 기온·습도·기압을 가져올 수 있습니다(일본 기상청 AMeDAS)\n\n기록 일시가 현재로부터 3시간 이내일 때 가져올 수 있습니다\n\n장소에 따라 가까운 관측소에서 습도나 기압을 관측하지 않아 일부 값이 비어 있을 수 있습니다\n\n시간에 따라 최신 관측값이 아직 공개되지 않아 가져오지 못할 수 있습니다\n\n통신이 되지 않거나 위치 정보를 허용하지 않으면 가져오기에 실패합니다\n\n가져오지 못했을 때는 시간을 두고 다시 시도하거나 직접 입력해 주세요\n\n일본 국외에서는 가져올 수 없으므로 직접 입력해 주세요\n\n프리미엄에서 「자동 가져오기」를 켜면 이 화면을 열 때 자동으로 가져옵니다\n\n실외 값이 이미 있으면 자동으로 가져오지 않습니다\n\n다시 가져오려면 「자동 가져오기」를 끄고 버튼을 누르세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "僅限日本國內可自動取得氣象資料（日本氣象廳 AMeDAS）\n\n記錄時間須在現在的 3 小時以內才能取得，公開的過去資料約 9 天份\n\n在日本國外，請手動輸入室外數值\n\n若裝置具備氣壓計，仍可測量所在地的氣壓"
-          }
-        }
-      }
-    },
-    "environment.section.device" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Device (your device)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "デバイス（お使いの端末）"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기기(사용 중인 기기)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "裝置（您的裝置）"
+            "value" : "在日本國內，可取得目前所在處附近觀測站的氣溫、濕度與氣壓（日本氣象廳 AMeDAS）\n\n記錄時間須在現在的 3 小時以內才能取得\n\n有些地點附近的觀測站不觀測濕度或氣壓，因此部分數值可能會空白\n\n有些時段最新的觀測值尚未公布，可能無法取得\n\n無法連線或未允許使用位置資訊時，會取得失敗\n\n無法取得時，請稍後再試或手動輸入\n\n日本國外無法取得，請手動輸入\n\n使用進階版並開啟「自動取得」後，開啟此畫面時會自動取得\n\n若已有室外數值，則不會自動取得\n\n若要重新取得，關閉「自動取得」後就會顯示取得按鈕"
           }
         }
       }
@@ -10040,35 +9982,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "室外（天氣）"
-          }
-        }
-      }
-    },
-    "environment.summary.deviceLabel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Device"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "端末"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기기"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "裝置"
           }
         }
       }
@@ -21858,64 +21771,6 @@
         }
       }
     },
-    "sleep.autoFetch" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get Sleep Data Automatically"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠データを自動取得する"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수면 데이터 자동으로 가져오기"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自動取得睡眠資料"
-          }
-        }
-      }
-    },
-    "sleep.autoFetch.footer" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gets sleep data from the Health app when you open a new Category 1 (Wake) record, change its date and time, or switch to Category 1"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "区分1（起床時）の新しい記録を開いたときや、日時を変えたとき、区分1に変えたときに、ヘルスケアから自動で取得します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구분 1(기상)의 새 기록을 열 때, 일시를 바꿀 때, 구분 1로 바꿀 때 건강 앱에서 자동으로 가져옵니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟類別 1（起床）的新記錄、變更日期時間，或切換為類別 1 時，會自動從健康App取得"
-          }
-        }
-      }
-    },
     "sleep.axis.duration" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22235,35 +22090,6 @@
         }
       }
     },
-    "sleep.fetch.footer" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gets sleep data from the Health app\nIf anything is off, change it manually"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ヘルスケアの睡眠データから取得します\n違いがあれば手動で変更してください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "건강 앱의 수면 데이터에서 가져옵니다\n차이가 있으면 직접 변경해 주세요"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "從健康App的睡眠資料取得\n如有差異，請手動修改"
-          }
-        }
-      }
-    },
     "sleep.fetch.found" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22328,25 +22154,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save the time you fell asleep and how long you slept with your Category 1 (Wake) records\n\nTap “Get Sleep Data” to fill them in from the sleep recorded in the Health app\n\nIn Analysis, “Blood Pressure × Fell Asleep” and “Blood Pressure × Sleep Time” show how the time you fell asleep and your sleep time relate to your morning blood pressure"
+            "value" : "Save the time you fell asleep and how long you slept with your Category 1 (Wake) records\n\nTap “Get Sleep Data” to fill them in from the sleep recorded in the Health app\n\nIf anything is off, correct it by hand\n\nTurn on “Fetch automatically” to get sleep data from the Health app when you open a new Category 1 record, change its date and time, or switch to Category 1\n\nSleep data is not available if no sleep was recorded or if this app is not allowed to read Sleep in the Health app\n\nIn Analysis, “Blood Pressure × Fell Asleep” and “Blood Pressure × Sleep Time” show how the time you fell asleep and your sleep time relate to your morning blood pressure"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "区分1（起床時）の記録に、前夜の入眠時刻と睡眠時間を残せます\n\n「睡眠データを取得する」で、ヘルスケアに記録された睡眠から自動で入力できます\n\n分析の「血圧 × 入眠時刻」「血圧 × 睡眠時間」で、寝付いた時刻や睡眠時間と朝の血圧の関係を確かめられます"
+            "value" : "区分1（起床時）の記録に、前夜の入眠時刻と睡眠時間を残せます\n\n「睡眠データを取得する」で、ヘルスケアに記録された睡眠から自動で入力できます\n\n取得した内容に違いがあれば、手で直してください\n\n「自動取得」をオンにすると、区分1の新しい記録を開いたとき、日時を変えたとき、区分1に変えたときに、ヘルスケアから自動で取得します\n\n睡眠の記録がないときや、ヘルスケアで睡眠の読み取りを許可していないときは取得できません\n\n分析の「血圧 × 入眠時刻」「血圧 × 睡眠時間」で、寝付いた時刻や睡眠時間と朝の血圧の関係を確かめられます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "구분 1(기상) 기록에 전날 밤 잠든 시각과 수면 시간을 남길 수 있습니다\n\n「수면 데이터 가져오기」로 건강 앱에 기록된 수면에서 자동으로 입력할 수 있습니다\n\n분석의 「혈압 × 잠든 시각」「혈압 × 수면 시간」에서 잠든 시각이나 수면 시간과 아침 혈압의 관계를 확인할 수 있습니다"
+            "value" : "구분 1(기상) 기록에 전날 밤 잠든 시각과 수면 시간을 남길 수 있습니다\n\n「수면 데이터 가져오기」로 건강 앱에 기록된 수면에서 자동으로 입력할 수 있습니다\n\n가져온 내용에 차이가 있으면 직접 고쳐 주세요\n\n「자동 가져오기」를 켜면 구분 1의 새 기록을 열 때, 일시를 바꿀 때, 구분 1로 바꿀 때 건강 앱에서 자동으로 가져옵니다\n\n수면 기록이 없거나 건강 앱에서 수면 읽기를 허용하지 않으면 가져올 수 없습니다\n\n분석의 「혈압 × 잠든 시각」「혈압 × 수면 시간」에서 잠든 시각이나 수면 시간과 아침 혈압의 관계를 확인할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可在類別 1（起床）的記錄中，保存前一晚的入睡時間與睡眠時間\n\n點選「取得睡眠資料」，即可從健康App記錄的睡眠自動輸入\n\n在分析的「血壓 × 入睡時間」「血壓 × 睡眠時間」中，可確認入睡時間或睡眠時間與早晨血壓的關係"
+            "value" : "可在類別 1（起床）的記錄中，保存前一晚的入睡時間與睡眠時間\n\n點選「取得睡眠資料」，即可從健康App記錄的睡眠自動輸入\n\n取得的內容如有差異，請手動修改\n\n開啟「自動取得」後，開啟類別 1 的新記錄、變更日期時間，或切換為類別 1 時，會自動從健康App取得\n\n沒有睡眠記錄，或健康App未允許讀取睡眠時，無法取得\n\n在分析的「血壓 × 入睡時間」「血壓 × 睡眠時間」中，可確認入睡時間或睡眠時間與早晨血壓的關係"
           }
         }
       }
@@ -23605,25 +23431,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If you record the temperature around you at onset, it is used for analysis in preference to the outdoor temperature"
+            "value" : "If you record the temperature around you at onset, it is used for analysis in preference to the outdoor temperature\n\nOn devices with a barometer, the pressure where you are is filled in when you open this sheet\n\nTo measure again, clear the value and tap Measure\n\nYou can also type it in by hand"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "発症時の身近な温度を記録すれば、気温よりも優先して分析に使用します"
+            "value" : "発症時の身近な温度を記録すれば、気温よりも優先して分析に使用します\n\n気圧計のある端末なら、この画面を開いたときに、その場の気圧が自動で入ります\n\n測り直すときは、値を消してから「測る」を押します\n\n手で入力することもできます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "발병 당시 주변 온도를 기록하면, 기온보다 우선하여 분석에 사용합니다"
+            "value" : "발병 당시 주변 온도를 기록하면, 기온보다 우선하여 분석에 사용합니다\n\n기압계가 있는 기기라면 이 화면을 열 때 그 자리의 기압이 자동으로 입력됩니다\n\n다시 측정하려면 값을 지운 뒤 「측정」을 누르세요\n\n직접 입력할 수도 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "若記錄發作當下身邊的溫度，分析時會優先採用該值，而非室外氣溫"
+            "value" : "若記錄發作當下身邊的溫度，分析時會優先採用該值，而非室外氣溫\n\n若裝置具備氣壓計，開啟此畫面時會自動填入所在處的氣壓\n\n若要重新測量，請清除數值後點「測量」\n\n也可以手動輸入"
           }
         }
       }
@@ -24359,25 +24185,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indoors"
+            "value" : "Indoors (where you are)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "室内"
+            "value" : "室内（いま居るところ）"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "실내"
+            "value" : "실내(지금 있는 곳)"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "室內"
+            "value" : "室內（目前所在處）"
           }
         }
       }
@@ -25113,25 +24939,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Get weather here now"
+            "value" : "Get nearby weather data"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今ここ付近の気象データを取得する"
+            "value" : "付近の気象データを取得する"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지금 이 부근의 기상 데이터 가져오기"
+            "value" : "부근의 기상 데이터 가져오기"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "取得此時附近的氣象資料"
+            "value" : "取得附近的氣象資料"
           }
         }
       }

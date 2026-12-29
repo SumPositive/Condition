@@ -1586,7 +1586,7 @@ private struct AnalysisSymptomDayDetailView: View {
     }
   }
 
-  /// 屋外の値はアイコンなし、室内・端末の値だけ由来が分かるアイコンを添える
+  /// 屋外の値はアイコンなし、室内の値だけ家のアイコンを添える
   private func environmentLines(_ record: SymptomRecord) -> [Text] {
     var lines: [Text] = []
     var parts: [Text] = []
@@ -1604,14 +1604,13 @@ private struct AnalysisSymptomDayDetailView: View {
       indoor.append(measurement(record.nIndoorTemp_10c, divisor: 10, unit: "℃"))
     }
     if record.bIndoorHumiditySet { indoor.append("\(record.nIndoorHumidity_p)%") }
+    if record.nDevicePressure_10hpa != 0 {
+      indoor.append(measurement(record.nDevicePressure_10hpa, divisor: 10, unit: "hPa"))
+    }
     if !indoor.isEmpty {
       parts.append(Text(Image(systemName: "house")) + Text(verbatim: " " + indoor.joined(separator: "  ")))
     }
 
-    if record.nDevicePressure_10hpa != 0 {
-      let pressure = measurement(record.nDevicePressure_10hpa, divisor: 10, unit: "hPa")
-      parts.append(Text(Image(systemName: "iphone")) + Text(verbatim: " " + pressure))
-    }
     if let first = parts.first {
       lines.append(parts.dropFirst().reduce(first) { $0 + Text(verbatim: "   ") + $1 })
     }

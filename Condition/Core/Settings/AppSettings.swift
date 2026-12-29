@@ -625,6 +625,13 @@ final class AppSettings {
         didSet { ud.set(sleepAutoFetch, forKey: UDefKeys.sleepAutoFetch) }
     }
 
+    // MARK: - 気象データの自動取得
+    /// 環境シートを開いたら気象データを自動で取得する（既定 OFF）。
+    /// プレミアムのときだけ働く。位置情報の許可が端末ごとなので、睡眠と同じくバックアップには含めない
+    var weatherAutoFetch: Bool = false {
+        didSet { ud.set(weatherAutoFetch, forKey: UDefKeys.weatherAutoFetch) }
+    }
+
     // MARK: - 測定時刻の通知
     /// 測定時刻を通知する区分（DateOpt.rawValue）。通知の許可は端末ごとなので、バックアップには含めない
     var reminderDateOpts: [Int] = [] {
@@ -772,6 +779,7 @@ final class AppSettings {
         useDialRecordEntry = ud.bool(forKey: UDefKeys.useDialRecordEntry)
         lastSwitchedToDial = ud.object(forKey: UDefKeys.lastSwitchedToDial) as? Bool
         sleepAutoFetch = ud.bool(forKey: UDefKeys.sleepAutoFetch)
+        weatherAutoFetch = ud.bool(forKey: UDefKeys.weatherAutoFetch)
         reminderDateOpts = (ud.array(forKey: UDefKeys.reminderDateOpts) as? [Int]) ?? []
         if let domain = RecordDomain(rawValue: ud.integer(forKey: SettingsKeys.settRecordDomain)) {
             recordDomain = domain

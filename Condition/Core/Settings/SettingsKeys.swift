@@ -148,6 +148,7 @@ enum UDefKeys {
     static let externalBackupFolder      = "UDEF_ExternalBackupFolder"      // 外の保存先 ExternalBackupFolder.Selection（端末ごと）
     static let debugPremium              = "UDEF_DebugPremium"              // DEBUG 専用：プレミアム扱いにする
     static let lastSwitchedToDial        = "UDEF_LastSwitchedToDial"        // 新しい測定で最後に選んだ方式がダイアル式か（未選択なら値なし）
+    static let weatherAutoFetch          = "UDEF_WeatherAutoFetch"          // 環境シートを開いたら気象データを自動取得する（プレミアム。既定 OFF）
     static let sleepAutoFetch            = "UDEF_SleepAutoFetch"            // 起床時の睡眠をヘルスケアから自動取得する（既定 OFF）
     static let reminderDateOpts          = "UDEF_ReminderDateOpts"          // 測定時刻を通知する区分 DateOpt.rawValue の一覧
 }

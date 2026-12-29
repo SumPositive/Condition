@@ -1,5 +1,5 @@
 // EnvironmentEditView.swift
-// 環境シート（天候・室内・端末気圧）。測定記録と症状記録の両方から開く
+// 環境シート（室内・天候）。測定記録と症状記録の両方から開く
 
 import SwiftUI
 import UIKit
@@ -13,6 +13,7 @@ struct EnvironmentEditView: View {
     @State private var vm: EnvironmentEditViewModel
     /// リワード広告。シートを開いた時点で読み込んでおく
     @StateObject private var adLoader = RewardedAdLoader()
+    @Bindable private var settings = AppSettings.shared
     /// 内容に合わせたシートの高さ（ナビバーと下部セーフエリアを含む）
     @State private var sheetHeight: CGFloat = 560
 
@@ -30,17 +31,9 @@ struct EnvironmentEditView: View {
     var body: some View {
         NavigationStack {
             Form {
-                // 記録日時が現在から離れている場合は自動取得の操作を出さない。
-                // 国外で気圧計も無い端末は、取れるものが無いので出さない
-                if vm.canAutomaticallyFetch, vm.offersWeatherFetch || vm.canFetchDevicePressure {
-                    fetchButtonSection
-                }
-                outdoorSection
+                // 体に直接影響する、いま居るところの値を先に置く
                 indoorSection
-                // 取得済みの値があるか、この端末で新しく取得できる場合だけ表示する
-                if vm.devicePressure_10hpa != 0 || vm.canFetchDevicePressure {
-                    devicePressureSection
-                }
+                outdoorSection
             }
             // 中身の高さ＋上下の余白（ナビバー・セーフエリア）をシートの高さにする。
             // 取得ボタンや端末気圧の有無、取得後の表示で行数が変わっても追従する
@@ -87,6 +80,7 @@ struct EnvironmentEditView: View {
         .presentationDetents([.height(sheetHeight)])
         // 閉じ方によらず入力を反映する（閉じるボタン・スワイプのどちらでも同じ）
         .onDisappear { onDone(vm.snapshot()) }
+        .task { await vm.fillOnOpen() }
         .onAppear {
             // 押してから読み込むと待たせるので、先に用意しておく。
             // 無料で取れる間は広告が要らないため読み込まない
@@ -95,13 +89,13 @@ struct EnvironmentEditView: View {
             // 視聴完了でだけ取得を通す
             adLoader.onRewardEarned = {
                 vm.grantAdReward()
-                Task { await vm.fetchAll() }
+                Task { await vm.fetchWeather() }
             }
             // 在庫が無い・表示できないのはユーザーの責任ではないので取得を通す
             // （設計書 6.7-4）
             adLoader.onUnavailable = {
                 vm.grantAdReward()
-                Task { await vm.fetchAll() }
+                Task { await vm.fetchWeather() }
             }
             // 途中で閉じたときは何も起きない（再タップでやり直せる）
             adLoader.onDismissed = {}
@@ -123,105 +117,134 @@ struct EnvironmentEditView: View {
     /// 取得ボタンの色。取得できない時は灰色、広告を挟む時は少し暗くして
     /// 「いつもと同じ1タップではない」ことを色でも示す
     private var fetchButtonColor: Color {
-        guard vm.canFetchAny else { return .gray }
+        guard vm.canFetchWeatherNow else { return .gray }
         return vm.needsAdToFetch ? .indigo : .accentColor
     }
 
-    /// 押しても端末の気圧だけを測る状態か（国外、または気象データの待ち時間中）
-    private var measuresPressureOnly: Bool {
-        !vm.offersWeatherFetch || (vm.weatherWaitingUntil != nil && vm.canFetchDevicePressure)
-    }
-
-    /// 取得は入力行ではなく「操作」なので、屋外セクションの外に出して
-    /// 塗りつぶしのカプセルで見せる。1つのボタンで気象データと端末気圧を順に取る
-    private var fetchButtonSection: some View {
-        Section {
-            VStack(alignment: .leading, spacing: 6) {
-                Button {
-                    // 広告が必要なことはボタンで伝え、確認を挟まず表示する
-                    if vm.needsAdToFetch {
-                        adLoader.present()
-                    } else {
-                        Task { await vm.fetchAll() }
-                    }
-                } label: {
-                    HStack(spacing: 8) {
-                        if vm.isFetching {
-                            ProgressView().tint(.white)
-                        } else {
-                            // 広告を挟むときは再生マークにして、押す前に気づけるようにする
-                            Image(systemName: measuresPressureOnly ? "barometer"
-                                  : vm.needsAdToFetch ? "play.rectangle.fill" : "location.fill")
-                        }
-                        // 国外では気象データを取れないので、端末の気圧計で測る操作として見せる
-                        Text(vm.isFetching ? "symptom.weather.fetching"
-                             : measuresPressureOnly ? "environment.device.measurePressure"
-                             : vm.needsAdToFetch ? "environment.adGate.watch"
-                             : "symptom.weather.fetchJMA")
-                            .fontWeight(.semibold)
-                    }
-                    .lineLimit(1)
-                    // 端に文字が触れないよう左右に余白を取り、
-                    // 収まらないぶんは文字を縮めて1行に保つ
-                    .minimumScaleFactor(0.6)
-                    .foregroundStyle(.white)
-                    .padding(.vertical, 11)
-                    .padding(.horizontal, 20)
-                    .frame(maxWidth: .infinity)
-                    .background(fetchButtonColor)
-                    .clipShape(Capsule())
+    /// 気象データの取得ボタンと自動取得のスイッチ。屋外の値の先頭に、1つのセルとして置く
+    private var weatherFetchCell: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if vm.offersWeatherFetch {
+                if vm.showsWeatherFetchButton {
+                    weatherFetchButton
                 }
-                .buttonStyle(.plain)
-                .disabled(vm.isFetching || vm.isFetchingDevicePressure || !vm.canFetchAny)
-
-                // 広告を挟むときだけ、その条件を押す前に知らせる。
-                // 無料で取れる間は出さない（読む必要が無いため）
-                if vm.canFetchAny, vm.needsAdToFetch {
-                    Text("environment.help.fetchInterval")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                // 広告なしのプランで待ち時間中なら、いつから取得できるかを示す
-                if let date = vm.weatherWaitingUntil {
-                    Text(String(
-                        format: String(localized: "environment.plan.waiting"),
-                        Self.observedFormatter.string(from: date)
-                    ))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                }
+            } else {
                 // 国外では、気象データが自動で入らない理由と、手入力できることを示す
-                if !vm.offersWeatherFetch {
-                    Text("environment.help.japanOnly")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                fetchNote(Text("environment.help.japanOnly"))
             }
 
+            if let message = vm.errorMessage {
+                errorLabel(message)
+            }
+            if vm.allowsWeatherAutoFetch {
+                // ボタンに添える設定なので、見出しとスイッチを右端に寄せる
+                HStack(spacing: 6) {
+                    // ボタンを隠している間は、取得中であることをここで示す
+                    if vm.isFetching, !vm.showsWeatherFetchButton {
+                        ProgressView()
+                        Text("symptom.weather.fetching")
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
+                    Spacer(minLength: 8)
+                    Toggle("environment.autoFetch", isOn: $settings.weatherAutoFetch)
+                        .fixedSize()
+                }
+                .font(.subheadline)
+                .padding(.top, vm.showsWeatherFetchButton ? 4 : 0)
+                // オンにしたら、次に開くのを待たずに取得する
+                .onChange(of: settings.weatherAutoFetch) { _, _ in
+                    if vm.fetchesWeatherAutomatically { Task { await vm.fetchWeather() } }
+                }
+            }
+            // 広告を挟むときだけ、その条件を押す前に知らせる。
+            // 無料で取れる間は出さない（読む必要が無いため）
+            if vm.canFetchWeatherNow, vm.needsAdToFetch {
+                fetchNote(Text("environment.help.fetchInterval"))
+            }
+            // 広告なしのプランで待ち時間中なら、いつから取得できるかを示す
+            if let date = vm.weatherWaitingUntil {
+                fetchNote(Text(String(
+                    format: String(localized: "environment.plan.waiting"),
+                    Self.observedFormatter.string(from: date)
+                )))
+            }
         }
-        // セクションの枠を出さず、カプセルだけを見せる
-        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 4, trailing: 16))
-        .listRowBackground(Color.clear)
+        .padding(.vertical, 4)
+    }
+
+    private var weatherFetchButton: some View {
+        Button {
+            // 広告が必要なことはボタンで伝え、確認を挟まず表示する
+            if vm.needsAdToFetch {
+                adLoader.present()
+            } else {
+                Task { await vm.fetchWeather() }
+            }
+        } label: {
+            HStack(spacing: 8) {
+                if vm.isFetching {
+                    ProgressView().tint(.white)
+                } else {
+                    // 広告を挟むときは再生マークにして、押す前に気づけるようにする
+                    Image(systemName: vm.needsAdToFetch ? "play.rectangle.fill" : "location.fill")
+                }
+                Text(vm.isFetching ? "symptom.weather.fetching"
+                     : vm.needsAdToFetch ? "environment.adGate.watch"
+                     : "symptom.weather.fetchJMA")
+                    .fontWeight(.semibold)
+            }
+            .lineLimit(1)
+            // 端に文字が触れないよう左右に余白を取り、
+            // 収まらないぶんは文字を縮めて1行に保つ
+            .minimumScaleFactor(0.6)
+            .foregroundStyle(.white)
+            .padding(.vertical, 11)
+            .padding(.horizontal, 20)
+            .frame(maxWidth: .infinity)
+            .background(fetchButtonColor)
+            .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .disabled(vm.isFetching || !vm.canFetchWeatherNow)
+    }
+
+    private func fetchNote(_ text: Text) -> some View {
+        text
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func errorLabel(_ message: String) -> some View {
+        Label(message, systemImage: "exclamationmark.triangle.fill")
+            .font(.footnote)
+            .foregroundStyle(.orange)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    // 日本の設定のまま海外にいる人は端末の情報では見分けられないので、
+    // 自動取得が国内だけであることをヘルプで読めるようにする
+    private var outdoorHeader: some View {
+        HStack(spacing: 6) {
+            Text("environment.section.outdoor")
+            InlineHelpButton("environment.help.outdoor", title: "environment.section.outdoor", tight: true)
+            Spacer(minLength: 0)
+        }
     }
 
     // MARK: - 屋外
 
     private var outdoorSection: some View {
         Section {
-            if !vm.canAutomaticallyFetch {
+            if vm.canAutomaticallyFetch {
+                weatherFetchCell
+            } else {
                 // 記録日時が現在から離れている場合は手入力だけにする
                 Text("environment.help.manualOnly")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-            }
-
-            if let message = vm.errorMessage {
-                Label(message, systemImage: "exclamationmark.triangle.fill")
-                    .font(.footnote)
-                    .foregroundStyle(.orange)
             }
 
             // 気温は2桁打った時点で小数点を入れる（302 → 30.2）
@@ -274,13 +297,7 @@ struct EnvironmentEditView: View {
                 }
             }
         } header: {
-            // 日本の設定のまま海外にいる人は端末の情報では見分けられないので、
-            // 自動取得が国内だけであることをヘルプで読めるようにする
-            HStack(spacing: 6) {
-                Text("environment.section.outdoor")
-                InlineHelpButton("environment.help.outdoor", title: "environment.section.outdoor", tight: true)
-                Spacer(minLength: 0)
-            }
+            outdoorHeader
         } footer: {
             outdoorFooter
         }
@@ -329,15 +346,41 @@ struct EnvironmentEditView: View {
                 titleKey: "symptom.weather.indoorHumidity", text: $vm.indoorHumidityText,
                 decimal: false, unit: "%", range: 0...100
             )
+            let pressure = EnvNumpadItem(
+                titleKey: "symptom.weather.pressure", text: $vm.indoorPressureText,
+                decimal: true, unit: "hPa", range: 800...1100
+            )
+            // 気圧計で測れるときは、続けて手で入力させない
+            let pressureToType = vm.canFetchDevicePressure ? [] : [pressure]
             EnvNumpadField(
                 item: EnvNumpadItem(
                     titleKey: "symptom.weather.indoorTemp", text: $vm.indoorTempText,
                     decimal: true, allowsNegative: true, unit: "℃",
                     autoDecimalAfter: 2, range: -20...50
                 ),
-                following: [humidity]
+                following: [humidity] + pressureToType
             )
-            EnvNumpadField(item: humidity)
+            EnvNumpadField(item: humidity, following: pressureToType)
+            HStack(spacing: 12) {
+                EnvNumpadField(item: pressure)
+                // 開いたときに自動で測れなかったときや、値を消したときに測り直せる
+                if vm.indoorPressureText.isEmpty, vm.canFetchDevicePressure {
+                    Button {
+                        Task { await vm.fetchDevicePressure() }
+                    } label: {
+                        if vm.isFetchingDevicePressure {
+                            ProgressView()
+                        } else {
+                            Text("environment.device.measure")
+                        }
+                    }
+                    .buttonStyle(.borderless)
+                    .disabled(vm.isFetchingDevicePressure)
+                }
+            }
+            if let message = vm.pressureErrorMessage {
+                errorLabel(message)
+            }
         } header: {
             // ヘルプは見出しの右に置く。屋外の気温より優先されることは
             // 入力欄を見ただけでは分からないので、開いて読めるようにする
@@ -347,37 +390,5 @@ struct EnvironmentEditView: View {
                 Spacer(minLength: 0)
             }
         }
-    }
-
-    // MARK: - デバイス
-
-    /// 端末気圧を表示し、未取得なら個別に取得できるようにする
-    private var devicePressureSection: some View {
-        Section {
-            LabeledContent("environment.device.pressure") {
-                if vm.devicePressure_10hpa != 0 {
-                    Text(String(format: "%.1f hPa", Double(vm.devicePressure_10hpa) / 10))
-                        .monospacedDigit()
-                } else {
-                    // 気象データを取得せず、端末気圧だけを取得できる
-                    Button {
-                        Task { await vm.fetchDevicePressure() }
-                    } label: {
-                        if vm.isFetchingDevicePressure {
-                            ProgressView()
-                        } else {
-                            Text("environment.device.fetch")
-                        }
-                    }
-                    .disabled(vm.isFetching || vm.isFetchingDevicePressure)
-                }
-            }
-        } header: {
-            Text(Self.deviceSectionTitle)
-        }
-    }
-
-    private static var deviceSectionTitle: String {
-        String(localized: "environment.section.device")
     }
 }

@@ -457,9 +457,10 @@ struct MeasurementAverageView: View {
                     if updated != memo { memo = updated }
                 }
             }
-            // 記録日時を変更した端末気圧を、その日時の実測値として残さない
+            // 端末で測った気圧は、日時を変えたらその日時の実測値として残さない（手で入力した値は残す）
             .onChange(of: dateTime) { _, newDate in
-                if let environmentRecordDate, environmentRecordDate != newDate {
+                if let environmentRecordDate, environmentRecordDate != newDate,
+                   environment.isDevicePressureTyped != true {
                     environment.devicePressure_10hpa = 0
                 }
             }
@@ -637,9 +638,20 @@ struct MeasurementAverageView: View {
         .frame(height: cellHeight)
     }
 
-    /// 入力済みの値だけをまとめ、屋外・室内・端末を区別する
+    /// 入力済みの値だけをまとめ、環境シートと同じく室内・屋外の順に出す
     private var environmentSummary: String {
         var groups: [String] = []
+        var indoor: [String] = []
+        if environment.isIndoorTempSet {
+            indoor.append(String(format: "%.1f℃", Double(environment.indoorTemp_10c) / 10))
+        }
+        if environment.isIndoorHumiditySet { indoor.append("\(environment.indoorHumidity_p)%") }
+        if 0 < environment.devicePressure_10hpa {
+            indoor.append(String(format: "%.1fhPa", Double(environment.devicePressure_10hpa) / 10))
+        }
+        if !indoor.isEmpty {
+            groups.append(String(localized: "environment.summary.indoorLabel") + " " + indoor.joined(separator: " "))
+        }
         var outdoor: [String] = []
         if environment.isTempSet {
             outdoor.append(String(format: "%.1f℃", Double(environment.temp_10c) / 10))
@@ -650,18 +662,6 @@ struct MeasurementAverageView: View {
         }
         if !outdoor.isEmpty {
             groups.append(String(localized: "environment.summary.outdoorLabel") + " " + outdoor.joined(separator: " "))
-        }
-        var indoor: [String] = []
-        if environment.isIndoorTempSet {
-            indoor.append(String(format: "%.1f℃", Double(environment.indoorTemp_10c) / 10))
-        }
-        if environment.isIndoorHumiditySet { indoor.append("\(environment.indoorHumidity_p)%") }
-        if !indoor.isEmpty {
-            groups.append(String(localized: "environment.summary.indoorLabel") + " " + indoor.joined(separator: " "))
-        }
-        if 0 < environment.devicePressure_10hpa {
-            groups.append(String(localized: "environment.summary.deviceLabel") + " "
-                          + String(format: "%.1fhPa", Double(environment.devicePressure_10hpa) / 10))
         }
         return groups.joined(separator: "  /  ")
     }

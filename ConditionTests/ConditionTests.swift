@@ -2911,6 +2911,59 @@ struct SymptomTriggerTests {
         #expect(reopened.indoorTemp_10c == 0)
     }
 
+    @Test("気象データの自動取得は、プレミアムでオンにし、屋外の値が空のときだけ働く")
+    @MainActor
+    func weatherAutoFetchConditions() {
+        guard EnvironmentEditViewModel.isLikelyInJapan else { return }
+        let suite = "weatherAutoFetchConditions"
+        let planDefaults = UserDefaults(suiteName: suite)!
+        planDefaults.removePersistentDomain(forName: suite)
+        let original = AppSettings.shared.weatherAutoFetch
+        defer {
+            planDefaults.removePersistentDomain(forName: suite)
+            AppSettings.shared.weatherAutoFetch = original
+        }
+        let store = UsagePlanStore(defaults: planDefaults)
+        let vm = EnvironmentEditViewModel(snapshot: EnvironmentSnapshot(), recordDate: Date(), planStore: store)
+
+        AppSettings.shared.weatherAutoFetch = true
+        #expect(!vm.fetchesWeatherAutomatically)
+        store.debugPremium = true
+        #expect(vm.fetchesWeatherAutomatically)
+        // 自動で取得する間はボタンを隠し、失敗したときだけやり直せるように出す
+        #expect(!vm.showsWeatherFetchButton)
+        vm.errorMessage = "error"
+        #expect(vm.showsWeatherFetchButton)
+        vm.errorMessage = nil
+        vm.tempText = "20.0"
+        #expect(!vm.fetchesWeatherAutomatically)
+        vm.tempText = ""
+        AppSettings.shared.weatherAutoFetch = false
+        #expect(!vm.fetchesWeatherAutomatically)
+    }
+
+    @Test("室内の気圧は手で入力でき、開き直しても残る")
+    @MainActor
+    func indoorPressureCanBeTyped() throws {
+        let vm = EnvironmentEditViewModel(snapshot: EnvironmentSnapshot(), recordDate: Date())
+        vm.indoorPressureText = "1008.5"
+        let typed = vm.snapshot()
+        #expect(typed.devicePressure_10hpa == 10085)
+        #expect(typed.isDevicePressureTyped == true)
+        #expect(typed.pressure_10hpa == 0)
+        #expect(EnvironmentEditViewModel(snapshot: typed, recordDate: Date()).snapshot() == typed)
+
+        // 端末で測った値は、開いて閉じただけでは変わらない
+        var measured = EnvironmentSnapshot()
+        measured.devicePressure_10hpa = 10132
+        #expect(EnvironmentEditViewModel(snapshot: measured, recordDate: Date()).snapshot() == measured)
+
+        // 手入力の印が無い以前の記録も読める
+        let data = try JSONEncoder().encode(measured)
+        #expect(!String(decoding: data, as: UTF8.self).contains("isDevicePressureTyped"))
+        #expect(try JSONDecoder().decode(EnvironmentSnapshot.self, from: data) == measured)
+    }
+
     @Test("広告を見たあとは、取得に成功するまで再試行に広告を求めない")
     @MainActor
     func adRewardKeepsUntilFetchSucceeds() {
