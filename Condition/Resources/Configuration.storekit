@@ -7,14 +7,24 @@
       "internalID" : "C3D4E5F6-A7B8-C9D0-E1F2-A3B4C5D6E7F8",
       "localizations" : [
         {
-          "description" : "広告なしで全期間の記録を表示します",
-          "displayName" : "プレミアム",
+          "description" : "広告なしで全期間の記録を表示できます",
+          "displayName" : "プレミアム（買い切り）",
           "locale" : "ja_JP"
         },
         {
-          "description" : "No ads, with records from all periods.",
-          "displayName" : "Premium",
+          "description" : "Remove ads and view your entire record history",
+          "displayName" : "Premium (One-Time Purchase)",
           "locale" : "en_US"
+        },
+        {
+          "description" : "광고 없이 전체 기간의 기록을 볼 수 있습니다",
+          "displayName" : "프리미엄 (일회성 구매)",
+          "locale" : "ko_KR"
+        },
+        {
+          "description" : "無廣告，可查看所有期間的紀錄",
+          "displayName" : "進階版（一次買斷）",
+          "locale" : "zh_Hant"
         }
       ],
       "productID" : "com.azukid.AzBodyNote.plus",
