@@ -356,14 +356,17 @@ struct SettingsView: View {
                                 Text(verbatim: backup.message)
                             }
                             .backupExporter(url: $exportingBackupURL)
-                            InlineHelpButton("settings.help.exportRecords", title: "settings.share.exportRecords")
+                            BackupHelpButton(page: .backup)
                         }
 
                         // バックアップのときに働く設定なので、同じセルの右に寄せて添える
                         HStack(spacing: 8) {
                             Spacer(minLength: 0)
-                            HelpTitle(titleKey: "backup.prune", helpKey: "backup.prune.help")
-                                .font(.subheadline)
+                            HStack(spacing: 4) {
+                                Text("backup.prune")
+                                BackupHelpButton(page: .prune)
+                            }
+                            .font(.subheadline)
                             Toggle("backup.prune", isOn: $prunesAfterBackup)
                                 .labelsHidden()
                         }
@@ -394,7 +397,7 @@ struct SettingsView: View {
                                 format: String(localized: "backup.import.confirm.message"), source.name
                             ))
                         }
-                        InlineHelpButton("settings.help.importRecords", title: "settings.share.importRecords")
+                        BackupHelpButton(page: .restore)
                     }
                 }
 
@@ -610,6 +613,7 @@ struct SettingsView: View {
                 var lines = [url.lastPathComponent, summary]
                 let externalResult = await saveToExternalFolder(url)
                 if let externalResult { lines += ["", externalResult] }
+                var isVerified = true
                 if prunes {
                     progressMessage = String(localized: "settings.share.prunePreparing")
                     await Task.yield()
@@ -619,7 +623,17 @@ struct SettingsView: View {
                     if BackupFolder.contains(records: expected, symptoms: symptoms.count, at: url) {
                         lines += ["", pruneRecords(records, symptoms: symptoms, before: cutoff)]
                     } else {
+                        isVerified = false
                         lines += ["", String(localized: "backup.prune.skipped")]
+                    }
+                }
+                // 中身を確かめられなかったときは、以前のバックアップを消さない
+                if isVerified {
+                    do {
+                        try BackupFolder.removeOldFiles(keeping: url)
+                    } catch {
+                        // 保存は済んでいるので知らせず、次のバックアップで改めて削除する
+                        AppAnalytics.shared.record(error: error, name: "old_backups_remove_failed")
                     }
                 }
                 savedBackup = SavedBackup(

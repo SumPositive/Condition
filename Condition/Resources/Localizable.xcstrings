@@ -472,31 +472,147 @@
         }
       }
     },
-    "backup.external.help" : {
+    "backup.external.help.delete" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each time you use “Back Up All Records”, the same file is also saved to the folder you choose\n\nYou can choose any location shown in the Files app. The file contains health records, so choose a place you don’t share with others\n\nIf saving there fails, the backup in the app is still kept\n\nFiles saved there are not deleted automatically. Remove the ones you don’t need in the Files app"
+            "value" : "Files saved there are not deleted automatically. Remove the ones you don’t need in the Files app"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「全記録をバックアップ」のたびに、選んだフォルダにも同じファイルを保存します\n\nファイルアプリに表示される場所から選べます。健康の記録が入るので、他の人と共有していない場所を選んでください\n\n別の保存先に保存できなかったときも、アプリ内のバックアップは残ります\n\n別の保存先に保存したファイルは自動では消えません。不要なものはファイルアプリで削除してください"
+            "value" : "別の保存先に保存したファイルは自動では消えません。不要なものはファイルアプリで削除してください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‘모든 기록 백업’을 할 때마다 선택한 폴더에도 같은 파일을 저장합니다\n\n파일 앱에 표시되는 위치에서 고를 수 있습니다. 건강 기록이 들어 있으므로 다른 사람과 공유하지 않는 위치를 선택하세요\n\n다른 저장 위치에 저장하지 못해도 앱 안의 백업은 남습니다\n\n다른 저장 위치에 저장한 파일은 자동으로 지워지지 않습니다. 필요 없는 파일은 파일 앱에서 삭제하세요"
+            "value" : "다른 저장 위치에 저장한 파일은 자동으로 지워지지 않습니다. 필요 없는 파일은 파일 앱에서 삭제하세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每次「備份所有記錄」時，也會將相同檔案儲存到所選資料夾\n\n可選擇「檔案」App 中顯示的位置。檔案包含健康記錄，請選擇未與他人共享的位置\n\n即使無法儲存到其他儲存位置，App 內的備份仍會保留\n\n儲存在其他儲存位置的檔案不會自動刪除，不需要的檔案請在「檔案」App 中刪除"
+            "value" : "儲存在其他儲存位置的檔案不會自動刪除，不需要的檔案請在「檔案」App 中刪除"
+          }
+        }
+      }
+    },
+    "backup.external.help.failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If Saving Fails"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存できなかったとき"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장하지 못했을 때"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法儲存時"
+          }
+        }
+      }
+    },
+    "backup.external.help.kept" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If saving there fails, the backup in the app is still kept"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別の保存先に保存できなかったときも、アプリ内のバックアップは残ります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 저장 위치에 저장하지 못해도 앱 안의 백업은 남습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即使無法儲存到其他儲存位置，App 內的備份仍會保留"
+          }
+        }
+      }
+    },
+    "backup.external.help.places" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can choose any location shown in the Files app. The file contains health records, so choose a place you don’t share with others"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルアプリに表示される場所から選べます。健康の記録が入るので、他の人と共有していない場所を選んでください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 앱에 표시되는 위치에서 고를 수 있습니다. 건강 기록이 들어 있으므로 다른 사람과 공유하지 않는 위치를 선택하세요"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可選擇「檔案」App 中顯示的位置。檔案包含健康記錄，請選擇未與他人共享的位置"
+          }
+        }
+      }
+    },
+    "backup.external.help.save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each time you use “Back Up All Records”, the same file is also saved to the folder you choose"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「全記録をバックアップ」のたびに、選んだフォルダにも同じファイルを保存します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘모든 기록 백업’을 할 때마다 선택한 폴더에도 같은 파일을 저장합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次「備份所有記錄」時，也會將相同檔案儲存到所選資料夾"
           }
         }
       }
@@ -820,6 +936,35 @@
         }
       }
     },
+    "backup.list.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeps 5 files and deletes the oldest first. Files in the other save location are not deleted"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5ファイルを残し古いものから消します。別の保存先にあるファイルは消しません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 5개를 남기고 오래된 것부터 삭제합니다. 다른 저장 위치에 있는 파일은 삭제하지 않습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留 5 個檔案，從最舊的開始刪除。其他儲存位置的檔案不會刪除"
+          }
+        }
+      }
+    },
     "backup.none" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -907,31 +1052,89 @@
         }
       }
     },
-    "backup.prune.help" : {
+    "backup.prune.help.copy" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When on, backing up keeps only the last 5 years of records in the app and deletes older ones\n\nRecords are deleted only after the backup has been saved and verified\n\nYou can restore them from the backup marked “Before cleanup”, so keep that file\n\nDeleting the app also deletes its backups, so it is safer to keep a copy elsewhere too"
+            "value" : "Deleting the app also deletes its backups, so it is safer to keep a copy elsewhere too"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "オンにすると、バックアップのときに直近5年分の記録だけをアプリに残し、それより古い記録を削除して整理します\n\n削除するのは、バックアップを保存できたことを確かめた後です\n\n削除した記録は、「整理前」と付いたバックアップから復元できます。そのファイルは消さずに残してください\n\nアプリを削除するとバックアップも消えるので、別の場所にもコピーしておくと安心です"
+            "value" : "アプリを削除するとバックアップも消えるので、別の場所にもコピーしておくと安心です"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "켜면 백업할 때 최근 5년분의 기록만 앱에 남기고, 그보다 오래된 기록은 삭제해 정리합니다\n\n백업이 저장된 것을 확인한 뒤에 삭제합니다\n\n삭제한 기록은 ‘정리 전’이라고 표시된 백업에서 복원할 수 있습니다. 그 파일은 지우지 말고 남겨 두세요\n\n앱을 삭제하면 백업도 지워지므로 다른 곳에도 복사해 두면 안심입니다"
+            "value" : "앱을 삭제하면 백업도 지워지므로 다른 곳에도 복사해 두면 안심입니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟後，備份時只在 App 保留最近 5 年的記錄，並刪除更早的記錄\n\n確認備份已儲存後才會刪除\n\n刪除的記錄可從標示「清理前」的備份還原，請保留該檔案\n\n刪除 App 時備份也會一併刪除，建議另外複製到其他位置"
+            "value" : "刪除 App 時備份也會一併刪除，建議另外複製到其他位置"
+          }
+        }
+      }
+    },
+    "backup.prune.help.records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When on, once a backup succeeds, only the last 5 years of records are kept in the app and older ones are deleted"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンにすると、バックアップが成功した後に直近5年分の記録だけをアプリに残し、それより古い記録を削除して整理します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜면 백업이 성공한 뒤에 최근 5년분의 기록만 앱에 남기고, 그보다 오래된 기록은 삭제해 정리합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟後，備份成功後只在 App 保留最近 5 年的記錄，並刪除更早的記錄"
+          }
+        }
+      }
+    },
+    "backup.prune.help.restore" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can restore them from the backup marked “Before cleanup”. That file is also deleted automatically once it is no longer among the 5 most recent, so copy it to another location if you want to keep it"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除した記録は、「整理前」と付いたバックアップから復元できます。そのファイルも新しい5個から外れると自動で削除するので、残したいときは別の場所にコピーしてください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "삭제한 기록은 ‘정리 전’이라고 표시된 백업에서 복원할 수 있습니다. 그 파일도 최근 5개에서 벗어나면 자동으로 삭제되므로, 남기고 싶으면 다른 위치에 복사하세요"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除的記錄可從標示「清理前」的備份還原。該檔案不在最新 5 個之內時也會自動刪除，如需保留請複製到其他位置"
           }
         }
       }
@@ -20205,31 +20408,234 @@
         }
       }
     },
-    "settings.help.exportRecords" : {
+    "settings.help.exportRecords.delete" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saves all records and settings (display, record screen, graphs, statistics, analysis layout, height, and goals) as a JSON file inside the app\n\nOther apps can’t see the file, and you can pick it from a list when restoring\n\nDeleting the app also deletes its backups. Before changing devices or deleting the app, use “Copy to Another Location” to keep a copy outside the app\n\nChoose a folder once in “Also Save To” and every backup is saved there too\n\nDevice-specific settings such as Health integration are not included"
+            "value" : "Deleting the app also deletes its backups. In case you change devices or your device fails, use “Copy to Another Location” to keep a copy outside the app too"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "すべての記録と設定（表示・記録画面・グラフ・統計・分析の配置・身長・目標値）を JSON ファイルにして、アプリ内に保存します\n\n保存したファイルは他のアプリからは見えず、復元するときに一覧から選べます\n\nアプリを削除するとバックアップも消えます。機種変更やアプリの削除に備えるときは、「別の場所にコピーする」でアプリの外にも保存してください\n\n別の保存先を一度選んでおくと、バックアップのたびにそこにも保存します\n\nヘルスケア連携など端末ごとの設定は含みません"
+            "value" : "アプリを削除するとバックアップも消えます。機種変更や故障にも備えて「別の場所にコピーする」でアプリの外にも保存してください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모든 기록과 설정(표시·기록 화면·그래프·통계·분석 배치·키·목표값)을 JSON 파일로 만들어 앱 안에 저장합니다\n\n저장한 파일은 다른 앱에서 보이지 않으며, 복원할 때 목록에서 고를 수 있습니다\n\n앱을 삭제하면 백업도 지워집니다. 기기 변경이나 앱 삭제에 대비할 때는 ‘다른 위치에 복사’로 앱 밖에도 저장하세요\n\n다른 저장 위치를 한 번 선택해 두면 백업할 때마다 그곳에도 저장합니다\n\n건강 연동 등 기기별 설정은 포함하지 않습니다"
+            "value" : "앱을 삭제하면 백업도 지워집니다. 기기 변경이나 고장에도 대비해 ‘다른 위치에 복사’로 앱 밖에도 저장하세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將所有記錄與設定（顯示、記錄畫面、圖表、統計、分析配置、身高與目標值）製成 JSON 檔案，儲存在 App 內\n\n其他 App 看不到儲存的檔案，還原時可從列表選擇\n\n刪除 App 時備份也會一併刪除。更換裝置或刪除 App 前，請用「複製到其他位置」另存到 App 外\n\n只要選擇一次其他儲存位置，每次備份都會同時儲存到該處\n\n不包含健康連動等各裝置專屬的設定"
+            "value" : "刪除 App 時備份也會一併刪除。為防更換裝置或故障，請用「複製到其他位置」另存到 App 外"
+          }
+        }
+      }
+    },
+    "settings.help.exportRecords.device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device-specific settings such as Health integration are not included in the backup"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップにはヘルスケア連携など端末ごとの設定は含まれません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "백업에는 건강 연동 등 기기별 설정이 포함되지 않습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "備份不包含健康連動等各裝置專屬的設定"
+          }
+        }
+      }
+    },
+    "settings.help.exportRecords.excluded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Included"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "含まれないもの"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "포함되지 않는 항목"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不包含的項目"
+          }
+        }
+      }
+    },
+    "settings.help.exportRecords.external" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set a folder in “Also Save To” and every backup is saved there too"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「別の保存先」を指定すればバックアップのたびにそこにも保存します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘다른 저장 위치’를 지정하면 백업할 때마다 그곳에도 저장합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定「其他儲存位置」後，每次備份都會同時儲存到該處"
+          }
+        }
+      }
+    },
+    "settings.help.exportRecords.limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app keeps the 5 most recent backups. Older ones are deleted automatically"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリ内には新しい5個まで残し、古いものは自動で削除します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 안에는 최근 5개까지만 남기고, 오래된 백업은 자동으로 삭제합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 內最多保留最新的 5 個備份，較舊的會自動刪除"
+          }
+        }
+      }
+    },
+    "settings.help.exportRecords.list" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files saved in the app are listed in “Restore from Backup”. They can’t be seen from outside the app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリ内に保存したファイルは「バックアップから復元」で一覧表示します。外部からは見えません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 안에 저장한 파일은 ‘백업에서 복원’에 목록으로 표시됩니다. 외부에서는 보이지 않습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存在 App 內的檔案會列在「從備份還原」中，從外部無法看到"
+          }
+        }
+      }
+    },
+    "settings.help.exportRecords.save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Writes all records and settings (display, record screen, graphs, statistics, analysis layout, height, and goals) to a file and saves it"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての記録と設定（表示・記録画面・グラフ・統計・分析の配置・身長・目標値）をファイルに書き出して保存します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 기록과 설정(표시·기록 화면·그래프·통계·분석 배치·키·목표값)을 파일로 내보내 저장합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將所有記錄與設定（顯示、記錄畫面、圖表、統計、分析配置、身高與目標值）匯出成檔案並儲存"
+          }
+        }
+      }
+    },
+    "settings.help.exportRecords.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save a Backup"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップを保存する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "백업 저장하기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存備份"
           }
         }
       }
@@ -20263,31 +20669,263 @@
         }
       }
     },
-    "settings.help.importRecords" : {
+    "settings.help.importRecords.choose" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose a backup saved in the app from the list to restore it\n\nIf you’ve chosen an extra folder, files that are only there are listed too\n\nUse “Choose from Another Location” for files copied outside the app or earlier backups\n\nRecords in the backup are restored to how they were when it was made\n\nRecords you added later are not changed\n\nIf the backup includes settings, you will be asked whether to restore them too\n\nUse the button at the right to delete older backups"
+            "value" : "Choose a backup saved in the app from the list to restore it"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アプリ内に保存したバックアップを一覧から選んで復元します\n\n別の保存先を選んでいるときは、そこにだけあるファイルも一覧に出ます\n\nアプリの外にコピーしたファイルや、以前のバックアップは「ほかの場所から選ぶ」で選べます\n\nバックアップした記録を、そのときの内容に戻します\n\nバックアップの後に追加した記録は変わりません\n\nバックアップに設定が含まれている場合は、設定も復元するかを確認します\n\n一覧の右のボタンから、古いバックアップを削除できます"
+            "value" : "アプリ内に保存したバックアップを一覧から選んで復元します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "앱 안에 저장한 백업을 목록에서 골라 복원합니다\n\n다른 저장 위치를 선택했다면 그곳에만 있는 파일도 목록에 표시됩니다\n\n앱 밖에 복사한 파일이나 이전 백업은 ‘다른 위치에서 선택’으로 고를 수 있습니다\n\n백업한 기록을 백업 당시의 내용으로 되돌립니다\n\n백업한 뒤에 추가한 기록은 바뀌지 않습니다\n\n백업에 설정이 포함되어 있으면 설정도 복원할지 확인합니다\n\n목록 오른쪽 버튼으로 오래된 백업을 삭제할 수 있습니다"
+            "value" : "앱 안에 저장한 백업을 목록에서 골라 복원합니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從列表選擇儲存在 App 內的備份進行還原\n\n已選擇其他儲存位置時，也會列出僅存在該處的檔案\n\n複製到 App 外的檔案或先前的備份，可用「從其他位置選擇」\n\n將已備份的記錄還原成備份當時的內容\n\n備份之後新增的記錄不會變更\n\n若備份包含設定，會詢問是否一併還原設定\n\n可用列表右側的按鈕刪除較舊的備份"
+            "value" : "從列表選擇儲存在 App 內的備份進行還原"
+          }
+        }
+      }
+    },
+    "settings.help.importRecords.cleanup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Old Backups"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古いバックアップを削除する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오래된 백업 삭제하기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除舊備份"
+          }
+        }
+      }
+    },
+    "settings.help.importRecords.delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the button at the right to delete older backups"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一覧の右のボタンから、古いバックアップを削除できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목록 오른쪽 버튼으로 오래된 백업을 삭제할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可用列表右側的按鈕刪除較舊的備份"
+          }
+        }
+      }
+    },
+    "settings.help.importRecords.external" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you’ve chosen an extra folder, files that are only there are listed too"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別の保存先を選んでいるときは、そこにだけあるファイルも一覧に出ます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 저장 위치를 선택했다면 그곳에만 있는 파일도 목록에 표시됩니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已選擇其他儲存位置時，也會列出僅存在該處的檔案"
+          }
+        }
+      }
+    },
+    "settings.help.importRecords.later" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records you added later are not changed"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップの後に追加した記録は変わりません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "백업한 뒤에 추가한 기록은 바뀌지 않습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "備份之後新增的記錄不會變更"
+          }
+        }
+      }
+    },
+    "settings.help.importRecords.other" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use “Choose from Another Location” for files copied outside the app or earlier backups"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリの外にコピーしたファイルや、以前のバックアップは「ほかの場所から選ぶ」で選べます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 밖에 복사한 파일이나 이전 백업은 ‘다른 위치에서 선택’으로 고를 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製到 App 外的檔案或先前的備份，可用「從其他位置選擇」"
+          }
+        }
+      }
+    },
+    "settings.help.importRecords.restored" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records in the backup are restored to how they were when it was made"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップした記録を、そのときの内容に戻します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "백업한 기록을 백업 당시의 내용으로 되돌립니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將已備份的記錄還原成備份當時的內容"
+          }
+        }
+      }
+    },
+    "settings.help.importRecords.result" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records After Restoring"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復元後の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복원 후의 기록"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還原後的記錄"
+          }
+        }
+      }
+    },
+    "settings.help.importRecords.settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the backup includes settings, you will be asked whether to restore them too"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップに設定が含まれている場合は、設定も復元するかを確認します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "백업에 설정이 포함되어 있으면 설정도 복원할지 확인합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若備份包含設定，會詢問是否一併還原設定"
           }
         }
       }

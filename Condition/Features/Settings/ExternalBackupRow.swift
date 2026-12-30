@@ -14,7 +14,10 @@ struct ExternalBackupRow: View {
     var body: some View {
         HStack(spacing: 8) {
             Spacer(minLength: 0)
-            HelpTitle(titleKey: "backup.external", helpKey: "backup.external.help")
+            HStack(spacing: 4) {
+                Text("backup.external")
+                BackupHelpButton(page: .external)
+            }
             control
                 .buttonStyle(.borderless)
         }

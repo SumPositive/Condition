@@ -53,6 +53,18 @@ enum BackupFolder {
         return target
     }
 
+    /// アプリ内に残す個数
+    static let maxCount = 5
+
+    /// 新しい順に maxCount 個だけ残し、古いものを削除する。「整理前」も区別しない
+    /// 端末の時計が戻っていても、保存したばかりの latest は必ず残す
+    static func removeOldFiles(keeping latest: URL, in folder: URL = url) throws {
+        let others = try files(in: folder).filter { $0.name != latest.lastPathComponent }
+        for file in others.dropFirst(maxCount - 1) {
+            try FileManager.default.removeItem(at: file.url)
+        }
+    }
+
     /// 保存したファイルを読み直し、取り込める形で全件入っているかを確かめる。
     /// 古い記録の削除は取り消せないので、確かめられないときは削除しない
     static func contains(records: Int, symptoms: Int, at url: URL) -> Bool {

@@ -26,6 +26,8 @@ struct ScreenHelpButton<Content: View>: View {
     let title: Text
     /// 画面名の下に置くとき、高さを詰める
     var isCompact = false
+    /// 項目の横に置くとき、InlineHelpButton と同じ小さな疑問符にする
+    var isInline = false
     @ViewBuilder let content: () -> Content
     @State private var showsHelp = false
 
@@ -34,10 +36,16 @@ struct ScreenHelpButton<Content: View>: View {
             showsHelp = true
         } label: {
             // ヘルプは疑問符だけを表示し、名称は読み上げに残す
-            HelpIcon(font: .system(size: 14))
-                // 画面名の下では高さを詰めるぶん、押しやすいよう横幅を広めにとる
-                .frame(minWidth: isCompact ? 60 : 34, minHeight: isCompact ? 22 : 32)
-                .contentShape(Rectangle())
+            if isInline {
+                HelpIcon()
+                    .padding(6)
+                    .contentShape(Rectangle())
+            } else {
+                HelpIcon(font: .system(size: 14))
+                    // 画面名の下では高さを詰めるぶん、押しやすいよう横幅を広めにとる
+                    .frame(minWidth: isCompact ? 60 : 34, minHeight: isCompact ? 22 : 32)
+                    .contentShape(Rectangle())
+            }
         }
         .accessibilityLabel(Text("button.help"))
         .sheet(isPresented: $showsHelp) {
@@ -110,6 +118,31 @@ struct HelpRow: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+/// 見出しと説明の行を1枚のカードにまとめる。説明が多いヘルプを目的ごとに分けるときに使う
+struct HelpTopic<Content: View>: View {
+    let title: LocalizedStringKey
+    @ViewBuilder let content: Content
+
+    init(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.content = content()
+    }
+
+    var body: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(title)
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                content
+                    .font(.subheadline)
+            }
+            .padding(.vertical, 6)
+        }
+        .listSectionSpacing(12)
     }
 }
 

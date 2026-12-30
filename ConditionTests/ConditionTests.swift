@@ -4327,6 +4327,30 @@ struct BackupFolderTests {
         #expect(files.filter(\.isArchive).map(\.name) == [archive.lastPathComponent])
     }
 
+    @Test("新しい5個だけ残し、保存したばかりのファイルは時計が戻っていても消さない")
+    func removesOldFiles() throws {
+        let folder = makeFolder()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        var saved: [URL] = []
+        for index in 0..<7 {
+            let url = try BackupFolder.save(Data(), date: date + Double(index), isArchive: index == 0, in: folder)
+            try FileManager.default.setAttributes([.modificationDate: date + Double(index)], ofItemAtPath: url.path)
+            saved.append(url)
+        }
+        try Data().write(to: folder.appending(path: "memo.txt"))
+        try BackupFolder.removeOldFiles(keeping: saved[6], in: folder)
+        #expect(try BackupFolder.files(in: folder).map(\.name) == saved[2...].reversed().map(\.lastPathComponent))
+        #expect(FileManager.default.fileExists(atPath: folder.appending(path: "memo.txt").path))
+
+        let latest = try BackupFolder.save(Data(), date: date - 60, in: folder)
+        try FileManager.default.setAttributes([.modificationDate: date - 60], ofItemAtPath: latest.path)
+        try BackupFolder.removeOldFiles(keeping: latest, in: folder)
+        let names = try BackupFolder.files(in: folder).map(\.name)
+        #expect(names.count == 5)
+        #expect(names.contains(latest.lastPathComponent))
+    }
+
     @Test("保存したファイルに全件入っているときだけ、確かめられたとする")
     func verifiesSavedFile() throws {
         let folder = makeFolder()

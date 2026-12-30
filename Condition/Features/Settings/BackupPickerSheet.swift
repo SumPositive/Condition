@@ -63,6 +63,9 @@ struct BackupPickerSheet: View {
                     }
                 } header: {
                     Text("backup.list")
+                } footer: {
+                    // 自動で消えることを、一覧を見ている場で伝える
+                    if !files.isEmpty { Text("backup.list.note") }
                 }
                 if let externalFolder { externalSection(externalFolder) }
                 Section {
