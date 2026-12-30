@@ -123,6 +123,24 @@ Condition/
 
 ## 開発者メモ
 
+### StoreKit テスト
+
+プレミアム（買い切り）の商品 ID は `com.azukid.AzBodyNote.plus`
+
+**商品情報の管理**
+
+通常の開発では `Configuration.storekit` をリポジトリに置かない。ローカル定義を有効にすると、StoreKit はそのファイルから商品情報を取得する。ローカルでの変更は App Store Connect に反映されず、国・地域別の価格や翻訳のずれを見落としやすいため、通常のテストには App Store Connect の登録情報を使う。
+
+- 販売価格は App Store Connect で管理し、アプリには StoreKit の `product.displayPrice` をそのまま表示する
+- 買い切り表記は商品名に含める。アプリの購入画面は `Localizable.xcstrings` を使うため、商品名や説明を変更したら App Store Connect の「表示名と説明」と全4言語で照合する
+
+**購入・復元の確認**
+
+- Xcode の共有スキームでは「Edit Scheme → Run → Options → StoreKit Configuration」を `None` にする
+- 開発ビルドでは実機の Sandbox Apple アカウントで商品取得、現地通貨の価格表示、購入、復元を確認する
+- リリース前は TestFlight でも購入と復元を確認する。Sandbox と TestFlight では実課金は発生しない
+- オフラインでの確認や購入エラーの再現が必要なときだけ、個人用スキームで一時的にローカル定義を使う。確認後は `None` に戻し、設定ファイルはコミットしない
+
 ### 症状メモ設計（2.9.0）
 
 **データ**

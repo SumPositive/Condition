@@ -10,7 +10,8 @@ private extension UsagePlan {
         switch self {
         case .free:        return "plan.free"
         case .advertising: return "plan.ads"
-        case .plus:        return "plan.plus"
+        // 購入画面では買い切りを含む商品名を表示する
+        case .plus:        return "plan.premium.displayName"
         }
     }
 
@@ -24,7 +25,8 @@ private extension UsagePlan {
         case .advertising:
             return ["plan.detail.banner", "plan.detail.allRecords"] + (offersWeather ? ["plan.detail.weatherAd"] : [])
         case .plus:
-            return ["plan.detail.noAds", "plan.detail.allRecords"] + ["plan.detail.report", "plan.detail.compare"]
+            // ストアと同じ説明に続けて追加機能を案内する
+            return ["plan.premium.description", "plan.detail.report", "plan.detail.compare"]
                 + (offersWeather ? ["plan.detail.weatherAnytime"] : [])
         }
     }
@@ -252,7 +254,7 @@ struct UsagePlanSheet: View {
             .foregroundStyle(isSelectable(option) ? Color.accentColor : Color.primary)
             if let price {
                 // 価格はストアから取得した現地通貨で示す
-                Text(String(format: String(localized: "plan.once"), price))
+                Text(verbatim: price)
                     .font(.subheadline.bold())
                     .foregroundStyle(Color.accentColor)
             }
