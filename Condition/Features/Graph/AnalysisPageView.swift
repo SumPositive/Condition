@@ -2378,13 +2378,9 @@ struct AnalysisLayoutSettingsView: View {
     isPageNameFocused = false
     expandedPanel = nil
     let current = settings.analysisLayout
-    var reset = AnalysisLayout.migrated(
-      graphOrder: settings.graphDisplayOrder,
-      hiddenGraphs: settings.graphHiddenPanels,
-      statOrder: settings.statSectionOrder,
-      hiddenStats: settings.statHiddenSections,
-      statDays: settings.statDays
-    )
+    // 配置とページ名だけを戻し、期間の同期設定も維持する
+    var reset = AnalysisLayout.initial
+    reset.periodSync = current.periodSync
     reset.period1 = current.period1
     reset.period2 = current.period2
     reset.period3 = current.period3

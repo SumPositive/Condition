@@ -167,13 +167,7 @@ final class AppSettings {
         didSet { saveStatHeightOverrides() }
     }
     /// 3つの分析ページに属する図表、順位、表示状態、期間、ページ名
-    var analysisLayout = AnalysisLayout.migrated(
-        graphOrder: GraphKind.allCases.map(\.rawValue),
-        hiddenGraphs: [],
-        statOrder: StatSection.allCases.map(\.rawValue),
-        hiddenStats: [],
-        statDays: GraphPeriod.threeMonths.rawValue
-    ) {
+    var analysisLayout = AnalysisLayout.initial {
         didSet { saveAnalysisLayout() }
     }
     /// 各症状パネルで最後に選んだ症状ID
@@ -285,6 +279,15 @@ final class AppSettings {
            var saved = try? JSONDecoder().decode(AnalysisLayout.self, from: data) {
             saved.normalize()
             analysisLayout = saved
+            return
+        }
+        // 保存済みの配置がない場合だけ新しい初期配置を使う
+        let legacyKeys = [
+            SettingsKeys.settGraphDisplayOrder, SettingsKeys.settGraphHiddenPanels,
+            SettingsKeys.settStatSections, SettingsKeys.settStatHiddenSections,
+        ]
+        guard legacyKeys.contains(where: { ud.array(forKey: $0) != nil }) else {
+            analysisLayout = .initial
             return
         }
         // 旧グラフ・統計の順序と非表示を、そのまま分析ページ1・2へ移す

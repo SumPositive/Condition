@@ -221,6 +221,34 @@ struct SymptomAnalysisTests {
 @Suite("Analysis Layout Tests")
 struct AnalysisLayoutTests {
 
+    @Test("初期配置では血圧・体重・症状の順に全図表を振り分ける")
+    func initialAnalysisLayout() {
+        let layout = AnalysisLayout.initial
+        #expect(layout.title(in: .one) == String(localized: "metric.bloodPressure"))
+        #expect(layout.title(in: .two) == String(localized: "metric.weight"))
+        #expect(layout.title(in: .three) == String(localized: "analysis.symptoms"))
+        #expect(layout.visiblePanels(in: .one) == [
+            .statBloodPressureSummary, .graphBloodPressure, .statBloodPressureDistribution,
+            .statBloodPressureRatio, .statBloodPressureByCategory, .statBloodPressure24Hours,
+            .statBloodPressureLeftRight, .statSleepStartBloodPressure, .statSleepDurationBloodPressure,
+            .graphHeartRate, .graphPulsePressure,
+        ])
+        #expect(layout.visiblePanels(in: .two) == [
+            .statWeightSummary, .graphWeight, .graphWeightChange, .graphBMI,
+            .statWeightBloodPressure, .statBodyTemperatureSummary, .graphBodyTemperature,
+        ])
+        #expect(layout.visiblePanels(in: .three) == [
+            .symptomOverview, .symptomCalendar, .symptomFrequency, .symptomSummary, .symptomTriggers,
+        ])
+        #expect(layout.hiddenPanels == [
+            .graphBodyFat, .graphSkeletalMuscle, .statBodyTemperature24Hours, .statBodyTemperatureDistribution,
+        ])
+        // 再読み込み時に不足や重複の補正が発生しないことを確認する
+        var normalized = layout
+        normalized.normalize()
+        #expect(normalized == layout)
+    }
+
     @Test("旧グラフと統計の配置をページ1と2へ移行する")
     func migratesLegacyLayout() {
         let layout = AnalysisLayout.migrated(

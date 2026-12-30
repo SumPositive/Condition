@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-512 -512 2048 2048">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5d78f"/>
+      <stop offset="0.55" stop-color="#e6c06a"/>
+      <stop offset="1" stop-color="#d6a83d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 明るい背景でも外側の水紋が見えるように不透明度を上げる -->
+  <ellipse cx="512" cy="802.4" rx="92" ry="27.6" fill="none" stroke="url(#gold)" stroke-width="34" opacity="1"/>
+  <ellipse cx="512" cy="802.4" rx="210" ry="63.0" fill="none" stroke="url(#gold)" stroke-width="26" opacity="0.92"/>
+  <ellipse cx="512" cy="802.4" rx="330" ry="99.0" fill="none" stroke="url(#gold)" stroke-width="20" opacity="0.82"/>
+  <ellipse cx="512" cy="802.4" rx="452" ry="135.6" fill="none" stroke="url(#gold)" stroke-width="15" opacity="0.70"/>
+  <ellipse cx="512" cy="802.4" rx="560" ry="168.0" fill="none" stroke="url(#gold)" stroke-width="11" opacity="0.56"/>
+
+  <!-- ハートと水紋で金色のグラデーションを共有する -->
+  <path d="M50 88 C 20 66, 4 48, 4 30 C 4 14, 16 4, 30 4 C 40 4, 47 10, 50 18 C 53 10, 60 4, 70 4 C 84 4, 96 14, 96 30 C 96 48, 80 66, 50 88 Z" transform="translate(202 226.8) scale(6.2)" fill="url(#gold)"/>
+</svg>

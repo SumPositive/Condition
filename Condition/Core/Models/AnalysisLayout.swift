@@ -22,7 +22,7 @@ enum AnalysisPage: Int, CaseIterable, Codable, Identifiable {
     String(format: String(localized: "analysis.page.titleFormat"), rawValue)
   }
 
-  /// 初回にページ名へ設定するプリセット
+  /// 旧配置で使うページ名
   var presetTitle: String {
     switch self {
     case .one: return String(localized: "analysis.page.preset.trends")
@@ -204,7 +204,14 @@ struct AnalysisLayout: Codable, Equatable {
 
   /// 未設定のページにはプリセットを初期値として返す
   func pageNameInput(in page: AnalysisPage) -> String {
-    pageNames?[String(page.rawValue)] ?? page.presetTitle
+    if let name = pageNames?[String(page.rawValue)] { return name }
+    // 旧配置では未編集のページ名も従来のままにする
+    if version < 2 { return page.presetTitle }
+    switch page {
+    case .one: return String(localized: "metric.bloodPressure")
+    case .two: return String(localized: "metric.weight")
+    case .three: return String(localized: "analysis.symptoms")
+    }
   }
 
   /// ページ名の最大文字数。タブの見出しに収まる長さ
@@ -323,6 +330,42 @@ struct AnalysisLayout: Codable, Equatable {
     }
   }
 
+  // 症状ページの並びは初期配置と旧設定の移行で共通
+  private static let symptomPanels: [AnalysisPanelID] = [
+    .symptomOverview,
+    .symptomCalendar,
+    .symptomFrequency,
+    .symptomSummary,
+    .symptomTriggers,
+  ]
+
+  /// 新規利用時と「初期配置に戻す」で使う配置
+  static var initial: AnalysisLayout {
+    // 非表示一覧もページ内の順序で表示する
+    let hiddenPanels: [AnalysisPanelID] = [
+      .graphBodyFat, .graphSkeletalMuscle, .statBodyTemperature24Hours,
+      .statBodyTemperatureDistribution,
+    ]
+    return AnalysisLayout(
+      version: 2,
+      page1: [
+        .statBloodPressureSummary, .graphBloodPressure, .statBloodPressureDistribution,
+        .statBloodPressureRatio, .statBloodPressureByCategory, .statBloodPressure24Hours,
+        .statBloodPressureLeftRight, .statSleepStartBloodPressure, .statSleepDurationBloodPressure,
+        .graphHeartRate, .graphPulsePressure,
+      ],
+      page2: [
+        .statWeightSummary, .graphWeight, .graphWeightChange, .graphBMI,
+        .statWeightBloodPressure, .statBodyTemperatureSummary, .graphBodyTemperature,
+      ] + hiddenPanels,
+      page3: symptomPanels,
+      hidden: Set(hiddenPanels),
+      period1: GraphPeriod.month.rawValue,
+      period2: GraphPeriod.threeMonths.rawValue,
+      period3: GraphPeriod.threeMonths.rawValue
+    )
+  }
+
   static func migrated(
     graphOrder: [Int],
     hiddenGraphs: [Int],
@@ -347,13 +390,7 @@ struct AnalysisLayout: Codable, Equatable {
     var result = AnalysisLayout(
       page1: graphPanels,
       page2: statPanels,
-      page3: [
-        .symptomOverview,
-        .symptomCalendar,
-        .symptomFrequency,
-        .symptomSummary,
-        .symptomTriggers,
-      ],
+      page3: symptomPanels,
       hidden: hidden,
       period1: GraphPeriod.month.rawValue,
       period2: GraphPeriod(rawValue: statDays)?.rawValue ?? GraphPeriod.threeMonths.rawValue,
