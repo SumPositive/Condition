@@ -1,7 +1,7 @@
 # App Store スクリーンショットの自動撮影・アップロード（Vitalin / 体調メモ）
 
 `fastlane snapshot` でシミュレータからスクショを自動撮影し、`deliver` でアップロードします
-撮影対象は 4 タブ（記録一覧 / グラフ / 統計 / 設定）の 4 カット
+撮影対象は 4 タブ（記録一覧 / 血圧 / 体重 / 症状）の 5 カット（症状は上部と下へ送った位置の 2 カット）。分析ページは常に初期配置で撮る
 まずは **ja/en-US × iPhone 17 Pro Max** で仕組みを検証し、動いたら言語・デバイスを増やす方針です
 
 ---
@@ -17,7 +17,7 @@ Claude が以下を用意済みです:
 
 **UITest 側（新規ターゲットに取り込む素材）**
 - `ConditionUITests/SnapshotHelper.swift` … fastlane 公式ヘルパー（Xcode 26 対応版）
-- `ConditionUITests/ConditionUITests.swift` … 撮影用 UI テスト（4 タブを index でタップして 4 カット）
+- `ConditionUITests/ConditionUITests.swift` … 撮影用 UI テスト（4 タブを順に開いて 5 カット）
 
 **fastlane 設定**
 - `fastlane/Snapfile` … 撮影対象の言語・デバイス設定
@@ -68,7 +68,7 @@ fastlane screenshots
 
 - 初回はシミュレータのビルド＆起動で数分かかる
 - 成功すると `fastlane/screenshots/` に言語別フォルダ＋PNG が出力され、一覧 HTML が開く
-- `01Records` `02Graph` `03Statistics` `04Settings` の 4 枚が撮れていれば検証成功 🎉
+- `01Records` `02BloodPressure` `03Weight` `04Symptoms` `05SymptomFactors` の 5 枚が撮れていれば検証成功 🎉
 
 うまくいかない場合の主な原因:
 - シミュレータ名が違う → `Snapfile` の `devices([...])` を
@@ -94,7 +94,7 @@ fastlane screenshots
 ## App Store 用の合成（言葉と背景を付ける）
 
 `fastlane screenshots` は撮影のあと、`Scripts/StoreScreenshots/compose.swift` で
-App Store 用の画像（記録・推移・統計・症状の4枚 × 3機種 × 4言語）を
+App Store 用の画像（記録・血圧・体重・症状の4枚 × 3機種 × 4言語）を
 `fastlane/screenshots_store/` に書き出します。アップロードするのはこちらです
 
 ```bash
@@ -104,7 +104,7 @@ xcrun swift Scripts/StoreScreenshots/compose.swift --only ja --theme light --out
 ```
 
 - 文言・色・配置は `compose.swift` の先頭にまとめてある
-- 統計・症状は図表パネルを自動で探して切り抜く。画面構成を変えて見つからないときはエラーで止まる
+- 記録・血圧・体重は画面全体を使い、症状は図表パネルを自動で探して切り抜く。画面構成を変えて見つからないときはエラーで止まる
 
 ---
 

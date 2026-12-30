@@ -3,7 +3,7 @@
 //  ConditionUITests
 //
 //  fastlane snapshot 用の UI テスト
-//  記録一覧 / 分析1 / 分析2 / 分析3 を順に撮影する（設定は撮らない）。
+//  記録一覧 / 分析1（血圧） / 分析2（体重） / 分析3（症状） を順に撮影する（設定は撮らない）。
 //  分析3は症状の図表が縦に長いので、上部と下へ送った位置の2カットにする
 //
 //  言語切替の方針（DialSplit / CreditMemo と同じ）:
@@ -35,6 +35,15 @@ final class ConditionUITests: XCTestCase {
         let app = XCUIApplication()
         setupSnapshot(app)
 
+        // 言語だけでは地域が決まらず、血圧・BMI の区分が「その他の地域」の基準になるので、
+        // 地域まで指定して各国の基準（JSH / KSH / TSOC・THS）で撮る
+        let regions = ["ja": "ja_JP", "ko": "ko_KR", "zh-Hant": "zh-Hant_TW", "zh_Hant": "zh-Hant_TW"]
+        if let i = app.launchArguments.lastIndex(of: "-AppleLocale"),
+           app.launchArguments.indices.contains(i + 1),
+           let region = regions[app.launchArguments[i + 1]] {
+            app.launchArguments[i + 1] = region
+        }
+
         // iPad のときだけ文字サイズを「特大」に固定して余白を締める
         // （large=.xxxLarge では 13インチだと控えめだったので xlarge=.accessibility2 へ）
         if UIDevice.current.userInterfaceIdiom == .pad {
@@ -50,13 +59,13 @@ final class ConditionUITests: XCTestCase {
         // 1 カット目: 記録一覧（起動時に選択済み）
         snapshot("01Records")
 
-        // 2 カット目: グラフ
+        // 2 カット目: 分析1（血圧）
         selectTab(app, id: "tab.graph", index: 1)
-        snapshot("02Graph")
+        snapshot("02BloodPressure")
 
-        // 3 カット目: 統計
+        // 3 カット目: 分析2（体重）
         selectTab(app, id: "tab.statistics", index: 2)
-        snapshot("03Statistics")
+        snapshot("03Weight")
 
         // 4 カット目: 分析3（発症カレンダー・発症の周期性）
         selectTab(app, id: "tab.analysis3", index: 3)

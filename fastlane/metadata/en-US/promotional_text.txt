@@ -1,1 +1,1 @@
-Blood pressure and BMI classes now follow the guidelines where you live. Log sleep with wake-time readings and see how it relates to your blood pressure.
+Bring a one-page report to your doctor, compare two periods side by side, and see blood pressure and BMI classes based on the guidelines where you live.

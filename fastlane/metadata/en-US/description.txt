@@ -1,6 +1,6 @@
 Record and review your vitals — blood pressure, heart rate, temperature, weight and more.
 
-A health diary that works with Apple Health to manage blood pressure, heart rate, weight, body temperature, steps, body fat, and skeletal muscle all in one place. Log entries quickly with an intuitive dial, and see how your body changes at a glance through graphs and statistics. You can also record symptoms such as headaches or stiff shoulders together with the environment, like temperature and pressure, and what came before, then look back on them.
+A health diary that works with Apple Health to manage blood pressure, heart rate, weight, body temperature, body fat, and skeletal muscle all in one place. Log entries quickly in a table or with a dial, and see how your body changes at a glance through graphs and statistics. You can also record symptoms such as headaches or stiff shoulders together with the environment, like temperature and pressure, and what came before, then look back on them.
 
 ■ Apple HealthKit Sync
 Data you record is synced automatically to the Health app. You can also import data from Health, so readings from Apple Watch, body composition scales, and other devices are managed together.
@@ -10,7 +10,6 @@ Data you record is synced automatically to the Health app. You can also import d
 ・Heart rate
 ・Body temperature
 ・Weight / BMI / body fat / skeletal muscle
-・Steps
 
 ■ Symptom Notes
 ・Record symptoms such as headaches, stiff shoulders, or dizziness with onset and end times and severity
@@ -19,21 +18,34 @@ Data you record is synced automatically to the Health app. You can also import d
 ・See patterns with the onset calendar, onset periodicity, onsets and environment, and onsets and what came before
 
 ■ Main Features
-・Dial input: intuitive, just spin to set a value
+・Two entry styles: type readings into a table, or spin a dial
+・Multiple readings: take up to 5 in a row and save the average
 ・Categories: auto-selected by time of day, such as waking or before bed (Unwell and before exercise are chosen when you record)
 ・Analysis: place graph, statistics, and symptom charts freely on three tabs (rename tabs and share one period across them)
-・Weather for measurements: record temperature and pressure too (fetched automatically in Japan)
+・Weather for measurements: record temperature and pressure too (nearby observations can be fetched in Japan)
 ・Sleep: save the time you fell asleep and how long you slept with wake-time records, and see how it relates to blood pressure (can be taken from the Health app)
 ・Measurement reminders: get notified at your usual measurement time for each category
 ・Graphs: view trends visually from weekly to yearly
 ・Statistics: detailed analysis such as BP distribution (based on your region's guidelines) and weight summary
-・Export: PDF, CSV, and JSON. JSON also backs up your records and settings, handy when switching devices
+・Export: PDF (preview, then share or print), CSV, and JSON
+・Backup: save all records and settings in the app and restore from a list. You can also save to a folder you choose, handy when switching devices
 ・Appearance: choose Light, Dark, or system Auto
 ・Dial design: change to the style you like
+
+■ Doctor Visit Report and Period Comparison (Premium)
+・Doctor visit report: a one-page PDF with morning, daytime, and evening blood pressure averages, how often you were within your goal, changes in weight and temperature, and symptoms
+・Compare periods: compare averages and symptom days with the period just before, the same time last year, or before and after a date you choose
+
+■ Usage Plans
+・Ad-free (free): shows records from the last 30 days (older records are kept, not deleted)
+・With ads (free): shows records from all periods
+・Premium (one-time purchase): no ads, all periods, doctor visit reports, and period comparison
 
 ■ Great For
 ・Managing Apple Watch and body-scale data all together
 ・Keeping a careful daily record and analysis of blood pressure and weight
 ・Understanding patterns in recurring symptoms such as headaches or stiff shoulders
-・Having your records ready at hand for doctor visits
+・Showing your doctor a clear summary of your records
 ・Anyone working on dieting or better health
+
+Note: This app is for recording and reviewing your own data. It is not intended for diagnosis or treatment.

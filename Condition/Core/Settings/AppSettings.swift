@@ -270,11 +270,18 @@ final class AppSettings {
     }
 
     private func saveAnalysisLayout() {
+        // 撮影中の配置で、シミュレータに保存済みの配置を上書きしない
+        guard !SnapshotSeed.isActive else { return }
         guard let data = try? JSONEncoder().encode(analysisLayout) else { return }
         ud.set(data, forKey: SettingsKeys.settAnalysisLayout)
     }
 
     private func loadAnalysisLayout() {
+        // 撮影では、シミュレータに残っている以前の配置に左右されないよう、常に初期配置を使う
+        if SnapshotSeed.isActive {
+            analysisLayout = .initial
+            return
+        }
         if let data = ud.data(forKey: SettingsKeys.settAnalysisLayout),
            var saved = try? JSONDecoder().decode(AnalysisLayout.self, from: data) {
             saved.normalize()

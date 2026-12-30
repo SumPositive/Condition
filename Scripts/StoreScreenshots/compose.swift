@@ -18,39 +18,39 @@ struct Copy { let tab, title, text: String }
 
 /// 場面（並び順がそのまま App Store の並び順になる）
 enum Scene: Int, CaseIterable {
-    case records, trends, stats, symptoms
+    case records, bloodPressure, weight, symptoms
 
-    var fileName: String { ["01Records", "02Trends", "03Stats", "04Symptoms"][rawValue] }
+    var fileName: String { ["01Records", "02BloodPressure", "03Weight", "04Symptoms"][rawValue] }
     /// 取扱説明の前段と同じ色
     var tone: String { ["#b3403d", "#7a4fc4", "#1f6fd1", "#b85c00"][rawValue] }
     /// 画面全体を見せる場合の元画像。nil なら図表パネルを切り抜く
-    var screen: String? { [Optional("01Records"), "02Graph", nil, nil][rawValue] }
+    var screen: String? { [Optional("01Records"), "02BloodPressure", "03Weight", nil][rawValue] }
 }
 
 /// 折り返してよい位置は <wbr> で示す
 let copies: [String: [Copy]] = [
     "ja": [
-        Copy(tab: "記録", title: "さっと残せる", text: "「記録」を押して、<wbr>数値を入れるだけ。<wbr>頭痛などの症状も、<wbr>同じ一覧に並びます"),
-        Copy(tab: "推移", title: "変化が<wbr>ひと目でわかる", text: "血圧や体重の動きを、<wbr>1週間から1年まで<wbr>グラフで見られます"),
-        Copy(tab: "統計", title: "自分の傾向が<wbr>見える", text: "血圧の分布や<wbr>基準との割合を、<wbr>自動で集計します"),
+        Copy(tab: "記録", title: "さっと残せる", text: "「測定」を押して、<wbr>数値を入れるだけ。<wbr>頭痛などの症状も、<wbr>同じ一覧に並びます"),
+        Copy(tab: "血圧", title: "変化が<wbr>ひと目でわかる", text: "血圧の平均と動きを、<wbr>1週間から1年まで<wbr>まとめて見られます"),
+        Copy(tab: "体重", title: "体の変化を<wbr>追いかける", text: "体重の動きや増減、<wbr>BMIを、<wbr>同じ画面で確かめられます"),
         Copy(tab: "症状", title: "症状を<wbr>振り返れる", text: "気温・気圧や<wbr>直前の状況と並べて、<wbr>どんなときに起きたかを<wbr>見返せます"),
     ],
     "en-US": [
-        Copy(tab: "Records", title: "Log it in seconds", text: "Tap Record and enter your numbers. Symptoms such as headaches appear in the same list."),
-        Copy(tab: "Trends", title: "See changes at a glance", text: "Follow blood pressure and weight on graphs, from one week to one year."),
-        Copy(tab: "Stats", title: "Know your patterns", text: "Blood pressure distribution and category ratios are worked out for you."),
+        Copy(tab: "Records", title: "Log it in seconds", text: "Tap Measure and enter your numbers. Symptoms such as headaches appear in the same list."),
+        Copy(tab: "BP", title: "See changes at a glance", text: "Check your blood pressure averages and trends, from one week to one year."),
+        Copy(tab: "Weight", title: "Follow your progress", text: "See your weight, how it is changing, and your BMI on one screen."),
         Copy(tab: "Symptoms", title: "Look back on symptoms", text: "See when they happened, alongside temperature, pressure, and what came before."),
     ],
     "ko": [
-        Copy(tab: "기록", title: "빠르게 남기기", text: "\"기록\"을 누르고 수치를 입력하기만 하면 됩니다. 두통 같은 증상도 같은 목록에 표시됩니다"),
-        Copy(tab: "추이", title: "변화를 한눈에", text: "혈압과 체중의 움직임을 1주부터 1년까지 그래프로 볼&nbsp;수&nbsp;있습니다"),
-        Copy(tab: "통계", title: "나의 경향 파악", text: "혈압 분포와 기준별 비율을 자동으로 집계합니다"),
+        Copy(tab: "기록", title: "빠르게 남기기", text: "\"측정\"을 누르고 수치를 입력하기만 하면 됩니다. 두통 같은 증상도 같은 목록에 표시됩니다"),
+        Copy(tab: "혈압", title: "변화를 한눈에", text: "혈압의 평균과 움직임을 1주부터 1년까지 한꺼번에 볼&nbsp;수&nbsp;있습니다"),
+        Copy(tab: "체중", title: "몸의 변화 따라가기", text: "체중의 움직임과 증감, BMI를 한 화면에서 확인할&nbsp;수&nbsp;있습니다"),
         Copy(tab: "증상", title: "증상을 돌아보기", text: "기온·기압, 직전 상황과 함께 언제 어떤 때 나타났는지 돌아볼&nbsp;수&nbsp;있습니다"),
     ],
     "zh-Hant": [
-        Copy(tab: "記錄", title: "快速記下", text: "點選「記錄」<wbr>並輸入數值即可。<wbr>頭痛等症狀<wbr>也會顯示在同一份清單中"),
-        Copy(tab: "趨勢", title: "變化一目了然", text: "以圖表查看<wbr>血壓與體重的變化，<wbr>期間從&nbsp;1&nbsp;週到&nbsp;1&nbsp;年"),
-        Copy(tab: "統計", title: "看見自己的傾向", text: "自動統計血壓分布<wbr>與各基準的比例"),
+        Copy(tab: "記錄", title: "快速記下", text: "點選「測量」<wbr>並輸入數值即可。<wbr>頭痛等症狀<wbr>也會顯示在同一份清單中"),
+        Copy(tab: "血壓", title: "變化一目了然", text: "一次查看<wbr>血壓的平均與變化，<wbr>期間從&nbsp;1&nbsp;週到&nbsp;1&nbsp;年"),
+        Copy(tab: "體重", title: "追蹤身體變化", text: "在同一畫面查看<wbr>體重的變化、增減<wbr>與&nbsp;BMI"),
         Copy(tab: "症狀", title: "回顧症狀", text: "與氣溫、氣壓及<wbr>發作前的狀況對照，<wbr>回顧何時、<wbr>在什麼情況下發作"),
     ],
 ]
@@ -68,7 +68,7 @@ struct Device {
     let panelWidth, panelRadius: Int
     let probeX: Double                    // パネルを探す列（左端のすぐ内側）
     let top, bottom: Double               // パネルを探す縦の範囲
-    let stats, symptoms: [Panel]
+    let symptoms: [Panel]                 // 症状の場面で切り抜くパネル
 }
 
 let devices = [
@@ -77,14 +77,12 @@ let devices = [
            screenWidth: 1100, bezel: 24, radius: 150,
            panelWidth: 1150, panelRadius: 64,
            probeX: 0.046, top: 0.12, bottom: 0.90,
-           stats: [Panel(shot: "03Statistics", index: 0), Panel(shot: "03Statistics", index: 1)],
            symptoms: [Panel(shot: "05SymptomFactors", index: -1), Panel(shot: "04Symptoms", index: 1)]),
     Device(name: "iPad Pro 13-inch (M5)", width: 2064, height: 2752,
            pad: 150, pill: 66, title: 160, body: 72, textHeight: 900,
            screenWidth: 1680, bezel: 40, radius: 90,
            panelWidth: 1880, panelRadius: 56,
            probeX: 0.022, top: 0.10, bottom: 0.975,
-           stats: [Panel(shot: "03Statistics", index: 0)],
            // 05 は言語で送り位置がずれ、上のパネルが切れることがあるので最後のパネルだけ使う
            symptoms: [Panel(shot: "04Symptoms", index: 0), Panel(shot: "05SymptomFactors", index: -1)]),
     Device(name: "iPhone Duo", width: 1398, height: 2034,
@@ -92,7 +90,6 @@ let devices = [
            screenWidth: 1080, bezel: 24, radius: 110,
            panelWidth: 1090, panelRadius: 60,
            probeX: 0.046, top: 0.02, bottom: 1.0,
-           stats: [Panel(shot: "03Statistics", index: 0)],
            symptoms: [Panel(shot: "05SymptomFactors", index: -1)]),
 ]
 
@@ -192,7 +189,7 @@ func html(_ scene: Scene, _ d: Device, _ locale: String) -> String {
         writePNG(loadImage(shot(name)), work.appendingPathComponent(file))
         view = "<div class='screen'><img src='\(file)'></div>"
     } else {
-        for (i, panel) in (scene == .stats ? d.stats : d.symptoms).enumerated() {
+        for (i, panel) in d.symptoms.enumerated() {
             let image = loadImage(shot(panel.shot))
             let rects = panelRects(image, d)
             let index = panel.index < 0 ? rects.count - 1 : panel.index
@@ -204,8 +201,8 @@ func html(_ scene: Scene, _ d: Device, _ locale: String) -> String {
             view += "<div class='panel'><img src='\(file)'></div>"
         }
     }
-    // パネルは1枚ごとに逆へ傾ける（統計と症状でも向きを変える）
-    let tilt = scene == .stats ? -2 : 2
+    // パネルは1枚ごとに逆へ傾ける
+    let tilt = 2
     let base = theme == "dark" ? "#2c2c2e" : "#ffffff"
     // 英語の見出しは長いので、1行に収まる大きさにする
     let title = locale == "en-US" ? Int(Double(d.title) * 0.8) : d.title

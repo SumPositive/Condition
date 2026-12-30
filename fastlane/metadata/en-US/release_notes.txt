@@ -1,14 +1,31 @@
-・Blood pressure and BMI classes now follow the guidelines used where you live
-　・Japan uses JSH and JASSO, the US uses ACC/AHA and WHO, Korea and Taiwan use their national societies' guidelines, and other regions use ESH and WHO
-　・The BP distribution in Statistics is also counted with these guidelines
-　・The BMI graph shows bands for each class
-　・Tap (?) next to a class to see the guideline that was applied
-・Entering measurements is clearer
-　・Shows the blood pressure and BMI class your average falls into
-　・Reference values are now smaller and lighter, so they are easy to tell from values you entered
-　・Choose L or R for the arm used. Tap it again to clear it
-　・Avg and ±SD appear once you add a second reading
-・If the record time is 30 minutes or more away from now, it is shown in orange (the same goes for symptom onset)
-・If you lock the screen with a record sheet open, the time is now checked and updated when you come back
-・Symptom rows in the record list now show their severity color
-・Panel details can now be opened from Analysis in Settings
+■ Choose your usage plan
+・Ad-free (free): shows records from the last 30 days. Older records are kept, not deleted
+・With ads (free): shows records from all periods
+・Premium (one-time purchase): no ads, all periods, plus doctor visit reports and period comparison
+・If you already use Vitalin, you start on With ads and can still see all your records
+
+■ New in Premium
+・Doctor visit report: a one-page PDF with your morning, daytime, and evening blood pressure averages, how often you were within your goal, changes in weight and temperature, and symptoms
+・Compare periods: compare averages and symptom days with the period just before, the same time last year, or before and after a date such as a change in medicine or habits
+
+■ Blood pressure and BMI classes for where you live
+・The US uses ACC/AHA and WHO. Japan, Korea, and Taiwan use their national guidelines, and other regions use ESH and WHO
+・Used when you enter measurements, in the BP distribution, and on the BMI graph
+・Tap (?) next to a class to see the full guideline list
+
+■ Easier measurement entry
+・Separate Symptom and Measure buttons in the record list take you straight to entry
+・Pick Table or Dial on the entry screen. The next one opens in the style you chose last
+・Dial entry now lets you review up to 5 readings and saves their average
+・If the record time is 30 minutes or more away from now, it is shown in orange
+
+■ Better backups
+・Save all records and settings in the app and restore from a list (the 5 most recent are kept)
+・Also save the same file to a folder you choose, every time you back up
+
+■ Also in this version
+・Preview PDFs before you share or print them
+・Indoor pressure is measured automatically when you open the environment screen (devices with a barometer)
+・More help, one tap away from the (?) on each screen and item
+・Symptom rows in the record list show their severity color
+・For new users, the analysis pages start as BP, Weight, and Symptoms. Your current layout does not change
