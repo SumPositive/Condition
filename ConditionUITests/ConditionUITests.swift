@@ -88,8 +88,12 @@ final class ConditionUITests: XCTestCase {
     @MainActor
     func testMeasurementDateOptPopoverOpenCloseAndSelect() throws {
         let app = XCUIApplication()
-        // サンプルデータの in-memory 投入で実データに触れず、起動時に測定シート（複数回平均）を開く
-        app.launchArguments += ["-FASTLANE_SNAPSHOT", "YES", "-UDEF_LaunchAction", "1"]
+        // サンプルデータを使い、前回の入力方式にかかわらず表形式の区分ボタンを検証する
+        app.launchArguments += [
+            "-FASTLANE_SNAPSHOT", "YES",
+            "-UDEF_LaunchAction", "1",
+            "-UDEF_LastSwitchedToDial", "NO"
+        ]
         app.launch()
 
         let picker = app.buttons["measurement.dateOptPicker"]
