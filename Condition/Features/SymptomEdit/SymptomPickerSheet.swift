@@ -100,6 +100,8 @@ struct SymptomPickerSheet: View {
                     }
                 }
                 .listStyle(.insetGrouped)
+                // 記録画面と同じ上限にそろえる
+                .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                 // 背景はシート全体で1枚にしたいので List 自身の背景は消す
                 .scrollContentBackground(.hidden)
                 // タグを選ぼうとスクロールしたらキーボードを引き下げる。

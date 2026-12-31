@@ -5,15 +5,11 @@ import SwiftUI
 
 struct SymptomRowView: View {
     let record: SymptomRecord
+    /// 測定セルと共通の寸法。混ざって並んでも日時の位置をそろえる
+    let metrics: RecordColumnMetrics
     /// 一覧から症状の状態を変更する
     var onSetProgressState: ((SymptomProgressState) -> Void)? = nil
 
-    @ScaledMetric(relativeTo: .title3) private var dateColW: CGFloat = 76
-    @ScaledMetric(relativeTo: .caption2) private var scaledMarkSz: CGFloat = 10
-    /// 測定セルの区分アイコン列と同じ幅。日付の右にマークを縦積みする場所
-    @ScaledMetric(relativeTo: .title3) private var catW: CGFloat = 24
-    /// 曜日の幅。測定セルと同じ値にして、日付の位置を縦にそろえる
-    @ScaledMetric(relativeTo: .footnote) private var weekdayW: CGFloat = 20
     /// 状態を選ぶアラートを出しているか
     @State private var showProgressDialog = false
 
@@ -58,6 +54,7 @@ struct SymptomRowView: View {
             Divider()
                 .padding(.trailing, 8)
             contentColumn
+                .dynamicTypeSize(...RecordColumnMetrics.maxTextTypeSize)
         }
         .padding(.vertical, 3)
         // 測定セルと地続きに見えないよう、症状の行だけ程度の色を薄く敷く。
@@ -112,7 +109,7 @@ struct SymptomRowView: View {
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
-                        .frame(width: weekdayW, alignment: .leading)
+                        .frame(width: metrics.weekdayW, alignment: .leading)
                 }
                 Text(Self.timeFormatter.string(from: record.startAt))
                     .font(.subheadline.monospacedDigit())
@@ -123,9 +120,10 @@ struct SymptomRowView: View {
             .frame(maxWidth: .infinity)
 
             progressMark
-                .frame(width: catW, alignment: .center)
+                .frame(width: metrics.catW, alignment: .center)
         }
-        .frame(width: dateColW, alignment: .leading)
+        .dynamicTypeSize(...RecordColumnMetrics.maxDateTypeSize)
+        .frame(width: metrics.dateColW, alignment: .leading)
         .clipped()
         .padding(.trailing, 4)
     }
@@ -137,7 +135,7 @@ struct SymptomRowView: View {
             showProgressDialog = true
         } label: {
             Image(systemName: progressIconName)
-                .font(.system(size: min(scaledMarkSz + 4, 18)))
+                .font(.system(size: min(metrics.markSize + 4, 18)))
                 .foregroundStyle(record.progressState == .ongoing ? Color.accentColor : .secondary)
                 .padding(4)
                 .contentShape(Rectangle())

@@ -591,6 +591,7 @@ struct MeasurementAverageView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
+        .dynamicTypeSize(...Self.maxMetaTypeSize)
         .background(Color(.secondarySystemBackground))
     }
 
@@ -684,7 +685,7 @@ struct MeasurementAverageView: View {
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 4) {
                     ScrollView(.horizontal) {
-                        VStack(alignment: .leading, spacing: 4) {
+                        VStack(alignment: .leading, spacing: tableRowSpacing) {
                             headerRow
                             ForEach(0..<trialCount, id: \.self) { trial in
                                 trialRow(trial: trial)
@@ -704,8 +705,10 @@ struct MeasurementAverageView: View {
                             standardCategoryRow
                         }
                         .padding(.horizontal, tableInset)
-                        .padding(.vertical, 10)
+                        .padding(.vertical, tableVerticalInset)
+                        .dynamicTypeSize(...Self.maxTableTypeSize)
                     }
+                    .background(alignment: .top) { trialRowMarkers }
                     // 回転や画面分割後も表の表示幅に合わせる
                     .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
                         tableWidth = width
@@ -730,34 +733,88 @@ struct MeasurementAverageView: View {
                     guard focused == cell else { return }
                     withAnimation(.easeOut(duration: 0.18)) {
                         proxy.scrollTo(cell, anchor: nil)
+                        // セルへの移動は内側の横スクロールにしか効かないので、縦は行の目印で寄せる
+                        proxy.scrollTo(TrialRowMarker(trial: cell.trial), anchor: nil)
                     }
                 }
             }
         }
     }
 
+    /// 縦スクロールの移動先にする、各回の行の目印
+    private struct TrialRowMarker: Hashable {
+        let trial: Int
+    }
+
+    /// 横スクロールの外側に、各回の行と同じ位置で並べる見えない目印
+    private var trialRowMarkers: some View {
+        VStack(spacing: tableRowSpacing) {
+            Color.clear.frame(height: headerHeight)
+            ForEach(0..<trialCount, id: \.self) { trial in
+                Color.clear
+                    .frame(height: cellHeight)
+                    .id(TrialRowMarker(trial: trial))
+            }
+        }
+        .padding(.top, tableVerticalInset)
+        .accessibilityHidden(true)
+    }
+
     // 表の余白と列間隔は幅の計算にも使う
     @State private var tableWidth: CGFloat = 0
     private let tableInset: CGFloat = 12
     private let columnSpacing: CGFloat = 5
-    // 左端の列を詰めても追加ボタンの大きさは保つ
-    @ScaledMetric(relativeTo: .footnote) private var trialLabelWidth: CGFloat = 20
-    @ScaledMetric(relativeTo: .footnote) private var addTrialIconSize: CGFloat = 16
+    // 行間と上下の余白は行の目印の位置にも使う
+    private let tableRowSpacing: CGFloat = 4
+    private let tableVerticalInset: CGFloat = 10
     /// 右端の取消ボタンの列幅
     private let removeColumnWidth: CGFloat = 24
-    @ScaledMetric(relativeTo: .callout) private var cellWidthScale: CGFloat = 1
-    // 大きな数字の上下に余白を確保する
-    @ScaledMetric(relativeTo: .callout) private var cellHeight: CGFloat = 38
+
+    // アプリの文字サイズ設定は body の内側で掛けるので @ScaledMetric には届かない。
+    // 枠の寸法も文字と同じ設定から求め、文字だけが大きくなって崩れるのを防ぐ
+    private var typeSize: DynamicTypeSize {
+        settings.fontScale.followsSystem ? systemTypeSize : settings.fontScale.dynamicTypeSize
+    }
+    /// 表の文字の上限。これより大きいと数行しか見えず、測定値を見比べられない
+    private static let maxTableTypeSize: DynamicTypeSize = .accessibility3
+    /// 左端・右端の細い列の上限。測定値の列幅を優先する
+    private static let maxSideTypeSize: DynamicTypeSize = .xxxLarge
+    /// 日時・区分の行の上限。これより大きいと区分に幅を取られ、日時が縮小・省略される
+    private static let maxMetaTypeSize: DynamicTypeSize = .xxxLarge
+    /// テンキーの文字の上限。高さが決まったキーからはみ出さない大きさにする
+    private static let maxKeypadTypeSize: DynamicTypeSize = .accessibility1
+
+    /// 標準の文字サイズでの寸法を、文字の拡大率に合わせて広げる
+    private func scaled(
+        _ base: CGFloat, for style: UIFont.TextStyle, upTo limit: DynamicTypeSize = maxTableTypeSize
+    ) -> CGFloat {
+        let category = UIContentSizeCategory(min(typeSize, limit))
+        return UIFontMetrics(forTextStyle: style).scaledValue(
+            for: base, compatibleWith: UITraitCollection(preferredContentSizeCategory: category)
+        )
+    }
+
+    private var trialLabelWidth: CGFloat { scaled(20, for: .footnote, upTo: Self.maxSideTypeSize) }
+    private var addTrialIconSize: CGFloat { scaled(16, for: .footnote, upTo: Self.maxSideTypeSize) }
+    private var headerHeight: CGFloat { scaled(24, for: .caption1) }
+    // 測定値と同じ書体（.title）に合わせ、大きな数字の上下に余白を確保する
+    private var cellHeight: CGFloat { scaled(38, for: .title1) }
 
     private func cellWidth(_ column: AvgColumn) -> CGFloat {
-        // 先頭4項目と両端のボタンを収め、5項目目以降は横スクロールで表示する
-        guard 0 < tableWidth, !columns.isEmpty else { return column.baseWidth * cellWidthScale }
-        let visible = columns.prefix(4)
-        let gaps = columnSpacing * CGFloat(visible.count + 1)
-        let available = tableWidth - 2 * tableInset - trialLabelWidth - removeColumnWidth - gaps
-        let baseTotal = visible.reduce(CGFloat.zero) { $0 + $1.baseWidth }
+        let valueScale = scaled(100, for: .title1) / 100
+        guard 0 < tableWidth, !columns.isEmpty else { return column.baseWidth * valueScale }
+        // 先頭4項目と両端のボタンを収め、残りは横スクロールで表示する。
+        // 数字を大きく縮めないと収まらない文字サイズでは、収める項目を3、2と減らす
+        var fitScale: CGFloat = 0
+        for count in [4, 3, 2] {
+            let visible = columns.prefix(count)
+            let gaps = columnSpacing * CGFloat(visible.count + 1)
+            let available = tableWidth - 2 * tableInset - trialLabelWidth - removeColumnWidth - gaps
+            fitScale = available / visible.reduce(CGFloat.zero) { $0 + $1.baseWidth }
+            if valueScale * 0.85 <= fitScale { break }
+        }
         // 画面幅に余裕があるときだけ、各入力欄を最大10％広げる
-        let scale = min(cellWidthScale * 1.1, max(0.8, available / baseTotal))
+        let scale = min(valueScale * 1.1, max(valueScale * 0.8, fitScale))
         return floor(column.baseWidth * scale)
     }
 
@@ -767,7 +824,7 @@ struct MeasurementAverageView: View {
             if trialCount < maxTrials {
                 addTrialButton
             } else {
-                Color.clear.frame(width: trialLabelWidth, height: 24)
+                Color.clear.frame(width: trialLabelWidth, height: headerHeight)
             }
             ForEach(columns, id: \.self) { col in
                 Text(col.title)
@@ -775,7 +832,7 @@ struct MeasurementAverageView: View {
                     .foregroundStyle(col.color)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
-                    .frame(width: cellWidth(col), height: 24)
+                    .frame(width: cellWidth(col), height: headerHeight)
             }
             Color.clear.frame(width: removeColumnWidth)
         }
@@ -786,6 +843,7 @@ struct MeasurementAverageView: View {
             Text("\(trial + 1)")
                 .font(.footnote.bold().monospacedDigit())
                 .foregroundStyle(.secondary)
+                .dynamicTypeSize(...Self.maxSideTypeSize)
                 .frame(width: trialLabelWidth)
             ForEach(columns, id: \.self) { col in
                 cellButton(column: col, trial: trial)
@@ -796,6 +854,7 @@ struct MeasurementAverageView: View {
                 Image(systemName: "minus.circle")
                     .font(.callout)
                     .foregroundStyle(canRemoveTrial(at: trial) ? .red : Color(.tertiaryLabel))
+                    .dynamicTypeSize(...Self.maxSideTypeSize)
             }
             .buttonStyle(.plain)
             .frame(width: removeColumnWidth, height: cellHeight)
@@ -955,7 +1014,7 @@ struct MeasurementAverageView: View {
             // 列幅を詰めた分だけ左右のタップ範囲を補う
             Image(systemName: "plus.circle")
                 .font(.system(size: addTrialIconSize))
-                .frame(width: trialLabelWidth + 6, height: 24)
+                .frame(width: trialLabelWidth + 6, height: headerHeight)
                 .contentShape(Rectangle().inset(by: -6))
                 .frame(width: trialLabelWidth)
         }
@@ -980,6 +1039,7 @@ struct MeasurementAverageView: View {
             .foregroundStyle(.secondary)
             .lineLimit(1)
             .minimumScaleFactor(0.5)
+            .dynamicTypeSize(...Self.maxSideTypeSize)
             .frame(width: trialLabelWidth)
             ForEach(columns, id: \.self) { col in
                 summaryCell(column: col, metric: metric)
@@ -999,6 +1059,7 @@ struct MeasurementAverageView: View {
                 }
             }
             .buttonStyle(.plain)
+            .dynamicTypeSize(...Self.maxSideTypeSize)
             .frame(width: removeColumnWidth)
         }
     }
@@ -1033,7 +1094,7 @@ struct MeasurementAverageView: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.5)
-        .frame(width: cellWidth(column), height: metric == .average ? 30 : 24)
+        .frame(width: cellWidth(column), height: metric == .average ? scaled(30, for: .title3) : scaled(24, for: .callout))
     }
 
     // MARK: 基準の区分 行
@@ -1089,6 +1150,7 @@ struct MeasurementAverageView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
+                    .dynamicTypeSize(...Self.maxSideTypeSize)
                     .frame(width: trialLabelWidth)
                 ForEach(categorySlots, id: \.self) { slot in
                     let category: HealthCategory? = switch slot.column {
@@ -1113,6 +1175,7 @@ struct MeasurementAverageView: View {
                                 standardInfo = slot.column == .weight ? .bmi : .bloodPressure
                             } label: {
                                 HelpIcon()
+                                    .dynamicTypeSize(...Self.maxSideTypeSize)
                                     .padding(4)
                                     .contentShape(Circle())
                             }
@@ -1123,7 +1186,7 @@ struct MeasurementAverageView: View {
                     .frame(
                         width: slot.spansBpLo
                             ? cellWidth(.bpHi) + columnSpacing + cellWidth(.bpLo) : cellWidth(slot.column),
-                        height: 34
+                        height: scaled(34, for: .footnote)
                     )
                 }
                 Color.clear.frame(width: removeColumnWidth)
@@ -1192,8 +1255,6 @@ struct MeasurementAverageView: View {
     /// 標準偏差の下に置く、環境・睡眠・メモ。縦の場所を取らないよう等幅で横に並べる
     private var memoSection: some View {
         // 文字がとても大きい設定では3等分に収まらないので、縦に並べる
-        // アプリの文字サイズ設定は body の外側で掛けるので、ここでは設定から求める
-        let typeSize = settings.fontScale.followsSystem ? systemTypeSize : settings.fontScale.dynamicTypeSize
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: 8))
             : AnyLayout(HStackLayout(alignment: .top, spacing: 8))
@@ -1251,6 +1312,7 @@ struct MeasurementAverageView: View {
                 }
             }
         }
+        .dynamicTypeSize(...Self.maxKeypadTypeSize)
         .frame(height: dialRowHeight + 16 + keypadHeight)
         .padding(.top, 8)
         .padding(.leading, 8)

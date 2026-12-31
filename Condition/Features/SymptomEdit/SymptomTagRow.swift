@@ -27,20 +27,15 @@ struct SymptomTagChip: View {
         // Button のアクションも走ってしまう（選択されてシートが閉じる）。
         // タップと長押しを自前で排他にする
         Text(title)
-            .lineLimit(1)
             .font(.callout)
             .fontWeight(isSelected ? .semibold : .regular)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 7)
-            .background(background)
             .foregroundStyle(foreground)
-            .clipShape(Capsule())
-            .overlay {
-                if !isSelected, let unselectedBorder {
-                    Capsule().strokeBorder(unselectedBorder, lineWidth: 1.5)
-                }
-            }
-            .contentShape(Capsule())
+            .modifier(SymptomChipFrame(
+                background: background,
+                border: isSelected ? nil : unselectedBorder,
+                horizontalPadding: 14,
+                verticalPadding: 7
+            ))
             .onTapGesture {
                 // 長押し直後に指を離したときのタップは無視する
                 if didLongPress {
@@ -64,6 +59,33 @@ struct SymptomTagChip: View {
 
     private var foreground: Color {
         isSelected ? .white : .primary
+    }
+}
+
+/// タグの枠。1行ならカプセル形、行の幅に収まらず折り返したときは同じ丸みの角丸になる
+struct SymptomChipFrame: ViewModifier {
+    let background: Color
+    var border: Color? = nil
+    let horizontalPadding: CGFloat
+    let verticalPadding: CGFloat
+
+    /// 標準の文字サイズで1行のタグの高さの半分。カプセル形のままだと、
+    /// 折り返したときに角の丸みが大きくなりすぎて文字が欠ける
+    @ScaledMetric(relativeTo: .callout) private var cornerRadius: CGFloat = 18
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .circular)
+        content
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, horizontalPadding)
+            .padding(.vertical, verticalPadding)
+            .background(background, in: shape)
+            .overlay {
+                if let border {
+                    shape.strokeBorder(border, lineWidth: 1.5)
+                }
+            }
+            .contentShape(shape)
     }
 }
 
@@ -178,9 +200,21 @@ struct FlowLayout: Layout {
     var spacing: CGFloat = 8
     /// 行内の寄せ方。選択済みタグを右の「＞」に揃えたい場面で .trailing を使う
     var alignment: HorizontalAlignment = .leading
+    /// 幅の指定なしで測られたとき、全項目を1行に並べた幅ではなく一番長い項目の幅を返すか。
+    /// ViewThatFits で「折り返せば横に置けるか」を判定したい場面で使う
+    var idealFitsWidestItem: Bool = false
+
+    /// 項目の大きさ。行の幅より長い項目は、行の幅の中で折り返した大きさにする
+    private func itemSize(_ subview: LayoutSubview, maxWidth: CGFloat) -> CGSize {
+        let size = subview.sizeThatFits(.unspecified)
+        guard maxWidth < size.width else { return size }
+        return subview.sizeThatFits(ProposedViewSize(width: maxWidth, height: nil))
+    }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let maxWidth = proposal.width ?? .infinity
+        let widest = idealFitsWidestItem
+            ? subviews.map { $0.sizeThatFits(.unspecified).width }.max() : nil
+        let maxWidth = proposal.width ?? widest ?? .infinity
         let rows = arrange(subviews: subviews, maxWidth: maxWidth)
         let height = rows.reduce(CGFloat.zero) { $0 + $1.height } +
             spacing * CGFloat(max(rows.count - 1, 0))
@@ -199,7 +233,7 @@ struct FlowLayout: Layout {
                 ? bounds.maxX - row.width
                 : bounds.minX
             for index in row.indices {
-                let size = subviews[index].sizeThatFits(.unspecified)
+                let size = itemSize(subviews[index], maxWidth: bounds.width)
                 subviews[index].place(
                     at: CGPoint(x: x, y: y + (row.height - size.height) / 2),
                     proposal: ProposedViewSize(size)
@@ -220,7 +254,7 @@ struct FlowLayout: Layout {
         var rows: [Row] = []
         var current = Row()
         for index in subviews.indices {
-            let size = subviews[index].sizeThatFits(.unspecified)
+            let size = itemSize(subviews[index], maxWidth: maxWidth)
             let needed = current.indices.isEmpty ? size.width : current.width + spacing + size.width
             if !current.indices.isEmpty, maxWidth < needed {
                 rows.append(current)

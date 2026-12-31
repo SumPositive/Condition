@@ -43,6 +43,8 @@ struct SymptomEditView: View {
                     continuationSection
                 }
             }
+            // これより大きいと、日時やタグが1行に数文字しか入らない
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             // 確認中の破棄ボタンは2秒、またはボタン外のタップで通常のキャンセル表示へ戻る。
             // 画面全体の SwiftUI タップ検知は iOS 18 で中のボタン（日時など）を横取りするので、
             // ウィンドウで横取りせずに監視する
@@ -205,7 +207,10 @@ struct SymptomEditView: View {
 
     private var dateSection: some View {
         Section {
-            LabeledContent("symptom.startAt") {
+            // 大きな文字では日時を次の段へ送り、省略されないようにする
+            AZAdaptiveControlRow {
+                Text("symptom.startAt")
+            } control: {
                 // 開いたまま時間が経っても気づけるよう、1分ごとに現在時刻とのずれを見直す
                 TimelineView(.periodic(from: .now, by: 60)) { context in
                     // 新しい記録の発症日時が現在から30分以上ずれていたらオレンジで知らせる（測定シートと同じ）
@@ -216,27 +221,14 @@ struct SymptomEditView: View {
             }
 
             // 終息の有無を従来どおりスイッチで選び、日時不明はカレンダーから指定する
-            HStack(spacing: 8) {
-                // 終息後も日時不明の指定方法を確認できるようにする
-                HelpTitle(titleKey: "symptom.progress.finished", helpKey: "symptom.help.ended")
-                Toggle("", isOn: Binding(
-                    get: { vm.hasEnded },
-                    set: { vm.setHasEnded($0) }
-                ))
-                .labelsHidden()
-                Spacer(minLength: 4)
-                if vm.hasEnded {
-                    if vm.progressState == .completedUnknown {
-                        Button { showEndPicker = true } label: {
-                            HStack(spacing: 4) {
-                                Image(systemName: "smallcircle.filled.circle")
-                                Text("action.unknown")
-                            }
-                        }
-                    } else {
-                        dateButton(date: vm.endAt) { showEndPicker = true }
-                    }
+            if vm.hasEnded {
+                AZAdaptiveControlRow {
+                    endedToggle
+                } control: {
+                    endDateButton
                 }
+            } else {
+                endedToggle
             }
 
             if vm.hasInvalidRange {
@@ -246,6 +238,32 @@ struct SymptomEditView: View {
             }
 
             environmentRow
+        }
+    }
+
+    private var endedToggle: some View {
+        HStack(spacing: 8) {
+            // 終息後も日時不明の指定方法を確認できるようにする
+            HelpTitle(titleKey: "symptom.progress.finished", helpKey: "symptom.help.ended")
+            Toggle("", isOn: Binding(
+                get: { vm.hasEnded },
+                set: { vm.setHasEnded($0) }
+            ))
+            .labelsHidden()
+        }
+    }
+
+    @ViewBuilder
+    private var endDateButton: some View {
+        if vm.progressState == .completedUnknown {
+            Button { showEndPicker = true } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: "smallcircle.filled.circle")
+                    Text("action.unknown")
+                }
+            }
+        } else {
+            dateButton(date: vm.endAt) { showEndPicker = true }
         }
     }
 
@@ -359,29 +377,17 @@ struct SymptomEditView: View {
         action: @escaping () -> Void
     ) -> some View {
         HStack(alignment: .center, spacing: 8) {
-            Text(title)
-                .foregroundStyle(Color.primary)
-                .fixedSize(horizontal: true, vertical: false)
-            InlineHelpButton(help, title: title, tight: true)
-            Spacer(minLength: 4)
-            if chips.isEmpty {
-                Text(emptyKey)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            } else {
-                // 選択済みは右寄せで折り返す。多いと縦に伸びるが、
-                // 省略するより「何を選んだか」が分かるほうを優先する
-                FlowLayout(spacing: 6, alignment: .trailing) {
-                    ForEach(chips, id: \.id) { chip in
-                        Text(chip.title)
-                            .lineLimit(1)
-                            .font(.callout.weight(.semibold))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(chip.color)
-                            .foregroundStyle(.white)
-                            .clipShape(Capsule())
-                    }
+            // 一番長いタグが見出しの横に収まらなければ、タグを次の段へ送る
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .center, spacing: 8) {
+                    selectionTitle(title, help: help)
+                    Spacer(minLength: 4)
+                    selectionValue(chips: chips, emptyKey: emptyKey)
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    selectionTitle(title, help: help)
+                    selectionValue(chips: chips, emptyKey: emptyKey)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
                 }
             }
             Image(systemName: "chevron.right")
@@ -394,6 +400,36 @@ struct SymptomEditView: View {
         .accessibilityAddTraits(.isButton)
         .padding(.vertical, 2)
         .azFullWidthRow()
+    }
+
+    private func selectionTitle(_ title: LocalizedStringKey, help: LocalizedStringKey) -> some View {
+        HStack(spacing: 8) {
+            Text(title)
+                .foregroundStyle(Color.primary)
+            InlineHelpButton(help, title: title, tight: true)
+        }
+    }
+
+    @ViewBuilder
+    private func selectionValue(
+        chips: [(id: String, title: String, color: Color)], emptyKey: LocalizedStringKey
+    ) -> some View {
+        if chips.isEmpty {
+            Text(emptyKey)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        } else {
+            // 選択済みは右寄せで折り返す。多いと縦に伸びるが、
+            // 省略するより「何を選んだか」が分かるほうを優先する
+            FlowLayout(spacing: 6, alignment: .trailing, idealFitsWidestItem: true) {
+                ForEach(chips, id: \.id) { chip in
+                    Text(chip.title)
+                        .font(.callout.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .modifier(SymptomChipFrame(background: chip.color, horizontalPadding: 12, verticalPadding: 6))
+                }
+            }
+        }
     }
 
     // MARK: - メモ
@@ -451,15 +487,23 @@ struct SymptomEditView: View {
     /// 発症・終息と同じ「その時の状況」なので日時セクションに並べる
     private var environmentRow: some View {
         HStack(spacing: 8) {
-            // ヘルプは Button の中に入れるとタップが親に吸われるので外に出す
-            // 測定画面・環境シートと共通のアイコンを添える
-            Label("environment.title", systemImage: "thermometer.sun")
-            InlineHelpButton("symptom.help.environment", title: "environment.title", tight: true)
-            Spacer(minLength: 4)
-            Text(environmentSummary)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+            // 要約が見出しの横に収まらなければ次の段へ送り、省略せずに見せる
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    // 1行に置けるときは見出しを縮めない（縮むと「…」に省略されることがある）
+                    environmentHeading
+                        .fixedSize()
+                    Spacer(minLength: 4)
+                    environmentSummaryText
+                        .fixedSize()
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    environmentHeading
+                    environmentSummaryText
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+            }
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.tertiary)
@@ -470,6 +514,27 @@ struct SymptomEditView: View {
         .contentShape(Rectangle())
         .onTapGesture { showEnvironmentSheet = true }
         .azFullWidthRow()
+    }
+
+    private var environmentHeading: some View {
+        // Label は大きな文字で見出しがアイコンの下へ折り返すので、HStack で並びを固定する
+        HStack(spacing: 8) {
+            // 測定画面・環境シートと共通のアイコンを添える
+            Image(systemName: "thermometer.sun")
+                .foregroundStyle(Color.accentColor)
+                .accessibilityHidden(true)
+            Text("environment.title")
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            // ヘルプは Button の中に入れるとタップが親に吸われるので外に出す
+            InlineHelpButton("symptom.help.environment", title: "environment.title", tight: true)
+        }
+    }
+
+    private var environmentSummaryText: some View {
+        Text(environmentSummary)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
     }
 
     /// ボタンに出す要約。未入力なら促す文言にする
@@ -490,7 +555,16 @@ struct SymptomEditView: View {
             ))
         }
         return parts.isEmpty ? String(localized: "environment.summary.empty")
-            : parts.joined(separator: "  ")
+            : parts.map(Self.keptTogether).joined(separator: "  ")
+    }
+
+    /// 折り返しで「室内」と値の間が分かれないよう、改行しない空白と結合文字でつなぐ
+    private static func keptTogether(_ text: String) -> String {
+        var result = text.replacingOccurrences(of: " ", with: "\u{00A0}")
+        if let index = result.firstIndex(where: \.isNumber), index != result.startIndex {
+            result.insert("\u{2060}", at: index)
+        }
+        return result
     }
 
     // MARK: - キャンセル

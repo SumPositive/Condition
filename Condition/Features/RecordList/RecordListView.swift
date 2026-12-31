@@ -46,36 +46,22 @@ struct RecordListView: View {
     private var settings: AppSettings { AppSettings.shared }
     private var hkService: HealthKitService { HealthKitService.shared }
 
-    // 一覧の必要幅を測るため、見出し・行と同じ基準・同じ初期値で列幅を持つ
-    @ScaledMetric(relativeTo: .title3) private var dateColW: CGFloat = 76
-    @ScaledMetric(relativeTo: .title3) private var bpW:      CGFloat = 42
-    @ScaledMetric(relativeTo: .title3) private var pulseW:   CGFloat = 42
-    @ScaledMetric(relativeTo: .title3) private var weightW:  CGFloat = 60
-    @ScaledMetric(relativeTo: .title3) private var otherW:   CGFloat = 52
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// 一覧の表示幅。列の詰め方を決めるために測る
+    @State private var listWidth: CGFloat = 0
+
+    /// 見出し・測定の行・症状の行で共通の列の寸法
+    private var columnMetrics: RecordColumnMetrics {
+        RecordColumnMetrics(typeSize: dynamicTypeSize, visibleKinds: visibleRecordKinds, listWidth: listWidth)
+    }
 
     /// 表示中の全項目がちょうど収まる幅。
-    /// 文字サイズを大きくすると列も @ScaledMetric で広がるので、
-    /// 固定値ではなく実際の列幅から毎回組み立てる。
+    /// 列は文字サイズに合わせて広がるので、固定値ではなく実際の列幅から毎回組み立てる。
     private var recordTableWidth: CGFloat {
-        // 日付列＋右余白＋区切り線
-        var width = dateColW + 4 + 1
-        // 種別ごとのセル幅（血圧だけ上下2列）
-        for kind in visibleRecordKinds {
-            switch kind {
-            case .bp:       width += bpW * 2 + 4
-            case .pulse:    width += pulseW
-            case .weight:   width += weightW
-            default:        width += otherW
-            }
-        }
-        // 種別間の区切り線とセル間隔
-        let gaps = max(visibleRecordKinds.count - 1, 0)
-        width += CGFloat(gaps) * (1 + 8)
-        // 先頭の余白と List の行インセット（左右16pt）
-        width += 4 + 32
         // 測定項目が少ないと一覧ごと細くなり、症状の行（症状名・程度・経過）まで窮屈になるので、
         // 下限を設ける。iPhone の最大幅に合わせ、iPhone では常に画面幅いっぱいに広がる
-        return max(width, Self.minimumRecordTableWidth)
+        let metrics = RecordColumnMetrics(typeSize: dynamicTypeSize, visibleKinds: visibleRecordKinds, listWidth: 0)
+        return max(metrics.fullWidth(of: visibleRecordKinds), Self.minimumRecordTableWidth)
     }
 
     /// 一覧の最小幅。iPhone の最大の画面幅（Pro Max の 440pt）。iPad ではこの幅で中央に置く
@@ -533,8 +519,10 @@ struct RecordListView: View {
     }
 
     private var listContent: some View {
-        VStack(spacing: 0) {
-            RecordColumnHeader(visibleKinds: visibleRecordKinds)
+        // 行ごとに計算し直さないよう、ここで一度だけ求めて渡す
+        let metrics = columnMetrics
+        return VStack(spacing: 0) {
+            RecordColumnHeader(visibleKinds: visibleRecordKinds, metrics: metrics)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 3)
                 .background(.bar)
@@ -545,7 +533,7 @@ struct RecordListView: View {
                         // 見出しの上下の既定余白を外し、列見出しのすぐ下から月を出す
                         .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))) {
                         ForEach(section.rows) { row in
-                            listRow(row)
+                            listRow(row, metrics: metrics)
                                 .listRowInsets(EdgeInsets(top: 1, leading: 16, bottom: 1, trailing: 16))
                         }
                         .onDelete { offsets in
@@ -562,6 +550,7 @@ struct RecordListView: View {
             .contentMargins(.top, 0, for: .scrollContent)
             .environment(\.defaultMinListHeaderHeight, 0)
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { listWidth = $0 }
     }
 
     /// シミュレータ限定のデモデータ投入ボタン。
@@ -605,14 +594,15 @@ struct RecordListView: View {
     // MARK: - 行
 
     @ViewBuilder
-    private func listRow(_ row: RecordListRow) -> some View {
+    private func listRow(_ row: RecordListRow, metrics: RecordColumnMetrics) -> some View {
         switch row {
         case .measurement(let record):
-            RecordRowView(record: record, visibleKinds: visibleRecordKinds, hkEnabled: settings.hkEnabled)
+            RecordRowView(record: record, visibleKinds: visibleRecordKinds, metrics: metrics,
+                          hkEnabled: settings.hkEnabled)
                 .contentShape(Rectangle())
                 .onTapGesture { editTarget = record }
         case .symptom(let record):
-            SymptomRowView(record: record) { state in
+            SymptomRowView(record: record, metrics: metrics) { state in
                 setSymptomProgress(record, state: state)
             }
                 .contentShape(Rectangle())
@@ -835,6 +825,7 @@ struct RecordSectionHeader: View {
         Text(text)
             .font(.footnote.bold())
             .foregroundStyle(.secondary)
+            .dynamicTypeSize(...RecordColumnMetrics.maxTextTypeSize)
             .padding(.vertical, 2)
             .padding(.horizontal, 6)
             .background(Color(UIColor.systemBackground).padding(.top, -20))
@@ -999,37 +990,149 @@ private struct DemoDataGenerator {
 }
 #endif
 
-// MARK: - 列幅定義（@ScaledMetric で各 View 内に定義）
-// 基準値: dateColW=76, bpW=42, pulseW=42, weightW=60, otherW=52, catW=28
-// いずれも .title3 基準でスケールし、値セルと同倍率で広がる
+// MARK: - 列の寸法
+
+/// 記録一覧の列の寸法。見出し・測定の行・症状の行で同じ値を使い、縦の位置をそろえる。
+///
+/// 画面幅は文字ほど広がらないので、文字の拡大は部分ごとに上限を設け、測定値を優先する。
+struct RecordColumnMetrics: Equatable {
+    /// 日付の列の上限。測定値に幅を譲る
+    static let maxDateTypeSize: DynamicTypeSize = .xxLarge
+    /// 見出しの上限
+    static let maxHeaderTypeSize: DynamicTypeSize = .xxxLarge
+    /// 測定値の上限。これより大きいと、画面に血圧の上下すら並ばない
+    static let maxValueTypeSize: DynamicTypeSize = .accessibility2
+    /// 症状・メモの文章の上限
+    static let maxTextTypeSize: DynamicTypeSize = .accessibility3
+
+    /// 種別の間の区切り線と、その左右の間隔
+    private static let kindGap: CGFloat = 1 + 8
+    /// 値の列の先頭の余白
+    private static let valueLeading: CGFloat = 4
+    /// 日付の列の右余白と区切り線
+    private static let dateTrailing: CGFloat = 4 + 1
+    /// List の行の左右の余白
+    private static let rowInsets: CGFloat = 16 * 2
+    /// あと少しで収まる列のために数字を縮める下限
+    private static let minimumFit: CGFloat = 0.87
+
+    /// 日付の列（区分のアイコンを含む）
+    let dateColW: CGFloat
+    /// 区分のアイコン・症状の状態の列。日付の列の右端に含む
+    let catW: CGFloat
+    let catIconSize: CGFloat
+    let weekdayW: CGFloat
+    /// 注意フラグ・ヘルスケア・症状の状態の印
+    let markSize: CGFloat
+    /// 測定値の文字の大きさ
+    let valueFontSize: CGFloat
+    /// 左右（L/R）の文字の大きさ
+    let bpSideFontSize: CGFloat
+    /// 測定値と、その下のメモの1行の高さ
+    let valueLineHeight: CGFloat
+    let memoLineHeight: CGFloat
+    private let valueScale: CGFloat
+
+    init(typeSize: DynamicTypeSize, visibleKinds: [GraphKind], listWidth: CGFloat) {
+        func traits(_ limit: DynamicTypeSize) -> UITraitCollection {
+            UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(min(typeSize, limit)))
+        }
+        func scale(_ style: UIFont.TextStyle, _ limit: DynamicTypeSize) -> CGFloat {
+            UIFontMetrics(forTextStyle: style).scaledValue(for: 100, compatibleWith: traits(limit)) / 100
+        }
+        let dateScale = scale(.title3, Self.maxDateTypeSize)
+        dateColW = 76 * dateScale
+        catW = 24 * dateScale
+        catIconSize = 16 * dateScale
+        weekdayW = 20 * scale(.footnote, Self.maxDateTypeSize)
+        markSize = 10 * scale(.caption2, Self.maxDateTypeSize)
+
+        // 途中で切れる列が残らないよう、あと少しで収まるなら全体をわずかに縮める
+        let fullScale = scale(.title3, Self.maxValueTypeSize)
+        let available = listWidth - Self.rowInsets - dateColW - Self.dateTrailing
+        var fit: CGFloat = 1
+        if 0 < listWidth {
+            for count in stride(from: visibleKinds.count, to: 0, by: -1) {
+                let ratio = available / Self.valuesWidth(of: visibleKinds.prefix(count), scale: fullScale)
+                if Self.minimumFit <= ratio {
+                    fit = min(1, ratio)
+                    break
+                }
+            }
+        }
+        valueScale = fullScale * fit
+        let valueFont = UIFont.preferredFont(forTextStyle: .title3, compatibleWith: traits(Self.maxValueTypeSize))
+        valueFontSize = valueFont.pointSize * fit
+        valueLineHeight = ceil(valueFont.lineHeight * fit)
+        bpSideFontSize = 12 * valueScale
+        memoLineHeight = ceil(
+            UIFont.preferredFont(forTextStyle: .caption1, compatibleWith: traits(Self.maxTextTypeSize)).lineHeight
+        )
+    }
+
+    /// 測定値1つの列幅。血圧は上・下それぞれの幅
+    func valueWidth(_ kind: GraphKind) -> CGFloat {
+        Self.baseWidth(kind) * valueScale
+    }
+
+    /// 全項目を並べたときの、行の余白まで含めた幅
+    func fullWidth(of kinds: [GraphKind]) -> CGFloat {
+        Self.rowInsets + dateColW + Self.dateTrailing + Self.valuesWidth(of: kinds[...], scale: valueScale)
+    }
+
+    /// 標準の文字サイズでの列幅
+    private static func baseWidth(_ kind: GraphKind) -> CGFloat {
+        switch kind {
+        case .bp, .pulse: return 42
+        case .weight:     return 60
+        default:          return 52
+        }
+    }
+
+    private static func valuesWidth(of kinds: ArraySlice<GraphKind>, scale: CGFloat) -> CGFloat {
+        let cells = kinds.reduce(CGFloat.zero) { width, kind in
+            // 血圧だけ上下の2列
+            width + baseWidth(kind) * scale * (kind == .bp ? 2 : 1) + (kind == .bp ? 4 : 0)
+        }
+        return valueLeading + cells + CGFloat(max(kinds.count - 1, 0)) * kindGap
+    }
+}
 
 // MARK: - カラムヘッダー
 
 struct RecordColumnHeader: View {
     let visibleKinds: [GraphKind]
+    let metrics: RecordColumnMetrics
 
-    // 値セルと同じ基準(.title3)でスケール → 列幅が常に揃う
-    @ScaledMetric(relativeTo: .title3) private var dateColW:  CGFloat = 76
-    @ScaledMetric(relativeTo: .title3) private var bpW:       CGFloat = 42
-    @ScaledMetric(relativeTo: .title3) private var pulseW:    CGFloat = 42
-    @ScaledMetric(relativeTo: .title3) private var weightW:   CGFloat = 60
-    @ScaledMetric(relativeTo: .title3) private var otherW:    CGFloat = 52
-    @ScaledMetric(relativeTo: .title3) private var catW:      CGFloat = 24
-    // 見出し行の高さ・セパレータ高さを footnote 基準でスケール
-    @ScaledMetric(relativeTo: .footnote) private var sepH:   CGFloat = 16
+    var body: some View {
+        RecordColumnHeaderContent(visibleKinds: visibleKinds, metrics: metrics)
+            .dynamicTypeSize(...RecordColumnMetrics.maxHeaderTypeSize)
+    }
+}
+
+/// 見出しの中身。文字の上限が区切り線の高さにも効くよう、上限を掛けるビューと分ける
+private struct RecordColumnHeaderContent: View {
+    let visibleKinds: [GraphKind]
+    let metrics: RecordColumnMetrics
+
+    // セパレータの高さを footnote 基準でスケール
+    @ScaledMetric(relativeTo: .footnote) private var sepH: CGFloat = 16
 
     var body: some View {
         HStack(spacing: 0) {
             HStack(spacing: 0) {
                 Text("record.datetime")
                     .font(.caption)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Text("record.category")
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
-                    .frame(width: catW, alignment: .center)
+                    .frame(width: metrics.catW, alignment: .center)
             }
-            .frame(width: dateColW, alignment: .leading)
+            .dynamicTypeSize(...RecordColumnMetrics.maxDateTypeSize)
+            .frame(width: metrics.dateColW, alignment: .leading)
             .padding(.trailing, 4)
             Rectangle()
                 .frame(width: 1, height: sepH)
@@ -1059,18 +1162,18 @@ struct RecordColumnHeader: View {
     private func kindHeaderCells(_ kind: GraphKind) -> some View {
         switch kind {
         case .bp:
-            Text("metric.systolic.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: bpW)
-            Text("metric.diastolic.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: bpW)
+            Text("metric.systolic.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.bp))
+            Text("metric.diastolic.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.bp))
         case .pulse:
-            Text("metric.heartRate").minimumScaleFactor(0.5).lineLimit(1).frame(width: pulseW)
+            Text("metric.heartRate").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.pulse))
         case .weight:
-            Text("metric.weight").minimumScaleFactor(0.5).lineLimit(1).frame(width: weightW)
+            Text("metric.weight").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.weight))
         case .temp:
-            Text("metric.bodyTemp").minimumScaleFactor(0.5).lineLimit(1).frame(width: otherW)
+            Text("metric.bodyTemp").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(kind))
         case .bodyFat:
-            Text("metric.bodyFat.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: otherW)
+            Text("metric.bodyFat.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(kind))
         case .skMuscle:
-            Text("metric.skeletalMuscle.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: otherW)
+            Text("metric.skeletalMuscle.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(kind))
         default:
             EmptyView()
         }
@@ -1082,25 +1185,13 @@ struct RecordColumnHeader: View {
 struct RecordRowView: View {
     let record: BodyRecord
     let visibleKinds: [GraphKind]
+    let metrics: RecordColumnMetrics
     var hkEnabled: Bool = false
 
-    // ヘッダーと同じ基準・同じ初期値 → 列幅が常に揃う
-    @ScaledMetric(relativeTo: .title3) private var dateColW:  CGFloat = 76
-    @ScaledMetric(relativeTo: .title3) private var bpW:       CGFloat = 42
-    @ScaledMetric(relativeTo: .title3) private var pulseW:    CGFloat = 42
-    @ScaledMetric(relativeTo: .title3) private var weightW:   CGFloat = 60
-    @ScaledMetric(relativeTo: .title3) private var otherW:    CGFloat = 52
-    /// L/R バッジ文字サイズ（標準12pt・値と同じ .title3 基準でスケール）
-    @ScaledMetric(relativeTo: .title3) private var bpSideBadgeSz: CGFloat = 12
-    @ScaledMetric(relativeTo: .title3) private var catW:      CGFloat = 24
-    @ScaledMetric(relativeTo: .title3) private var catIconSz: CGFloat = 16
-    @ScaledMetric(relativeTo: .footnote) private var weekdayW: CGFloat = 20
-    /// フラグ・HKマークを caption2 基準でスケール（標準:10pt、上限でクランプ）
-    @ScaledMetric(relativeTo: .caption2) private var scaledMarkSz: CGFloat = 10
     /// 値行とメモ行の間隔
     private let memoGap: CGFloat = 0
-    private var flagIconSz: CGFloat { min(scaledMarkSz, 16) }
-    private var hkIconSz:   CGFloat { min(scaledMarkSz, 14) }
+    private var flagIconSz: CGFloat { min(metrics.markSize, 16) }
+    private var hkIconSz:   CGFloat { min(metrics.markSize, 14) }
 
     private static let dateFormatter: DateFormatter = {
         let f = AppDateCalendar.formatter()
@@ -1150,7 +1241,7 @@ struct RecordRowView: View {
                                 .foregroundStyle(.secondary)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.6)
-                                .frame(width: weekdayW, alignment: .leading)
+                                .frame(width: metrics.weekdayW, alignment: .leading)
                         }
                         Text(Self.timeFormatter.string(from: record.dateTime))
                             .font(.subheadline.monospacedDigit())
@@ -1174,13 +1265,14 @@ struct RecordRowView: View {
                                 .foregroundStyle(record.dataSource.color)
                         }
                         Image(systemName: record.dateOpt.icon)
-                            .font(.system(size: catIconSz))
+                            .font(.system(size: metrics.catIconSize))
                             // 区分アイコンはカスタム色を反映する
                             .foregroundStyle(record.dateOpt.color)
                     }
-                    .frame(width: catW, alignment: .center)
+                    .frame(width: metrics.catW, alignment: .center)
                 }
-                .frame(width: dateColW, alignment: .leading)
+                .dynamicTypeSize(...RecordColumnMetrics.maxDateTypeSize)
+                .frame(width: metrics.dateColW, alignment: .leading)
                 .clipped()
                 .padding(.trailing, 4)
 
@@ -1229,19 +1321,22 @@ struct RecordRowView: View {
                         }
                     }
                 }
+                // 行の高さは日付の列で決まるので、値とメモのほうが高くなる文字サイズではそちらに合わせる
+                .frame(minHeight: metrics.valueLineHeight + memoGap + (hasMemoLine ? metrics.memoLineHeight : 0))
             }
             .fixedSize(horizontal: false, vertical: true)
         }
         // 最初の縦線のみ VStack 全高（メモ行含む）に渡って描画
         .overlay(alignment: .leading) {
             HStack(spacing: 0) {
-                Color.clear.frame(width: dateColW + 4)
+                Color.clear.frame(width: metrics.dateColW + 4)
                 Divider()
                     .padding(.vertical, 8)
                 Spacer()
             }
         }
         .font(.footnote)
+        .dynamicTypeSize(...RecordColumnMetrics.maxTextTypeSize)
         .padding(.vertical, 1)
     }
 
@@ -1259,20 +1354,20 @@ struct RecordRowView: View {
         case .bp:
             // 上・下を1グループにまとめ、L/R をその下端中央（上下の間）に重ねる
             HStack(spacing: 4) {
-                valueCell(record.displayBpHi, width: bpW, height: cellH)
-                valueCell(record.displayBpLo, width: bpW, height: cellH)
+                valueCell(record.displayBpHi, width: metrics.valueWidth(kind), height: cellH)
+                valueCell(record.displayBpLo, width: metrics.valueWidth(kind), height: cellH)
             }
             .overlay(alignment: .bottom) { bpSideBadge }
         case .pulse:
-            valueCell(record.displayPulse,    width: pulseW,  height: cellH)
+            valueCell(record.displayPulse,    width: metrics.valueWidth(kind), height: cellH)
         case .weight:
-            valueCell(record.displayWeight,   width: weightW, height: cellH)
+            valueCell(record.displayWeight,   width: metrics.valueWidth(kind), height: cellH)
         case .temp:
-            valueCell(record.displayTemp,     width: otherW,  height: cellH)
+            valueCell(record.displayTemp,     width: metrics.valueWidth(kind), height: cellH)
         case .bodyFat:
-            valueCell(record.displayBodyFat,  width: otherW,  height: cellH)
+            valueCell(record.displayBodyFat,  width: metrics.valueWidth(kind), height: cellH)
         case .skMuscle:
-            valueCell(record.displaySkMuscle, width: otherW,  height: cellH)
+            valueCell(record.displaySkMuscle, width: metrics.valueWidth(kind), height: cellH)
         default:
             EmptyView()
         }
@@ -1284,7 +1379,7 @@ struct RecordRowView: View {
     private var bpSideBadge: some View {
         if record.bpSide.isDefined {
             Text(record.bpSide.code)
-                .font(.system(size: bpSideBadgeSz, weight: .regular))
+                .font(.system(size: metrics.bpSideFontSize, weight: .regular))
                 .foregroundStyle(record.bpSide.badgeColor)
                 .fixedSize()
                 .accessibilityLabel(Text(LocalizedStringKey(record.bpSide == .left ? "bp.side.left" : "bp.side.right")))
@@ -1292,14 +1387,14 @@ struct RecordRowView: View {
                 // 数値が右寄りに描かれるぶん視覚的な中央はやや右になるため、固定 4pt だけ右へ寄せる。
                 // 固定値なので文字サイズが変わってもズレ幅は一定に保たれる。
                 // 縦は下端基準なので、数値へしっかり食い込むよう上げる（負方向）。
-                .offset(x: 4, y: -bpSideBadgeSz * 0.6)
+                .offset(x: 4, y: -metrics.bpSideFontSize * 0.6)
         }
     }
 
     @ViewBuilder
     private func valueCell(_ value: String, width: CGFloat, height: CGFloat?) -> some View {
         let base = Text(value.isEmpty ? "-" : value)
-            .font(.title3.monospacedDigit())
+            .font(.system(size: metrics.valueFontSize).monospacedDigit())
             .minimumScaleFactor(0.6)
             .lineLimit(1)
             .foregroundStyle(value.isEmpty ? Color.secondary.opacity(0.4) : .primary)
