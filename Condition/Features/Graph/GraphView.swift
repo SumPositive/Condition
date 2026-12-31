@@ -439,17 +439,17 @@ private struct GraphContentView: View {
             BpPpChartView(records: records, period: displayedPeriod, goalValue: settings.goalBpPp)
         case .pulse:
             LineChartView(records: records, keyPath: \.nPulse_bpm,
-                          title: kind.title, unit: "unit.bpm", color: .orange,
+                          title: kind.title, unit: "unit.bpm",
                           goalValue: settings.goalPulse, period: displayedPeriod,
                           tightDomain: true, usesDateOptFilterAndLineMode: true, kind: kind)
         case .temp:
             LineChartView(records: records, keyPath: \.nTemp_10c,
-                          title: kind.title, unit: "unit.celsius", color: .pink,
+                          title: kind.title, unit: "unit.celsius",
                           goalValue: settings.goalTemp, decimals: 1, period: displayedPeriod,
                           tightDomain: true, kind: kind)
         case .weight:
             LineChartView(records: records, keyPath: \.nWeight_10Kg,
-                          title: kind.title, unit: "unit.kg", color: .indigo,
+                          title: kind.title, unit: "unit.kg",
                           goalValue: settings.goalWeight, decimals: 1, period: displayedPeriod,
                           tightDomain: true, showMovingAverage: settings.graphWeightMA, kind: kind)
         case .bmi:
@@ -460,12 +460,12 @@ private struct GraphContentView: View {
             WeightChangeChartView(records: records, period: displayedPeriod)
         case .bodyFat:
             LineChartView(records: records, keyPath: \.nBodyFat_10p,
-                          title: kind.title, unit: "%", color: .purple,
+                          title: kind.title, unit: "%",
                           goalValue: settings.goalBodyFat, decimals: 1, period: displayedPeriod,
                           tightDomain: true, kind: kind)
         case .skMuscle:
             LineChartView(records: records, keyPath: \.nSkMuscle_10p,
-                          title: kind.title, unit: "%", color: .teal,
+                          title: kind.title, unit: "%",
                           goalValue: settings.goalSkMuscle, decimals: 1, period: displayedPeriod,
                           tightDomain: true, kind: kind)
         }
@@ -556,8 +556,8 @@ private struct StatCell: View {
 /// 選択レコードの詳細行（パネル下部）
 private struct SelectionDetailRow: View {
     let record: BodyRecord
-    let detail: String      // 値＋単位の文字列
-    let color: Color
+    // 区分と日時には利用者の区分色を残し、値には測定項目の色を使う
+    let detail: Text
     /// 血圧の詳細でのみ、測定箇所（左右）バッジを出す。脈拍・体重など他項目では出さない。
     var showsBpSide: Bool = false
 
@@ -590,26 +590,26 @@ private struct SelectionDetailRow: View {
             HStack(spacing: 6) {
                 Image(systemName: record.dateOpt.icon)
                 Text(record.dateOpt.displayName)
-                Text(dateText).foregroundStyle(color.opacity(0.7))
+                Text(dateText).foregroundStyle(record.dateOpt.color.opacity(0.7))
                 Spacer()
                 bpSideBadge
-                Text(detail).bold()
+                detail.bold()
             }
             // 大文字サイズ: 2行（区分+日時 左寄せ / 値+単位 右寄せ）
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 6) {
                     Image(systemName: record.dateOpt.icon)
                     Text(record.dateOpt.displayName)
-                    Text(dateText).foregroundStyle(color.opacity(0.7))
+                    Text(dateText).foregroundStyle(record.dateOpt.color.opacity(0.7))
                 }
                 HStack(spacing: 6) {
                     Spacer(minLength: 0)
                     bpSideBadge
-                    Text(detail).bold()
+                    detail.bold()
                 }
             }
         }
-        .foregroundStyle(color)
+        .foregroundStyle(record.dateOpt.color)
         .font(.footnote)
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
@@ -955,6 +955,7 @@ struct BpChartView: View {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline) {
                     HelpTitle(titleKey: LocalizedStringKey(GraphKind.bp.title), helpKey: "guide.meanBP")
+                        .foregroundStyle(Color.bpSystolic)
                         .font(.callout.weight(.semibold))
                     Spacer()
                     if let txt = bpRange { StatCell(label: "text.range", value: txt) }
@@ -962,6 +963,7 @@ struct BpChartView: View {
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     HelpTitle(titleKey: LocalizedStringKey(GraphKind.bp.title), helpKey: "guide.meanBP")
+                        .foregroundStyle(Color.bpSystolic)
                         .font(.callout.weight(.semibold))
                     HStack {
                         if let txt = bpRange { StatCell(label: "text.range", value: txt) }
@@ -984,7 +986,7 @@ struct BpChartView: View {
                             yStart: .value("metric.diastolic.short", d.lo),
                             yEnd:   .value("metric.systolic.short", d.hi)
                         )
-                        .foregroundStyle(Color.purple.opacity(0.08))
+                        .foregroundStyle(Color.bpSystolic.opacity(0.08))
                         .interpolationMethod(.catmullRom)
                     }
                     // 上ライン（日次平均を経由）
@@ -1113,10 +1115,13 @@ struct BpChartView: View {
                 ForEach(selectedDayRecords) { r in
                     let map = (r.nBpHi_mmHg + 2 * r.nBpLo_mmHg) / 3
                     let mapStr = settings.graphBpMean ? "  \(String(localized: "stat.avg")) \(map)" : ""
+                    // 上下を一緒に表示する詳細欄でも、それぞれの線の色に合わせる
+                    let hi = Text(verbatim: String(r.nBpHi_mmHg)).foregroundStyle(Color.bpSystolic)
+                    let lo = Text(verbatim: String(r.nBpLo_mmHg)).foregroundStyle(Color.bpDiastolic)
+                    let suffix = Text(verbatim: mapStr + " mmHg")
                     SelectionDetailRow(
                         record: r,
-                        detail: "\(r.nBpHi_mmHg)／\(r.nBpLo_mmHg)\(mapStr) mmHg",
-                        color: r.dateOpt.color,
+                        detail: Text("\(hi)／\(lo)\(suffix)").foregroundStyle(Color.primary),
                         showsBpSide: true
                     )
                 }
@@ -1285,23 +1290,23 @@ struct BpPpChartView: View {
             // ヘッダー（血圧セクションと同スタイル）
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("metric.pulsePressure").font(.callout.weight(.semibold))
+                    Text("metric.pulsePressure").font(.callout.weight(.semibold)).foregroundStyle(Color.metricPulsePressure)
                     InlineHelpButton("graph.bpAvg.help", title: "metric.pulsePressure")
                     Spacer()
                     if let avg = avgPP { StatCell(label: "stat.avg", value: "\(avg)") }
                     if let mn = minPP, let mx = maxPP { StatCell(label: "text.range", value: "\(mn)–\(mx)") }
-                    Text("unit.mmHg").font(.callout.weight(.semibold)).foregroundStyle(.orange)
+                    Text("unit.mmHg").font(.callout.weight(.semibold)).foregroundStyle(Color.metricPulsePressure)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text("metric.pulsePressure").font(.callout.weight(.semibold))
+                        Text("metric.pulsePressure").font(.callout.weight(.semibold)).foregroundStyle(Color.metricPulsePressure)
                         InlineHelpButton("graph.bpAvg.help", title: "metric.pulsePressure")
                     }
                     HStack {
                         if let avg = avgPP { StatCell(label: "stat.avg", value: "\(avg)") }
                         if let mn = minPP, let mx = maxPP { StatCell(label: "text.range", value: "\(mn)–\(mx)") }
                         Spacer()
-                        Text("unit.mmHg").font(.callout.weight(.semibold)).foregroundStyle(.orange)
+                        Text("unit.mmHg").font(.callout.weight(.semibold)).foregroundStyle(Color.metricPulsePressure)
                     }
                 }
             }
@@ -1325,7 +1330,7 @@ struct BpPpChartView: View {
                     ForEach(dailyPP) { d in
                         LineMark(x: .value("record.datetime", d.date), y: .value("metric.pulsePressure", d.pp),
                                  series: .value("type", "pp"))
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Color.metricPulsePressure)
                             .lineStyle(StrokeStyle(lineWidth: 2))
                             .interpolationMethod(.catmullRom)
                     }
@@ -1358,12 +1363,12 @@ struct BpPpChartView: View {
                 // 目標ライン
                 if goalValue > 0 {
                     RuleMark(y: .value("goal.title", goalValue))
-                        .foregroundStyle(Color.orange.opacity(0.7))
+                        .foregroundStyle(Color.metricPulsePressure.opacity(0.7))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4]))
                         .annotation(position: .trailing, alignment: .center, spacing: 3) {
                             Text("goal.title")
                                 .font(.caption2.weight(.semibold))
-                                .foregroundStyle(Color.orange.opacity(0.7))
+                                .foregroundStyle(Color.metricPulsePressure.opacity(0.7))
                         }
                 }
             }
@@ -1385,8 +1390,7 @@ struct BpPpChartView: View {
                 Divider()
                 ForEach(selectedDayRecords) { r in
                     SelectionDetailRow(record: r,
-                                       detail: "\(String(localized: "metric.pulsePressure")) \(r.nBpHi_mmHg - r.nBpLo_mmHg) \(String(localized: "unit.mmHg"))",
-                                       color: r.dateOpt.color)
+                                       detail: Text(verbatim: "\(String(localized: "metric.pulsePressure")) \(r.nBpHi_mmHg - r.nBpLo_mmHg) \(String(localized: "unit.mmHg"))").foregroundStyle(Color.metricPulsePressure))
                 }
             }
         }
@@ -1429,7 +1433,8 @@ struct LineChartView: View {
     let keyPath: KeyPath<BodyRecord, Int>
     let title: String
     let unit: String
-    let color: Color
+    // グラフと分析で配色がずれないよう、項目から色を決める
+    private var color: Color { kind.metricColor }
     let goalValue: Int
     var decimals: Int = 0
     let period: GraphPeriod
@@ -1437,7 +1442,7 @@ struct LineChartView: View {
     var showMovingAverage: Bool = false
     var showAsBar: Bool = false
     var usesDateOptFilterAndLineMode: Bool = false
-    var kind: GraphKind? = nil
+    let kind: GraphKind
 
     private let cal = AppDateCalendar.gregorian
     private var settings: AppSettings { AppSettings.shared }
@@ -1543,7 +1548,7 @@ struct LineChartView: View {
             // ヘッダー
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(LocalizedStringKey(title)).font(.callout.weight(.semibold))
+                    Text(LocalizedStringKey(title)).font(.callout.weight(.semibold)).foregroundStyle(color)
                     if kind == .pulse {
                         InlineHelpButton("graph.pulse.help", title: LocalizedStringKey(title))
                     } else if kind == .weight {
@@ -1556,7 +1561,7 @@ struct LineChartView: View {
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text(LocalizedStringKey(title)).font(.callout.weight(.semibold))
+                        Text(LocalizedStringKey(title)).font(.callout.weight(.semibold)).foregroundStyle(color)
                         if kind == .pulse {
                             InlineHelpButton("graph.pulse.help", title: LocalizedStringKey(title))
                         } else if kind == .weight {
@@ -1594,8 +1599,8 @@ struct LineChartView: View {
                             y: .value("chart.movingAverage", d.avg),
                             series: .value("series", "ma")
                         )
-                        .foregroundStyle(Color.orange.opacity(0.4))
-                        .lineStyle(StrokeStyle(lineWidth: 2))
+                        .foregroundStyle(color.opacity(0.55))
+                        .lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 3]))
                         .interpolationMethod(.catmullRom)
                     }
                     if !usesDateOptFilterAndLineMode || bpLineMode.wrappedValue == .average {
@@ -1686,8 +1691,7 @@ struct LineChartView: View {
                 ForEach(selectedDayRecords) { r in
                     SelectionDetailRow(
                         record: r,
-                        detail: "\(fmt(r[keyPath: keyPath])) \(NSLocalizedString(unit, comment: ""))",
-                        color: r.dateOpt.color
+                        detail: Text(verbatim: "\(fmt(r[keyPath: keyPath])) \(NSLocalizedString(unit, comment: ""))").foregroundStyle(color)
                     )
                 }
             }
@@ -1772,7 +1776,7 @@ struct BMIChartView: View {
             // ヘッダー（タイトル行 + 統計行の2段構成）
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
-                    Text("metric.bmi").font(.callout.weight(.semibold))
+                    Text("metric.bmi").font(.callout.weight(.semibold)).foregroundStyle(Color.metricBMI)
                     Button {
                         showBMIInfo = true
                     } label: {
@@ -1835,7 +1839,7 @@ struct BMIChartView: View {
                         y: .value("metric.bmi", d.avg)
                     )
                     .foregroundStyle(
-                        LinearGradient(colors: [Color.cyan.opacity(0.25), Color.cyan.opacity(0.0)],
+                        LinearGradient(colors: [Color.metricBMI.opacity(0.25), Color.metricBMI.opacity(0.0)],
                                        startPoint: .top, endPoint: .bottom)
                     )
                     .interpolationMethod(.catmullRom)
@@ -1845,7 +1849,7 @@ struct BMIChartView: View {
                         x: .value("record.datetime", d.date),
                         y: .value("metric.bmi", d.avg)
                     )
-                    .foregroundStyle(Color.cyan)
+                    .foregroundStyle(Color.metricBMI)
                     .lineStyle(StrokeStyle(lineWidth: 2))
                     .interpolationMethod(.catmullRom)
                 }
@@ -1868,12 +1872,12 @@ struct BMIChartView: View {
                 if goalValue > 0 {
                     let goalBMIDouble = Double(goalValue) / 10.0
                     RuleMark(y: .value("goal.title", goalBMIDouble))
-                        .foregroundStyle(Color.cyan.opacity(0.7))
+                        .foregroundStyle(Color.metricBMI.opacity(0.7))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4]))
                         .annotation(position: .trailing, alignment: .center, spacing: 3) {
                             Text("goal.title")
                                 .font(.caption2.weight(.semibold))
-                                .foregroundStyle(Color.cyan.opacity(0.7))
+                                .foregroundStyle(Color.metricBMI.opacity(0.7))
                         }
                 }
             }
@@ -1902,8 +1906,7 @@ struct BMIChartView: View {
                     if let b = bmi(for: r) {
                         SelectionDetailRow(
                             record: r,
-                            detail: "BMI \(fmt(b))",
-                            color: r.dateOpt.color
+                            detail: Text(verbatim: "BMI \(fmt(b))").foregroundStyle(Color.metricBMI)
                         )
                     }
                 }
@@ -1970,9 +1973,9 @@ struct WeightChangeChartView: View {
     var body: some View {
         PanelContainer {
             HStack(alignment: .firstTextBaseline) {
-                Text("metric.weightChange").font(.callout.weight(.semibold))
+                Text("metric.weightChange").font(.callout.weight(.semibold)).foregroundStyle(Color.metricWeight)
                 Spacer()
-                Text("unit.kg").font(.callout.weight(.semibold)).foregroundStyle(.indigo)
+                Text("unit.kg").font(.callout.weight(.semibold)).foregroundStyle(Color.metricWeight)
             }
             .padding(.horizontal, 16)
             .padding(.top, 14)
@@ -1987,7 +1990,7 @@ struct WeightChangeChartView: View {
                         x: .value("record.datetime", d.date),
                         y: .value("metric.changeAmount", d.change)
                     )
-                    .foregroundStyle(d.change >= 0 ? Color.orange.opacity(0.75) : Color.teal.opacity(0.75))
+                    .foregroundStyle(Color.metricWeight.opacity(0 <= d.change ? 0.9 : 0.6))
                 }
                 if let date = selectedDate {
                     RuleMark(x: .value("chart.selected", dayStart(date)))
@@ -2017,10 +2020,10 @@ struct WeightChangeChartView: View {
                 HStack(spacing: 6) {
                     Image(systemName: ch.change >= 0 ? "arrow.up" : "arrow.down")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(ch.change >= 0 ? .orange : .teal)
+                        .foregroundStyle(Color.metricWeight)
                     Text(String(format: "%+.1f kg", ch.change))
                         .font(.body.monospacedDigit())
-                        .foregroundStyle(ch.change >= 0 ? Color.orange : Color.teal)
+                        .foregroundStyle(Color.metricWeight)
                     Spacer()
                 }
                 .padding(.horizontal, 16)

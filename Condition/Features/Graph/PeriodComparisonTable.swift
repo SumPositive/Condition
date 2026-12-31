@@ -48,6 +48,7 @@ struct PeriodComparisonTable: View {
     private func rowView(_ row: PeriodComparison.Row) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
             Text(verbatim: title(row))
+                .foregroundStyle(labelColor(row))
                 .font(.subheadline)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
@@ -88,6 +89,15 @@ struct PeriodComparisonTable: View {
     }
 
     // MARK: - 書式
+
+    // 項目名だけを色分けし、期間や症状の表示は変えない
+    private func labelColor(_ row: PeriodComparison.Row) -> Color {
+        switch row.kind {
+        case .pulse: .metricPulse
+        case .trend(let metric): metric.metricColor
+        default: .primary
+        }
+    }
 
     private func title(_ row: PeriodComparison.Row) -> String {
         switch row.kind {

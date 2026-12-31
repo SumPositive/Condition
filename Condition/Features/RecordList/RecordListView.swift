@@ -1269,31 +1269,7 @@ private struct RecordColumnHeaderContent: View {
         // 項目の違いは見出しの色で示し、値は標準の文字色でそろえる
         kindHeaderCells(kind)
             .fontWeight(.semibold)
-            .foregroundStyle(headerColor(kind))
-    }
-
-    // 隣り合う心拍数と体温は色相を分け、暗い背景では明るくする
-    private static let pulseHeaderColor = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 1, green: 0.46, blue: 0.54, alpha: 1)
-            : UIColor(red: 0.73, green: 0.09, blue: 0.23, alpha: 1)
-    })
-    private static let temperatureHeaderColor = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.25, green: 0.85, blue: 0.67, alpha: 1)
-            : UIColor(red: 0, green: 0.45, blue: 0.34, alpha: 1)
-    })
-
-    private func headerColor(_ kind: GraphKind) -> Color {
-        switch kind {
-        case .bp: .bpSystolic
-        case .pulse: Self.pulseHeaderColor
-        case .weight: .indigo
-        case .temp: Self.temperatureHeaderColor
-        case .bodyFat: .teal
-        case .skMuscle: .blue
-        default: .secondary
-        }
+            .foregroundStyle(kind.metricColor)
     }
 
     @ViewBuilder
@@ -1303,7 +1279,7 @@ private struct RecordColumnHeaderContent: View {
             // 左右表示の有無にかかわらず測定行と同じ列間隔にする
             HStack(spacing: metrics.bpSideFontSize) {
                 Text("metric.systolic.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.bp))
-                Text("metric.diastolic.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.bp))
+                Text("metric.diastolic.short").foregroundStyle(Color.bpDiastolic).minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.bp))
             }
         case .pulse:
             Text("metric.heartRate").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.pulse))
@@ -2252,6 +2228,8 @@ private struct ExportPDFPageView: View {
         .padding(PDFLayout.margin)
         .frame(width: PDFLayout.pageW, height: PDFLayout.pageH, alignment: .topLeading)
         .background(Color.white)
+        // PDFは白い用紙向けの配色で統一する
+        .environment(\.colorScheme, .light)
     }
 
     private var pdfHeaderRow: some View {
@@ -2261,8 +2239,9 @@ private struct ExportPDFPageView: View {
             Text(LocalizedStringKey(symptomOnly ? "symptom.severity" : "record.category"))
                 .frame(width: PDFLayout.optColW, alignment: .center).padding(3)
             ForEach(visibleKinds, id: \.rawValue) { kind in
-                ForEach(Array(pdfColumnHeaders(kind).enumerated()), id: \.offset) { _, header in
+                ForEach(Array(pdfColumnHeaders(kind).enumerated()), id: \.offset) { index, header in
                     Text(header)
+                        .foregroundStyle(kind == .bp && index == 1 ? Color.bpDiastolic : kind.metricColor)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(width: pdfCellWidth(kind), alignment: .center)

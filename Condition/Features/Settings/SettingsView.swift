@@ -1637,7 +1637,11 @@ struct GraphSettingsView: View {
         VStack(alignment: .leading, spacing: hasChildSettings ? 4 : 0) {
             HStack {
                 Toggle(isOn: graphPanelVisibleBinding(raw: raw)) {
-                    Text(LocalizedStringKey(kind.title))
+                    // 項目名の横に一覧と共通の色を添える
+                    HStack(spacing: 8) {
+                        MetricColorMark(color: kind.metricColor)
+                        Text(LocalizedStringKey(kind.title))
+                    }
                 }
                 Image(systemName: "line.3.horizontal")
                     .foregroundStyle(.tertiary)
@@ -1726,7 +1730,11 @@ struct FieldOrderSettingsView: View {
                                 }
                             }
                         )) {
-                            Text(LocalizedStringKey(kind.longTitle))
+                            // 項目名の横に一覧と共通の色を添える
+                            HStack(spacing: 8) {
+                                MetricColorMark(color: kind.metricColor)
+                                Text(LocalizedStringKey(kind.longTitle))
+                            }
                         }
                         .disabled(isLastVisible)
                     }
@@ -1783,7 +1791,11 @@ struct StatSettingsView: View {
                                 }
                             }
                         )) {
-                            Text(LocalizedStringKey(section.title))
+                            // 項目名の横に一覧と共通の色を添える
+                            HStack(spacing: 8) {
+                                MetricColorMark(color: section.metricColor)
+                                Text(LocalizedStringKey(section.title))
+                            }
                         }
                     }
                 }
@@ -1852,16 +1864,16 @@ struct GoalSettingsView: View {
         NavigationStack {
             Form {
                 Section("goal.values") {
-                    // ステッパは各測定値の最小単位で調整する
-                    goalDialRow(title: "metric.systolic.long", value: $settings.goalBpHi,      spec: MeasureRange.bpHi,      recordVal: latestBpHi,   unit: "unit.mmHg", stepperStep: 1, color: .red)
-                    goalDialRow(title: "metric.diastolic.long", value: $settings.goalBpLo,      spec: MeasureRange.bpLo,      recordVal: latestBpLo,   unit: "unit.mmHg", stepperStep: 1, color: .blue)
-                    goalDialRow(title: "metric.pulsePressure",             value: $settings.goalBpPp,      spec: MeasureRange.bpPp,      recordVal: latestBpPp,   unit: "unit.mmHg", stepperStep: 1, color: .orange)
-                    goalDialRow(title: "metric.heartRate",           value: $settings.goalPulse,     spec: MeasureRange.pulse,     recordVal: latestPulse,  unit: "unit.bpm",  stepperStep: 1, color: .orange)
-                    goalDialRow(title: "metric.weight",             value: $settings.goalWeight,    spec: MeasureRange.weight,    recordVal: latestWeight, unit: "unit.kg",   stepperStep: 1, decimals: 1, color: .indigo)
-                    goalDialRow(title: "metric.bmi",              value: $settings.goalBMI,       spec: MeasureRange.bmi,       recordVal: latestBMI,    unit: "",     stepperStep: 1, decimals: 1, color: .cyan)
-                    goalDialRow(title: "metric.bodyTemp",             value: $settings.goalTemp,      spec: MeasureRange.temp,      recordVal: latestTemp,   unit: "unit.celsius",   stepperStep: 1,  decimals: 1, color: .pink)
-                    goalDialRow(title: "metric.bodyFat",         value: $settings.goalBodyFat,   spec: MeasureRange.bodyFat,   recordVal: latestBodyFat,unit: "%",    stepperStep: 1, decimals: 1, color: .purple)
-                    goalDialRow(title: "metric.skeletalMuscle",         value: $settings.goalSkMuscle,  spec: MeasureRange.skMuscle,  recordVal: latestSkMuscle,unit: "%",   stepperStep: 1, decimals: 1, color: .teal)
+                    // 目標値にも測定時と同じ項目色を使う
+                    goalDialRow(title: "metric.systolic.long", value: $settings.goalBpHi,      spec: MeasureRange.bpHi,      recordVal: latestBpHi,   unit: "unit.mmHg", stepperStep: 1, color: .bpSystolic)
+                    goalDialRow(title: "metric.diastolic.long", value: $settings.goalBpLo,      spec: MeasureRange.bpLo,      recordVal: latestBpLo,   unit: "unit.mmHg", stepperStep: 1, color: .bpDiastolic)
+                    goalDialRow(title: "metric.pulsePressure",             value: $settings.goalBpPp,      spec: MeasureRange.bpPp,      recordVal: latestBpPp,   unit: "unit.mmHg", stepperStep: 1, color: .metricPulsePressure)
+                    goalDialRow(title: "metric.heartRate",           value: $settings.goalPulse,     spec: MeasureRange.pulse,     recordVal: latestPulse,  unit: "unit.bpm",  stepperStep: 1, color: .metricPulse)
+                    goalDialRow(title: "metric.weight",             value: $settings.goalWeight,    spec: MeasureRange.weight,    recordVal: latestWeight, unit: "unit.kg",   stepperStep: 1, decimals: 1, color: .metricWeight)
+                    goalDialRow(title: "metric.bmi",              value: $settings.goalBMI,       spec: MeasureRange.bmi,       recordVal: latestBMI,    unit: "",     stepperStep: 1, decimals: 1, color: .metricBMI)
+                    goalDialRow(title: "metric.bodyTemp",             value: $settings.goalTemp,      spec: MeasureRange.temp,      recordVal: latestTemp,   unit: "unit.celsius",   stepperStep: 1,  decimals: 1, color: .metricTemperature)
+                    goalDialRow(title: "metric.bodyFat",         value: $settings.goalBodyFat,   spec: MeasureRange.bodyFat,   recordVal: latestBodyFat,unit: "%",    stepperStep: 1, decimals: 1, color: .metricBodyFat)
+                    goalDialRow(title: "metric.skeletalMuscle",         value: $settings.goalSkMuscle,  spec: MeasureRange.skMuscle,  recordVal: latestSkMuscle,unit: "%",   stepperStep: 1, decimals: 1, color: .metricMuscle)
                 }
             }
             .scrollIndicators(.hidden)
@@ -1903,7 +1915,7 @@ struct GoalSettingsView: View {
                                     autoCompleteFirstDigit: spec.autoCompleteFirstDigit)
                     Text(LocalizedStringKey(unit))
                         .font(.callout.weight(.semibold))
-                        .foregroundStyle(color.opacity(0.7))
+                        .foregroundStyle(color)
                 } else {
                     Text("placeholder.none")
                         .font(.title)
@@ -2143,5 +2155,17 @@ struct AboutView: View {
         .scrollIndicators(.hidden)
         .navigationTitle("app.about")
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// 設定と分析の項目名に添える色見本
+struct MetricColorMark: View {
+    let color: Color?
+
+    var body: some View {
+        Circle()
+            .fill(color ?? .clear)
+            .frame(width: 10, height: 10)
+            .accessibilityHidden(true)
     }
 }

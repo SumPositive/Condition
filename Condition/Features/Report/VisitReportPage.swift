@@ -95,8 +95,9 @@ struct VisitReportPage: View {
             } else {
                 table([
                     Column("report.slot", 70, .leading), Column("report.average", 90, unit: "mmHg"),
-                    Column("report.range.systolic", 90), Column("report.range.diastolic", 90),
-                    Column("metric.heartRate", 66, unit: "bpm"), Column("report.goalRate", 75),
+                    Column("report.range.systolic", 90, color: .bpSystolic),
+                    Column("report.range.diastolic", 90, color: .bpDiastolic),
+                    Column("metric.heartRate", 66, unit: "bpm", color: .metricPulse), Column("report.goalRate", 75),
                     Column("report.count", 50),
                 ], rows: report.pressureRows.map { row in
                     [
@@ -141,7 +142,7 @@ struct VisitReportPage: View {
                         "\(decimal(row.range.lowerBound))–\(decimal(row.range.upperBound))",
                         "\(row.count)",
                     ]
-                }, emphasized: 2)
+                }, emphasized: 2, labelColors: report.trends.map { $0.metric.metricColor })
             }
         }
     }
@@ -221,19 +222,23 @@ struct VisitReportPage: View {
         let width: CGFloat
         let alignment: Alignment
         let unit: String?
+        // 測定項目の見出しだけに色を付ける
+        let color: Color?
 
-        init(_ title: LocalizedStringKey, _ width: CGFloat, _ alignment: Alignment = .trailing, unit: String? = nil) {
+        init(_ title: LocalizedStringKey, _ width: CGFloat, _ alignment: Alignment = .trailing, unit: String? = nil, color: Color? = nil) {
             self.title = title
             self.width = width
             self.alignment = alignment
             self.unit = unit
+            self.color = color
         }
     }
 
     /// 列幅を決めた表。幅の合計は紙面の幅（531）に合わせる。
     /// 長い名称が他の列を押し出さないよう、列ごとに1行へ収める
     private func table(
-        _ columns: [Column], rows: [[String]], emphasized: Int, emphasizedSize: CGFloat = 9.5
+        _ columns: [Column], rows: [[String]], emphasized: Int, emphasizedSize: CGFloat = 9.5,
+        labelColors: [Color] = []
     ) -> some View {
         VStack(spacing: 0) {
             HStack(alignment: .bottom, spacing: 0) {
@@ -245,6 +250,7 @@ struct VisitReportPage: View {
                     }
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
+                    .foregroundStyle(column.color ?? sub)
                     .padding(column.alignment == .leading && 0 < index ? .leading : .trailing, 6)
                     .frame(width: column.width, alignment: column.alignment)
                 }
@@ -258,6 +264,7 @@ struct VisitReportPage: View {
                     ForEach(columns.indices, id: \.self) { index in
                         let column = columns[index]
                         Text(verbatim: rows[rowIndex][index])
+                            .foregroundStyle(index == 0 && labelColors.indices.contains(rowIndex) ? labelColors[rowIndex] : ink)
                             .font(index == emphasized ? .system(size: emphasizedSize, weight: .bold) : .system(size: 9.5))
                             .monospacedDigit()
                             .lineLimit(1)
@@ -309,6 +316,16 @@ struct VisitReportPage: View {
 
 /// 期間比較の表でも使う
 extension VisitReport.TrendRow.Metric {
+    // 通院用レポートと期間比較で同じ項目色を使う
+    var metricColor: Color {
+        switch self {
+        case .weight: .metricWeight
+        case .bodyTemp: .metricTemperature
+        case .bodyFat: .metricBodyFat
+        case .skeletalMuscle: .metricMuscle
+        }
+    }
+
     var title: LocalizedStringResource {
         switch self {
         case .weight:         return "metric.weight"
@@ -405,8 +422,10 @@ private struct VisitReportPressureChart: View {
         let size = min(4.5, max(2.2, plot.width / CGFloat(max(1, report.pointCount)) * 0.7))
         return ForEach([\VisitReport.PressurePoint.systolic, \.diastolic], id: \.self) { key in
             let positions = points.map { CGPoint(x: x($0.index, plot), y: y($0[keyPath: key], plot)) }
+            // 線は血圧の上下で色分けし、点の形と色で時間帯を区別する
+            let color: Color = key == \VisitReport.PressurePoint.systolic ? .bpSystolic : .bpDiastolic
             Path { path in path.addLines(positions) }
-                .stroke(slot.color.opacity(0.55), lineWidth: 0.7)
+                .stroke(color.opacity(0.75), lineWidth: 0.7)
             slot.marks(at: positions, size: size)
         }
     }

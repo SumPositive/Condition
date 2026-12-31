@@ -188,12 +188,28 @@ extension Color {
     static let azEdit   = Color(red: 210/255, green: 220/255, blue: 210/255)
     static let azGoal   = Color(red: 210/255, green: 210/255, blue: 220/255)
 
-    // 血圧の上（収縮期）・下（拡張期）の共通色。
-    // 左右（L＝赤・R＝緑）と紛らわしくないよう、同系色（オレンジ／琥珀）の濃淡で上下を表す。
-    /// 上（収縮期）＝濃いオレンジ
-    static let bpSystolic  = Color(red: 0.90, green: 0.42, blue: 0.05)
-    /// 下（拡張期）＝淡い琥珀
-    static let bpDiastolic = Color(red: 0.88, green: 0.66, blue: 0.20)
+    // 測定項目は全画面と帳票で同じ色を使い、背景の明暗に合わせて切り替える
+    private static func measurementColor(light: UInt32, dark: UInt32) -> Color {
+        Color(uiColor: UIColor { traits in
+            let rgb = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(
+                red: CGFloat((rgb / 65536) % 256) / 255,
+                green: CGFloat((rgb / 256) % 256) / 255,
+                blue: CGFloat(rgb % 256) / 255,
+                alpha: 1
+            )
+        })
+    }
+
+    static let bpSystolic = measurementColor(light: 0xBB4B08, dark: 0xFF9552)
+    static let bpDiastolic = measurementColor(light: 0x896000, dark: 0xFFD361)
+    static let metricPulse = measurementColor(light: 0xBA173B, dark: 0xFF758A)
+    static let metricTemperature = measurementColor(light: 0x007357, dark: 0x40D9AB)
+    static let metricWeight = measurementColor(light: 0x5049B9, dark: 0xAAA4FF)
+    static let metricBodyFat = measurementColor(light: 0x91369B, dark: 0xE5A0F2)
+    static let metricMuscle = measurementColor(light: 0x1864AB, dark: 0x70BEFF)
+    static let metricPulsePressure = measurementColor(light: 0x954733, dark: 0xF5A893)
+    static let metricBMI = measurementColor(light: 0x505D76, dark: 0xB4C7E4)
 
     /// 症状の追加ボタン（ワインレッド）。青い「測定」とはっきり分ける。
     /// 一覧で「強い」に使う赤と紛れないよう暗めの紫寄りにし、暗い画面では明るくする
@@ -227,6 +243,20 @@ enum GraphKind: Int, CaseIterable, Identifiable, Codable {
     case weightChange = 9  // 体重変化量（グラフ専用）
 
     var id: Int { rawValue }
+
+    /// 血圧全体は上の色で代表し、体重変化は体重と同じ色にする
+    var metricColor: Color {
+        switch self {
+        case .bp: .bpSystolic
+        case .bpAvg: .metricPulsePressure
+        case .pulse: .metricPulse
+        case .temp: .metricTemperature
+        case .weight, .weightChange: .metricWeight
+        case .bodyFat: .metricBodyFat
+        case .skMuscle: .metricMuscle
+        case .bmi: .metricBMI
+        }
+    }
 
     var title: String {
         switch self {
@@ -280,6 +310,16 @@ enum StatSection: Int, CaseIterable, Identifiable {
     case sleepDurationBpScatter = 13  // 睡眠時間 × 血圧 相関散布図
 
     var id: Int { rawValue }
+
+    /// 複数の項目を比較する図表では見出しを中立色に保つ
+    var metricColor: Color? {
+        switch self {
+        case .bpJsh, .bpRatio, .bpDateOptCorr, .bp24h, .bpSummary, .bpLeftRight: .bpSystolic
+        case .weightSummary: .metricWeight
+        case .tempSummary, .temp24h, .tempHist: .metricTemperature
+        case .weightBpScatter, .sleepStartBpScatter, .sleepDurationBpScatter: nil
+        }
+    }
 
     var title: String {
         switch self {

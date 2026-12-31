@@ -548,19 +548,19 @@ private struct AnalysisGraphPanel: View {
     case .pulse:
       LineChartView(
         records: records, keyPath: \.nPulse_bpm, title: kind.title, unit: "unit.bpm",
-        color: .orange, goalValue: settings.goalPulse, period: period,
+        goalValue: settings.goalPulse, period: period,
         tightDomain: true, usesDateOptFilterAndLineMode: true, kind: kind
       )
     case .temp:
       LineChartView(
         records: records, keyPath: \.nTemp_10c, title: kind.title, unit: "unit.celsius",
-        color: .pink, goalValue: settings.goalTemp, decimals: 1, period: period,
+        goalValue: settings.goalTemp, decimals: 1, period: period,
         tightDomain: true, kind: kind
       )
     case .weight:
       LineChartView(
         records: records, keyPath: \.nWeight_10Kg, title: kind.title, unit: "unit.kg",
-        color: .indigo, goalValue: settings.goalWeight, decimals: 1, period: period,
+        goalValue: settings.goalWeight, decimals: 1, period: period,
         tightDomain: true, showMovingAverage: settings.graphWeightMA, kind: kind
       )
     case .bmi:
@@ -575,13 +575,13 @@ private struct AnalysisGraphPanel: View {
     case .bodyFat:
       LineChartView(
         records: records, keyPath: \.nBodyFat_10p, title: kind.title, unit: "%",
-        color: .purple, goalValue: settings.goalBodyFat, decimals: 1, period: period,
+        goalValue: settings.goalBodyFat, decimals: 1, period: period,
         tightDomain: true, kind: kind
       )
     case .skMuscle:
       LineChartView(
         records: records, keyPath: \.nSkMuscle_10p, title: kind.title, unit: "%",
-        color: .teal, goalValue: settings.goalSkMuscle, decimals: 1, period: period,
+        goalValue: settings.goalSkMuscle, decimals: 1, period: period,
         tightDomain: true, kind: kind
       )
     }
@@ -2561,6 +2561,10 @@ struct AnalysisLayoutSettingsView: View {
 
   private func panelRow(_ panel: AnalysisPanelID) -> some View {
     HStack(spacing: 12) {
+      // 分析の配置設定にも測定項目の色を示す
+      if let color = panel.graphKind?.metricColor ?? panel.statSection?.metricColor {
+        MetricColorMark(color: color)
+      }
       Text(LocalizedStringKey(panel.titleKey))
       Spacer()
       AZDropdownPicker(

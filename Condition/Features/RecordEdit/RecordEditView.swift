@@ -749,6 +749,7 @@ struct RecordEditView: View {
     }
 
     @ViewBuilder
+    // 血圧の上下以外はグラフと同じ項目色を使う
     private func fieldRow(for kind: GraphKind) -> some View {
         switch kind {
         case .bp:
@@ -768,15 +769,15 @@ struct RecordEditView: View {
             dialRow(averageField: .bpHi, title: "metric.systolic.long", value: $vm.nBpHi_mmHg, enabled: $vm.bpHiEnabled, spec: MeasureRange.bpHi, unitKey: "unit.mmHg", stepperStep: 1, color: .bpSystolic, locked: vm.valuesLocked)
             dialRow(averageField: .bpLo, title: "metric.diastolic.long", value: $vm.nBpLo_mmHg, enabled: $vm.bpLoEnabled, spec: MeasureRange.bpLo, unitKey: "unit.mmHg", stepperStep: 1, color: .bpDiastolic, locked: vm.valuesLocked)
         case .pulse:
-            dialRow(averageField: .pulse, title: "metric.heartRate", value: $vm.nPulse_bpm, enabled: $vm.pulseEnabled, spec: MeasureRange.pulse, unitKey: "unit.bpm", stepperStep: 1, color: .orange, locked: vm.valuesLocked)
+            dialRow(averageField: .pulse, title: "metric.heartRate", value: $vm.nPulse_bpm, enabled: $vm.pulseEnabled, spec: MeasureRange.pulse, unitKey: "unit.bpm", stepperStep: 1, color: kind.metricColor, locked: vm.valuesLocked)
         case .weight:
-            dialRow(averageField: .weight, title: "metric.weight", value: $vm.nWeight_10Kg, enabled: $vm.weightEnabled, spec: MeasureRange.weight, unitKey: "unit.kg", stepperStep: 1, decimals: 1, color: .indigo, locked: vm.valuesLocked)
+            dialRow(averageField: .weight, title: "metric.weight", value: $vm.nWeight_10Kg, enabled: $vm.weightEnabled, spec: MeasureRange.weight, unitKey: "unit.kg", stepperStep: 1, decimals: 1, color: kind.metricColor, locked: vm.valuesLocked)
         case .temp:
-            dialRow(averageField: .temp, title: "metric.bodyTemp", value: $vm.nTemp_10c, enabled: $vm.tempEnabled, spec: MeasureRange.temp, unitKey: "unit.celsius", stepperStep: 1, decimals: 1, color: .pink, locked: vm.valuesLocked)
+            dialRow(averageField: .temp, title: "metric.bodyTemp", value: $vm.nTemp_10c, enabled: $vm.tempEnabled, spec: MeasureRange.temp, unitKey: "unit.celsius", stepperStep: 1, decimals: 1, color: kind.metricColor, locked: vm.valuesLocked)
         case .bodyFat:
-            dialRow(averageField: .bodyFat, title: "metric.bodyFat", value: $vm.nBodyFat_10p, enabled: $vm.bodyFatEnabled, spec: MeasureRange.bodyFat, unitKey: "%", stepperStep: 1, decimals: 1, color: .purple, locked: vm.valuesLocked)
+            dialRow(averageField: .bodyFat, title: "metric.bodyFat", value: $vm.nBodyFat_10p, enabled: $vm.bodyFatEnabled, spec: MeasureRange.bodyFat, unitKey: "%", stepperStep: 1, decimals: 1, color: kind.metricColor, locked: vm.valuesLocked)
         case .skMuscle:
-            dialRow(averageField: .skMuscle, title: "metric.skeletalMuscle", value: $vm.nSkMuscle_10p, enabled: $vm.skMuscleEnabled, spec: MeasureRange.skMuscle, unitKey: "%", stepperStep: 1, decimals: 1, color: .teal, locked: vm.valuesLocked)
+            dialRow(averageField: .skMuscle, title: "metric.skeletalMuscle", value: $vm.nSkMuscle_10p, enabled: $vm.skMuscleEnabled, spec: MeasureRange.skMuscle, unitKey: "%", stepperStep: 1, decimals: 1, color: kind.metricColor, locked: vm.valuesLocked)
         case .bpAvg, .bmi, .weightChange:
             EmptyView()
         }
@@ -1031,7 +1032,7 @@ struct RecordEditView: View {
                 .id(vm.trials[vm.activeTrial].id)
             }
             if 1 < vm.trials.count {
-                averageStatusRow(for: averageField, decimals: decimals)
+                averageStatusRow(for: averageField, decimals: decimals, color: color)
             }
         }
         .disabled(locked)
@@ -1042,7 +1043,8 @@ struct RecordEditView: View {
     @ViewBuilder
     private func averageStatusRow(
         for field: MeasurementAverageField,
-        decimals: Int
+        decimals: Int,
+        color: Color
     ) -> some View {
         let trials = vm.currentTrials
         let others = DialTrialLogic.countedIndices(trials).compactMap { index -> (index: Int, value: Int)? in
@@ -1075,7 +1077,9 @@ struct RecordEditView: View {
                                 formattedMeasurement(average, decimals: decimals)
                             )
                         )
+                        // 平均値は項目色、標準偏差はばらつきの色で表示する
                         .fontWeight(.semibold)
+                        .foregroundStyle(color)
                         if 3 <= values.count {
                             HStack(alignment: .firstTextBaseline, spacing: 4) {
                                 Text("stat.standardDeviation.short")

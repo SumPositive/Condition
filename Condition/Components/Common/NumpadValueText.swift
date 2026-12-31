@@ -36,7 +36,7 @@ struct NumpadValueText: View {
         .sheet(isPresented: $showSheet) {
             // .sheet は親の dynamicTypeSize 環境を引き継がないことがあるため
             // AppSettings から直接フォントスケールを適用する
-            let sheet = NumpadInputSheet(value: $value, min: min, max: max, decimals: decimals,
+            let sheet = NumpadInputSheet(value: $value, min: min, max: max, decimals: decimals, color: color,
                                          autoCompleteFirstDigit: autoCompleteFirstDigit)
             if settings.fontScale.followsSystem {
                 sheet
@@ -63,7 +63,7 @@ struct NumpadValueText: View {
     private func unitLabel(_ unit: LocalizedStringKey) -> some View {
         Text(unit)
             .font(.callout.weight(.semibold))
-            .foregroundStyle(color.opacity(0.7))
+            .foregroundStyle(color)
     }
 }
 
@@ -82,6 +82,8 @@ private struct NumpadInputSheet: View {
     let min: Int
     let max: Int
     let decimals: Int
+    // テンキー入力中も呼び出し元の項目色を保つ
+    let color: Color
     var autoCompleteFirstDigit: Int? = nil
 
     /// 自動確定判定に使う MeasureSpec（min/initVal/max は判定に無関係なので流用）
@@ -127,7 +129,7 @@ private struct NumpadInputSheet: View {
         inputText.isEmpty ? ValueFormatter.format(value, decimals: decimals) : inputText
     }
     private var displayColor: Color {
-        inputText.isEmpty ? Color(.tertiaryLabel) : .primary
+        inputText.isEmpty ? Color(.tertiaryLabel) : color
     }
 
     private var decimalPlacesTyped: Int {

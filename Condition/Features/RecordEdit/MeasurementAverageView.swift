@@ -35,15 +35,16 @@ private enum AvgColumn: Hashable, CaseIterable {
         }
     }
 
-    /// 見出しと入力枠の色。「血圧」と「その他」の2色に分け、どの列がまとまりかを色で示す。
-    /// 血圧は全体共通のオレンジ。左右（L赤・R緑）と被らせない。
-    /// 心拍数などをオレンジ系にすると血圧の仲間に見えるため、その他は藍色にそろえる
+    /// 見出しと入力枠は一覧やダイアルと同じ項目色にする
     var color: Color {
         switch self {
-        case .bpHi, .bpLo:
-            return .bpSystolic
-        case .pulse, .weight, .temp, .bodyFat, .skMuscle:
-            return .indigo
+        case .bpHi: .bpSystolic
+        case .bpLo: .bpDiastolic
+        case .pulse: .metricPulse
+        case .weight: .metricWeight
+        case .temp: .metricTemperature
+        case .bodyFat: .metricBodyFat
+        case .skMuscle: .metricMuscle
         }
     }
 
@@ -874,7 +875,7 @@ struct MeasurementAverageView: View {
             ZStack {
                 // 入力済みの枠には列の色を薄く敷き、参考値だけの灰色の枠と見分けられるようにする
                 RoundedRectangle(cornerRadius: 8)
-                    .fill(isFocused ? column.color.opacity(0.14)
+                    .fill(isFocused ? column.color.opacity(0.12)
                           : hasValue ? column.color.opacity(0.08)
                           : Color(.systemGray6))
                 RoundedRectangle(cornerRadius: 8)
@@ -1073,7 +1074,7 @@ struct MeasurementAverageView: View {
                 if let avg = averageValue(values) {
                     Text(ValueFormatter.format(avg, decimals: column.spec.decimals))
                         .font(.title3.bold().monospacedDigit())
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(column.color)
                 } else {
                     Text("–")
                         .font(.title3.bold().monospacedDigit())

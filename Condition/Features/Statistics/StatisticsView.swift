@@ -479,7 +479,7 @@ struct BpJshView: View {
         return AnyView(
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text("metric.bloodPressureDistribution")
+                    Text("metric.bloodPressureDistribution").foregroundStyle(Color.bpSystolic)
                         .font(.title3)
                     Spacer()
                     Button {
@@ -549,7 +549,7 @@ struct BpJshView: View {
                                 if showLabel {
                                     HStack(spacing: 2) {
                                         Text("\(v)").font(.caption)
-                                        Text("metric.diastolic.short").font(.caption).foregroundStyle(.secondary)
+                                        Text("metric.diastolic.short").font(.caption).foregroundStyle(Color.bpDiastolic)
                                     }
                                 } else {
                                     Text("\(v)").font(.caption)
@@ -565,7 +565,7 @@ struct BpJshView: View {
                             if let v = value.as(Int.self) {
                                 if v == 200 {
                                     VStack(spacing: 0) {
-                                        Text("metric.systolic.short").font(.caption).foregroundStyle(.secondary)
+                                        Text("metric.systolic.short").font(.caption).foregroundStyle(Color.bpSystolic)
                                         Text("\(v)").font(.caption)
                                     }
                                 } else {
@@ -816,7 +816,7 @@ struct BpJshRatioView: View {
 
         return AnyView(
             VStack(alignment: .leading, spacing: 10) {
-                Text("metric.bpJshRatio")
+                Text("metric.bpJshRatio").foregroundStyle(Color.bpSystolic)
                     .font(.title3)
                     .padding(.horizontal)
 
@@ -954,16 +954,16 @@ struct BpDateOptCorrView: View {
             let bpCorrLegend = HStack(spacing: 10) {
                 HStack(spacing: 4) {
                     Circle().fill(Color.bpSystolic.opacity(0.8)).frame(width: 8, height: 8)
-                    Text("metric.systolic.short").font(.caption).foregroundStyle(.secondary)
+                    Text("metric.systolic.short").font(.caption).foregroundStyle(Color.bpSystolic)
                 }
                 HStack(spacing: 4) {
                     Circle().fill(Color.bpDiastolic.opacity(0.8)).frame(width: 8, height: 8)
-                    Text("metric.diastolic.short").font(.caption).foregroundStyle(.secondary)
+                    Text("metric.diastolic.short").font(.caption).foregroundStyle(Color.bpDiastolic)
                 }
             }
             ViewThatFits(in: .horizontal) {
                 HStack {
-                    Text("metric.bpByCategory").font(.title3)
+                    Text("metric.bpByCategory").foregroundStyle(Color.bpSystolic).font(.title3)
                     Button {
                         showInfo = true
                     } label: {
@@ -977,7 +977,7 @@ struct BpDateOptCorrView: View {
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text("metric.bpByCategory").font(.title3)
+                        Text("metric.bpByCategory").foregroundStyle(Color.bpSystolic).font(.title3)
                         Button {
                             showInfo = true
                         } label: {
@@ -1201,6 +1201,7 @@ struct Bp24HChartView: View {
         VStack(alignment: .leading, spacing: 8) {
             // 24時間図の点と縦線の意味を図のそばで説明する
             HelpTitle(titleKey: "metric.bp24hDistribution", helpKey: "guide.hour")
+                .foregroundStyle(Color.bpSystolic)
                 .font(.title3)
                 .padding(.horizontal)
 
@@ -1270,6 +1271,7 @@ struct BpSummaryView: View {
 
         VStack(spacing: 8) {
             HelpTitle(titleKey: "metric.bloodPressureSummary", helpKey: "guide.spread")
+                .foregroundStyle(Color.bpSystolic)
                 .font(.title3)
 
             if validRecords.isEmpty {
@@ -1287,14 +1289,14 @@ struct BpSummaryView: View {
                     }
                     GridRow {
                         Text("metric.systolic.short").foregroundStyle(Color.bpSystolic)
-                        Text(String(format: "%.1f", hiAvg)).font(.title2.monospacedDigit())
+                        Text(String(format: "%.1f", hiAvg)).font(.title2.monospacedDigit()).foregroundStyle(Color.bpSystolic)
                         if settings.statShowAvg {
                             Text(String(format: "%.1f", hiStd)).font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
                         }
                     }
                     GridRow {
                         Text("metric.diastolic.short").foregroundStyle(Color.bpDiastolic)
-                        Text(String(format: "%.1f", loAvg)).font(.title2.monospacedDigit())
+                        Text(String(format: "%.1f", loAvg)).font(.title2.monospacedDigit()).foregroundStyle(Color.bpDiastolic)
                         if settings.statShowAvg {
                             Text(String(format: "%.1f", loStd)).font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
                         }
@@ -1507,7 +1509,7 @@ struct BpLeftRightView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 4) {
-                Text("metric.bpLeftRight")
+                Text("metric.bpLeftRight").foregroundStyle(Color.bpSystolic)
                     .font(.title3)
                 // 見出しの右に (?) を置き、グラフの見方（縦軸＝左右差・0基準・横軸＝日付）を説明する
                 InlineHelpButton("stat.bpLeftRight.help", title: "metric.bpLeftRight")
@@ -1566,16 +1568,16 @@ struct BpLeftRightView: View {
                         .frame(width: valueColWidth, alignment: .leading)
                 }
                 GridRow {
-                    avgCell(leftHiAvg)
+                    avgCell(leftHiAvg).foregroundStyle(Self.systolicColor)
                     Text("metric.systolic.short").foregroundStyle(Self.systolicColor)
                         .frame(width: summaryLabelWidth)
-                    avgCell(rightHiAvg)
+                    avgCell(rightHiAvg).foregroundStyle(Self.systolicColor)
                 }
                 GridRow {
-                    avgCell(leftLoAvg)
+                    avgCell(leftLoAvg).foregroundStyle(Self.diastolicColor)
                     Text("metric.diastolic.short").foregroundStyle(Self.diastolicColor)
                         .frame(width: summaryLabelWidth)
-                    avgCell(rightLoAvg)
+                    avgCell(rightLoAvg).foregroundStyle(Self.diastolicColor)
                 }
             }
             Spacer(minLength: 0)
@@ -1765,20 +1767,20 @@ struct WeightSummaryView: View {
     private var maxVal: Double { values.max() ?? 0.0 }
     private var change: Double { values.count >= 2 ? values.last! - values.first! : 0.0 }
 
+    // 体重の増減は矢印で示し、数値と矢印は共通の体重色にする
     @ViewBuilder private var changeCell: some View {
         HStack(spacing: 2) {
             Image(systemName: change > 0.05 ? "arrow.up" : change < -0.05 ? "arrow.down" : "minus")
-                .foregroundStyle(change > 0.05 ? .red : change < -0.05 ? .blue : .secondary)
+                .foregroundStyle(Color.metricWeight)
                 .font(.footnote)
             Text(String(format: "%.1f", abs(change)))
-                .font(.title2.monospacedDigit())
-                .foregroundStyle(change > 0.05 ? .red : change < -0.05 ? .blue : .secondary)
+                .font(.title2.monospacedDigit()).foregroundStyle(Color.metricWeight)
         }
     }
 
     var body: some View {
         VStack(spacing: 8) {
-            Text("metric.weightSummary")
+            Text("metric.weightSummary").foregroundStyle(Color.metricWeight)
                 .font(.title3)
 
             if values.isEmpty {
@@ -1797,11 +1799,11 @@ struct WeightSummaryView: View {
                             Text("").frame(width: unitColW)
                         }
                         GridRow {
-                            Text(String(format: "%.1f", avg)).font(.title2.monospacedDigit())
-                            Text(String(format: "%.1f", minVal)).font(.title2.monospacedDigit())
-                            Text(String(format: "%.1f", maxVal)).font(.title2.monospacedDigit())
+                            Text(String(format: "%.1f", avg)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricWeight)
+                            Text(String(format: "%.1f", minVal)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricWeight)
+                            Text(String(format: "%.1f", maxVal)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricWeight)
                             changeCell
-                            Text("unit.kg").font(.footnote).foregroundStyle(.secondary)
+                            Text("unit.kg").font(.footnote).foregroundStyle(Color.metricWeight)
                         }
                     }
                     // 2行レイアウト（フォールバック）
@@ -1812,8 +1814,8 @@ struct WeightSummaryView: View {
                                 Text("stat.min").font(.footnote).foregroundStyle(.secondary)
                             }
                             GridRow {
-                                Text(String(format: "%.1f", avg)).font(.title2.monospacedDigit())
-                                Text(String(format: "%.1f", minVal)).font(.title2.monospacedDigit())
+                                Text(String(format: "%.1f", avg)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricWeight)
+                                Text(String(format: "%.1f", minVal)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricWeight)
                             }
                         }
                         Grid(horizontalSpacing: 12, verticalSpacing: 4) {
@@ -1823,9 +1825,9 @@ struct WeightSummaryView: View {
                                 Text("").frame(width: unitColW)
                             }
                             GridRow {
-                                Text(String(format: "%.1f", maxVal)).font(.title2.monospacedDigit())
+                                Text(String(format: "%.1f", maxVal)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricWeight)
                                 changeCell
-                                Text("unit.kg").font(.footnote).foregroundStyle(.secondary)
+                                Text("unit.kg").font(.footnote).foregroundStyle(Color.metricWeight)
                             }
                         }
                     }
@@ -1863,7 +1865,7 @@ struct TempSummaryView: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Text("metric.bodyTempSummary")
+            Text("metric.bodyTempSummary").foregroundStyle(Color.metricTemperature)
                 .font(.title3)
 
             if tempValues.isEmpty {
@@ -1884,13 +1886,13 @@ struct TempSummaryView: View {
                             Text("").frame(width: unitColW)
                         }
                         GridRow {
-                            Text(String(format: "%.1f", avg)).font(.title2.monospacedDigit())
+                            Text(String(format: "%.1f", avg)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricTemperature)
                             if settings.statShowAvg {
                                 Text(String(format: "%.2f", sd)).font(.footnote).foregroundStyle(.secondary)
                             }
-                            Text(String(format: "%.1f", minVal)).font(.title2.monospacedDigit())
-                            Text(String(format: "%.1f", maxVal)).font(.title2.monospacedDigit())
-                            Text("unit.celsiusSymbol").font(.footnote).foregroundStyle(.secondary)
+                            Text(String(format: "%.1f", minVal)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricTemperature)
+                            Text(String(format: "%.1f", maxVal)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricTemperature)
+                            Text("unit.celsiusSymbol").font(.footnote).foregroundStyle(Color.metricTemperature)
                         }
                     }
                     // フォールバック（2行）
@@ -1904,11 +1906,11 @@ struct TempSummaryView: View {
                                 Text("stat.min").font(.footnote).foregroundStyle(.secondary)
                             }
                             GridRow {
-                                Text(String(format: "%.1f", avg)).font(.title2.monospacedDigit())
+                                Text(String(format: "%.1f", avg)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricTemperature)
                                 if settings.statShowAvg {
                                     Text(String(format: "%.2f", sd)).font(.footnote).foregroundStyle(.secondary)
                                 }
-                                Text(String(format: "%.1f", minVal)).font(.title2.monospacedDigit())
+                                Text(String(format: "%.1f", minVal)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricTemperature)
                             }
                         }
                         Grid(horizontalSpacing: 12, verticalSpacing: 4) {
@@ -1917,8 +1919,8 @@ struct TempSummaryView: View {
                                 Text("").frame(width: unitColW)
                             }
                             GridRow {
-                                Text(String(format: "%.1f", maxVal)).font(.title2.monospacedDigit())
-                                Text("unit.celsiusSymbol").font(.footnote).foregroundStyle(.secondary)
+                                Text(String(format: "%.1f", maxVal)).font(.title2.monospacedDigit()).foregroundStyle(Color.metricTemperature)
+                                Text("unit.celsiusSymbol").font(.footnote).foregroundStyle(Color.metricTemperature)
                             }
                         }
                     }
@@ -1963,7 +1965,7 @@ struct Temp24HChartView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("metric.bodyTemp24hDistribution")
+            Text("metric.bodyTemp24hDistribution").foregroundStyle(Color.metricTemperature)
                 .font(.title3)
                 .padding(.horizontal)
 
@@ -1973,7 +1975,7 @@ struct Temp24HChartView: View {
                         x: .value("text.time", item.hour),
                         y: .value("metric.bodyTemp", item.temp)
                     )
-                    .foregroundStyle(Color.pink.opacity(0.6))
+                    .foregroundStyle(Color.metricTemperature.opacity(0.7))
                     .symbolSize(35)
                 }
             }
@@ -2039,7 +2041,7 @@ struct TempHistogramView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("metric.bodyTempDistribution")
+            Text("metric.bodyTempDistribution").foregroundStyle(Color.metricTemperature)
                 .font(.title3)
                 .padding(.horizontal)
             if hasData {
@@ -2224,11 +2226,11 @@ struct WeightBpScatterView: View {
                     Spacer()
                     HStack(spacing: 4) {
                         Circle().fill(Color.bpSystolic.opacity(0.9)).frame(width: 8, height: 8)
-                        Text("metric.systolic.short").font(.caption).foregroundStyle(.secondary)
+                        Text("metric.systolic.short").font(.caption).foregroundStyle(Color.bpSystolic)
                     }
                     HStack(spacing: 4) {
                         Circle().fill(Color.bpDiastolic.opacity(0.9)).frame(width: 8, height: 8)
-                        Text("metric.diastolic.short").font(.caption).foregroundStyle(.secondary)
+                        Text("metric.diastolic.short").font(.caption).foregroundStyle(Color.bpDiastolic)
                     }
                     Spacer()
                 }
@@ -2442,11 +2444,11 @@ struct SleepBpScatterView: View {
                     Spacer()
                     HStack(spacing: 4) {
                         Circle().fill(Color.bpSystolic.opacity(0.9)).frame(width: 8, height: 8)
-                        Text("metric.systolic.short").font(.caption).foregroundStyle(.secondary)
+                        Text("metric.systolic.short").font(.caption).foregroundStyle(Color.bpSystolic)
                     }
                     HStack(spacing: 4) {
                         Circle().fill(Color.bpDiastolic.opacity(0.9)).frame(width: 8, height: 8)
-                        Text("metric.diastolic.short").font(.caption).foregroundStyle(.secondary)
+                        Text("metric.diastolic.short").font(.caption).foregroundStyle(Color.bpDiastolic)
                     }
                     Spacer()
                 }
