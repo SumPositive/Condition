@@ -241,9 +241,10 @@ private struct GraphContentView: View {
             // 図表の操作説明は画面名の右から開く
             ToolbarItem(placement: .principal) {
                 ScreenTitleWithHelp(title: Text("tab.graph").font(.headline), helpTitle: Text("tab.graph")) {
-                    HelpRow("chart.xyaxis.line", "help.graph")
-                    HelpRow("slider.horizontal.3", "help.graph.settings")
+                    // 左上の出力、右上の設定、その下の図表の順に案内する
                     HelpRow("square.and.arrow.up", "help.graph.export")
+                    HelpRow("slider.horizontal.3", "help.graph.settings")
+                    HelpRow("chart.xyaxis.line", "help.graph")
                 }
             }
         }

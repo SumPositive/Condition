@@ -581,7 +581,11 @@ struct RecordEditView: View {
                 // 表形式と同じタイトルにする（目標値の編集は測定ではないので文字のタイトルのまま）
                 if !isDiscardArmed, !isGoalEdit {
                     ToolbarItem(placement: .principal) {
-                        MeasurementSheetTitle(accessibilityKey: title)
+                        // 表形式と同じく測定タイトルの右に画面ヘルプを置く
+                        HStack(spacing: 4) {
+                            MeasurementSheetTitle(accessibilityKey: title)
+                            dialScreenHelp
+                        }
                     }
                 }
                 if !isDiscardArmed {
@@ -754,7 +758,7 @@ struct RecordEditView: View {
             if showsBpSideSegment {
                 HStack {
                     // ダイアル式でも測定した腕の選び方を確認できる
-                    HelpTitle(titleKey: "metric.bloodPressure.long", helpKey: "guide.arm")
+                    HelpTitle(titleKey: "metric.bloodPressure.long", helpKey: "guide.arm", symbol: "heart.fill")
                         .font(.callout)
                     Spacer(minLength: 8)
                     bpSideSegment
@@ -1128,12 +1132,43 @@ struct RecordEditView: View {
         String(format: String(localized: "record.trial.format"), index + 1)
     }
 
+    /// 個別ヘルプのある項目を除き、画面上部から順に操作を案内する
+    private var dialScreenHelp: some View {
+        ScreenHelpButton(title: Text("records.toolbar.measurement"), isInline: true, tight: true) {
+            HelpRow("checkmark.circle", "record.dial.help.save")
+            if !vm.isHealthRecord {
+                HelpRow("calendar", "record.dial.help.date")
+            }
+            HelpRow("tag", "record.dial.help.category")
+            // ヘルスケア由来の記録では変更できない操作を省く
+            if !vm.valuesLocked {
+                HelpRow("number", "record.dial.help.keypad")
+                HelpRow("switch.2", "record.dial.help.toggle")
+                HelpRow("dial.medium", "record.dial.help.adjust")
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// 回数の選択と平均の計算方法は「もう1回測る」の右から確認する
+    private var trialHelp: some View {
+        ScreenHelpButton(title: Text("record.trial.addAnother"), isInline: true, tight: true) {
+            // 目的を先に伝え、毎回使う追加と保存を修正や取消より先に案内する
+            HelpRow("list.number", "record.trial.help.purpose")
+            HelpRow("plus.circle", "record.trial.help.add")
+            HelpRow("checkmark.circle", "record.trial.help.save")
+            HelpRow("1.circle", "record.trial.help.select")
+            HelpRow("trash", "record.trial.help.remove", color: .red)
+            HelpRow("chart.bar", "record.trial.help.deviation")
+        }
+        .buttonStyle(.plain)
+    }
+
     /// 「測定値」の見出しと、回数の並び
     private var measurementHeader: some View {
         HStack(spacing: 4) {
             Text("record.measurements")
             if allowsMultipleTrials {
-                InlineHelpButton("record.trial.help", title: "record.trial.addAnother")
                 Spacer(minLength: 4)
                 trialSelector
             }
@@ -1161,6 +1196,8 @@ struct RecordEditView: View {
             if vm.canAddTrial {
                 addTrialButton
             }
+            // 上限に達して追加ボタンが消えても回数欄の右に残す
+            trialHelp
         }
         // リストの見出しやカプセルの中で、並びごと1つのボタンとして扱われないようにする
         .buttonStyle(.borderless)
@@ -1516,7 +1553,7 @@ struct RecordAuxRow: View {
         .buttonStyle(.plain)
         // ヘルプのボタンを入力シートのボタンに入れ子にしないよう、上に重ねる
         .overlay(alignment: .topTrailing) {
-            InlineHelpButton(helpKey, title: titleKey)
+            InlineHelpButton(helpKey, title: titleKey, symbol: systemImage)
                 .padding(2)
         }
     }
@@ -1531,7 +1568,7 @@ struct RecordAuxRow: View {
             }
             .buttonStyle(.plain)
             // 入力項目の説明はヘルプの疑問符から開く
-            InlineHelpButton(helpKey, title: titleKey)
+            InlineHelpButton(helpKey, title: titleKey, symbol: systemImage)
             Button(action: action) {
                 HStack(spacing: 8) {
                     Spacer(minLength: 8)
@@ -1702,7 +1739,7 @@ struct SleepEditSheet: View {
                         .fixedSize()
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(Text("sleep.title"))
-                        InlineHelpButton("sleep.help", title: "sleep.title")
+                        InlineHelpButton("sleep.help", title: "sleep.title", symbol: "bed.double")
                     }
                 }
                 ToolbarItem(placement: .topBarLeading) {

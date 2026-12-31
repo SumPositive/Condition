@@ -11761,25 +11761,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standard deviation (SD) appears after two or more entries in a column\n\nA smaller number means less variation among these readings"
+            "value" : "Standard deviation (SD) appears after two or more entries in a column\n\nA smaller number means less variation among these readings\n\nBlue: low variation\nRed: high variation (consider remeasuring)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同じ項目に2回以上入力すると標準偏差（SD）が表示されます\n\n値が小さいほど、今回の測定値のばらつきが小さいことを示します"
+            "value" : "同じ項目に2回以上入力すると標準偏差（SD）が表示されます\n\n値が小さいほど、今回の測定値のばらつきが小さいことを示します\n\n青：ばらつき少\n赤：ばらつき大（測り直しを検討）"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "같은 항목에 두 번 이상 입력하면 표준편차(SD)가 표시됩니다\n\n작을수록 이번 측정값의 차이가 적습니다"
+            "value" : "같은 항목에 두 번 이상 입력하면 표준편차(SD)가 표시됩니다\n\n작을수록 이번 측정값의 차이가 적습니다\n\n파랑: 편차 적음\n빨강: 편차 큼(재측정 검토)"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同一項目輸入兩次以上後會顯示標準差（SD）\n\n數值越小，這次測量結果的差異越小"
+            "value" : "同一項目輸入兩次以上後會顯示標準差（SD）\n\n數值越小，這次測量結果的差異越小\n\n藍：離散小\n紅：離散大（建議重新測量）"
           }
         }
       }
@@ -16522,6 +16522,180 @@
         }
       }
     },
+    "record.dial.help.adjust" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the dial left or right to adjust the reading. Tap − or + for small adjustments"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダイアルを左右に動かして値を調整します。少しずつ変えるときは「−」「＋」を押します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다이얼을 좌우로 움직여 값을 조절합니다. 조금씩 바꾸려면 − 또는 +를 누릅니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左右滑動轉盤調整數值，點「−」或「＋」可微調"
+          }
+        }
+      }
+    },
+    "record.dial.help.category" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Under Type, choose when you took the reading, such as after waking or at rest"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「区分」で、起床時や安静時など、測定したときの状況を選びます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「구분」에서 기상 시, 안정 시 등 측정 당시의 상황을 선택합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在「類別」選擇測量時的情況，例如起床時或休息時"
+          }
+        }
+      }
+    },
+    "record.dial.help.date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Date to change the date and time of the measurement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「日時」を押すと、測定した日付と時刻を変更できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜와 시간을 누르면 측정한 날짜와 시각을 변경할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點日期與時間可更改測量日期和時間"
+          }
+        }
+      }
+    },
+    "record.dial.help.keypad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a large number to enter the reading on the keypad"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大きな数字を押すと、テンキーで測定値を入力できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "큰 숫자를 누르면 숫자 키패드로 측정값을 입력할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點大數字可用數字鍵盤輸入測量值"
+          }
+        }
+      }
+    },
+    "record.dial.help.save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you finish, tap Save at the top right"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力が終わったら、右上の「保存」を押します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "입력을 마치면 오른쪽 위의 「저장」을 누릅니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入完成後，點右上角的「儲存」"
+          }
+        }
+      }
+    },
+    "record.dial.help.toggle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn off the switch on the right for any item you did not measure"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定しなかった項目は、右側のスイッチをオフにします"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정하지 않은 항목은 오른쪽 스위치를 끕니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未測量的項目請關閉右側的開關"
+          }
+        }
+      }
+    },
     "record.datetime.select" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16963,25 +17137,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save the temperature, humidity, air pressure and more at the time of measurement\n\nIn Japan, outdoor values can be fetched automatically from JMA AMeDAS\n\nYou can also record room temperature, room humidity and the device barometer\n\nWhen you look back later, it helps you see how temperature and pressure changes relate to your blood pressure"
+            "value" : "Recording your environment is optional\n\nSave the temperature, humidity, air pressure and more at the time of measurement\n\nIn Japan, outdoor values can be fetched automatically from JMA AMeDAS\n\nYou can also record room temperature, room humidity and the device barometer\n\nWhen you look back later, it helps you see how temperature and pressure changes relate to your blood pressure"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "測定したときの気温・湿度・気圧などを記録に残せます\n\n国内では、気象庁アメダスから屋外の値を自動で取得できます\n\n室温・室内湿度や、端末の気圧計の値も記録できます\n\n後から見返すときに、気温や気圧の変化と血圧の関係を考える手がかりになります"
+            "value" : "環境の記録は任意です\n\n測定したときの気温・湿度・気圧などを記録に残せます\n\n国内では、気象庁アメダスから屋外の値を自動で取得できます\n\n室温・室内湿度や、端末の気圧計の値も記録できます\n\n後から見返すときに、気温や気圧の変化と血圧の関係を考える手がかりになります"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "측정할 때의 기온·습도·기압 등을 기록에 남길 수 있습니다\n\n일본 국내에서는 기상청 AMeDAS에서 실외 값을 자동으로 가져올 수 있습니다\n\n실내 온도·실내 습도와 기기의 기압계 값도 기록할 수 있습니다\n\n나중에 돌아볼 때 기온이나 기압의 변화와 혈압의 관계를 살펴보는 단서가 됩니다"
+            "value" : "환경 기록은 선택 사항입니다\n\n측정할 때의 기온·습도·기압 등을 기록에 남길 수 있습니다\n\n일본 국내에서는 기상청 AMeDAS에서 실외 값을 자동으로 가져올 수 있습니다\n\n실내 온도·실내 습도와 기기의 기압계 값도 기록할 수 있습니다\n\n나중에 돌아볼 때 기온이나 기압의 변화와 혈압의 관계를 살펴보는 단서가 됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可在記錄中保存測量時的氣溫、濕度、氣壓等\n\n在日本國內，可自動從氣象廳 AMeDAS 取得室外數值\n\n也可記錄室溫、室內濕度與裝置氣壓計的數值\n\n日後回顧時，可作為了解氣溫或氣壓變化與血壓關係的線索"
+            "value" : "環境記錄為選填\n\n可在記錄中保存測量時的氣溫、濕度、氣壓等\n\n在日本國內，可自動從氣象廳 AMeDAS 取得室外數值\n\n也可記錄室溫、室內濕度與裝置氣壓計的數值\n\n日後回顧時，可作為了解氣溫或氣壓變化與血壓關係的線索"
           }
         }
       }
@@ -17044,31 +17218,147 @@
         }
       }
     },
-    "record.measurementAvg.help" : {
+    "record.measurementAvg.help.save" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter readings one after another, tap Next to skip, then tap Save to record the average\n\nYou can specify the arm used\n\nChoose (L) for the left arm or (R) for the right arm\n\nTap the selected one again to clear it\n\nRecording your environment is optional\n\nIf you feel that temperature, air pressure or other environmental factors affect how you feel, recording them under Environment may help with analysis\n\nAdd up to 5 measurements\n\nYou can edit any value or remove a row\n\nA smaller standard deviation (±SD) means the readings vary less and the average is more reliable\n  Blue: low variation\n  Red: high variation (consider remeasuring)\n\nWhen ±SD is red, the reading causing most of the variation is also shown in red — a cue to remeasure or correct it"
+            "value" : "Tap Save to record the average of the readings entered for each item"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "測定値を連続入力、「次へ」で飛ばし、最後に「保存」で平均値を記録します\n\n血圧の測定部位を指定できます\n\n左腕ならば(L) 右腕ならば(R) を選択します\n\n選んだ方をもう一度押すと指定なしに戻ります\n\n環境の記録は任意です\n\n気温や気圧などが体調に影響すると感じる場合は、「環境」から記録しておくと、分析に役立つ可能性があります\n\n最大5回まで測定を追加できます\n\n各値を修正し、行単位で取消ができます\n\n標準偏差(±SD)は小さいほど測定値のばらつきが少なく、平均値の信頼度が高い目安です\n　青：ばらつき少\n　赤：ばらつき大（測り直しを検討）\n\n±SDが赤いときは、ばらつきの主因になっている測定値も赤く表示します\n\n測り直しや修正の目安にしてください"
+            "value" : "「保存」を押すと、入力した測定値の平均を項目ごとに記録します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "측정값을 연속 입력하고 「다음」으로 건너뛴 뒤, 마지막에 「저장」으로 평균값을 기록합니다\n\n혈압 측정 부위를 지정할 수 있습니다\n\n왼팔이면 (L) 오른팔이면 (R) 를 선택합니다\n\n선택한 쪽을 한 번 더 누르면 지정 없음으로 돌아갑니다\n\n환경 기록은 선택 사항입니다\n\n기온이나 기압 등이 컨디션에 영향을 준다고 느끼면 「환경」에서 기록해 두는 것이 분석에 도움이 될 수 있습니다\n\n최대 5회까지 측정을 추가할 수 있습니다\n\n각 값을 수정하고 행 단위로 취소할 수 있습니다\n\n표준편차(±SD)는 작을수록 측정값의 편차가 적어 평균값의 신뢰도가 높다는 기준입니다\n　파랑: 편차 적음\n　빨강: 편차 큼(재측정 검토)\n\n±SD가 빨간색일 때는 편차의 주된 원인이 되는 측정값도 빨간색으로 표시합니다\n\n재측정이나 수정의 기준으로 삼으세요"
+            "value" : "「저장」을 누르면 입력한 측정값의 평균이 항목별로 기록됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "連續輸入測量值，用「下一步」略過，最後用「儲存」記錄平均值\n\n可指定血壓的測量部位\n\n左臂選 (L) 右臂選 (R)\n\n再按一次已選的一側即可取消指定\n\n環境記錄為選填\n\n若您覺得氣溫、氣壓等因素會影響身體狀況，可從「環境」記錄，可能有助於分析\n\n最多可新增 5 次測量\n\n可修改各數值，並以列為單位還原\n\n標準差(±SD)越小代表測量值離散越少、平均值越可靠\n　藍：離散小\n　紅：離散大（建議重新測量）\n\n當 ±SD 顯示紅色時，造成離散的主要測量值也會以紅色顯示，可作為重新測量或修正的參考"
+            "value" : "點「儲存」即可記錄各項目已輸入的測量值平均數"
+          }
+        }
+      }
+    },
+    "record.measurementAvg.help.next" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter readings one after another\n\nTap Next to skip an item"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値は続けて入力できます\n\n入力しない項目は「次へ」で飛ばせます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값을 연속으로 입력할 수 있습니다\n\n입력하지 않을 항목은 「다음」을 눌러 건너뜁니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可連續輸入測量值\n\n點「下一步」即可略過不輸入的項目"
+          }
+        }
+      }
+    },
+    "record.measurementAvg.help.add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add up to 5 measurements"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大5回まで測定を追加できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최대 5회까지 측정을 추가할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最多可新增 5 次測量"
+          }
+        }
+      }
+    },
+    "record.measurementAvg.help.edit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can edit any value or remove a row"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各値を修正し、行単位で取消ができます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "각 값을 수정하고 행 단위로 취소할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可修改各數值，並以列為單位還原"
+          }
+        }
+      }
+    },
+    "record.measurementAvg.help.outlier" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When ±SD is red, the reading causing most of the variation is also shown in red — a cue to remeasure or correct it"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "±SDが赤いときは、ばらつきの主因になっている測定値も赤く表示します\n\n測り直しや修正の目安にしてください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "±SD가 빨간색일 때는 편차의 주된 원인이 되는 측정값도 빨간색으로 표시합니다\n\n재측정이나 수정의 기준으로 삼으세요"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當 ±SD 顯示紅色時，造成離散的主要測量值也會以紅色顯示，可作為重新測量或修正的參考"
           }
         }
       }
@@ -17450,31 +17740,176 @@
         }
       }
     },
-    "record.trial.help" : {
+    "record.trial.help.add" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap (＋) to measure again and record the average of up to 5 readings\n\nThe large number on each dial is the reading for the selected number\n\nTap a number to go back and correct that reading\n\nThe reading you are entering is included in the average, so just tap Save when you finish\n\nA reading you added with (＋) but have not changed is left out of the average\n\nIf it was the same as the one before, tap (＋) again to count it\n\nTo leave out an item you did not measure this time, turn off its switch\n\nThe trash button removes the selected reading\n\nWith 3 or more readings, the standard deviation (±SD) is shown; smaller means less variation"
+            "value" : "After entering the first reading, tap Measure again and enter the next reading. You can enter up to 5 readings in total"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "（＋）を押すと、続けて測った値を最大5回まで入力し、平均を記録できます\n\nダイアルの大きな数字は、選んでいる回の測定値です\n\n数字を押すと、その回に戻って直せます\n\n入力中の回も平均に含めるので、測り終えたらそのまま「保存」を押します\n\n（＋）で増やしただけで何も変えていない回は、平均に含めません\n\n前の回と同じ値だったときは、もう一度（＋）を押すと平均に含めます\n\nその回に測らなかった項目は、スイッチをオフにすると平均から外れます\n\nゴミ箱のボタンは、選んでいる回を取り消します\n\n3回以上測ると、標準偏差(±SD)も表示します。小さいほどばらつきが少ない目安です"
+            "value" : "1回目の値を入力したら「もう1回測る」を押して、次の値を入力します。全部で5回分まで入力できます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "（＋）를 누르면 이어서 측정한 값을 최대 5회까지 입력해 평균을 기록할 수 있습니다\n\n다이얼의 큰 숫자는 선택한 회차의 측정값입니다\n\n숫자를 누르면 그 회차로 돌아가 수정할 수 있습니다\n\n입력 중인 회차도 평균에 포함되므로, 측정이 끝나면 바로 「저장」을 누르세요\n\n（＋）로 추가만 하고 바꾸지 않은 회차는 평균에 포함되지 않습니다\n\n이전 회차와 같은 값이었다면 （＋）를 한 번 더 누르면 포함됩니다\n\n그 회차에 측정하지 않은 항목은 스위치를 끄면 평균에서 제외됩니다\n\n휴지통 버튼은 선택한 회차를 취소합니다\n\n3회 이상 측정하면 표준편차(±SD)도 표시되며, 작을수록 편차가 적다는 기준입니다"
+            "value" : "첫 번째 값을 입력한 뒤 「한 번 더 측정」을 눌러 다음 값을 입력합니다. 총 5회까지 입력할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "點（＋）可接著輸入最多 5 次測量值，並記錄平均值\n\n轉盤上的大數字是所選次數的測量值\n\n點數字可回到該次修正\n\n輸入中的這一次也會計入平均，量完後直接點「儲存」即可\n\n只用（＋）新增而未變更的次數，不會計入平均\n\n若與前一次數值相同，再點一次（＋）即可計入\n\n該次未測量的項目，關閉開關後就不會計入平均\n\n垃圾桶按鈕會取消所選的那一次\n\n測量 3 次以上時會顯示標準差(±SD)，越小代表離散越少"
+            "value" : "輸入第一次的數值後，點「再量一次」輸入下一次的數值。總共可輸入 5 次"
+          }
+        }
+      }
+    },
+    "record.trial.help.select" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a reading number to review or correct its values"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回数の数字を押すと、その回の値を確認したり、直したりできます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "회차 번호를 누르면 해당 회차의 값을 확인하거나 수정할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點次數編號即可查看或修改該次的數值"
+          }
+        }
+      }
+    },
+    "record.trial.help.save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After entering the last reading, tap Save. If you add a reading and save without changing it, that reading is left out of the average"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最後の値を入力したら「保存」を押します。回を追加しただけで何も変えずに保存すると、その回は平均に含まれません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 값을 입력한 뒤 「저장」을 누릅니다. 회차를 추가한 뒤 아무것도 바꾸지 않고 저장하면 해당 회차는 평균에서 제외됩니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入最後一次的數值後，點「儲存」。若新增一次後未做任何變更就儲存，該次不會計入平均值"
+          }
+        }
+      }
+    },
+    "record.trial.help.purpose" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you take several readings in a row, you can save their average as one record without calculating it yourself"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血圧などを続けて何回か測ったときに、平均をひとつの記録として残せます。平均はアプリが計算します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "혈압 등을 연달아 여러 번 측정했을 때 평균을 하나의 기록으로 남길 수 있습니다. 평균은 앱이 계산합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連續測量幾次血壓等數值時，可以將平均值存成一筆記錄。App 會自動計算平均值"
+          }
+        }
+      }
+    },
+    "record.trial.help.remove" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The trash button removes the selected reading"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱のボタンは、選んでいる回を取り消します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴지통 버튼은 선택한 회차를 취소합니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "垃圾桶按鈕會取消所選的那一次"
+          }
+        }
+      }
+    },
+    "record.trial.help.deviation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With 3 or more readings, the standard deviation (±SD) is shown; smaller means less variation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3回以上測ると、標準偏差(±SD)も表示します。小さいほどばらつきが少ない目安です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3회 이상 측정하면 표준편차(±SD)도 표시되며, 작을수록 편차가 적다는 기준입니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測量 3 次以上時會顯示標準差(±SD)，越小代表離散越少"
           }
         }
       }

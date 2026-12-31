@@ -175,9 +175,10 @@ private struct StatisticsContentView: View {
                 // 図表の操作説明は画面名の右から開く
                 ToolbarItem(placement: .principal) {
                     ScreenTitleWithHelp(title: Text("tab.statistics").font(.headline), helpTitle: Text("tab.statistics")) {
-                        HelpRow("chart.bar", "help.statistics")
-                        HelpRow("slider.horizontal.3", "help.statistics.settings")
+                        // 左上の出力、右上の設定、その下の図表の順に案内する
                         HelpRow("square.and.arrow.up", "help.statistics.export")
+                        HelpRow("slider.horizontal.3", "help.statistics.settings")
+                        HelpRow("chart.bar", "help.statistics")
                     }
                 }
                 ToolbarItem(placement: .primaryAction) {

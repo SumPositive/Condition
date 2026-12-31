@@ -408,7 +408,15 @@ struct MeasurementAverageView: View {
                         // 表の入力方法は測定タイトルの右から確認できるようにする
                         HStack(spacing: 4) {
                             MeasurementSheetTitle(accessibilityKey: "record.measurementAvg.title")
-                            InlineHelpButton("record.measurementAvg.help", title: "records.toolbar.measurement", tight: true)
+                            // 記録一覧と同じ形式で、操作ごとに説明を分ける
+                            ScreenHelpButton(title: Text("records.toolbar.measurement"), isInline: true, tight: true) {
+                                // 個別ヘルプのある項目を除き、保存からテンキーまで順に案内する
+                                HelpRow("checkmark.circle", "record.measurementAvg.help.save")
+                                HelpRow("plus.circle", "record.measurementAvg.help.add")
+                                HelpRow("minus.circle", "record.measurementAvg.help.edit", color: .red)
+                                HelpRow("arrow.right.circle.fill", "record.measurementAvg.help.next")
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -625,7 +633,7 @@ struct MeasurementAverageView: View {
                 .foregroundStyle(AvgColumn.bpHi.color.opacity(0.7))
                 .fixedSize()
             // 左右の指定と解除は選択欄の横で説明する
-            InlineHelpButton("guide.arm", title: "record.measurementAvg.bpSideLabel", tight: true)
+            InlineHelpButton("guide.arm", title: "record.measurementAvg.bpSideLabel", tight: true, symbol: "heart.fill")
             bpSideSegment
                 .fixedSize()
         }
@@ -977,9 +985,21 @@ struct MeasurementAverageView: View {
                 summaryCell(column: col, metric: metric)
             }
             // 取消列の空きに置いて測定値の列幅を保つ
-            InlineHelpButton(metric == .average ? "guide.average" : "guide.deviation",
-                             title: metric == .average ? "stat.avg" : "stat.standardDeviation.short", tight: true)
-                .frame(width: removeColumnWidth)
+            ScreenHelpButton(
+                title: metric == .average ? Text("stat.avg") : Text("stat.standardDeviation.short"),
+                isInline: true, tight: true, fitsContent: true
+            ) {
+                switch metric {
+                case .average:
+                    HelpRow("sum", "guide.average")
+                case .standardDeviation:
+                    // 色の意味と赤字の測定値の説明は標準偏差の横にまとめる
+                    HelpRow("chart.bar", "guide.deviation")
+                    HelpRow("exclamationmark.circle", "record.measurementAvg.help.outlier", color: .red)
+                }
+            }
+            .buttonStyle(.plain)
+            .frame(width: removeColumnWidth)
         }
     }
 

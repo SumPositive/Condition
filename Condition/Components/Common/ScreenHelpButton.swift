@@ -28,7 +28,11 @@ struct ScreenHelpButton<Content: View>: View {
     var isCompact = false
     /// 項目の横に置くとき、InlineHelpButton と同じ小さな疑問符にする
     var isInline = false
+    // 項目横のヘルプではボタンの余白とシートの高さを調整する
+    var tight = false
+    var fitsContent = false
     @ViewBuilder let content: () -> Content
+    @State private var sheetContentHeight: CGFloat = 220
     @State private var showsHelp = false
 
     var body: some View {
@@ -38,7 +42,7 @@ struct ScreenHelpButton<Content: View>: View {
             // ヘルプは疑問符だけを表示し、名称は読み上げに残す
             if isInline {
                 HelpIcon()
-                    .padding(6)
+                    .padding(tight ? 4 : 6)
                     .contentShape(Rectangle())
             } else {
                 HelpIcon(font: .system(size: 14))
@@ -48,15 +52,29 @@ struct ScreenHelpButton<Content: View>: View {
             }
         }
         .accessibilityLabel(Text("button.help"))
+        .accessibilityValue(isInline ? title : Text(""))
         .sheet(isPresented: $showsHelp) {
             List {
                 content()
             }
+            // 見出しやボタンから引き継いだ文字の制限を解除する
+            .font(.body)
+            .foregroundStyle(Color.primary)
+            .textCase(nil)
+            .lineLimit(nil)
+            .multilineTextAlignment(.leading)
             .contentMargins(.top, 4, for: .scrollContent)
+            .onScrollGeometryChange(for: CGFloat.self) { [fitsContent] geometry in
+                fitsContent ? geometry.contentSize.height : 0
+            } action: { _, height in
+                if 0 < height { sheetContentHeight = height }
+            }
             .navigationTitle(title)
             .helpSheetCloseToolbar()
             // 初期表示では元のヘッダを残し、長い説明は上に引いて広げられるようにする
-            .presentationDetents([.custom(ScreenHelpDetent.self), .large])
+            .presentationDetents(fitsContent
+                ? [.height(min(sheetContentHeight + 128, 620)), .large]
+                : [.custom(ScreenHelpDetent.self), .large])
             .presentationDragIndicator(.visible)
         }
     }
@@ -89,6 +107,8 @@ struct ScreenTitleWithHelp<Content: View>: View {
     }
 }
 
+/// 同じ画面に個別ヘルプがある項目は画面全体の説明から省く
+/// 画面要素の説明は上から下へ、同じ行では左から右へ並べる
 /// 説明が折り返してもアイコンの右に本文をそろえる
 struct HelpRow: View {
     let symbol: String
@@ -150,11 +170,12 @@ struct HelpTopic<Content: View>: View {
 struct HelpTitle: View {
     let titleKey: LocalizedStringKey
     let helpKey: LocalizedStringKey
+    var symbol = "info.circle"
 
     var body: some View {
         HStack(spacing: 4) {
             Text(titleKey)
-            InlineHelpButton(helpKey, title: titleKey)
+            InlineHelpButton(helpKey, title: titleKey, symbol: symbol)
         }
     }
 }
@@ -165,48 +186,22 @@ struct InlineHelpButton: View {
     let tight: Bool
     /// シートのタイトル。何の説明か分かるよう、項目名を渡す
     let title: LocalizedStringKey
-    @State private var showsHelp = false
-    @State private var sheetContentHeight: CGFloat = 220
+    let symbol: String
 
-    init(_ messageKey: LocalizedStringKey, title: LocalizedStringKey, tight: Bool = false) {
+    init(_ messageKey: LocalizedStringKey, title: LocalizedStringKey, tight: Bool = false,
+         symbol: String = "info.circle") {
         self.title = title
         self.messageKey = messageKey
         self.tight = tight
+        self.symbol = symbol
     }
 
     var body: some View {
-        Button {
-            showsHelp = true
-        } label: {
-            HelpIcon()
-                // アイコンを小さくしたぶん余白を足し、押せる範囲を保つ
-                .padding(tight ? 4 : 6)
-                .contentShape(Rectangle())
+        // 短い説明も画面ヘルプと同じアイコン付きの行で表示する
+        ScreenHelpButton(title: Text(title), isInline: true, tight: tight, fitsContent: true) {
+            HelpRow(symbol, messageKey)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text("button.help"))
-        .accessibilityValue(Text(title))
-        .sheet(isPresented: $showsHelp) {
-            ScrollView {
-                // 項目名はタイトルに出るので、本文にはアイコンを付けない
-                Text(messageKey)
-                    .font(.body)
-                    .foregroundStyle(Color.primary)
-                    .lineLimit(nil)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(20)
-                    .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { height in
-                        sheetContentHeight = height
-                    }
-            }
-            // 見出しの大文字化や行数制限をシートに持ち込まない
-            .textCase(nil)
-            .navigationTitle(Text(title))
-            .helpSheetCloseToolbar()
-            .presentationDetents([.height(min(sheetContentHeight + 128, 620)), .large])
-            .presentationDragIndicator(.visible)
-        }
     }
 }
 
