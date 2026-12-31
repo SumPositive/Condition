@@ -308,8 +308,12 @@ struct MeasurementAverageView: View {
 
     /// 切り替えると入力は引き継がれないので、何も変えていない間だけ切り替えられる
     private var canSelectEntryStyle: Bool {
-        record == nil && !hasUnsavedChanges && bpSide == .unknown
-            && dateTime == automaticDateTime && dateOpt == automaticDateOpt
+        record == nil && !hasUnsavedChanges && bpSide == .unknown && isDateAutomatic
+    }
+
+    /// 日時・区分が自動で決めたままか（利用者が直していないか）
+    private var isDateAutomatic: Bool {
+        dateTime == automaticDateTime && dateOpt == automaticDateOpt
     }
 
     // MARK: 表示する列
@@ -544,10 +548,10 @@ struct MeasurementAverageView: View {
                 equipmentCandidateStore.refresh(with: recordsForEquipmentHistory)
             }
             // 新規シートがバックグラウンドやスリープから戻り、日時が30分以上ずれていれば確認する。
-            // 起動時に記録シートを開く設定で未入力なら、確認せず常に現在日時へ取り直す
+            // 起動時に記録シートを開く設定で、未入力かつ日時・区分も直していなければ、確認せず現在日時へ取り直す
             .onForegroundReturn {
                 guard record == nil else { return }
-                if settings.launchAction.opensSheet, !hasUnsavedChanges {
+                if settings.launchAction.opensSheet, !hasUnsavedChanges, isDateAutomatic {
                     refreshDateForForeground()
                 } else if ForegroundRecordDateCheck.needsConfirmation(recordDate: dateTime) {
                     showStaleDateAlert = true

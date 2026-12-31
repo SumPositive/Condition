@@ -589,7 +589,8 @@ struct RecordEditView: View {
                     }
                 }
                 if !isDiscardArmed {
-                    // 新しい記録で何も入力していない間は、保存の代わりに入力方式の選択を出す
+                    // 新しい記録で何も入力していない間は、保存の代わりに入力方式の選択を出す。
+                    // 前回値のまま誤って保存しないよう、同じ値でも一度は操作してもらう（意図した仕様）
                     if let onSelectEntryStyle, !hasPendingChanges {
                         ToolbarItem(placement: .topBarTrailing) {
                             EntryStylePicker(selected: .dial, onSelect: onSelectEntryStyle)
