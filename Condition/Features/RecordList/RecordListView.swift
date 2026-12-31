@@ -49,6 +49,9 @@ struct RecordListView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// 一覧の表示幅。列の詰め方を決めるために測る
     @State private var listWidth: CGFloat = 0
+    // 横移動で一覧全体の抽出や並べ替えをやり直さないよう、列だけで位置を共有する
+    @State private var columnScroll = RecordColumnScroll()
+    @State private var today = Date()
 
     /// 見出し・測定の行・症状の行で共通の列の寸法
     private var columnMetrics: RecordColumnMetrics {
@@ -205,8 +208,13 @@ struct RecordListView: View {
                     newMeasurementButton
                 }
             }
+            // 日をまたいだときと復帰時に今日の強調を更新する
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+                today = Date()
+            }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
+                    today = Date()
                     Task { await autoImportFromHealthKitIfNeeded() }
                 }
             }
@@ -521,6 +529,7 @@ struct RecordListView: View {
     private var listContent: some View {
         // 行ごとに計算し直さないよう、ここで一度だけ求めて渡す
         let metrics = columnMetrics
+        let calendar = AppDateCalendar.gregorian
         return VStack(spacing: 0) {
             RecordColumnHeader(visibleKinds: visibleRecordKinds, metrics: metrics)
                 .padding(.horizontal, 16)
@@ -532,8 +541,21 @@ struct RecordListView: View {
                     Section(header: RecordSectionHeader(yearMonth: section.yearMonth)
                         // 見出しの上下の既定余白を外し、列見出しのすぐ下から月を出す
                         .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))) {
-                        ForEach(section.rows) { row in
-                            listRow(row, metrics: metrics)
+                        // 絞り込み後の測定と症状を通して、同じ日の先頭だけに日付を出す
+                        ForEach(Array(section.rows.enumerated()), id: \.element.id) { index, row in
+                            let startsDay = index == 0 || !calendar.isDate(
+                                row.sortDate, inSameDayAs: section.rows[index - 1].sortDate
+                            )
+                            listRow(row, metrics: metrics, showsDay: startsDay)
+                                .overlay(alignment: .top) {
+                                    if startsDay && 0 < index {
+                                        Rectangle()
+                                            .fill(Color.secondary.opacity(0.4))
+                                            .frame(height: 1)
+                                            .offset(y: -1)
+                                            .allowsHitTesting(false)
+                                    }
+                                }
                                 .listRowInsets(EdgeInsets(top: 1, leading: 16, bottom: 1, trailing: 16))
                         }
                         .onDelete { offsets in
@@ -550,6 +572,10 @@ struct RecordListView: View {
             .contentMargins(.top, 0, for: .scrollContent)
             .environment(\.defaultMinListHeaderHeight, 0)
         }
+        .environment(columnScroll)
+        // 画面幅や表示項目が変わったら、先頭の列から表示し直す
+        .onChange(of: metrics) { columnScroll.reset() }
+        .onChange(of: visibleRecordKinds) { columnScroll.reset() }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { listWidth = $0 }
     }
 
@@ -594,15 +620,15 @@ struct RecordListView: View {
     // MARK: - 行
 
     @ViewBuilder
-    private func listRow(_ row: RecordListRow, metrics: RecordColumnMetrics) -> some View {
+    private func listRow(_ row: RecordListRow, metrics: RecordColumnMetrics, showsDay: Bool) -> some View {
         switch row {
         case .measurement(let record):
             RecordRowView(record: record, visibleKinds: visibleRecordKinds, metrics: metrics,
-                          hkEnabled: settings.hkEnabled)
+                          showsDay: showsDay, today: today, hkEnabled: settings.hkEnabled)
                 .contentShape(Rectangle())
                 .onTapGesture { editTarget = record }
         case .symptom(let record):
-            SymptomRowView(record: record, metrics: metrics) { state in
+            SymptomRowView(record: record, metrics: metrics, showsDay: showsDay, today: today) { state in
                 setSymptomProgress(record, state: state)
             }
                 .contentShape(Rectangle())
@@ -1026,12 +1052,15 @@ struct RecordColumnMetrics: Equatable {
     let markSize: CGFloat
     /// 測定値の文字の大きさ
     let valueFontSize: CGFloat
-    /// 左右（L/R）の文字の大きさ
+    /// 血圧の上下の間に確保する幅と左右（L/R）の文字の大きさ
+    private static let sideWidth: CGFloat = 12
     let bpSideFontSize: CGFloat
     /// 測定値と、その下のメモの1行の高さ
     let valueLineHeight: CGFloat
     let memoLineHeight: CGFloat
     private let valueScale: CGFloat
+    // 回転や画面分割で表示幅だけ変わったときにもスクロール位置を更新する
+    private let viewportWidth: CGFloat
 
     init(typeSize: DynamicTypeSize, visibleKinds: [GraphKind], listWidth: CGFloat) {
         func traits(_ limit: DynamicTypeSize) -> UITraitCollection {
@@ -1048,12 +1077,18 @@ struct RecordColumnMetrics: Equatable {
         markSize = 10 * scale(.caption2, Self.maxDateTypeSize)
 
         // 途中で切れる列が残らないよう、あと少しで収まるなら全体をわずかに縮める
-        let fullScale = scale(.title3, Self.maxValueTypeSize)
+        // 標準では22pt、拡大時は従来の測定値用の上限を維持する
+        let valueFont = UIFont.preferredFont(forTextStyle: .title2, compatibleWith: traits(Self.maxValueTypeSize))
+        let fullScale = valueFont.pointSize / 22
         let available = listWidth - Self.rowInsets - dateColW - Self.dateTrailing
+        viewportWidth = max(0, available)
         var fit: CGFloat = 1
         if 0 < listWidth {
             for count in stride(from: visibleKinds.count, to: 0, by: -1) {
-                let ratio = available / Self.valuesWidth(of: visibleKinds.prefix(count), scale: fullScale)
+                // 列間の余白と区切り線は縮まないため、数字に使える幅だけで比率を求める
+                let prefix = visibleKinds.prefix(count)
+                let fixed = Self.valuesWidth(of: prefix, scale: 0)
+                let ratio = (available - fixed) / (Self.valuesWidth(of: prefix, scale: fullScale) - fixed)
                 if Self.minimumFit <= ratio {
                     fit = min(1, ratio)
                     break
@@ -1061,10 +1096,9 @@ struct RecordColumnMetrics: Equatable {
             }
         }
         valueScale = fullScale * fit
-        let valueFont = UIFont.preferredFont(forTextStyle: .title3, compatibleWith: traits(Self.maxValueTypeSize))
         valueFontSize = valueFont.pointSize * fit
         valueLineHeight = ceil(valueFont.lineHeight * fit)
-        bpSideFontSize = 12 * valueScale
+        bpSideFontSize = Self.sideWidth * valueScale
         memoLineHeight = ceil(
             UIFont.preferredFont(forTextStyle: .caption1, compatibleWith: traits(Self.maxTextTypeSize)).lineHeight
         )
@@ -1083,18 +1117,95 @@ struct RecordColumnMetrics: Equatable {
     /// 標準の文字サイズでの列幅
     private static func baseWidth(_ kind: GraphKind) -> CGFloat {
         switch kind {
-        case .bp, .pulse: return 42
-        case .weight:     return 60
-        default:          return 52
+        case .bp, .pulse: return 44
+        case .weight:     return 64
+        default:          return 54
         }
     }
 
     private static func valuesWidth(of kinds: ArraySlice<GraphKind>, scale: CGFloat) -> CGFloat {
         let cells = kinds.reduce(CGFloat.zero) { width, kind in
-            // 血圧だけ上下の2列
-            width + baseWidth(kind) * scale * (kind == .bp ? 2 : 1) + (kind == .bp ? 4 : 0)
+            // 血圧は上下の間に左右表示の幅も確保する
+            let base = baseWidth(kind)
+            return width + (kind == .bp ? 2 * base + sideWidth : base) * scale
         }
         return valueLeading + cells + CGFloat(max(kinds.count - 1, 0)) * kindGap
+    }
+}
+
+// MARK: - 測定列の横スクロール
+
+/// 操作中の行だけが位置を書き込み、追従する行からの再通知を防ぐ
+@Observable
+private final class RecordColumnScroll {
+    var source: UUID?
+    var offset: CGFloat = 0
+
+    func reset() {
+        source = nil
+        offset = 0
+    }
+}
+
+/// 日時・区分を固定し、見出しと測定値だけを同じ位置へ移動する
+private struct RecordValueScrollView<Content: View>: View {
+    @Environment(RecordColumnScroll.self) private var shared
+    @State private var id = UUID()
+    @State private var position = ScrollPosition(edge: .leading)
+    @State private var limit: CGFloat = 0
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            content()
+        }
+        .scrollPosition($position)
+        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .onScrollPhaseChange { _, phase, context in
+            switch phase {
+            case .interacting:
+                shared.source = id
+                publish(context.geometry)
+            case .idle:
+                if shared.source == id {
+                    publish(context.geometry)
+                    shared.source = nil
+                }
+            default:
+                break
+            }
+        }
+        .onScrollGeometryChange(for: ScrollGeometry.self) { $0 } action: { _, geometry in
+            let maximum = max(0, geometry.contentSize.width - geometry.containerSize.width)
+            if limit != maximum { limit = maximum }
+            // 指を離した後の慣性移動も、端の跳ね返りを除いて反映する
+            if shared.source == id { publish(geometry) }
+        }
+        .onAppear {
+            if shared.source != id { position.scrollTo(x: shared.offset) }
+        }
+        .onChange(of: min(limit, shared.offset)) { _, offset in
+            // 縦スクロールで新たに表示された行も同じ列から始める
+            if shared.source != id { position.scrollTo(x: offset) }
+        }
+        .onDisappear {
+            if shared.source == id { shared.source = nil }
+        }
+        .overlay(alignment: .trailing) {
+            // 右端に続きがある間だけ薄い影を出す
+            if shared.offset + 1 < limit {
+                LinearGradient(colors: [.clear, .primary.opacity(0.12)],
+                               startPoint: .leading, endPoint: .trailing)
+                    .frame(width: 8)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
+    private func publish(_ geometry: ScrollGeometry) {
+        let maximum = max(0, geometry.contentSize.width - geometry.containerSize.width)
+        shared.offset = min(maximum, max(0, geometry.contentOffset.x))
     }
 }
 
@@ -1137,7 +1248,7 @@ private struct RecordColumnHeaderContent: View {
             Rectangle()
                 .frame(width: 1, height: sepH)
                 .foregroundStyle(.separator)
-            ScrollView(.horizontal, showsIndicators: false) {
+            RecordValueScrollView {
                 HStack(spacing: 4) {
                     ForEach(Array(visibleKinds.enumerated()), id: \.element.id) { idx, kind in
                         kindHeaderItems(kind, isFirst: idx == 0)
@@ -1155,15 +1266,45 @@ private struct RecordColumnHeaderContent: View {
         if !isFirst {
             Rectangle().frame(width: 1, height: sepH).foregroundStyle(.separator)
         }
+        // 項目の違いは見出しの色で示し、値は標準の文字色でそろえる
         kindHeaderCells(kind)
+            .fontWeight(.semibold)
+            .foregroundStyle(headerColor(kind))
+    }
+
+    // 隣り合う心拍数と体温は色相を分け、暗い背景では明るくする
+    private static let pulseHeaderColor = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 1, green: 0.46, blue: 0.54, alpha: 1)
+            : UIColor(red: 0.73, green: 0.09, blue: 0.23, alpha: 1)
+    })
+    private static let temperatureHeaderColor = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.25, green: 0.85, blue: 0.67, alpha: 1)
+            : UIColor(red: 0, green: 0.45, blue: 0.34, alpha: 1)
+    })
+
+    private func headerColor(_ kind: GraphKind) -> Color {
+        switch kind {
+        case .bp: .bpSystolic
+        case .pulse: Self.pulseHeaderColor
+        case .weight: .indigo
+        case .temp: Self.temperatureHeaderColor
+        case .bodyFat: .teal
+        case .skMuscle: .blue
+        default: .secondary
+        }
     }
 
     @ViewBuilder
     private func kindHeaderCells(_ kind: GraphKind) -> some View {
         switch kind {
         case .bp:
-            Text("metric.systolic.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.bp))
-            Text("metric.diastolic.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.bp))
+            // 左右表示の有無にかかわらず測定行と同じ列間隔にする
+            HStack(spacing: metrics.bpSideFontSize) {
+                Text("metric.systolic.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.bp))
+                Text("metric.diastolic.short").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.bp))
+            }
         case .pulse:
             Text("metric.heartRate").minimumScaleFactor(0.5).lineLimit(1).frame(width: metrics.valueWidth(.pulse))
         case .weight:
@@ -1182,16 +1323,12 @@ private struct RecordColumnHeaderContent: View {
 
 // MARK: - 行ビュー
 
-struct RecordRowView: View {
-    let record: BodyRecord
-    let visibleKinds: [GraphKind]
+/// 測定と症状で日付の省略、曜日の色、時刻の位置をそろえる
+struct RecordDateLabel: View {
+    let date: Date
+    let showsDay: Bool
+    let today: Date
     let metrics: RecordColumnMetrics
-    var hkEnabled: Bool = false
-
-    /// 値行とメモ行の間隔
-    private let memoGap: CGFloat = 0
-    private var flagIconSz: CGFloat { min(metrics.markSize, 16) }
-    private var hkIconSz:   CGFloat { min(metrics.markSize, 14) }
 
     private static let dateFormatter: DateFormatter = {
         let f = AppDateCalendar.formatter()
@@ -1210,9 +1347,58 @@ struct RecordRowView: View {
     }()
 
     private var dayString: String {
-        let s = Self.dateFormatter.string(from: record.dateTime)
+        let s = Self.dateFormatter.string(from: date)
         return s.count == 1 ? "\u{2007}\(s)" : s
     }
+
+    private var weekdayColor: Color {
+        switch AppDateCalendar.gregorian.component(.weekday, from: date) {
+        case 1: .red
+        case 7: .blue
+        default: .secondary
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if showsDay {
+                HStack(alignment: .firstTextBaseline, spacing: 2) {
+                    Text(dayString)
+                        .font(.title3.bold().monospacedDigit())
+                        .foregroundStyle(AppDateCalendar.gregorian.isDate(date, inSameDayAs: today)
+                                         ? Color.accentColor : Color.primary)
+                    Text(Self.weekdayFormatter.string(from: date))
+                        .font(.footnote)
+                        .foregroundStyle(weekdayColor)
+                        .minimumScaleFactor(0.6)
+                        .frame(width: metrics.weekdayW, alignment: .leading)
+                }
+            }
+            Text(Self.timeFormatter.string(from: date))
+                .font(.subheadline.monospacedDigit())
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: true, vertical: false)
+        }
+        .lineLimit(1)
+        .frame(maxWidth: .infinity)
+        // 日付を省略した行も単独で読み上げられるようにする
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: date.formatted(date: .long, time: .shortened)))
+    }
+}
+
+struct RecordRowView: View {
+    let record: BodyRecord
+    let visibleKinds: [GraphKind]
+    let metrics: RecordColumnMetrics
+    let showsDay: Bool
+    let today: Date
+    var hkEnabled: Bool = false
+
+    /// 値行とメモ行の間隔
+    private let memoGap: CGFloat = 0
+    private var flagIconSz: CGFloat { min(metrics.markSize, 16) }
+    private var hkIconSz:   CGFloat { min(metrics.markSize, 14) }
 
     var body: some View {
         let notes = [record.sNote1, record.sNote2]
@@ -1228,30 +1414,8 @@ struct RecordRowView: View {
                 // spacing: 0 ＋ 日付VStackに maxWidth: .infinity で
                 // dateColW を (dateColW - catW) と catW に正確に分割する
                 HStack(alignment: .center, spacing: 0) {
-                    // 左：日付・時刻（dateColW - catW を占有）
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .firstTextBaseline, spacing: 2) {
-                            Text(dayString)
-                                .font(.title2.bold().monospacedDigit())
-                                .foregroundStyle(.primary)
-                                .lineLimit(1)
-                                .fixedSize(horizontal: true, vertical: false)
-                            Text(Self.weekdayFormatter.string(from: record.dateTime))
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.6)
-                                .frame(width: metrics.weekdayW, alignment: .leading)
-                        }
-                        Text(Self.timeFormatter.string(from: record.dateTime))
-                            .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                            .fixedSize(horizontal: true, vertical: false)
-                        // 行末の基本余白
-                        Color.clear.frame(height: 6)
-                    }
-                    .frame(maxWidth: .infinity)
+                    RecordDateLabel(date: record.dateTime, showsDay: showsDay, today: today, metrics: metrics)
+                        .padding(.vertical, 3)
                     // 右：フラグ・同期マーク（上）＋区分アイコン（下）を縦積み（catW を占有）
                     VStack(spacing: 2) {
                         if record.bCaution {
@@ -1279,45 +1443,33 @@ struct RecordRowView: View {
                 // 最初の縦線の幅を確保（実線は overlay で描画）
                 Color.clear.frame(width: 1)
 
-                // 測定値＋メモ（メモは数値列と一緒にスクロール）
+                // 測定列は見出しと連動し、長いメモはほかの行を動かさずに読めるようにする
                 GeometryReader { proxy in
-                    let h = proxy.size.height
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        if !hasMemoLine {
-                            // メモなし：値を全高でセンター配置
+                    let memoHeight = hasMemoLine ? metrics.memoLineHeight + memoGap : 0
+                    let valueHeight = max(metrics.valueLineHeight, proxy.size.height - memoHeight)
+                    VStack(alignment: .leading, spacing: memoGap) {
+                        RecordValueScrollView {
                             HStack(spacing: 4) {
                                 ForEach(Array(visibleKinds.enumerated()), id: \.element.id) { idx, kind in
-                                    kindValueItems(kind, isFirst: idx == 0, cellH: h)
+                                    kindValueItems(kind, isFirst: idx == 0, cellH: valueHeight)
                                 }
                             }
                             .padding(.leading, 4)
-                        } else {
-                            // 可変サイズの値行とメモ行を下から積み上げる
-                            VStack(alignment: .leading, spacing: memoGap) {
-                                Spacer(minLength: 0)
-                                HStack(spacing: 4) {
-                                    ForEach(Array(visibleKinds.enumerated()), id: \.element.id) { idx, kind in
-                                        kindValueItems(kind, isFirst: idx == 0, cellH: nil)
-                                    }
-                                }
+                        }
+                        .frame(height: valueHeight)
+                        if hasMemoLine {
+                            ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 8) {
-                                    if !equipment.isEmpty {
-                                        // 測定場所・機器は横スクロールで全文を見せる
-                                        Text(equipment)
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                            .fixedSize(horizontal: true, vertical: false)
-                                    }
-                                    if !notes.isEmpty {
-                                        Text(notes)
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                            .fixedSize(horizontal: true, vertical: false)
-                                    }
+                                    if !equipment.isEmpty { Text(equipment) }
+                                    if !notes.isEmpty { Text(notes) }
                                 }
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: true, vertical: false)
+                                .padding(.leading, 4)
                             }
-                            .padding(.leading, 4)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+                            .frame(height: metrics.memoLineHeight)
                         }
                     }
                 }
@@ -1341,23 +1493,24 @@ struct RecordRowView: View {
     }
 
     @ViewBuilder
-    private func kindValueItems(_ kind: GraphKind, isFirst: Bool, cellH: CGFloat?) -> some View {
+    private func kindValueItems(_ kind: GraphKind, isFirst: Bool, cellH: CGFloat) -> some View {
         if !isFirst {
-            Divider().padding(.vertical, 8)
+            // 見出しと同じ1ptに固定し、横に移動しても罫線の位置をそろえる
+            Rectangle().fill(Color(uiColor: .separator)).frame(width: 1, height: max(0, cellH - 16))
         }
         kindValueCells(kind, cellH: cellH)
     }
 
     @ViewBuilder
-    private func kindValueCells(_ kind: GraphKind, cellH: CGFloat?) -> some View {
+    private func kindValueCells(_ kind: GraphKind, cellH: CGFloat) -> some View {
         switch kind {
         case .bp:
-            // 上・下を1グループにまとめ、L/R をその下端中央（上下の間）に重ねる
-            HStack(spacing: 4) {
+            // どちらも3桁のときも左右の文字が数字に重ならないようにする
+            HStack(spacing: metrics.bpSideFontSize) {
                 valueCell(record.displayBpHi, width: metrics.valueWidth(kind), height: cellH)
                 valueCell(record.displayBpLo, width: metrics.valueWidth(kind), height: cellH)
             }
-            .overlay(alignment: .bottom) { bpSideBadge }
+            .overlay { bpSideBadge }
         case .pulse:
             valueCell(record.displayPulse,    width: metrics.valueWidth(kind), height: cellH)
         case .weight:
@@ -1373,8 +1526,7 @@ struct RecordRowView: View {
         }
     }
 
-    /// 「上」と「下」の間の下端中央に重ねる、左右の色付き文字のみのバッジ（枠なし・列幅を占有しない）。
-    /// 表記は全言語共通の L/R（不明は非表示）。12pt を標準サイズとして Dynamic Type に追従させる。
+    /// 左右を指定した記録だけ上下の数値の間に表示する
     @ViewBuilder
     private var bpSideBadge: some View {
         if record.bpSide.isDefined {
@@ -1383,27 +1535,16 @@ struct RecordRowView: View {
                 .foregroundStyle(record.bpSide.badgeColor)
                 .fixedSize()
                 .accessibilityLabel(Text(LocalizedStringKey(record.bpSide == .left ? "bp.side.left" : "bp.side.right")))
-                // 水平は overlay(.bottom) の中央合わせが基準（文字サイズ非依存）。ただし各セル内の
-                // 数値が右寄りに描かれるぶん視覚的な中央はやや右になるため、固定 4pt だけ右へ寄せる。
-                // 固定値なので文字サイズが変わってもズレ幅は一定に保たれる。
-                // 縦は下端基準なので、数値へしっかり食い込むよう上げる（負方向）。
-                .offset(x: 4, y: -metrics.bpSideFontSize * 0.6)
         }
     }
 
-    @ViewBuilder
-    private func valueCell(_ value: String, width: CGFloat, height: CGFloat?) -> some View {
-        let base = Text(value.isEmpty ? "-" : value)
-            .font(.system(size: metrics.valueFontSize).monospacedDigit())
+    private func valueCell(_ value: String, width: CGFloat, height: CGFloat) -> some View {
+        Text(value.isEmpty ? "-" : value)
+            .font(.system(size: metrics.valueFontSize, weight: .semibold).monospacedDigit())
             .minimumScaleFactor(0.6)
             .lineLimit(1)
-            .foregroundStyle(value.isEmpty ? Color.secondary.opacity(0.4) : .primary)
-            .frame(width: width)
-        if let h = height {
-            base.frame(height: h)
-        } else {
-            base
-        }
+            .foregroundStyle(value.isEmpty ? Color.secondary.opacity(0.32) : .primary)
+            .frame(width: width, height: height)
     }
 }
 

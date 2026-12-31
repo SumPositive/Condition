@@ -7,6 +7,9 @@ struct SymptomRowView: View {
     let record: SymptomRecord
     /// 測定セルと共通の寸法。混ざって並んでも日時の位置をそろえる
     let metrics: RecordColumnMetrics
+    // 測定と症状で日付のまとまりを共有する
+    let showsDay: Bool
+    let today: Date
     /// 一覧から症状の状態を変更する
     var onSetProgressState: ((SymptomProgressState) -> Void)? = nil
 
@@ -14,28 +17,6 @@ struct SymptomRowView: View {
     @State private var showProgressDialog = false
 
     private var settings: AppSettings { AppSettings.shared }
-
-    private static let dateFormatter: DateFormatter = {
-        let f = AppDateCalendar.formatter()
-        f.dateFormat = "d"
-        return f
-    }()
-    private static let timeFormatter: DateFormatter = {
-        let f = AppDateCalendar.formatter()
-        f.dateFormat = "HH:mm"
-        return f
-    }()
-    private static let weekdayFormatter: DateFormatter = {
-        let f = AppDateCalendar.formatter()
-        f.dateFormat = "E"
-        return f
-    }()
-
-    /// 1桁の日は図形スペースで右詰めし、測定セルと日付の桁を揃える
-    private var dayString: String {
-        let s = Self.dateFormatter.string(from: record.startAt)
-        return s.count == 1 ? "\u{2007}\(s)" : s
-    }
 
     private var tag: SymptomTag {
         settings.symptomTags.tag(for: record.sSymptomID) ?? SymptomTag(id: record.sSymptomID)
@@ -97,28 +78,7 @@ struct SymptomRowView: View {
         // 文字の大きさ・曜日の幅・列幅も同じにして、混ざって並んでも日時の位置がそろうようにする。
         // 継続バッジをマーク列へ入れると、症状名の行を圧迫せずに済む
         HStack(alignment: .center, spacing: 0) {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .firstTextBaseline, spacing: 2) {
-                    Text(dayString)
-                        .font(.title2.bold().monospacedDigit())
-                        .foregroundStyle(.primary)
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                    Text(Self.weekdayFormatter.string(from: record.startAt))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .frame(width: metrics.weekdayW, alignment: .leading)
-                }
-                Text(Self.timeFormatter.string(from: record.startAt))
-                    .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-            }
-            .frame(maxWidth: .infinity)
-
+            RecordDateLabel(date: record.startAt, showsDay: showsDay, today: today, metrics: metrics)
             progressMark
                 .frame(width: metrics.catW, alignment: .center)
         }
