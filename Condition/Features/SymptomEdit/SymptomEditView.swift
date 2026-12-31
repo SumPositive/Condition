@@ -380,9 +380,12 @@ struct SymptomEditView: View {
             // 一番長いタグが見出しの横に収まらなければ、タグを次の段へ送る
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .center, spacing: 8) {
+                    // 1行に置けるときは見出しも「未選択」も折り返さない
                     selectionTitle(title, help: help)
+                        .fixedSize()
                     Spacer(minLength: 4)
                     selectionValue(chips: chips, emptyKey: emptyKey)
+                        .fixedSize(horizontal: chips.isEmpty, vertical: false)
                 }
                 VStack(alignment: .leading, spacing: 6) {
                     selectionTitle(title, help: help)
@@ -418,6 +421,7 @@ struct SymptomEditView: View {
             Text(emptyKey)
                 .font(.callout)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.trailing)
         } else {
             // 選択済みは右寄せで折り返す。多いと縦に伸びるが、
             // 省略するより「何を選んだか」が分かるほうを優先する

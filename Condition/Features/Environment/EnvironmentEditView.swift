@@ -38,7 +38,9 @@ struct EnvironmentEditView: View {
             // 中身の高さ＋上下の余白（ナビバー・セーフエリア）をシートの高さにする。
             // 取得ボタンや端末気圧の有無、取得後の表示で行数が変わっても追従する
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
-                geometry.contentSize.height + geometry.contentInsets.top + geometry.contentInsets.bottom
+                // 中身が並ぶ前の余白だけの高さは使わない。使うと、本来の高さが初期値と同じとき低いまま戻らない
+                guard 0 < geometry.contentSize.height else { return 0 }
+                return geometry.contentSize.height + geometry.contentInsets.top + geometry.contentInsets.bottom
             } action: { _, height in
                 if 0 < height { sheetHeight = height }
             }

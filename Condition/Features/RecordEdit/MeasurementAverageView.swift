@@ -1400,9 +1400,9 @@ struct MeasurementAverageView: View {
                     .font(.title2)
                 Text("record.measurementAvg.next")
                     .font(.caption.weight(.semibold))
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
-                    .multilineTextAlignment(.center)
+                    // どの言語も1語なので、語の途中で折らずに縮めて収める
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                 // 測定回が変わるときだけ次の回数を表示する
                 if let nextTrialText {
                     nextTrialText

@@ -1708,14 +1708,15 @@ struct SleepEditSheet: View {
             Form {
                 Section {
                     fetchCell
-                    HStack(spacing: 8) {
+                    // 1行に収まらない文字サイズでは、値を次の段へ送る
+                    AZAdaptiveControlRow {
                         Text("sleep.start")
-                        Spacer(minLength: 8)
+                    } control: {
                         startPicker
                     }
-                    HStack(spacing: 8) {
+                    AZAdaptiveControlRow {
                         Text("sleep.duration")
-                        Spacer(minLength: 8)
+                    } control: {
                         durationPicker
                     }
                 }
@@ -1723,10 +1724,14 @@ struct SleepEditSheet: View {
             // 中身の高さ＋上下の余白（ナビバー・セーフエリア）をシートの高さにする。
             // 取得結果の案内文で行数が変わっても追従する
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
-                geometry.contentSize.height + geometry.contentInsets.top + geometry.contentInsets.bottom
+                // 中身が並ぶ前の余白だけの高さは使わない。使うと、本来の高さが初期値と同じとき低いまま戻らない
+                guard 0 < geometry.contentSize.height else { return 0 }
+                return geometry.contentSize.height + geometry.contentInsets.top + geometry.contentInsets.bottom
             } action: { _, height in
                 if 0 < height { sheetHeight = height }
             }
+            // これより大きいと1行に数文字しか入らず、かえって読みにくい（環境シートと同じ上限）
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -1764,6 +1769,8 @@ struct SleepEditSheet: View {
         .presentationBackground(Color.azTintedSheetBackground(.systemIndigo))
         // 閉じ方によらず入力を反映する（閉じるボタン・スワイプのどちらでも同じ）
         .onDisappear { onDone(draft.normalized(recordDate: recordDate)) }
+        // .sheet では App の dynamicTypeSize が届かないことがあるため明示する
+        .azAppFontScale()
     }
 
     /// 自動取得の設定。ON にしたときは、その場でも取得して許可の確認と結果を見せる
@@ -1779,12 +1786,20 @@ struct SleepEditSheet: View {
 
     // MARK: プルダウン
 
+    /// 候補一覧の文字も、シート本体と同じ上限で止める
+    private static let pickerStyle: AZPickerStyle = {
+        var style = AZPickerStyle.form
+        style.dropdownPopoverDynamicTypeRange = .xSmall ... .accessibility3
+        return style
+    }()
+
     private var startPicker: some View {
         AZDropdownPicker(
             options: startOptions,
             selection: startSelection,
             isExpanded: $isStartExpanded,
             minWidth: 130,
+            style: Self.pickerStyle,
             accessibilityID: "sleep.startPicker",
             // 未入力のときは8時間前を中央に見せる
             initialScrollID: draft.start == nil
@@ -1815,6 +1830,7 @@ struct SleepEditSheet: View {
             selection: durationSelection,
             isExpanded: $isDurationExpanded,
             minWidth: 130,
+            style: Self.pickerStyle,
             accessibilityID: "sleep.durationPicker",
             // 未入力のときは6時間を中央に見せる
             initialScrollID: draft.minutes == 0 ? SleepEntry.durationFocusMinutes : nil
@@ -1863,19 +1879,31 @@ struct SleepEditSheet: View {
                     .foregroundStyle(didFailToFetch ? .orange : .secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            HStack(spacing: 6) {
-                // ボタンを隠している間は、取得中であることをここで示す
-                if isLoading, !showsFetchButton { ProgressView() }
-                Spacer(minLength: 8)
-                // ボタンに添える設定なので、見出しとスイッチを右端に寄せる
-                Toggle("environment.autoFetch", isOn: autoFetchBinding)
-                    .fixedSize()
-                    .disabled(!HealthKitService.shared.isAvailable)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) {
+                    autoFetchProgress
+                    Spacer(minLength: 8)
+                    // ボタンに添える設定なので、見出しとスイッチを右端に寄せる
+                    Toggle("environment.autoFetch", isOn: autoFetchBinding)
+                        .fixedSize()
+                }
+                // 1行に収まらないときは、見出しを折り返してスイッチを行の中に残す
+                HStack(spacing: 6) {
+                    autoFetchProgress
+                    Toggle("environment.autoFetch", isOn: autoFetchBinding)
+                }
             }
+            .disabled(!HealthKitService.shared.isAvailable)
             .font(.subheadline)
             .padding(.top, showsFetchButton ? 4 : 0)
         }
         .padding(.vertical, 4)
+    }
+
+    /// ボタンを隠している間は、取得中であることをスイッチの行で示す
+    @ViewBuilder
+    private var autoFetchProgress: some View {
+        if isLoading, !showsFetchButton { ProgressView() }
     }
 
     private var fetchButton: some View {
@@ -1891,14 +1919,17 @@ struct SleepEditSheet: View {
                 Text("sleep.fetch")
                     .fontWeight(.semibold)
             }
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
+            // 環境シートの取得ボタンと同じく、収まらない文字は折り返す
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .foregroundStyle(.white)
             .padding(.vertical, 11)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 12)
             .frame(maxWidth: .infinity)
             .background(HealthKitService.shared.isAvailable ? Color.accentColor : .gray)
-            .clipShape(Capsule())
+            // 1行ならカプセルに見え、折り返しても角が文字に掛からない丸み
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
         .buttonStyle(.plain)
         .disabled(isLoading || !HealthKitService.shared.isAvailable)

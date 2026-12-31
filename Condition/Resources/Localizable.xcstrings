@@ -26620,7 +26620,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kategorie"
+            "value" : "Typ"
           }
         },
         "en" : {
@@ -41427,7 +41427,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sanft"
+            "value" : "Leicht"
           }
         },
         "en" : {
@@ -41439,13 +41439,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suave"
+            "value" : "Leve"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Doux"
+            "value" : "Légère"
           }
         },
         "ja" : {
@@ -41533,13 +41533,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ninguno"
+            "value" : "Ninguna"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun"
+            "value" : "Aucune"
           }
         },
         "ja" : {

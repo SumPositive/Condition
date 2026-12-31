@@ -67,6 +67,9 @@ struct SymptomPickerSheet: View {
                             // 同じ行に複数あるとどれも反応しなくなる
                             Button(isEditing ? "action.update" : "action.add") { commitTag() }
                                 .buttonStyle(.borderless)
+                                // 長い訳語でも語の途中で折り返さず、入力欄の幅を譲る
+                                .fixedSize()
+                                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                                 .disabled(trimmedNewTagName.isEmpty)
                         }
 
