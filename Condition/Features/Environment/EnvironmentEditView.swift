@@ -42,6 +42,8 @@ struct EnvironmentEditView: View {
             } action: { _, height in
                 if 0 < height { sheetHeight = height }
             }
+            // これより大きいと1行に数文字しか入らず、かえって読みにくい（症状シートと同じ上限）
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -138,18 +140,18 @@ struct EnvironmentEditView: View {
             }
             if vm.allowsWeatherAutoFetch {
                 // ボタンに添える設定なので、見出しとスイッチを右端に寄せる
-                HStack(spacing: 6) {
-                    // ボタンを隠している間は、取得中であることをここで示す
-                    if vm.isFetching, !vm.showsWeatherFetchButton {
-                        ProgressView()
-                        Text("symptom.weather.fetching")
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 6) {
+                        autoFetchProgress
+                        Spacer(minLength: 8)
+                        Toggle("environment.autoFetch", isOn: $settings.weatherAutoFetch)
+                            .fixedSize()
                     }
-                    Spacer(minLength: 8)
-                    Toggle("environment.autoFetch", isOn: $settings.weatherAutoFetch)
-                        .fixedSize()
+                    // 1行に収まらないときは、見出しを折り返してスイッチを行の中に残す
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 6) { autoFetchProgress }
+                        Toggle("environment.autoFetch", isOn: $settings.weatherAutoFetch)
+                    }
                 }
                 .font(.subheadline)
                 .padding(.top, vm.showsWeatherFetchButton ? 4 : 0)
@@ -174,6 +176,16 @@ struct EnvironmentEditView: View {
         .padding(.vertical, 4)
     }
 
+    /// ボタンを隠している間は、取得中であることをスイッチの行で示す
+    @ViewBuilder
+    private var autoFetchProgress: some View {
+        if vm.isFetching, !vm.showsWeatherFetchButton {
+            ProgressView()
+            Text("symptom.weather.fetching")
+                .foregroundStyle(.secondary)
+        }
+    }
+
     private var weatherFetchButton: some View {
         Button {
             // 広告が必要なことはボタンで伝え、確認を挟まず表示する
@@ -195,16 +207,18 @@ struct EnvironmentEditView: View {
                      : "symptom.weather.fetchJMA")
                     .fontWeight(.semibold)
             }
-            .lineLimit(1)
-            // 端に文字が触れないよう左右に余白を取り、
-            // 収まらないぶんは文字を縮めて1行に保つ
-            .minimumScaleFactor(0.6)
+            // 何が起きるボタンかを省略しないよう、収まらない文字は折り返す
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            // 太字の長い文言なので、行数が増えすぎない大きさで止める
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .foregroundStyle(.white)
             .padding(.vertical, 11)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 12)
             .frame(maxWidth: .infinity)
             .background(fetchButtonColor)
-            .clipShape(Capsule())
+            // 1行ならカプセルに見え、折り返しても角が文字に掛からない丸み
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
         .buttonStyle(.plain)
         .disabled(vm.isFetching || !vm.canFetchWeatherNow)
@@ -270,7 +284,9 @@ struct EnvironmentEditView: View {
             EnvNumpadField(item: pressure)
 
             if let delta = vm.pressureDelta24h_10hpa {
-                LabeledContent("symptom.weather.pressureDelta") {
+                AZAdaptiveControlRow {
+                    Text("symptom.weather.pressureDelta")
+                } control: {
                     Text(String(format: "%+.1f hPa", Double(delta) / 10))
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
@@ -281,25 +297,33 @@ struct EnvironmentEditView: View {
             if !vm.place.isEmpty || vm.source.isPresent {
                 // 取得元の観測所名なので編集させない。
                 // 直しても観測値そのものは変わらず、出典と食い違うだけになる
-                LabeledContent("symptom.weather.place") {
-                    HStack(spacing: 6) {
-                        Text(vm.place)
-                        // いつの観測値かが分かるよう時刻を添える。
-                        // アメダスは10分ごとなので記録時刻とは少しずれる
-                        if let observedAt = vm.observedAt {
-                            Text(Self.observedFormatter.string(from: observedAt))
-                                .monospacedDigit()
-                        }
+                AZAdaptiveControlRow {
+                    Text("symptom.weather.place")
+                } control: {
+                    // 地名も時刻も省略しない。並べて収まらなければ時刻を次の段へ送る
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 6) { placeAndTime }
+                        VStack(alignment: .trailing, spacing: 2) { placeAndTime }
                     }
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .multilineTextAlignment(.trailing)
                 }
             }
         } header: {
             outdoorHeader
         } footer: {
             outdoorFooter
+        }
+    }
+
+    @ViewBuilder
+    private var placeAndTime: some View {
+        Text(vm.place)
+        // いつの観測値かが分かるよう時刻を添える。
+        // アメダスは10分ごとなので記録時刻とは少しずれる
+        if let observedAt = vm.observedAt {
+            Text(Self.observedFormatter.string(from: observedAt))
+                .monospacedDigit()
         }
     }
 
@@ -361,8 +385,7 @@ struct EnvironmentEditView: View {
                 following: [humidity] + pressureToType
             )
             EnvNumpadField(item: humidity, following: pressureToType)
-            HStack(spacing: 12) {
-                EnvNumpadField(item: pressure)
+            EnvNumpadField(item: pressure) {
                 // 開いたときに自動で測れなかったときや、値を消したときに測り直せる
                 if vm.indoorPressureText.isEmpty, vm.canFetchDevicePressure {
                     Button {

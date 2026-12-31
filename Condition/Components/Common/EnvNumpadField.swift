@@ -27,20 +27,59 @@ struct EnvNumpadItem {
 
 // MARK: - 入力行
 
-/// 「ラベル ＋ 数値」の行。タップするとテンキーシートが開く
-struct EnvNumpadField: View {
+/// 「ラベル ＋ 数値」の行。タップするとテンキーシートが開く。
+/// 1行に収まらない文字サイズでは、数値や添えたボタンを次の段へ送る
+struct EnvNumpadField<Accessory: View>: View {
     let item: EnvNumpadItem
     /// 値を打って決定したら、シートを閉じずに順に入力する項目（気温 → 湿度 → 気圧）
-    var following: [EnvNumpadItem] = []
+    let following: [EnvNumpadItem]
+    /// 行の右に添えるボタンなど（気圧の「測る」）
+    let accessory: Accessory
 
     @State private var showSheet = false
     @State private var settings = AppSettings.shared
 
+    init(
+        item: EnvNumpadItem,
+        following: [EnvNumpadItem] = [],
+        @ViewBuilder accessory: () -> Accessory
+    ) {
+        self.item = item
+        self.following = following
+        self.accessory = accessory()
+    }
+
     var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                valueButton
+                accessory
+            }
+            VStack(alignment: .trailing, spacing: 8) {
+                valueButton
+                accessory
+            }
+        }
+        // 段の組み方が入力中に変わってもシートが閉じないよう、ViewThatFits の外に付ける
+        .sheet(isPresented: $showSheet) {
+            let sheet = EnvNumpadSheet(items: [item] + following)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+            // .sheet は親の dynamicTypeSize を引き継がないことがあるため明示する
+            if settings.fontScale.followsSystem {
+                sheet
+            } else {
+                sheet.dynamicTypeSize(settings.fontScale.dynamicTypeSize)
+            }
+        }
+    }
+
+    private var valueButton: some View {
         Button {
             showSheet = true
         } label: {
-            LabeledContent(item.titleKey) {
+            AZAdaptiveControlRow {
+                Text(item.titleKey)
+            } control: {
                 HStack(spacing: 4) {
                     if item.text.wrappedValue.isEmpty {
                         Text("environment.summary.empty")
@@ -61,15 +100,12 @@ struct EnvNumpadField: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .sheet(isPresented: $showSheet) {
-            // .sheet は親の dynamicTypeSize を引き継がないことがあるため明示する
-            let sheet = EnvNumpadSheet(items: [item] + following)
-            if settings.fontScale.followsSystem {
-                sheet
-            } else {
-                sheet.dynamicTypeSize(settings.fontScale.dynamicTypeSize)
-            }
-        }
+    }
+}
+
+extension EnvNumpadField where Accessory == EmptyView {
+    init(item: EnvNumpadItem, following: [EnvNumpadItem] = []) {
+        self.init(item: item, following: following) { EmptyView() }
     }
 }
 
@@ -121,17 +157,25 @@ private struct EnvNumpadSheet: View {
     }
 
     private var buttonH: CGFloat { 56 * uiScale }
-    private var btnSpacing: CGFloat { 10 * uiScale }
+    /// 間隔まで拡大すると、半分幅の「±」「.」が細くなりすぎる
+    private var btnSpacing: CGFloat { 10 * Swift.min(uiScale, 1.2) }
     private var keypadH: CGFloat { buttonH * 4 + btnSpacing * 3 }
 
     private var idealHeight: CGFloat {
-        let title: CGFloat = 24 * Swift.min(uiScale, 1.4)
-        let display: CGFloat = 68 * Swift.min(uiScale, 1.4)
+        let traits = UITraitCollection(
+            preferredContentSizeCategory: UIContentSizeCategory(dynamicTypeSize)
+        )
+        func lineHeight(_ style: UIFont.TextStyle) -> CGFloat {
+            UIFont.preferredFont(forTextStyle: style, compatibleWith: traits).lineHeight
+        }
         // 範囲の案内は常に場所を取る（出し入れで高さが動かないようにする）
-        let hint: CGFloat = 18 * Swift.min(uiScale, 1.4)
-        let okBtn: CGFloat = 52 * uiScale
-        return ceil(16 + title + 8 + display + 8 + hint + 12 + keypadH + 12 + okBtn + 8 + 34)
+        let texts = lineHeight(.subheadline) + displaySize * 1.2 + lineHeight(.footnote)
+        let okBtn = lineHeight(.headline) + 24 * uiScale
+        return ceil(Swift.max(514, 16 + texts + keypadH + okBtn + 12 * 4 + 8 + 34))
     }
+
+    /// 打ち込んだ値の文字の大きさ
+    private var displaySize: CGFloat { 52 * Swift.min(uiScale, 1.35) }
 
     /// 未入力のうちは元の値を薄く出す。打ち始めたらそれを置き換える
     private var displayText: String {
@@ -174,22 +218,28 @@ private struct EnvNumpadSheet: View {
             Text(current.titleKey)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
                 .padding(.top, 16)
+                // 画面の高さが足りないときは、文字ではなくキーの高さを詰める
+                .layoutPriority(1)
 
             Text(displayText)
-                .font(.system(size: 52 * Swift.min(uiScale, 1.35),
+                .font(.system(size: displaySize,
                               weight: .bold, design: .rounded).monospacedDigit())
                 .foregroundStyle(displayColor)
                 .lineLimit(1)
                 .minimumScaleFactor(0.55)
                 .contentTransition(.numericText())
                 .animation(.snappy, value: draft)
+                .layoutPriority(1)
 
             // 範囲外のときだけ、打てる範囲を知らせる
             Text(rangeHint)
                 .font(.footnote)
                 .foregroundStyle(isOutOfRange ? .red : .secondary)
                 .opacity(isOutOfRange ? 1 : 0)
+                .layoutPriority(1)
 
             EnvNumpad(
                 hasDecimal: current.decimal,
@@ -213,6 +263,7 @@ private struct EnvNumpadSheet: View {
             .disabled(isOutOfRange)
             .padding(.horizontal, 24)
             .padding(.bottom, 8)
+            .layoutPriority(1)
         }
         .presentationDetents(isCompact ? [.large] : [.height(idealHeight), .large])
         .presentationDragIndicator(.visible)
@@ -313,6 +364,7 @@ private struct EnvNumpadSheet: View {
 private struct EnvNumpad: View {
     let hasDecimal: Bool
     let hasSign: Bool
+    /// キーの高さ。シートの高さが足りなければこれより低くなる
     let buttonH: CGFloat
     let spacing: CGFloat
     let onKey: (EnvNumpadKey) -> Void
@@ -325,7 +377,7 @@ private struct EnvNumpad: View {
             ForEach(rows, id: \.self) { row in
                 HStack(spacing: spacing) {
                     ForEach(row, id: \.self) { digit in
-                        EnvNumpadButton(label: "\(digit)", minH: buttonH) {
+                        EnvNumpadButton(label: "\(digit)", maxH: buttonH) {
                             onKey(.digit(digit))
                         }
                     }
@@ -336,17 +388,17 @@ private struct EnvNumpad: View {
                 let cellW = (proxy.size.width - 2 * spacing) / 3
                 HStack(spacing: spacing) {
                     leadingKey(cellW: cellW)
-                    EnvNumpadButton(label: "0", minH: buttonH) { onKey(.digit(0)) }
+                    EnvNumpadButton(label: "0", maxH: buttonH) { onKey(.digit(0)) }
                         .frame(width: cellW)
                     EnvNumpadButton(
                         systemImage: "delete.left",
-                        minH: buttonH,
+                        maxH: buttonH,
                         background: Color(.systemGray4)
                     ) { onKey(.delete) }
                         .frame(width: cellW)
                 }
             }
-            .frame(height: buttonH)
+            .frame(minHeight: EnvNumpadButton.minHeight, maxHeight: buttonH)
         }
         .padding(.horizontal, hPadding)
     }
@@ -359,19 +411,19 @@ private struct EnvNumpad: View {
         if hasSign, hasDecimal {
             // 気温のように両方使う項目は、符号と小数点を半分ずつに分ける
             HStack(spacing: spacing) {
-                EnvNumpadButton(label: "±", minH: buttonH) { onKey(.sign) }
-                EnvNumpadButton(label: ".", minH: buttonH) { onKey(.decimal) }
+                EnvNumpadButton(label: "±", maxH: buttonH) { onKey(.sign) }
+                EnvNumpadButton(label: ".", maxH: buttonH) { onKey(.decimal) }
             }
             .frame(width: cellW)
         } else if hasSign {
-            EnvNumpadButton(label: "±", minH: buttonH) { onKey(.sign) }
+            EnvNumpadButton(label: "±", maxH: buttonH) { onKey(.sign) }
                 .frame(width: cellW)
         } else if hasDecimal {
-            EnvNumpadButton(label: ".", minH: buttonH) { onKey(.decimal) }
+            EnvNumpadButton(label: ".", maxH: buttonH) { onKey(.decimal) }
                 .frame(width: cellW)
         } else {
             // どちらも要らない項目は、まとめて消せるキーにする
-            EnvNumpadButton(label: "C", minH: buttonH) { onKey(.clear) }
+            EnvNumpadButton(label: "C", maxH: buttonH) { onKey(.clear) }
                 .frame(width: cellW)
         }
     }
@@ -382,30 +434,32 @@ private struct EnvNumpad: View {
 private struct EnvNumpadButton: View {
     var label: String? = nil
     var systemImage: String? = nil
-    let minH: CGFloat
+    /// 押しやすさのために残す最低の高さ
+    static let minHeight: CGFloat = 44
+    let maxH: CGFloat
     var background: Color = Color(.systemGray5)
     let action: () -> Void
 
     init(
         label: String,
-        minH: CGFloat,
+        maxH: CGFloat,
         background: Color = Color(.systemGray5),
         action: @escaping () -> Void
     ) {
         self.label = label
-        self.minH = minH
+        self.maxH = maxH
         self.background = background
         self.action = action
     }
 
     init(
         systemImage: String,
-        minH: CGFloat,
+        maxH: CGFloat,
         background: Color = Color(.systemGray5),
         action: @escaping () -> Void
     ) {
         self.systemImage = systemImage
-        self.minH = minH
+        self.maxH = maxH
         self.background = background
         self.action = action
     }
@@ -419,7 +473,9 @@ private struct EnvNumpadButton: View {
                     Text(label ?? "").font(.title.weight(.medium))
                 }
             }
-            .frame(maxWidth: .infinity, minHeight: minH)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .frame(maxWidth: .infinity, minHeight: Self.minHeight, maxHeight: maxH)
             .background(background)
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
