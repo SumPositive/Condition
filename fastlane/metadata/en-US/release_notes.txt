@@ -1,31 +1,18 @@
-■ Choose your usage plan
-・Ad-free (free): shows records from the last 30 days. Older records are kept, not deleted
-・With ads (free): shows records from all periods
-・Premium (one-time purchase): no ads, all periods, plus doctor visit reports and period comparison
-・If you already use Vitalin, you start on With ads and can still see all your records
+■ Faster entry and clearer records
+• Open Measure or Symptoms directly from the list. Severity is shown in words and color.
+• Larger digits and adjusted column widths make table entry easier. Measurement colors are consistent across screens, with improved support for larger text.
+• Choose Table or Dial before entering values. Vitalin remembers your choice. Review up to five readings and save their average as one record.
+• Times at least 30 minutes from now appear in orange. We fixed an issue that reset a date or time edited in Table when returning to the app.
 
-■ New in Premium
-・Doctor visit report: a one-page PDF with your morning, daytime, and evening blood pressure averages, how often you were within your goal, changes in weight and temperature, and symptoms
-・Compare periods: compare averages and symptom days with the period just before, the same time last year, or before and after a date such as a change in medicine or habits
+■ Review and back up your data
+• Blood pressure and BMI classes follow your device region. Tap the question mark beside a class to see the guidelines.
+• Preview PDFs before sharing or printing. Restore from the five latest in-app backups and save an extra copy to a folder you choose.
+• Devices with a barometer measure local pressure when you open the environment screen.
+• New users start with BP, Weight and Symptoms tabs. Existing layouts stay in place.
 
-■ Blood pressure and BMI classes for where you live
-・The US uses ACC/AHA and WHO. Japan, Korea, and Taiwan use their national guidelines, and other regions use ESH and WHO
-・Used when you enter measurements, in the BP distribution, and on the BMI graph
-・Tap (?) next to a class to see the full guideline list
+■ Choose a plan
+• Ad-free shows the last 30 days for free. Older records are kept.
+• With ads shows all dates for free. Existing users start here.
+• Premium is a one-time purchase with all dates, no ads, a one-page doctor visit report, period comparison and automatic weather data in Japan.
 
-■ Easier measurement entry
-・Separate Symptom and Measure buttons in the record list take you straight to entry
-・Pick Table or Dial on the entry screen. The next one opens in the style you chose last
-・Dial entry now lets you review up to 5 readings and saves their average
-・If the record time is 30 minutes or more away from now, it is shown in orange
-
-■ Better backups
-・Save all records and settings in the app and restore from a list (the 5 most recent are kept)
-・Also save the same file to a folder you choose, every time you back up
-
-■ Also in this version
-・Preview PDFs before you share or print them
-・Indoor pressure is measured automatically when you open the environment screen (devices with a barometer)
-・More help, one tap away from the (?) on each screen and item
-・Symptom rows in the record list show their severity color
-・For new users, the analysis pages start as BP, Weight, and Symptoms. Your current layout does not change
+We also reorganized help and added Spanish, German and French.

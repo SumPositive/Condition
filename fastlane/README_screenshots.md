@@ -2,7 +2,7 @@
 
 `fastlane snapshot` でシミュレータからスクショを自動撮影し、`deliver` でアップロードします
 撮影対象は 4 タブ（記録一覧 / 血圧 / 体重 / 症状）の 5 カット（症状は上部と下へ送った位置の 2 カット）。分析ページは常に初期配置で撮る
-まずは **ja/en-US × iPhone 17 Pro Max** で仕組みを検証し、動いたら言語・デバイスを増やす方針です
+本番は7言語 × 3機種で撮影します。原画像は各5枚で合計105枚、ストア用は各4枚で合計84枚です
 
 ---
 
@@ -54,20 +54,15 @@ Claude が以下を用意済みです:
 
 ## ステップ 3: 撮影して確認（アップロードしない）
 
-まず検証用に 2 言語・iPhone のみへ絞ると速いです（`Snapfile` を一時編集）:
-
-```ruby
-devices(["iPhone 17 Pro Max"])
-languages(["ja","en-US"])
-```
+2言語・1機種で試すときは、合成を行わず、出力先を本番と分けます
 
 ```bash
-cd /Users/sumpositive/GitLocal/Condition
-fastlane screenshots
+cd /Volumes/usb256/GitWork/Condition
+fastlane snapshot --languages ja,en-US --devices "iPhone 17 Pro Max" --output_directory "$(mktemp -d)"
 ```
 
 - 初回はシミュレータのビルド＆起動で数分かかる
-- 成功すると `fastlane/screenshots/` に言語別フォルダ＋PNG が出力され、一覧 HTML が開く
+- 成功すると指定した出力先に言語別フォルダ＋PNG が出力され、一覧 HTML が開く
 - `01Records` `02BloodPressure` `03Weight` `04Symptoms` `05SymptomFactors` の 5 枚が撮れていれば検証成功 🎉
 
 うまくいかない場合の主な原因:
@@ -84,7 +79,9 @@ fastlane screenshots
 
 ## ステップ 4: 本番展開（検証OK後）
 
-- `Snapfile` を 8 ロケール（ja/en-US/ko/zh-Hant/es-ES/es-MX/de-DE/fr-FR）× iPhone/iPad の本番設定に戻す
+- `fastlane screenshots` で7ロケール（ja/en-US/ko/zh-Hant/es-ES/de-DE/fr-FR）を3機種で撮影し、全言語を合成する
+- 原画像は `fastlane/screenshots/` に保存される。ここでの撮影は前回の原画像を置き換える
+- Web用は全言語の撮影後に `python3 ../azukid.com/tools/condition_shots.py` で変換する
 - カットを増やしたい場合は `ConditionUITests.swift` の `testTakeScreenshots` に
   画面遷移 + `snapshot("05...")` を追記。要素特定はローカライズ文言に依存しない
   `accessibilityIdentifier` を UI に付けると安定
@@ -94,7 +91,7 @@ fastlane screenshots
 ## App Store 用の合成（言葉と背景を付ける）
 
 `fastlane screenshots` は撮影のあと、`Scripts/StoreScreenshots/compose.swift` で
-App Store 用の画像（記録・血圧・体重・症状の4枚 × 3機種 × 8ロケール）を
+App Store 用の画像（記録・血圧・体重・症状の4枚 × 3機種 × 7ロケール）を
 `fastlane/screenshots_store/` に書き出します。アップロードするのはこちらです
 
 ```bash
@@ -111,12 +108,13 @@ xcrun swift Scripts/StoreScreenshots/compose.swift --only ja --theme light --out
 ## ステップ 5: アップロード（審査提出はしない）
 
 ```bash
-cd /Users/sumpositive/GitLocal/Condition
+cd /Volumes/usb256/GitWork/Condition
 fastlane upload_screenshots      # 撮影済みを反映
 # または
 fastlane screenshots_and_upload  # 撮影 → アップロードを一気に
 ```
 
+- 同じ84枚の送信が途中で失敗したときは `fastlane upload_screenshots resume:true` で登録済みの画像を残して再開する。撮り直した場合は通常の置換を使う
 - API キー認証（`.env` の ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_PATH）はメタデータ更新と共通
 - `skip_metadata: true` なので説明文等には触らない／スクショだけ差し替え
 - `submit_for_review: false` なので審査には出ない

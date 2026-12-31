@@ -1,11 +1,10 @@
 # fastlane snapshot 設定（Vitalin / 体調メモ）
 # ------------------------------------------------------------
-# まずは「少数カット × 少数言語 × 1デバイス」で仕組みを検証する構成
-# 動作確認できたら languages / devices / カットを増やして本番展開する
+# 本番用に7言語を3機種で撮影する。少数での確認方法は README_screenshots.md を参照
 #
 # App Store 必須サイズ:
 #   - iPhone 6.9": iPhone 17 Pro Max（1320x2868）
-#   - iPad 13":    iPad Pro 13-inch (M5)  … 審査必須枠。iPhone が埋まってから追加
+#   - iPad 13":    iPad Pro 13-inch (M5)
 #   - iPhone Duo:  外側 1398x2034 / 内側 2007x2853 … 2027年4月から提出に必要
 #     アップロードには fastlane 2.241.1 以降が必要
 #
@@ -14,7 +13,7 @@
 # 手持ちの iOS ランタイムで撮れる。devices([...]) の名前は
 # `xcrun simctl list devices` に出る名前と一致必須
 
-# iPhone 6.9"・iPad 13"・iPhone Duo を撮る（5カット × 4言語 × 3デバイス）
+# iPhone 6.9"・iPad 13"・iPhone Duo を撮る（5カット × 7言語 × 3デバイス）
 # iPhone Duo は閉じた状態で起動するので外側画面（1398x2034）のカットになる
 # 内側画面（2007x2853）は snapshot だけでは開けないので別手段が必要
 devices([
@@ -22,13 +21,11 @@ devices([
   "iPad Pro 13-inch (M5)",
   "iPhone Duo"
 ])
-# 診断で1機種に絞る場合はどちらかをコメントアウトする
 
 # 言語コード = 出力フォルダ名（App Store のロケール名に一致）かつ -AppleLanguages
-# 言語切替は SnapshotHelper が language.txt（=この値）で行う。値は Condition の
-# スペイン語は共通訳を使い、ストア向けの画像は地域別に撮る
-languages(["ja","en-US","ko","zh-Hant","es-ES","es-MX","de-DE","fr-FR"])
-# 検証中はまず 1〜2 言語に絞ってもよい: languages(["en-US"])
+# 言語切替は SnapshotHelper が language.txt（=この値）で行う
+# スペイン語は es-ES のみを使用する
+languages(["ja","en-US","ko","zh-Hant","es-ES","de-DE","fr-FR"])
 
 # 撮影対象スキーム
 scheme("Condition")

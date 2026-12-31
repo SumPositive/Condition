@@ -1,1 +1,1 @@
-pression,poids,pouls,température,graisse,IMC,HealthKit,symptômes,migraine,sommeil
+pression,pouls,température,graisse,IMC,HealthKit,journal,migraine,sommeil,santé,suivi

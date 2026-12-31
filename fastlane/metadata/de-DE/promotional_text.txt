@@ -1,1 +1,1 @@
-Erstellen Sie einen einseitigen Arztbericht, vergleichen Sie Zeiträume und sehen Sie Blutdruck- und BMI-Klassen nach den Leitlinien Ihrer Region.
+Messwerte und Symptome in einer Liste. Mit Premium erstellen Sie einen einseitigen Arztbericht und vergleichen zwei Zeiträume.

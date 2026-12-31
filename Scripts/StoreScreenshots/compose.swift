@@ -27,7 +27,7 @@ enum Scene: Int, CaseIterable {
     var screen: String? { [Optional("01Records"), "02BloodPressure", "03Weight", nil][rawValue] }
 }
 
-// スペインとメキシコで同じ紹介文を使う
+// スペイン語の紹介文
 let spanishCopies = [
     Copy(tab: "Registros", title: "Anota en segundos", text: "Toca Medir e introduce tus valores. Los síntomas aparecen en la misma lista."),
     Copy(tab: "PA", title: "Tu presión de un vistazo", text: "Consulta medias y tendencias de una semana a un año."),
@@ -50,7 +50,6 @@ let copies: [String: [Copy]] = [
         Copy(tab: "Symptoms", title: "Look back on symptoms", text: "See when they happened, alongside temperature, pressure, and what came before."),
     ],
     "es-ES": spanishCopies,
-    "es-MX": spanishCopies,
     "de-DE": [
         Copy(tab: "Einträge", title: "Schnell erfasst", text: "Tippen Sie auf „Messen“ und geben Sie Ihre Werte ein. Symptome stehen in derselben Liste."),
         Copy(tab: "RR", title: "Blutdruck im Blick", text: "Mittelwerte und Trends von einer Woche bis zu einem Jahr ansehen."),
@@ -227,7 +226,7 @@ func html(_ scene: Scene, _ d: Device, _ locale: String) -> String {
     let tilt = 2
     let base = theme == "dark" ? "#2c2c2e" : "#ffffff"
     // 欧文の見出しは長いので、1行に収まる大きさにする
-    let title = ["en-US", "es-ES", "es-MX", "de-DE", "fr-FR"].contains(locale) ? Int(Double(d.title) * 0.8) : d.title
+    let title = ["en-US", "es-ES", "de-DE", "fr-FR"].contains(locale) ? Int(Double(d.title) * 0.8) : d.title
     let ink = theme == "dark" ? "#ffffff" : "#1d1d1f"
     return """
     <!DOCTYPE html><html lang="\(locale)"><meta charset="utf-8"><style>

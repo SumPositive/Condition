@@ -1,7 +1,17 @@
-• Vitalin ist jetzt auf Deutsch, Spanisch und Französisch verfügbar.
-• Kostenlos die letzten 30 Tage ohne Werbung oder alle Zeiträume mit Werbung ansehen. Ältere Einträge bleiben erhalten. Bestehende Nutzer starten mit Werbung und behalten den Zugriff auf alle Einträge.
-• Premium bietet als Einmalkauf alle Zeiträume ohne Werbung, einen einseitigen PDF-Arztbericht und den Vergleich zweier Zeiträume.
-• Blutdruck und BMI werden nach regionalen Leitlinien eingeordnet. Das Fragezeichen öffnet die Übersicht.
-• Symptome und Messungen direkt aus der Liste erfassen. Die App merkt sich die letzte Eingabeart. Am Drehregler lassen sich bis zu fünf Messungen prüfen und mitteln.
-• Die fünf letzten Sicherungen bleiben erhalten. Eine weitere Kopie kann in einem gewählten Ordner gespeichert werden.
-• PDF-Vorschau vor dem Teilen oder Drucken. Geräte mit Barometer messen den Luftdruck beim Öffnen der Umgebungsansicht.
+■ Übersichtlicher erfassen
+• Öffnen Sie Messungen und Symptome direkt aus der Liste. Text und Farbe zeigen die Stärke der Symptome.
+• Größere Ziffern, angepasste Spalten und einheitliche Farben erleichtern das Lesen auch bei großer Schrift.
+• Wählen Sie vor der Eingabe Tabelle oder Drehregler. Die App merkt sich Ihre Wahl. Prüfen Sie bis zu fünf Messungen und speichern Sie den Mittelwert als einen Eintrag.
+• Ab 30 Minuten Abweichung von der aktuellen Zeit erscheint die Zeitangabe orange. Ein Fehler setzte Datum und Uhrzeit nach Änderungen in der Tabelle bei der Rückkehr zur App zurück. Das wurde behoben.
+
+■ Auswerten und sichern
+• Blutdruck- und BMI-Klassen richten sich nach der Geräteregion. Das Fragezeichen öffnet die Übersicht der Richtlinien.
+• Prüfen Sie PDFs vor dem Teilen oder Drucken. Stellen Sie Daten aus den letzten fünf Sicherungen wieder her und speichern Sie eine weitere Kopie in einem Ordner Ihrer Wahl.
+• Geräte mit Barometer messen beim Öffnen der Umgebungsansicht den Luftdruck.
+
+■ Tarife
+• Werbefrei zeigt kostenlos die letzten 30 Tage. Ältere Einträge bleiben erhalten.
+• Mit Werbung zeigt kostenlos alle Einträge. Wer Vitalin bereits nutzt, startet mit diesem Tarif.
+• Premium bietet als Einmalkauf alle Einträge ohne Werbung, einen Arztbericht, den Zeitraumvergleich und automatische Wetterdaten in Japan.
+
+Die Hilfe wurde neu gegliedert. Deutsch, Spanisch und Französisch sind jetzt verfügbar.

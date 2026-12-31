@@ -1,16 +1,16 @@
 # App Store メタデータの更新手順（体調メモ / Vitalin）
 
 説明文（description）・キーワード（keywords）・アプリ名（name）・サブタイトル（subtitle）・
-リリースノート（release_notes）を **7言語・8ロケール** まとめて App Store Connect に反映するための
+リリースノート（release_notes）を **7言語** まとめて App Store Connect に反映するための
 fastlane 設定です。プロモーションテキスト（promotional_text）も各言語で記入しています。
 
 - 対象アプリ: `com.azukid.AzBodyNote`（App ID `472914799`）
 - 更新される項目: `description` / `keywords` / `name` / `subtitle` / `release_notes` /
-  `promotional_text`
+  `promotional_text` / `support_url` / `marketing_url`
   （スクショ・価格・バイナリは触りません）
 
 対応ロケール（App Store Connect のコード）:
-`ja` / `en-US` / `ko` / `zh-Hant` / `es-ES` / `es-MX` / `de-DE` / `fr-FR`
+`ja` / `en-US` / `ko` / `zh-Hant` / `es-ES` / `de-DE` / `fr-FR`
 
 各テキストは `fastlane/metadata/<locale>/<項目>.txt` にあります。編集すればそのまま反映対象になります。
 
@@ -55,14 +55,15 @@ cp fastlane/.env.example fastlane/.env
 
 ### 2-1. まず内容確認（送信しない）
 ```bash
-cd /Users/sumpositive/GitLocal/Condition
-fastlane preview_metadata
+cd /Volumes/usb256/GitWork/Condition
+DELIVER_PHASED_RELEASE=true fastlane preview_metadata
 ```
 `Preview.html` が生成され、送信前に y/n 確認で止まります（force: false）。
 
 ### 2-2. 反映（審査には出さない）
 ```bash
-fastlane upload_metadata
+# 2.11.0 は設定済みの段階的リリースを維持する
+DELIVER_PHASED_RELEASE=true fastlane upload_metadata
 ```
 `submit_for_review: false` なので App Store Connect に**保存されるだけ**で、審査には出ません。
 内容を確認してから、App Store Connect 上で手動で審査に出してください。

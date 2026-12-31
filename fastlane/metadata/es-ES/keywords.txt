@@ -1,1 +1,1 @@
-presión arterial,peso,pulso,temperatura,grasa,IMC,HealthKit,síntomas,dolor de cabeza,sueño
+presión arterial,pulso,temperatura,grasa,IMC,HealthKit,diario,dolor de cabeza,sueño,salud

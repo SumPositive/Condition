@@ -37,10 +37,10 @@ final class ConditionUITests: XCTestCase {
 
         // 言語だけでは地域が決まらず、血圧・BMI の区分が「その他の地域」の基準になるので、
         // 地域まで指定して各国の基準（JSH / KSH / TSOC・THS）で撮る
-        // スペイン語は撮影地域に応じて日付や数値の書式を切り替える
+        // 欧文の画面は各地域の日付と数値の書式で撮影する
         let regions = [
             "ja": "ja_JP", "ko": "ko_KR", "zh-Hant": "zh-Hant_TW", "zh_Hant": "zh-Hant_TW",
-            "es-ES": "es_ES", "es-MX": "es_MX", "de-DE": "de_DE", "fr-FR": "fr_FR"
+            "es-ES": "es_ES", "de-DE": "de_DE", "fr-FR": "fr_FR"
         ]
         if let i = app.launchArguments.lastIndex(of: "-AppleLocale"),
            app.launchArguments.indices.contains(i + 1),

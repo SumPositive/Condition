@@ -1,4 +1,7 @@
-Blutdruck, Herzfrequenz, Temperatur und Gewicht im Blick behalten. Vitalin zeigt Messungen und Symptome in einer gemeinsamen Liste. Diagramme und Statistiken machen Veränderungen sichtbar.
+Wann begannen die Kopfschmerzen? Wie war der Blutdruck an diesem Morgen? Vitalin zeigt Messwerte und Symptome in zeitlicher Reihenfolge. So können Sie auch Schlaf und Wetter in Ihren Rückblick einbeziehen.
+
+■ Besser lesbar
+Geben Sie Werte mit großen Ziffern in der Tabelle ein oder nutzen Sie den Drehregler. Jeder Messwert hat in allen Ansichten dieselbe Farbe. Die Anordnung passt sich größerer Schrift an.
 
 ■ Apple Health
 Mit Ihrer Zustimmung speichert Vitalin Messungen in der Health-App und importiert Daten etwa von der Apple Watch oder einer Körperanalysewaage.
@@ -23,7 +26,7 @@ Halten Sie Temperatur, Luftfeuchtigkeit, Luftdruck und die Luftdruckänderung in
 ■ Varianten
 • Werbefrei (kostenlos): Die letzten 30 Tage sind sichtbar. Ältere Einträge bleiben gespeichert.
 • Mit Werbung (kostenlos): Zugriff auf alle Zeiträume.
-• Premium (Einmalkauf): Alle Zeiträume ohne Werbung, Arztbericht und Zeitraumvergleich.
+• Premium (Einmalkauf): Alle Zeiträume ohne Werbung, Arztbericht, Zeitraumvergleich und automatische Wetterdaten in Japan.
 
 Der einseitige Premium-Bericht zeigt Blutdruckmittelwerte nach Tageszeit, Zielerreichung, Gewichts- und Temperaturverlauf sowie Symptome. Vergleichen Sie Mittelwerte und Tage mit Symptomen mit dem vorherigen Zeitraum, dem Vorjahreszeitraum oder vor und nach einem Stichtag.
 

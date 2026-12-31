@@ -1,4 +1,7 @@
-Registra tu presión arterial, frecuencia cardíaca, temperatura y peso. Consulta las mediciones y los síntomas en una misma lista, y sigue los cambios con gráficos y estadísticas.
+¿Cuándo empezó el dolor de cabeza? ¿Cómo estaba tu presión esa mañana? Vitalin reúne tus mediciones y síntomas en orden cronológico para que puedas revisarlos junto con el sueño y el tiempo atmosférico.
+
+■ Una lista más legible
+Usa la tabla con números grandes o ajusta los valores con el dial. Cada indicador conserva su color en todas las pantallas y el diseño se adapta al texto grande.
 
 ■ Conexión con Salud de Apple
 Con tu autorización, Vitalin guarda las mediciones en Salud e importa datos de dispositivos como el Apple Watch y las básculas de composición corporal.
@@ -15,7 +18,7 @@ Anota cuándo empiezan y terminan los síntomas, como dolor de cabeza, tensión 
 Registra la temperatura, la humedad, la presión atmosférica y su variación en 24 horas. En Japón puedes obtener datos de la Agencia Meteorológica de Japón. Consulta el calendario y la frecuencia de los síntomas junto con las condiciones ambientales y las circunstancias previas.
 
 ■ Análisis y exportación
-• Organiza gráficos y estadísticas en tres pestañas personalizables. Consulta periodos de una semana a un año y la distribución de la presión arterial según las guías de tu región.
+• Organiza gráficos y estadísticas en tres pestañas personalizables. Consulta períodos de una semana a un año y la distribución de la presión arterial según las guías de tu región.
 • Previsualiza, comparte o imprime informes PDF. También puedes exportar en CSV y JSON.
 • Guarda y restaura tus datos y ajustes. Puedes guardar una copia adicional en una carpeta de tu elección.
 • Elige el modo claro, oscuro o automático y personaliza el dial.
@@ -23,8 +26,8 @@ Registra la temperatura, la humedad, la presión atmosférica y su variación en
 ■ Planes
 • Sin anuncios (gratis): consulta los últimos 30 días. Los registros anteriores se conservan.
 • Con anuncios (gratis): consulta todo el historial.
-• Premium (pago único): todo el historial sin anuncios, informes para la consulta y comparación de periodos.
+• Premium (pago único): todo el historial sin anuncios, informes para la consulta, comparación de períodos y datos meteorológicos automáticos en Japón.
 
-El informe Premium resume en una página las medias de presión por franja horaria, el cumplimiento de tus objetivos, los cambios de peso y temperatura y los síntomas. Compara medias y días con síntomas con el periodo anterior, el mismo periodo del año pasado o antes y después de una fecha.
+El informe Premium resume en una página las medias de presión por franja horaria, el cumplimiento de tus objetivos, los cambios de peso y temperatura y los síntomas. Compara medias y días con síntomas con el período anterior, el mismo período del año pasado o antes y después de una fecha.
 
 Vitalin sirve para registrar y revisar tus datos personales. No está diseñada para diagnosticar ni tratar enfermedades.

@@ -1,4 +1,7 @@
-Suivez votre tension artérielle, votre fréquence cardiaque, votre température et votre poids. Vitalin réunit vos mesures et vos symptômes dans une même liste. Les graphiques et les statistiques vous aident à suivre leur évolution.
+Quand le mal de tête a-t-il commencé ? Quelle était votre tension ce matin-là ? Vitalin rassemble vos mesures et vos symptômes par ordre chronologique. Consultez aussi votre sommeil et les conditions météo.
+
+■ Une lecture plus facile
+Utilisez les grands chiffres du tableau ou tournez la molette. Chaque indicateur garde sa couleur d’un écran à l’autre et la présentation s’adapte aux grands caractères.
 
 ■ Santé d’Apple
 Avec votre accord, Vitalin enregistre vos mesures dans l’app Santé et importe les données d’appareils comme l’Apple Watch ou une balance à impédancemétrie.
@@ -23,7 +26,7 @@ Enregistrez la température, l’humidité, la pression atmosphérique et sa var
 ■ Formules
 • Sans publicité (gratuit) : accès aux 30 derniers jours. Les données plus anciennes sont conservées.
 • Avec publicité (gratuit) : accès à tout l’historique.
-• Premium (achat unique) : tout l’historique sans publicité, bilan médical et comparaison de périodes.
+• Premium (achat unique) : tout l’historique sans publicité, rapport de consultation, comparaison de périodes et météo automatique au Japon.
 
 Le bilan Premium résume sur une page la tension moyenne par moment de la journée, les objectifs atteints, les variations de poids et de température et les symptômes. Comparez les moyennes et les jours avec symptômes à la période précédente, à la même période l’an dernier ou avant et après une date.
 

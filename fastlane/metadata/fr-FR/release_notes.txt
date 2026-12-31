@@ -1,7 +1,17 @@
-• Vitalin est désormais disponible en français, en espagnol et en allemand.
-• Consultez gratuitement les 30 derniers jours sans publicité ou tout l’historique avec publicité. Les données antérieures sont conservées. Les utilisateurs actuels commencent avec la formule avec publicité.
-• Premium comprend tout l’historique sans publicité, un bilan PDF d’une page pour votre médecin et la comparaison de périodes en un seul achat.
-• Consultez les catégories de tension et d’IMC selon les recommandations locales. Touchez le point d’interrogation pour en savoir plus.
-• Saisissez vos symptômes et mesures depuis la liste. L’app mémorise votre choix entre tableau et molette. La molette permet de vérifier jusqu’à cinq mesures et d’enregistrer leur moyenne.
-• Les cinq dernières sauvegardes sont conservées. Enregistrez une copie supplémentaire dans le dossier de votre choix.
-• Prévisualisez vos PDF avant de les partager ou de les imprimer. Sur les appareils avec baromètre, la pression est mesurée à l’ouverture de la fiche d’environnement.
+■ Saisie et lecture facilitées
+• Accédez aux mesures et aux symptômes depuis le journal. Le texte et la couleur indiquent l’intensité des symptômes.
+• Les chiffres du tableau sont plus grands et les colonnes s’adaptent mieux aux grands caractères. Les couleurs restent identiques d’un écran à l’autre pour chaque indicateur.
+• Choisissez Tableau ou Molette avant la saisie. L’app mémorise votre choix. Vérifiez jusqu’à cinq mesures et enregistrez leur moyenne dans un seul relevé.
+• Un écart d’au moins 30 minutes avec l’heure actuelle apparaît en orange. Nous avons corrigé la réinitialisation de la date et de l’heure modifiées dans le tableau au retour dans l’app.
+
+■ Analyse et sauvegarde
+• Les catégories de tension et d’IMC suivent la région de l’appareil. Touchez le point d’interrogation pour voir les critères.
+• Prévisualisez les PDF avant de les partager ou de les imprimer. Restaurez l’une des cinq dernières sauvegardes et gardez une copie dans le dossier de votre choix.
+• Sur les appareils avec baromètre, la pression est mesurée à l’ouverture de la fiche d’environnement.
+
+■ Offres
+• Sans publicité donne accès gratuitement aux 30 derniers jours. Les relevés antérieurs sont conservés.
+• Avec publicité donne accès gratuitement à tout l’historique. Les utilisateurs actuels commencent avec cette offre.
+• Premium inclut tout l’historique sans publicité, le rapport de consultation, la comparaison de périodes et la météo automatique au Japon en un achat unique.
+
+L’aide a été réorganisée. Le français, l’espagnol et l’allemand sont disponibles.
