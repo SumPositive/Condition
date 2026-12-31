@@ -84,7 +84,7 @@ fastlane screenshots
 
 ## ステップ 4: 本番展開（検証OK後）
 
-- `Snapfile` を 4 言語（ja/en-US/ko/zh-Hant）× iPhone/iPad の本番設定に戻す
+- `Snapfile` を 8 ロケール（ja/en-US/ko/zh-Hant/es-ES/es-MX/de-DE/fr-FR）× iPhone/iPad の本番設定に戻す
 - カットを増やしたい場合は `ConditionUITests.swift` の `testTakeScreenshots` に
   画面遷移 + `snapshot("05...")` を追記。要素特定はローカライズ文言に依存しない
   `accessibilityIdentifier` を UI に付けると安定
@@ -94,7 +94,7 @@ fastlane screenshots
 ## App Store 用の合成（言葉と背景を付ける）
 
 `fastlane screenshots` は撮影のあと、`Scripts/StoreScreenshots/compose.swift` で
-App Store 用の画像（記録・血圧・体重・症状の4枚 × 3機種 × 4言語）を
+App Store 用の画像（記録・血圧・体重・症状の4枚 × 3機種 × 8ロケール）を
 `fastlane/screenshots_store/` に書き出します。アップロードするのはこちらです
 
 ```bash

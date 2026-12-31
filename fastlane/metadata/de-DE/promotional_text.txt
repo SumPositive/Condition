@@ -1,0 +1,1 @@
+Erstellen Sie einen einseitigen Arztbericht, vergleichen Sie Zeiträume und sehen Sie Blutdruck- und BMI-Klassen nach den Leitlinien Ihrer Region.

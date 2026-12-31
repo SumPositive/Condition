@@ -1,0 +1,30 @@
+Blutdruck, Herzfrequenz, Temperatur und Gewicht im Blick behalten. Vitalin zeigt Messungen und Symptome in einer gemeinsamen Liste. Diagramme und Statistiken machen Veränderungen sichtbar.
+
+■ Apple Health
+Mit Ihrer Zustimmung speichert Vitalin Messungen in der Health-App und importiert Daten etwa von der Apple Watch oder einer Körperanalysewaage.
+
+■ Messwerte
+• Systolischer und diastolischer Blutdruck, Pulsdruck und Herzfrequenz
+• Körpertemperatur, Gewicht, BMI, Körperfett und Skelettmuskulatur
+• Werte in einer Tabelle oder per Drehregler eingeben. Bis zu fünfmal hintereinander messen und den Mittelwert speichern.
+• Die Kategorie wird je nach Uhrzeit gewählt, etwa beim Aufwachen oder vor dem Schlafengehen. Bei Unwohlsein oder vor dem Sport wählen Sie die Kategorie selbst.
+• Erinnerungen je Kategorie einrichten und den Zusammenhang zwischen Schlaf und Blutdruck ansehen. Schlafdaten lassen sich aus Health übernehmen.
+
+■ Symptome und Umgebung
+Erfassen Sie Beginn, Ende und Stärke von Beschwerden wie Kopfschmerzen, verspannten Schultern oder Schwindel. Notieren Sie vorherige Umstände wie Stress und Maßnahmen wie Ruhe oder Medikamente.
+Halten Sie Temperatur, Luftfeuchtigkeit, Luftdruck und die Luftdruckänderung in 24 Stunden fest. In Japan sind Daten der japanischen Wetterbehörde abrufbar. Erkennen Sie im Kalender und in Diagrammen, wann und wie oft Symptome auftraten und welche Umstände ihnen vorausgingen.
+
+■ Auswertung und Export
+• Diagramme und Statistiken auf drei frei benennbaren Tabs anordnen. Verläufe von einer Woche bis zu einem Jahr und Blutdruckverteilung nach regionalen Leitlinien ansehen.
+• PDFs vor dem Teilen oder Drucken prüfen. Export auch als CSV und JSON.
+• Einträge und Einstellungen sichern und wiederherstellen. Auf Wunsch eine weitere Kopie in einem Ordner Ihrer Wahl speichern.
+• Helles, dunkles oder automatisches Erscheinungsbild und verschiedene Drehregler-Designs wählen.
+
+■ Varianten
+• Werbefrei (kostenlos): Die letzten 30 Tage sind sichtbar. Ältere Einträge bleiben gespeichert.
+• Mit Werbung (kostenlos): Zugriff auf alle Zeiträume.
+• Premium (Einmalkauf): Alle Zeiträume ohne Werbung, Arztbericht und Zeitraumvergleich.
+
+Der einseitige Premium-Bericht zeigt Blutdruckmittelwerte nach Tageszeit, Zielerreichung, Gewichts- und Temperaturverlauf sowie Symptome. Vergleichen Sie Mittelwerte und Tage mit Symptomen mit dem vorherigen Zeitraum, dem Vorjahreszeitraum oder vor und nach einem Stichtag.
+
+Vitalin dient der Erfassung und Auswertung persönlicher Daten und ist nicht zur Diagnose oder Behandlung bestimmt.

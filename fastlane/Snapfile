@@ -26,9 +26,8 @@ devices([
 
 # 言語コード = 出力フォルダ名（App Store のロケール名に一致）かつ -AppleLanguages
 # 言語切替は SnapshotHelper が language.txt（=この値）で行う。値は Condition の
-# Localizable.xcstrings のロケール名と一致させること（例 "zh-Hant"）
-# 体調メモは 4 言語対応: ja, en-US, ko, zh-Hant
-languages(["ja","en-US","ko","zh-Hant"])
+# スペイン語は共通訳を使い、ストア向けの画像は地域別に撮る
+languages(["ja","en-US","ko","zh-Hant","es-ES","es-MX","de-DE","fr-FR"])
 # 検証中はまず 1〜2 言語に絞ってもよい: languages(["en-US"])
 
 # 撮影対象スキーム

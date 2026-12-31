@@ -2,7 +2,7 @@
 // 内蔵の症状辞書（読み取り専用・46件）と薬辞書（17件）
 //
 // レコードには表示名ではなく ID を保存する。
-// 表示名を保存すると、4言語（ja/en/ko/zh-Hant）で集計キーが言語ごとに割れてしまうため。
+// 表示名を保存すると、集計キーが言語ごとに割れてしまうため。
 // ユーザーが辞書から選んだものだけが「症状タグリスト」に入る（SymptomTagStore）。
 
 import Foundation
@@ -216,7 +216,7 @@ enum SymptomTagMatching {
 
     /// 対応する全言語の訳で突き合わせる。
     /// 端末が英語でも「花粉症」と打てば hayFever に当たるようにするため
-    private static let comparedLanguages = ["ja", "en", "ko", "zh-Hant"]
+    private static let comparedLanguages = ["ja", "en", "ko", "zh-Hant", "es", "de", "fr"]
 
     /// 入力途中の文字を含む項目を返す（候補表示用）。
     /// 完全一致の matchingID と違い、部分一致で拾う

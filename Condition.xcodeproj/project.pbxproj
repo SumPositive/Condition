@@ -562,6 +562,9 @@
 				Base,
 				ko,
 				"zh-Hant",
+				es,
+				de,
+				fr,
 			);
 			mainGroup = BD45214EEC2E1959D4D1B997;
 			minimizedProjectReferenceProxies = 1;

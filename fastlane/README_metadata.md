@@ -1,7 +1,7 @@
 # App Store メタデータの更新手順（体調メモ / Vitalin）
 
 説明文（description）・キーワード（keywords）・アプリ名（name）・サブタイトル（subtitle）・
-リリースノート（release_notes）を **4言語** まとめて App Store Connect に反映するための
+リリースノート（release_notes）を **7言語・8ロケール** まとめて App Store Connect に反映するための
 fastlane 設定です。プロモーションテキスト（promotional_text）も各言語で記入しています。
 
 - 対象アプリ: `com.azukid.AzBodyNote`（App ID `472914799`）
@@ -10,7 +10,7 @@ fastlane 設定です。プロモーションテキスト（promotional_text）�
   （スクショ・価格・バイナリは触りません）
 
 対応ロケール（App Store Connect のコード）:
-`ja` / `en-US` / `ko` / `zh-Hant`
+`ja` / `en-US` / `ko` / `zh-Hant` / `es-ES` / `es-MX` / `de-DE` / `fr-FR`
 
 各テキストは `fastlane/metadata/<locale>/<項目>.txt` にあります。編集すればそのまま反映対象になります。
 

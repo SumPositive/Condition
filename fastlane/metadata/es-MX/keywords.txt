@@ -1,0 +1,1 @@
+presión arterial,peso,pulso,temperatura,grasa,IMC,HealthKit,síntomas,dolor de cabeza,sueño

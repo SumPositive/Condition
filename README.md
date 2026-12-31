@@ -5,7 +5,7 @@
 **最新バージョン**: 2.11.0（準備中）
 
 **User Guide**  
-[English](https://docs.azukid.com/en/sumpo/Condition/condition.html) / [日本語](https://docs.azukid.com/jp/sumpo/Condition/condition.html) / [한국어](https://docs.azukid.com/ko/sumpo/Condition/condition.html) / [繁體中文](https://docs.azukid.com/zh-Hant/sumpo/Condition/condition.html)
+[English](https://docs.azukid.com/en/sumpo/Condition/condition.html) / [日本語](https://docs.azukid.com/jp/sumpo/Condition/condition.html) / [한국어](https://docs.azukid.com/ko/sumpo/Condition/condition.html) / [繁體中文](https://docs.azukid.com/zh-Hant/sumpo/Condition/condition.html) / [Español](https://docs.azukid.com/es/sumpo/Condition/condition.html) / [Deutsch](https://docs.azukid.com/de/sumpo/Condition/condition.html) / [Français](https://docs.azukid.com/fr/sumpo/Condition/condition.html)
 
 ![Platform](https://img.shields.io/badge/platform-iOS%2018%2B-blue)
 ![Swift](https://img.shields.io/badge/Swift-6-orange)
@@ -17,7 +17,7 @@ Condition は、血圧、心拍数、体温、体重、体脂肪率、骨格筋�
 
 2012 年に公開した旧版を、2026 年に SwiftUI / SwiftData ベースで再構築しました。旧 Core Data 版の記録は、初回起動時に SwiftData へ自動移行します。
 
-App Store の公開名は言語ごとに異なります（日本語: 体調メモ、英語: Vitalin、韓国語: 바이탈로그、繁体字中国語: 體徵記錄）。開発コード・リポジトリ・データストア名は `Condition` を正とします。
+App Store の公開名は言語ごとに異なります（日本語: 体調メモ、英語・スペイン語・ドイツ語・フランス語: Vitalin、韓国語: 바이탈로그、繁体字中国語: 體徵記錄）。開発コード・リポジトリ・データストア名は `Condition` を正とします。
 
 ## 機能
 
@@ -47,7 +47,7 @@ App Store の公開名は言語ごとに異なります（日本語: 体調メ�
 - 外観モード — 自動、ライト、ダーク
 - ダイアル設定 — デザイン、回しやすさ、反応を調整可能
 - 文字サイズ対応 — iOS の Dynamic Type 設定に連動
-- 多言語対応 — 日本語、英語、韓国語、繁体字中国語
+- 多言語対応 — 日本語、英語、韓国語、繁体字中国語、スペイン語、ドイツ語、フランス語
 
 ## 構成
 
@@ -132,7 +132,7 @@ Condition/
 通常の開発では `Configuration.storekit` をリポジトリに置かない。ローカル定義を有効にすると、StoreKit はそのファイルから商品情報を取得する。ローカルでの変更は App Store Connect に反映されず、国・地域別の価格や翻訳のずれを見落としやすいため、通常のテストには App Store Connect の登録情報を使う。
 
 - 販売価格は App Store Connect で管理し、アプリには StoreKit の `product.displayPrice` をそのまま表示する
-- 買い切り表記は商品名に含める。アプリの購入画面は `Localizable.xcstrings` を使うため、商品名や説明を変更したら App Store Connect の「表示名と説明」と全4言語で照合する
+- 買い切り表記は商品名に含める。アプリの購入画面は `Localizable.xcstrings` を使うため、商品名や説明を変更したら App Store Connect の「表示名と説明」と全7言語で照合する
 
 **購入・復元の確認**
 
@@ -144,7 +144,7 @@ Condition/
 ### 症状メモ設計（2.9.0）
 
 **データ**
-- `SymptomRecord`（SwiftData）は 1 レコード 1 症状。症状・直前の状況・対処は表示名ではなく ID で保存する（4 言語で集計キーが割れないように）
+- `SymptomRecord`（SwiftData）は 1 レコード 1 症状。症状・直前の状況・対処は表示名ではなく ID で保存する（7 言語で集計キーが割れないように）
 - 直前の状況・対処は複数持てるので、ID 配列を JSON 文字列（`sTriggerIDs` / `sMedicineIDs`）で持ち、`triggerIDs` / `medicineIDs` でアクセスする。1 件あたり各 10 個まで
 - 症状の状態は3種類。継続中は `bOngoing = true`・`endAt = nil`、終息日時ありは `bOngoing = false`・`endAt` あり、終息日時不明は `bOngoing = false`・`endAt = nil` で表す
 - 環境は `EnvironmentSnapshot` で測定記録と共通。0℃・0%・変化量 0 は有効値なので、値ではなく入力有無フラグ（`bTempSet` など）で判定する

@@ -1,0 +1,1 @@
+Gewicht,Puls,Temperatur,Körperfett,Tagebuch,BMI,HealthKit,Symptome,Kopfschmerzen,Schlaf

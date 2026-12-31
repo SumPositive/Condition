@@ -130,7 +130,7 @@ struct DateOptAppearance: Codable, Equatable, Identifiable {
         switch Self.currentLanguageCode {
         case "ja":
             return nameJa.isEmpty ? fallbackOrPlaceholder(fallbackNameJa) : nameJa
-        case "ko", "zh-Hant":
+        case "ko", "zh-Hant", "es", "de", "fr":
             // 保存名が英語プリセットのまま（未カスタム）なら現地語プリセットを表示する
             let localized = localizedFallbackName
             if nameEn.isEmpty { return fallbackOrPlaceholder(localized) }
@@ -158,19 +158,19 @@ struct DateOptAppearance: Codable, Equatable, Identifiable {
     }
 
     /// 名称編集フィールドの初期値。ja は nameJa、それ以外は nameEn を編集する。
-    /// ko/zh-Hant で未カスタムなら現地語プリセットを出発点にする。
+    /// 未編集なら現地語の既定名から編集を始める
     var editableName: String {
         switch Self.currentLanguageCode {
         case "ja":
             return nameJa
-        case "ko", "zh-Hant":
+        case "ko", "zh-Hant", "es", "de", "fr":
             return isNameEnStillDefault ? localizedFallbackName : nameEn
         default:
             return nameEn
         }
     }
 
-    /// 現在の言語のプリセット既定名（ko/zh-Hant 用）。旧既定のままなら旧既定の現地語名
+    /// 現在の言語のプリセット既定名。旧既定のままなら旧既定の現地語名
     private var localizedFallbackName: String {
         guard let opt = DateOpt(rawValue: dateOptRawValue) else { return "" }
         if isNameEnLegacyDefault, let legacy = opt.legacyDefaultLocalizedName { return legacy }
@@ -252,6 +252,10 @@ extension DateOpt {
         case "ja":      return defaultNameJa
         case "ko":      return defaultNameKo
         case "zh-Hant": return defaultNameZhHant
+        // 表の区分欄と設定画面に収まるよう、8文字以内の短い名前を使う
+        case "es": return ["Al desp.", "Reposo", "Al dorm.", "Malestar", "Pre-ej.", "", "", ""][rawValue]
+        case "de": return ["Aufwach.", "Ruhe", "Vor Bett", "Unwohl", "Vor Sp.", "", "", ""][rawValue]
+        case "fr": return ["Réveil", "Repos", "Coucher", "Malaise", "Av. sp.", "", "", ""][rawValue]
         default:        return defaultNameEn
         }
     }
@@ -288,8 +292,8 @@ extension DateOpt {
         }
     }
 
-    /// 旧既定の英語名と、その現地語名（ko / zh-Hant）。
-    /// 固定した旧既定を、韓国語・繁体字でも英語のままにせず現地語で表示するために使う
+    /// 旧既定の英語名と、その現地語名
+    /// 移行済みの区分でも旧既定の意味を保つ
     var legacyDefaultNameEn: String? {
         switch self {
         case .cat04: return "Bedtime"
@@ -300,6 +304,12 @@ extension DateOpt {
 
     var legacyDefaultLocalizedName: String? {
         switch (self, DateOptAppearance.currentLanguageCode) {
+        case (.cat04, "es"):      return "Dormir"
+        case (.cat04, "de"):      return "Bettzeit"
+        case (.cat04, "fr"):      return "Sommeil"
+        case (.cat06, "es"):      return "Pos-ej."
+        case (.cat06, "de"):      return "Nach Sp."
+        case (.cat06, "fr"):      return "Apr. sp."
         case (.cat04, "ko"):      return "취침"
         case (.cat04, "zh-Hant"): return "就寢"
         case (.cat06, "ko"):      return "운동후"

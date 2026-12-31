@@ -97,12 +97,14 @@ struct SettingsView: View {
 
     /// 取扱説明のロケール。アプリが実際に表示している言語に合わせる
     /// （端末の言語ではなく、アプリ単位の言語設定も反映される preferredLocalizations を使う）。
-    /// 取扱説明は ja / en / ko / zh-Hant があり、日本語だけディレクトリ名が jp
+    /// 日本語の取扱説明だけディレクトリ名が jp
     private var manualLocaleDirectory: String {
         let language = Bundle.main.preferredLocalizations.first ?? "en"
-        if language.hasPrefix("ja") { return "jp" }
-        if language.hasPrefix("ko") { return "ko" }
+        // 地域別の言語設定でも同じ取扱説明を開く
         if language.hasPrefix("zh-Hant") { return "zh-Hant" }
+        let code = Locale(identifier: language).language.languageCode?.identifier ?? "en"
+        if code == "ja" { return "jp" }
+        if ["ko", "es", "de", "fr"].contains(code) { return code }
         return "en"
     }
 
@@ -1145,7 +1147,7 @@ private struct DateOptAppearanceEditView: View {
         self.dateOpt = dateOpt
         _appearance = appearance
         // 入力中は確定前の文字列を保持し、画面を離れる時に表示用の制限を適用する。
-        // ko/zh-Hant で未カスタムなら現地語プリセットを初期値にする。
+        // 未編集なら現地語の既定名を初期値にする
         _draftName = State(initialValue: appearance.wrappedValue.editableName)
     }
 
@@ -1331,6 +1333,8 @@ private struct DateOptAppearanceEditView: View {
     }
 
     private func commitDraftName() {
+        // 表示しただけの翻訳名を保存すると、言語を切り替えても名前が変わらなくなる
+        guard draftName != appearance.editableName else { return }
         let committedName = finalizedName(draftName)
         if isJapaneseLocale {
             if appearance.nameJa != committedName {
@@ -1351,8 +1355,8 @@ private struct DateOptAppearanceEditView: View {
             // CJK名は全角2・半角英数字1の表示幅8以内（全角4文字相当）へ丸める
             return limitedJapanese(value.trimmingCharacters(in: .whitespacesAndNewlines), units: englishLimit)
         } else {
-            // 保存時に英語名を半角英数字8文字以内へ丸める
-            return limitedEnglish(value.trimmingCharacters(in: .whitespacesAndNewlines), count: englishLimit)
+            // 欧文の区分名を8文字以内に丸める
+            return limitedLatin(value.trimmingCharacters(in: .whitespacesAndNewlines), count: englishLimit)
         }
     }
 
@@ -1397,16 +1401,19 @@ private struct DateOptAppearanceEditView: View {
         return nil
     }
 
-    private func limitedEnglish(_ value: String, count: Int) -> String {
-        let englishOnly = value.filter { character in
-            character.unicodeScalars.allSatisfy { scalar in
-                scalar.value == 0x20
+    private func limitedLatin(_ value: String, count: Int) -> String {
+        // アクセント付きの欧文と既定名に使う略記の記号を残す
+        let latinOnly = value.precomposedStringWithCanonicalMapping.filter { character in
+            if character == "." || character == "-" || character == "’" || character == "'" { return true }
+            return character.unicodeScalars.allSatisfy { scalar in
+                if (0xC0...0x24F).contains(scalar.value), CharacterSet.letters.contains(scalar) { return true }
+                return scalar.value == 0x20
                     || (0x30...0x39).contains(scalar.value)
                     || (0x41...0x5A).contains(scalar.value)
                     || (0x61...0x7A).contains(scalar.value)
             }
         }
-        return limited(String(englishOnly), count: count)
+        return limited(String(latinOnly), count: count)
     }
 }
 

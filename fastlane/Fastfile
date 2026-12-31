@@ -69,9 +69,9 @@ platform :ios do
 
   desc "既存の ./fastlane/screenshots_store を App Store Connect に反映する（撮影はしない・審査提出はしない）"
   lane :upload_screenshots do
-    # 合成が途中で失敗したまま送らないよう、枚数を確かめる（4カット × 3機種 × 4言語）
+    # 合成が途中で失敗したまま送らないよう、枚数を確かめる（4カット × 3機種 × 8地域）
     count = Dir[File.expand_path("screenshots_store/*/*.png", __dir__)].size
-    UI.user_error!("screenshots_store の画像が #{count} 枚です（48枚必要）。fastlane compose_screenshots を実行してください") unless count == 48
+    UI.user_error!("screenshots_store の画像が #{count} 枚です（96枚必要）。fastlane compose_screenshots を実行してください") unless count == 96
     load_asc_api_key
     deliver(
       skip_binary_upload: true,

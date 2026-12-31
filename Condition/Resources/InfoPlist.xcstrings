@@ -4,7 +4,25 @@
     "CFBundleDisplayName" : {
       "comment" : "Bundle display name",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitalin"
+          }
+        },
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitalin"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitalin"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vitalin"
@@ -33,7 +51,25 @@
     "CFBundleName" : {
       "comment" : "Bundle name",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitalin"
+          }
+        },
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitalin"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitalin"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vitalin"
@@ -63,10 +99,28 @@
       "comment" : "Privacy - Health Share Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ermöglicht das Lesen Ihrer Gesundheitsdaten, um die Eingabefelder automatisch auszufüllen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Used to read your health records and auto-fill the entry screen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usa para leer tus datos de salud y completar automáticamente los campos de entrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permet de lire vos données de santé pour préremplir les champs de saisie."
           }
         },
         "ja" : {
@@ -93,10 +147,28 @@
       "comment" : "Privacy - Health Update Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ermöglicht das Speichern Ihrer erfassten Gesundheitsdaten in der Health-App."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Used to write your recorded health data to the Health app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usa para guardar los datos de salud que registres en la app Salud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permet d’enregistrer les données de santé saisies dans l’app Santé."
           }
         },
         "ja" : {
@@ -122,10 +194,28 @@
     "NSLocationWhenInUseUsageDescription" : {
       "comment" : "Privacy - Location When In Use Usage Description",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihr Standort dient dazu, die nächstgelegene Station der japanischen Wetterbehörde zu finden und Temperatur, Luftfeuchtigkeit und Luftdruck abzurufen. Nur der Ortsname wird gespeichert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Used to choose the Japan Meteorological Agency station nearest to where you record, and fetch temperature, humidity, and pressure. Only the city or town is saved."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usa para localizar la estación de la Agencia Meteorológica de Japón más cercana y obtener la temperatura, la humedad y la presión atmosférica. Solo se guarda la localidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre position permet de trouver la station de l’Agence météorologique du Japon la plus proche et d’obtenir la température, l’humidité et la pression atmosphérique. Seul le nom de la commune est enregistré."
           }
         },
         "ja" : {
@@ -151,10 +241,28 @@
     "NSMotionUsageDescription" : {
       "comment" : "Privacy - Motion Usage Description",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ermöglicht die Messung des örtlichen Luftdrucks mit dem Barometer Ihres Geräts."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Used to measure the local air pressure with your device's barometer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usa para medir la presión atmosférica local con el barómetro del dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permet de mesurer la pression atmosphérique locale avec le baromètre de votre appareil."
           }
         },
         "ja" : {

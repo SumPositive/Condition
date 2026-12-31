@@ -27,6 +27,14 @@ enum Scene: Int, CaseIterable {
     var screen: String? { [Optional("01Records"), "02BloodPressure", "03Weight", nil][rawValue] }
 }
 
+// スペインとメキシコで同じ紹介文を使う
+let spanishCopies = [
+    Copy(tab: "Registros", title: "Anota en segundos", text: "Toca Medir e introduce tus valores. Los síntomas aparecen en la misma lista."),
+    Copy(tab: "PA", title: "Tu presión de un vistazo", text: "Consulta medias y tendencias de una semana a un año."),
+    Copy(tab: "Peso", title: "Sigue tu evolución", text: "Consulta tu peso, sus cambios y tu IMC en una pantalla."),
+    Copy(tab: "Síntomas", title: "Revisa tus síntomas", text: "Comprueba cuándo aparecieron, la temperatura, la presión y qué ocurrió antes."),
+]
+
 /// 折り返してよい位置は <wbr> で示す
 let copies: [String: [Copy]] = [
     "ja": [
@@ -40,6 +48,20 @@ let copies: [String: [Copy]] = [
         Copy(tab: "BP", title: "See changes at a glance", text: "Check your blood pressure averages and trends, from one week to one year."),
         Copy(tab: "Weight", title: "Follow your progress", text: "See your weight, how it is changing, and your BMI on one screen."),
         Copy(tab: "Symptoms", title: "Look back on symptoms", text: "See when they happened, alongside temperature, pressure, and what came before."),
+    ],
+    "es-ES": spanishCopies,
+    "es-MX": spanishCopies,
+    "de-DE": [
+        Copy(tab: "Einträge", title: "Schnell erfasst", text: "Tippen Sie auf „Messen“ und geben Sie Ihre Werte ein. Symptome stehen in derselben Liste."),
+        Copy(tab: "RR", title: "Blutdruck im Blick", text: "Mittelwerte und Trends von einer Woche bis zu einem Jahr ansehen."),
+        Copy(tab: "Gewicht", title: "Verlauf verfolgen", text: "Gewicht, Veränderungen und BMI auf einen Blick."),
+        Copy(tab: "Symptome", title: "Symptome verstehen", text: "Zeitpunkt, Temperatur, Luftdruck und vorherige Umstände zusammen ansehen."),
+    ],
+    "fr-FR": [
+        Copy(tab: "Journal", title: "Saisie rapide", text: "Touchez Mesurer et saisissez vos valeurs. Vos symptômes figurent dans la même liste."),
+        Copy(tab: "PA", title: "Suivez votre tension", text: "Consultez les moyennes et les tendances sur une semaine à un an."),
+        Copy(tab: "Poids", title: "Votre poids en détail", text: "Retrouvez votre poids, son évolution et votre IMC sur un même écran."),
+        Copy(tab: "Symptômes", title: "Repérez les tendances", text: "Consultez la date, la température, la pression et les circonstances avant chaque symptôme."),
     ],
     "ko": [
         Copy(tab: "기록", title: "빠르게 남기기", text: "\"측정\"을 누르고 수치를 입력하기만 하면 됩니다. 두통 같은 증상도 같은 목록에 표시됩니다"),
@@ -111,7 +133,7 @@ let source = root.appendingPathComponent("fastlane/screenshots")
 let output = option("--out").map { URL(fileURLWithPath: $0) }
     ?? root.appendingPathComponent("fastlane/screenshots_store")
 let theme = option("--theme") ?? "dark"
-let locales = option("--only").map { [$0] } ?? ["ja", "en-US", "ko", "zh-Hant"]
+let locales = option("--only").map { [$0] } ?? copies.keys.sorted()
 let work = FileManager.default.temporaryDirectory
     .appendingPathComponent("store-screenshots-\(ProcessInfo.processInfo.processIdentifier)")
 try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
@@ -204,8 +226,8 @@ func html(_ scene: Scene, _ d: Device, _ locale: String) -> String {
     // パネルは1枚ごとに逆へ傾ける
     let tilt = 2
     let base = theme == "dark" ? "#2c2c2e" : "#ffffff"
-    // 英語の見出しは長いので、1行に収まる大きさにする
-    let title = locale == "en-US" ? Int(Double(d.title) * 0.8) : d.title
+    // 欧文の見出しは長いので、1行に収まる大きさにする
+    let title = ["en-US", "es-ES", "es-MX", "de-DE", "fr-FR"].contains(locale) ? Int(Double(d.title) * 0.8) : d.title
     let ink = theme == "dark" ? "#ffffff" : "#1d1d1f"
     return """
     <!DOCTYPE html><html lang="\(locale)"><meta charset="utf-8"><style>

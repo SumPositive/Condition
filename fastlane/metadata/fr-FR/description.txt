@@ -1,0 +1,30 @@
+Suivez votre tension artérielle, votre fréquence cardiaque, votre température et votre poids. Vitalin réunit vos mesures et vos symptômes dans une même liste. Les graphiques et les statistiques vous aident à suivre leur évolution.
+
+■ Santé d’Apple
+Avec votre accord, Vitalin enregistre vos mesures dans l’app Santé et importe les données d’appareils comme l’Apple Watch ou une balance à impédancemétrie.
+
+■ Mesures
+• Tension systolique et diastolique, pression pulsée et fréquence cardiaque
+• Température corporelle, poids, IMC, masse grasse et muscles squelettiques
+• Saisissez vos valeurs dans un tableau ou avec une molette. Prenez jusqu’à cinq mesures successives et enregistrez la moyenne.
+• Le type de mesure est choisi selon l’heure, par exemple au réveil ou avant le coucher. En cas de malaise ou avant un effort, choisissez le type vous-même.
+• Programmez des rappels par type et examinez le lien entre sommeil et tension. Vous pouvez importer le sommeil depuis Santé.
+
+■ Symptômes et environnement
+Notez le début, la fin et l’intensité des symptômes, comme les maux de tête, les tensions aux épaules ou les vertiges. Précisez les circonstances précédentes et les mesures prises, comme le repos ou la prise d’un médicament.
+Enregistrez la température, l’humidité, la pression atmosphérique et sa variation sur 24 heures. Au Japon, les observations de l’Agence météorologique du Japon sont disponibles. Consultez le calendrier et la fréquence des symptômes en regard des conditions ambiantes et des circonstances précédentes.
+
+■ Analyse et exportation
+• Organisez graphiques et statistiques dans trois onglets personnalisables. Consultez les tendances sur une semaine à un an et la répartition de la tension selon les recommandations locales.
+• Affichez un aperçu des PDF avant de les partager ou de les imprimer. Exportez aussi en CSV et JSON.
+• Sauvegardez et restaurez les données et les réglages. Conservez une copie supplémentaire dans le dossier de votre choix.
+• Choisissez le mode clair, sombre ou automatique et le style de la molette.
+
+■ Formules
+• Sans publicité (gratuit) : accès aux 30 derniers jours. Les données plus anciennes sont conservées.
+• Avec publicité (gratuit) : accès à tout l’historique.
+• Premium (achat unique) : tout l’historique sans publicité, bilan médical et comparaison de périodes.
+
+Le bilan Premium résume sur une page la tension moyenne par moment de la journée, les objectifs atteints, les variations de poids et de température et les symptômes. Comparez les moyennes et les jours avec symptômes à la période précédente, à la même période l’an dernier ou avant et après une date.
+
+Vitalin sert à enregistrer et à consulter vos données personnelles. Cette app n’est pas destinée au diagnostic ni au traitement.
