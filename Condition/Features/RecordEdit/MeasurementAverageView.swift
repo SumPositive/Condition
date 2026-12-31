@@ -49,12 +49,12 @@ private enum AvgColumn: Hashable, CaseIterable {
 
     var hasDecimal: Bool { spec.decimals > 0 }
 
-    /// 入力枠の基準の幅。桁数に合わせて詰め、一度に見える項目を増やす
+    /// 拡大した入力値が収まるよう、桁数に合わせて列幅を決める
     var baseWidth: CGFloat {
         switch self {
-        case .bpHi, .bpLo, .pulse:       return 50  // 3桁の整数
-        case .weight:                    return 60  // 100kg 以上でも小数まで読める幅
-        case .temp, .bodyFat, .skMuscle: return 54  // 2桁＋小数1桁
+        case .bpHi, .bpLo, .pulse:       return 60  // 3桁の整数
+        case .weight:                    return 80  // 100kg 以上でも小数まで読める幅
+        case .temp, .bodyFat, .skMuscle: return 68  // 2桁＋小数1桁
         }
     }
 
@@ -405,7 +405,11 @@ struct MeasurementAverageView: View {
             .toolbar {
                 if !isDiscardArmed {
                     ToolbarItem(placement: .principal) {
-                        MeasurementSheetTitle(accessibilityKey: "record.measurementAvg.title")
+                        // 表の入力方法は測定タイトルの右から確認できるようにする
+                        HStack(spacing: 4) {
+                            MeasurementSheetTitle(accessibilityKey: "record.measurementAvg.title")
+                            InlineHelpButton("record.measurementAvg.help", title: "records.toolbar.measurement", tight: true)
+                        }
                     }
                 }
                 ToolbarItem(placement: .cancellationAction) {
@@ -612,26 +616,18 @@ struct MeasurementAverageView: View {
         columns.contains(.bpHi) || columns.contains(.bpLo)
     }
 
-    /// 左端を番号・ヘルプ列に合わせ、「＋」と血圧部位を並べる
-    private var addTrialAndBpSideRow: some View {
-        HStack(spacing: 6) {
-            // 各部品は自然な幅のまま置き、伸び縮みする部品が他の文字を押し出して欠けさせないようにする
-            if trialCount < maxTrials {
-                addTrialButton
-                    .fixedSize()
-            } else {
-                Color.clear.frame(width: trialLabelWidth, height: 1)
-            }
-            if showsBpSide {
-                Text("record.measurementAvg.bpSideLabel")
-                    .font(.footnote)
-                    .foregroundStyle(AvgColumn.bpHi.color.opacity(0.7))
-                    .fixedSize()
-                // 左右の指定と解除は選択欄の横で説明する
-                InlineHelpButton("guide.arm", title: "record.measurementAvg.bpSideLabel", tight: true)
-                bpSideSegment
-                    .fixedSize()
-            }
+    /// 血圧部位のラベルを最初の入力列にそろえる
+    private var bpSideRow: some View {
+        HStack(spacing: columnSpacing) {
+            Color.clear.frame(width: trialLabelWidth, height: 1)
+            Text("record.measurementAvg.bpSideLabel")
+                .font(.footnote)
+                .foregroundStyle(AvgColumn.bpHi.color.opacity(0.7))
+                .fixedSize()
+            // 左右の指定と解除は選択欄の横で説明する
+            InlineHelpButton("guide.arm", title: "record.measurementAvg.bpSideLabel", tight: true)
+            bpSideSegment
+                .fixedSize()
         }
         .lineLimit(1)
         // 入力行と同じ高さにそろえ、表の行間を一定に見せる
@@ -685,11 +681,11 @@ struct MeasurementAverageView: View {
                             ForEach(0..<trialCount, id: \.self) { trial in
                                 trialRow(trial: trial)
                             }
-                            // 「追加」ボタンと血圧の部位セグメントを同じ行に置く。
-                            // 部位は上下（収縮期・拡張期）共通なので列見出しの上に浮かせず、
-                            // 表のスクロール範囲を圧迫しないこの行にまとめる。血圧列が無ければ非表示。
-                            addTrialAndBpSideRow
-                                .padding(.top, 2)
+                            // 血圧列がない場合は部位の行を空けない
+                            if showsBpSide {
+                                bpSideRow
+                                    .padding(.top, 2)
+                            }
                             // 1回だけの測定では平均もばらつきも意味を持たないので、2回目を足したときに出す
                             if 2 <= trialCount {
                                 Divider().padding(.vertical, 4)
@@ -699,8 +695,12 @@ struct MeasurementAverageView: View {
                             // 平均値が当てはまる血圧・BMI の区分（表示言語の国の基準）
                             standardCategoryRow
                         }
-                        .padding(.horizontal, 12)
+                        .padding(.horizontal, tableInset)
                         .padding(.vertical, 10)
+                    }
+                    // 回転や画面分割後も表の表示幅に合わせる
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+                        tableWidth = width
                     }
                     // 右に続きの項目があることに気づけるよう、開いたときに目印を一度見せる
                     .scrollIndicators(.visible)
@@ -728,24 +728,39 @@ struct MeasurementAverageView: View {
         }
     }
 
-    // 文字サイズに応じて列幅・行高さも少し大きくなるようにする
-    // 左端は (?)・回数・（＋）を縦1列にそろえる幅。4項目が画面幅に収まるよう詰める
-    @ScaledMetric(relativeTo: .footnote) private var trialLabelWidth: CGFloat = 26
+    // 表の余白と列間隔は幅の計算にも使う
+    @State private var tableWidth: CGFloat = 0
+    private let tableInset: CGFloat = 12
+    private let columnSpacing: CGFloat = 5
+    // 左端の列を詰めても追加ボタンの大きさは保つ
+    @ScaledMetric(relativeTo: .footnote) private var trialLabelWidth: CGFloat = 20
+    @ScaledMetric(relativeTo: .footnote) private var addTrialIconSize: CGFloat = 16
     /// 右端の取消ボタンの列幅
     private let removeColumnWidth: CGFloat = 24
     @ScaledMetric(relativeTo: .callout) private var cellWidthScale: CGFloat = 1
-    // 行を詰めて一度に見える回数を増やす（数値の文字は title3 のまま収まる高さ）
-    @ScaledMetric(relativeTo: .callout) private var cellHeight: CGFloat = 32
+    // 大きな数字の上下に余白を確保する
+    @ScaledMetric(relativeTo: .callout) private var cellHeight: CGFloat = 38
 
     private func cellWidth(_ column: AvgColumn) -> CGFloat {
-        column.baseWidth * cellWidthScale
+        // 先頭4項目と両端のボタンを収め、5項目目以降は横スクロールで表示する
+        guard 0 < tableWidth, !columns.isEmpty else { return column.baseWidth * cellWidthScale }
+        let visible = columns.prefix(4)
+        let gaps = columnSpacing * CGFloat(visible.count + 1)
+        let available = tableWidth - 2 * tableInset - trialLabelWidth - removeColumnWidth - gaps
+        let baseTotal = visible.reduce(CGFloat.zero) { $0 + $1.baseWidth }
+        // 画面幅に余裕があるときだけ、各入力欄を最大10％広げる
+        let scale = min(cellWidthScale * 1.1, max(0.8, available / baseTotal))
+        return floor(column.baseWidth * scale)
     }
 
     private var headerRow: some View {
-        HStack(spacing: 6) {
-            // 表の左上から入力方法を確認できるようにする
-            InlineHelpButton("record.measurementAvg.help", title: "records.toolbar.measurement", tight: true)
-                .frame(width: trialLabelWidth, height: 24)
+        HStack(spacing: columnSpacing) {
+            // 上限に達しても見出しと入力欄の位置をそろえる
+            if trialCount < maxTrials {
+                addTrialButton
+            } else {
+                Color.clear.frame(width: trialLabelWidth, height: 24)
+            }
             ForEach(columns, id: \.self) { col in
                 Text(col.title)
                     .font(.caption.weight(.semibold))
@@ -759,7 +774,7 @@ struct MeasurementAverageView: View {
     }
 
     private func trialRow(trial: Int) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: columnSpacing) {
             Text("\(trial + 1)")
                 .font(.footnote.bold().monospacedDigit())
                 .foregroundStyle(.secondary)
@@ -801,13 +816,13 @@ struct MeasurementAverageView: View {
                                   : Color(.separator),
                                   lineWidth: isFocused ? 1.5 : 0.5)
                 Text(cellDisplayText(column: column, trial: trial, focused: isFocused))
-                    // 入力した値は平均値と同じ大きさ・太さで読みやすくする。
-                    // 参考値は一回り小さく細くして、入力済みに見えないようにする
-                    .font(hasValue ? .title3.bold().monospacedDigit() : .body.monospacedDigit())
+                    // 参考値も少し大きくし、入力値はさらに大きな太字で区別する
+                    .font(hasValue ? .title.bold().monospacedDigit() : .title3.monospacedDigit())
                     .foregroundStyle(cellDisplayColor(column: column, trial: trial, focused: isFocused))
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
-                    .padding(.horizontal, 4)
+                    // 幅を詰めても数字ができるだけ大きく残るようにする
+                    .padding(.horizontal, 2)
             }
             .frame(width: cellWidth(column), height: cellHeight)
         }
@@ -887,6 +902,10 @@ struct MeasurementAverageView: View {
         if isOutlierCell(column: column, trial: trial) { return .red }
         if focused, !inputText.isEmpty { return .primary }
         if samples[column]?[trial] != nil { return .primary }
+        // 参考値の数字だけを不透明度45％で表示する
+        if effectivePlaceholder(for: column, trial: trial) != nil {
+            return .primary.opacity(0.45)
+        }
         return Color(.tertiaryLabel)
     }
 
@@ -925,11 +944,12 @@ struct MeasurementAverageView: View {
         Button {
             addTrial()
         } label: {
-            // 上の (?) と回数の真下に置く。列が細いぶん、押せる範囲は外側へ広げる
+            // 列幅を詰めた分だけ左右のタップ範囲を補う
             Image(systemName: "plus.circle")
-                .font(.system(size: trialLabelWidth * 0.62))
-                .frame(width: trialLabelWidth, height: cellHeight)
+                .font(.system(size: addTrialIconSize))
+                .frame(width: trialLabelWidth + 6, height: 24)
                 .contentShape(Rectangle().inset(by: -6))
+                .frame(width: trialLabelWidth)
         }
         .buttonStyle(.borderless)
         .accessibilityLabel(Text("record.measurementAvg.addTrial"))
@@ -941,7 +961,7 @@ struct MeasurementAverageView: View {
     private enum SummaryMetric { case average, standardDeviation }
 
     private func summaryRow(metric: SummaryMetric) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: columnSpacing) {
             Group {
                 switch metric {
                 case .average:           Text("stat.average.short")
@@ -1043,7 +1063,7 @@ struct MeasurementAverageView: View {
         // どちらも出せないときは行ごと省き、表を間延びさせない
         if bp != nil || bmi != nil {
             let region = HealthStandardRegion.current
-            HStack(spacing: 6) {
+            HStack(spacing: columnSpacing) {
                 Text("standard.rowLabel")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
@@ -1082,7 +1102,7 @@ struct MeasurementAverageView: View {
                     }
                     .frame(
                         width: slot.spansBpLo
-                            ? cellWidth(.bpHi) + 6 + cellWidth(.bpLo) : cellWidth(slot.column),
+                            ? cellWidth(.bpHi) + columnSpacing + cellWidth(.bpLo) : cellWidth(slot.column),
                         height: 34
                     )
                 }
@@ -1300,9 +1320,9 @@ struct MeasurementAverageView: View {
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                     .multilineTextAlignment(.center)
-                // 押すとどこへ進むかも見せる
-                if let nextDestinationText {
-                    nextDestinationText
+                // 測定回が変わるときだけ次の回数を表示する
+                if let nextTrialText {
+                    nextTrialText
                         .font(.caption2)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -1718,13 +1738,12 @@ struct MeasurementAverageView: View {
         )
     }
 
-    /// 「次へ」で進む先。同じ回の中なら項目名、回が変わるなら何回目かを示す
-    private var nextDestinationText: Text? {
+    /// 同じ測定回の項目名は省略する
+    private var nextTrialText: Text? {
         guard let cell = focused, let index = columns.firstIndex(of: cell.column) else { return nil }
         switch nextDestination(columnIndex: index, trial: cell.trial) {
-        case .cell(let columnIndex, let trial):
-            return trial == cell.trial
-                ? Text(columns[columnIndex].title) : Text(verbatim: trialTitle(trial))
+        case .cell(_, let trial):
+            return trial == cell.trial ? nil : Text(verbatim: trialTitle(trial))
         case .newTrial:
             return Text(verbatim: trialTitle(trialCount))
         }
@@ -1974,9 +1993,11 @@ struct BpSideToggle: View {
             }
         } label: {
             Text(side.code)
-                .font(.subheadline.weight(isSelected ? .bold : .semibold))
-                // 未選択は色を抑え、選んだ側だけ左右の色をはっきり出す
+                // 未選択の文字は不透明度を45％に抑える
+                .font(.title3.weight(isSelected ? .heavy : .bold))
                 .foregroundStyle(side.badgeColor.opacity(isSelected ? 1 : 0.45))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
                 .frame(minWidth: 52, maxHeight: .infinity)
                 .background {
                     if isSelected {
